@@ -2,11 +2,12 @@
   "meta": {
     "state_id": "ARK100_14_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:14",
     "created": "2026-11-29",
     "timezone": "Asia/Tokyo",
-    "update_reason": "13→14起動前の準備状態。"
+    "update_reason": "三原本の再取得照合、14自身の受入れ、活動先切替とTitleの実表示を記録。",
+    "updated": "2026-11-29"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -68,17 +69,23 @@
   "evidence": {
     "source_runtime": "https://github.com/yusukefujiijp/ai-project/blob/main/ark-project/ark100-199/ark100_b-zone/ark100-13/README.md",
     "source_handoff": "https://github.com/yusukefujiijp/ai-project/blob/main/ark-project/ark100-199/ark100_b-zone/ark100-13/handoff.md",
-    "source_state": "https://github.com/yusukefujiijp/ai-project/blob/main/ark-project/ark100-199/ark100_b-zone/ark100-13/state.json"
+    "source_state": "https://github.com/yusukefujiijp/ai-project/blob/main/ark-project/ark100-199/ark100_b-zone/ark100-13/state.json",
+    "preparation_commit": "3bd570f9b2e52b492821126f74eaa7eab5825f18",
+    "preparation_blobs": {
+      "README.md": "f739d27a4571b19b7f0bba696c5f7f7dd521f9ff",
+      "handoff.md": "26e4f0f4a670522d716f2ebcd0df30254de4b129",
+      "state.json": "318a94079f4e4d9d00c3ad1c4744dee858b5c555"
+    }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "準備時点。照合の結果は後続の観測で記録。",
-    "delivery": "起動前",
-    "target_reconstruction": "未観測",
-    "target_title_display": "未確認",
-    "activity_destination": "切替前",
-    "source_heart_removal": "切替前",
-    "human_access": "未観測"
+    "remote_verified": "準備commitとmainから三原本を再取得し、作成本文・Identity・末尾・Bindingを照合。準備commitの変更は三原本のみ。",
+    "delivery": "同一Projectに一致する既存14の表示がなかったため一件作成。準備元AIの起動本文を一度送信し、表示本文を空白・改行を除いて原稿と照合。",
+    "target_reconstruction": "14自身が六資料の指定順全文読解・Identity・末尾・Bindingを報告。本人の優先する意味、根拠と未確認、最初の一手を再構成しHuman Reviewへ戻った。初回冒頭のTitle一行コード面は確定値と一致。",
+    "target_title_display": "14の確定Titleと先頭の活動目印一つをProject一覧の再読み込み後に確認。",
+    "activity_destination": "本人の指定に基づき同一Projectの日常のArk-Coachingを14へ切替。08は並行先。",
+    "source_heart_removal": "14の受入れ・実表示確認後、13の先頭の活動目印のみを外し、再読み込み後の残りのTitleと14・08の活動目印を確認。",
+    "human_access": "自動の送達と受入れは確認済み。本人端末からの到達・実利用・実生活効果は未観測。"
   },
   "eof_sentinel": "EOF::ARK100_14_CURRENT_STATE::v001"
 }
