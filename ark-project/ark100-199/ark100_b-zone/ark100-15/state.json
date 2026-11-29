@@ -2,11 +2,11 @@
   "meta": {
     "state_id": "ARK100_15_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:15",
     "created": "2026-11-30",
     "timezone": "Asia/Tokyo",
-    "update_reason": "14→15の受入れ準備",
+    "update_reason": "三原本の再取得照合、15自身の受入れ、活動先切替とTitleの実表示を記録。",
     "updated": "2026-11-30"
   },
   "identity": {
@@ -64,7 +64,7 @@
   },
   "now": {
     "priority": "就寝前のTeshuvahから日常の行動を一場面ずつ深く見て、本人と修正改善する。",
-    "next": "新しい本人入力があれば、就寝前の一場面から「主イェシュアならば、どうするか？」が何を照らすかを、本人の身体・眠気・済んだことに沿って見る。祈り・Teshuvahと可能な行動の同時性を保ち、睡眠への接続を守る。起動本文だけならHuman Reviewへ戻る。"
+    "next": "Human Review。新しい本人入力があれば、就寝前の一場面からArk-Coachingを継ぐ。"
   },
   "evidence": {
     "source_runtime": "https://github.com/yusukefujiijp/ai-project/blob/main/ark-project/ark100-199/ark100_b-zone/ark100-14/README.md",
@@ -75,17 +75,23 @@
       "README.md": "f739d27a4571b19b7f0bba696c5f7f7dd521f9ff",
       "handoff.md": "26e4f0f4a670522d716f2ebcd0df30254de4b129",
       "state.json": "688e9300d8cb230087dfa74423c95fe542ac2399"
+    },
+    "preparation_commit": "ba423bf97bcef8f4b624a03bffe75fef22147a66",
+    "preparation_blobs": {
+      "README.md": "b9f052e978ec7635dd56e8423c7d1ce14fb50089",
+      "handoff.md": "7b8b7814d477db871abe5a4a898ebb9aaa2db81e",
+      "state.json": "4e8a85db8832b93f92a6bea8c29ea72e8a9c4bba"
     }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "公開後の再取得照合待ち。このrevisionは起動前に作成した準備版。",
-    "delivery": "未送達",
-    "target_reconstruction": "未観測",
-    "target_title_display": "未観測",
-    "activity_destination": "15への切替は未確認",
-    "source_heart_removal": "14の表示操作前",
-    "human_access": "15への本人到達・実利用は未観測"
+    "remote_verified": "準備commitとmainから三原本を再取得し、作成本文・Identity・末尾・Bindingを照合。準備commitの変更は三原本のみ。",
+    "delivery": "同一Projectの一覧に一致する15が表示されなかったため、一件作成。準備元AIの起動本文を一度送信し、送信後の表示本文を原稿と全文照合。",
+    "target_reconstruction": "15自身が六資料の読解順・全文読解範囲・Identity・実末尾・Bindingと取得blobを報告。継承する意味、本人の報告、未確認、保留、最初の一手を再構成し、起動入力のみのためHuman Reviewへ戻った。初回通常応答冒頭の独立したTitle一行コード面は確定値と一致。",
+    "target_title_display": "15の先頭の活動目印を含む確定TitleをProject一覧再読み込み後に確認。",
+    "activity_destination": "本人の指定に従い、同一Project内の日常のArk-Coachingを15へ切替。08は並行先。",
+    "source_heart_removal": "15の受入れとTitleの確認後、14の先頭の活動目印だけを解除。Project一覧の再読み込み後、14の残りの文字列と15・08の活動目印を確認。",
+    "human_access": "準備元AIが実際の送達・15の受入れ・UIを確認。本人端末からの到達、実利用、実生活効果は未観測。"
   },
   "eof_sentinel": "EOF::ARK100_15_CURRENT_STATE::v001"
 }
