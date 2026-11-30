@@ -1,10 +1,10 @@
 ---
 title: "Agents — AIの協働を、共通理解と経験から育てる"
-version: "v004"
+version: "v005"
 canonical_path: "ai/agents/README.md"
 role: "Entry for AI collaboration methods and their experience originals"
 created: "2026-10-20"
-updated: "2026-10-31"
+updated: "2026-12-01"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -22,7 +22,7 @@ dots_retirement_revision:
   authority: "Current Human approved preparation only; the final root dots deletion is reserved to Human"
   change_record: "../../control-center/changes/STR-022-dots-agent-location.md#dots-retirement-preparation"
 codex_entry_patch: "STR-025: Codex home, runtime evidence routes and references pillars; existing owners retained"
-expected_eof: "EOF::ARK_AGENTS_HOME::v004"
+expected_eof: "EOF::ARK_AGENTS_HOME::v005"
 ---
 
 # Agents
@@ -37,6 +37,8 @@ expected_eof: "EOF::ARK_AGENTS_HOME::v004"
 
 [Muse（AI-Mammoth）](muse/README.md)は、Actorの復元、司令塔と各レーン、作品・経験の入口。変更範囲は[MuseのHARNESS](muse/HARNESS.md)が所有する。
 
+[Grok Bot](grok-bot/README.md)は、Chief Bot / Egg Bot / Mail Bot のチームが、箱のリセット後に文脈を取り戻すための入口。
+
 [AGENTS](../../AGENTS.md)は共通判断・権限、[Home](../../README.md#ark-identity)はArk全体の意味と入口を所有する。本入口はそれらを置換しない。Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human Foreground Oneは主の完全勝利（祈り・イメージVision・行動）。Humanは意味・方針・Correction・STOP・最終判断を保持し、AI・この領域・方法はKeliとして働く。
 
-EOF::ARK_AGENTS_HOME::v004
+EOF::ARK_AGENTS_HOME::v005
