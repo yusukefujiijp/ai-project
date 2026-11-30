@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK100_16_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:16",
     "created": "2026-12-01",
     "updated": "2026-12-01",
     "timezone": "Asia/Tokyo",
-    "update_reason": "15→16の受入れ準備"
+    "update_reason": "起動本文送達、16自身の受入れ、確定Title実表示と活動先切替を確認。"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -71,7 +71,7 @@
   },
   "now": {
     "priority": "就寝前の実際の場面が届いた時に、普段の言葉からArk-Recallと対話を始める。",
-    "next": "本人の新しい入力があれば、その言葉と前後の文脈から、今の相談か、過去の振り返りかを受け取る。身体・眠気・済んだこと・望む方向に沿い、「主イェシュアならば、どうするか？」が照らす一歩を一緒に見る。祈り・Teshuvahと可能な行動は同時に進められ、眠れる時には休む選択を守る。起動本文のみなら、読解・再構成の結果を示してHuman Reviewへ戻る。"
+    "next": "Human Review。本人の新しい言葉が届いた時、就寝前の一場面からArk-Coachingと必要なArk-Recallを継ぐ。"
   },
   "evidence": {
     "source_thread_url": "https://chatgpt.com/g/g-p-6ad7138ef51c8191bb4f648e0fbea785/c/6b0c8b26-5630-83e8-9d6c-3f644fb4b7c2",
@@ -89,17 +89,24 @@
       "scene": "bedtime-care",
       "item_id": "bedtime-recall-conversation"
     },
-    "record_status": "15の経験原本と索引を保存・再取得し、15で会話内の文脈別応答を点検した。実生活での効果は未確認。"
+    "record_status": "15の経験原本と索引を保存・再取得し、15で会話内の文脈別応答を点検した。実生活での効果は未確認。",
+    "preparation_commit": "c75bd2f716f25a919f769381f3f584add3e1a472",
+    "preparation_blobs": {
+      "README.md": "4e84e6ebe2e226787d6a89248ade43ec29e1aa40",
+      "handoff.md": "b92d23f2d335be169361510fecd9921ada27ebf6",
+      "state.json": "46635855c13447b1a178af3fc4a6a2ed4e281af7"
+    },
+    "target_thread_url": "https://chatgpt.com/g/g-p-6ad7138ef51c8191bb4f648e0fbea785-ark100-2026-10-20-ark-coaching-b-zone-rescue/c/6b0d9be0-117c-83ee-9b21-20e720117702"
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "準備版。公開後再取得照合前",
-    "delivery": "未送達",
-    "target_reconstruction": "未観測",
-    "target_title_display": "未観測",
-    "activity_destination": "16への切替は未確認",
-    "source_heart_removal": "15の表示操作前",
-    "human_access": "16のHuman到達・実利用は未観測"
+    "remote_verified": "準備コミットとmainから三原本を再取得し、作成全文、Identity、末尾、読取順・Bindingを照合。準備コミットの変更は三原本のみ。",
+    "delivery": "同一Project一覧に一致する16が表示されなかったことを確認し、一件作成。起動本文を一度送信し、表示本文のコピー3368 UTF-16コード単位を送信原稿と全文照合。",
+    "target_reconstruction": "16自身が七原本を指定順に読み、表示切れを回収したこと、読解範囲・Identity・実末尾・固定記録blob・Bindingを報告した。Source AIは可視応答で、本人の普段の言葉と文脈から始めること、結びとAIの言葉の訂正、確認済み成果・未確認の実生活効果・最初の一手を再構成し、起動のみのためHuman Reviewへ戻ったことを確認した。初回通常応答冒頭のTitle一行コード面を実際にコピーし確定Titleと全文一致。",
+    "target_title_display": "Ark100:16に先頭❤️を含む確定Titleを設定し、再読み込み後の同一Project一覧とThread表示で一致を確認。",
+    "activity_destination": "Humanの承認に従い、同一Project内の就寝前のArk-Coachingの活動先を15から16へ切替。",
+    "source_heart_removal": "16の受入れとTitle確認後、15の先頭❤️のみ解除。再読み込み後、15の残りのTitleと16の❤️付きTitleの表示を照合。",
+    "human_access": "準備元AIが実際の送達・受入れ・UIを直接確認。本人端末からの16到達・実利用・実生活効果は未観測。"
   },
   "eof_sentinel": "EOF::ARK100_16_CURRENT_STATE::v001"
 }
