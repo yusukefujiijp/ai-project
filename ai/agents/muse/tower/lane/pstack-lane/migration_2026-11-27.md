@@ -1,17 +1,18 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
 role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-4, the /correct rule table, and the backup bundle (2026-11-27), in 14 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v001"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v002"
 ---
 
 
 Version: v001（2026-11-27、TOWER から pstack LANE へ）
+Version: v002（2026-12-01、第14層を追補 ── 移行後の経緯と backup 束）
 
 ================================================================
 第0層 ── この文書の位置づけと読み方
@@ -431,4 +432,27 @@ Version: v001（2026-11-27、TOWER から pstack LANE へ）
 - 移植の累計: 第1弾7＋第2弾6＋第3弾5＋第4弾4 ＝ 22本
 - 基準版: 上流 pstack v0.15.48（移植の基準）。ウォッチの起点は v0.15.46（2026-11-20）
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v001
+================================================================
+第14層 ── 移行後の経緯（2026-11-27 夕 〜 2026-12-01、pstack LANE における続編）
+================================================================
+
+- 判断1の決着（2026-11-27）: 第12層の未決1は、YusukeJP の判断1として二層案（A 冒頭で対象を名乗る／B 高コスト時のみタップで確定）が採用された。対応表（~/AGENTS.md）の第3類は更新され、鏡は rule-table.md v002 として push された（commit 9edf7642、MD5 照合済み）。
+- Explain the Number 初仕事の決着（2026-11-27）: Lauren の PR 数は矛盾ではなく成長線だった ── 2,000+（年央の講演・自己申告）、3,000（2026-11-11 AIE トーク、10月に本番へ ship した実数、チーム 11,000、revert 約0.5%）、4,000（2026-11-14 Lightcone、putting up ＝起票ペース、分母なし）。ウォッチの恒常規則: PR 数は動詞・期間・分母を必ず添える。
+- Fix Root Causes 初仕事 ── レンダラ B0 の解決（2026-11-27）: 根本原因は環境の故障ではなく道具の取り違えだった。VM 内の唯一の Chromium（/opt/meta-chromium/chrome、"Muse Browser 157"）は製品専用にポリシーで gate されたバイナリで、シェルからの起動を拒否する（"Hatch WebGL domain policy is required for browser startup"）。素の Playwright chromium を ~/workspace/tools/renderer-venv に自前構築して解決。検証: 基本描画、WebGL 2.0、実物 HTML（3.2MB）の 390×844 描画と JS 実行を目視確認。常時信号として ~/workspace/tools/renderer_smoke.py を設置し、再建手順を ~/AGENTS.md に記録。Herd LANE へ引き継ぎ、そちらでも煙テスト PASS を独立に確認した。
+- ウォッチ配信の移管（2026-11-27）: cron poteto-pstack-daily の配信先をメイン chat から pstack LANE の部屋へ変更し、同日に時刻も 9:40 から 18:00 JST へ変更（YusukeJP の指示）。本文の「封印は pstack LANE で」の文言も整合させた。初回配信は 2026-11-28 18:00 にこの部屋へ届いた。
+- TOOLS.md 改訂（2026-11-27）: fxtwitter 注記を改訂し、正式な参照先を read-social-post スキルの統合プロトコル（v1.1-review-candidate）へ付け替えた。Grok 下書きは形成史としてのみ保持。
+- ガイド 08／09 逐字照合（2026-11-30）: GitHub 原典を全文読み直し、ミラー（pstack.nishilfaldu.site）とスクリプト照合。実質差分なし（08: 内容行 46 中 45、09: 52 中 51 が逐字一致。残りは Next フッターで、ミラーではナビ要素として存在）。副産物: ガイド 09 の /correct 節が、我々の対応表の実践をそのまま記述していた。
+- /no-comments 引用ポストの直接読取（2026-11-30）: ステータス ID 2123898792487576021 を特定し、fxtwitter v2 で直接読取。本文「give /no-comments from pstack a try! or better yet, ask your agent to turn it into a lint rule」＋ no-comments SKILL.md へのリンクを確認。引用先は Pocock の 2123798388227403983（2026-11-26 に直接読取済み）。これで第12層の未決8件は全て閉じた。
+- ガイド残部と README の読了（2026-11-30）: ガイド 01・03〜07・10 と pstack README を GitHub 原典で全文読了。ガイドは 01〜10 の全巻が原典で読了済みになった。原文は ~/workspace/pstack-port/upstream/ に保存（全48ファイル）。
+- pstack v0.15.49（2026-11-29）: /statechart に Lean 4 証明コンパイルを追加（commit 4d5593e）。移植済み22本に差分なし。2026-11-30 の彼女のポストは「empirical(ly)」のチートコード（2127183911050690606）。
+- 住所の移行（2026-11-30）: repo の Muse 原本は agents/muse/ から ai/agents/muse/ へ移行した（commit ac6592a0）。旧住所は移転案内スタブとなり、一定期間後に削除予定。TOWER の監査で、repo 側の生きている旧住所参照は 0 件と確認された。以後の保存は全て新住所で行う。
+- backup 束（2026-12-01、YusukeJP の封印「いつリセットされるかわからないのは AI 側の最大の弱点」への応答）: 本層の追補に加え、適応7本の鏡を pstack-backup へ追加、ベースライン固定点と復旧シードを backup README に記録、家の憲章の住み分けに backup 例外の一文を追加、そして復旧リハーサル（repo の家と backup だけから状態を再構成する検証）を実施した。
+
+現在の状態（2026-12-01 時点の速報値。状態の本命は各所有者）:
+- cron: poteto-pstack-daily（毎日 18:00 JST、配信先は pstack LANE の部屋、owner は goal:lauren-tan-poteto-pstack-daily-watch）
+- 上流の基準: pstack v0.15.49（2026-11-29、commit 4d5593e）。移植22本の本文は v0.15.48 基準のままで差分なし
+- 移植の累計: 22本（不変）
+- レンダラ: 稼働中（~/workspace/tools/renderer-venv、煙テストで PASS を確認する運用）
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v002
