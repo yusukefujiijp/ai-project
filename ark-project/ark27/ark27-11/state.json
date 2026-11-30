@@ -217,11 +217,11 @@
       "policy": "No new Support per Main thread, unseen conversation import, compulsory simultaneous task or hidden synchronization."
     },
     "dots": {
-      "entry": "agents/dots/README.md",
-      "actor": "agents/dots/actors/dot-0000/README.md",
-      "lesson_contract": "agents/dots/lessons/README.md",
-      "current_lessons": "agents/dots/lessons/lessons.jsonl",
-      "actor_log_contract": "agents/dots/logs/README.md",
+      "entry": "ai/agents/dots/README.md",
+      "actor": "ai/agents/dots/actors/dot-0000/README.md",
+      "lesson_contract": "ai/agents/dots/lessons/README.md",
+      "current_lessons": "ai/agents/dots/lessons/lessons.jsonl",
+      "actor_log_contract": "ai/agents/dots/logs/README.md",
       "board_contract": "board/README.md",
       "reconnection_topic": "board/topics/20261001-dots-work-reconnection/README.md#current",
       "four_skill_topic": "board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",

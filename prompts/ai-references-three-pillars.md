@@ -164,7 +164,7 @@ Lessonの入口：
 https://github.com/yusukefujiijp/ai-project/blob/main/references/lessons/README.md
 
 Lessonの共有形式契約（§3–5。Dots固有の所有範囲・読込義務を移植しない）：
-https://github.com/yusukefujiijp/ai-project/blob/main/agents/dots/lessons/README.md
+https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/dots/lessons/README.md
 
 Success-caseの選択・形式・更新：
 https://github.com/yusukefujiijp/ai-project/blob/main/references/success-cases/README.md

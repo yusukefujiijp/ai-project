@@ -61,7 +61,7 @@ Humanは、Ark00への集中を緩和し、Main27／Support28を保持した常�
 | 6 | [AGENTS](../../../AGENTS.md) | Ark AGENTS.md / canonical_path AGENTS.md / Current全文 |
 | 7 | [Domain](../../README.md) | Ark Project / v010-human-authorized互換 / EOF::ARK_PROJECT_DOMAIN_ROUTER::v010-human-authorized |
 | 8 | [ARK](../../../ARK.md) | Ark Project Home Constitution / v003-candidate互換 / EOF::ARK_PROJECT_HOME_CONSTITUTION::v003-candidate |
-| 9 | [AI間通信共通原本](../../../agents/ai-to-ai-communication/README.md) | v001互換 / EOF::ARK_AI_TO_AI_COMMUNICATION::v001 |
+| 9 | [AI間通信共通原本](../../../ai/agents/ai-to-ai-communication/README.md) | v001互換 / EOF::ARK_AI_TO_AI_COMMUNICATION::v001 |
 
 この受入れは27/28の再Bootではない。既存Handoffを歴史・参照影響の調査対象として読む際も、自分のTarget契約と他Threadの起動契約を混ぜない。明示された既存固定Bindingの解除はしない。
 

@@ -14,7 +14,7 @@ scope: "共通Sandboxで生まれる協働・実験の経験。仕様と実測�
 | 本文 | 残す意味・読む場面 | 共通契約 |
 |---|---|---|
 | [feedback.jsonl](feedback.jsonl) | 実験や協働への反応・希望・訂正。次の進め方を選ぶ時、Humanが何に反応したかへ戻る | [Shared Feedback](https://github.com/yusukefujiijp/ai-project/blob/main/references/feedback/README.md)のschema 1・読取・更新契約 |
-| [lessons.jsonl](lessons.jsonl) | 失敗・訂正・観測から得る、条件付きの再利用判断。次の比較を設計する時、似た結果を解釈する時に使う | [Shared Lessons](https://github.com/yusukefujiijp/ai-project/blob/main/references/lessons/README.md)、そこが指定する[既存形式契約の第3〜5節](https://github.com/yusukefujiijp/ai-project/blob/main/agents/dots/lessons/README.md#3-全行がlesson--row-schema-2)のschema 2 |
+| [lessons.jsonl](lessons.jsonl) | 失敗・訂正・観測から得る、条件付きの再利用判断。次の比較を設計する時、似た結果を解釈する時に使う | [Shared Lessons](https://github.com/yusukefujiijp/ai-project/blob/main/references/lessons/README.md)、そこが指定する[既存形式契約の第3〜5節](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/dots/lessons/README.md#3-全行がlesson--row-schema-2)のschema 2 |
 | [success-cases.jsonl](success-cases.jsonl) | Humanが特に価値を認めた成功の意味・形成経緯・成立条件。別条件で再利用したい時に読む | [Shared Success Cases](https://github.com/yusukefujiijp/ai-project/blob/main/references/success-cases/README.md)のschema 1・読取・更新契約 |
 
 三本の共通の意味と専門原本の分担は[共有References](https://github.com/yusukefujiijp/ai-project/blob/main/references/README.md)が所有します。本書へschema全文や共通手順を複製しません。Dotsに置かれた形式契約の利用から、Dots固有のBoot・全件読込・権限を移植しません。

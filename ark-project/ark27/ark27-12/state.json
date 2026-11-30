@@ -134,7 +134,7 @@
           "scope": "Beginning metadata/Identity and entire ## current until immediately before ## diagnosis-history"
         },
         {
-          "path": "agents/ai-to-ai-communication/README.md",
+          "path": "ai/agents/ai-to-ai-communication/README.md",
           "scope": "FULL"
         }
       ],

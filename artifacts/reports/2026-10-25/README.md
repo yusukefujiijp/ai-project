@@ -51,7 +51,7 @@ expected_eof: "EOF::ARTIFACTS_REPORTS_20261025_HOME::v002"
 
 **全Repositoryの全文読了や、全案件の現在状態の監査を完了したという意味ではない。** 読んだ原本・Git blob・未読範囲・確認境界は[読取付録](2026-10-25-reading-scope.md)へ。各Reportの引用は固定版へ戻れる。
 
-既存の[Repository Living Review](https://github.com/yusukefujiijp/ai-project/blob/main/repository-reviews/README.md)は時点間のRepository比較とその方法を、[AI-MammothのReport入口](https://github.com/yusukefujiijp/ai-project/blob/main/agents/muse/artifacts/report/README.md)はそのActor側のReportを所有する。今回それらを移設・統合せず、Humanが指定した共通のReports領域へ主題別の作品を置いた。過去の全Reportに対する新規性比較は行っていない。
+既存の[Repository Living Review](https://github.com/yusukefujiijp/ai-project/blob/main/repository-reviews/README.md)は時点間のRepository比較とその方法を、[AI-MammothのReport入口](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/muse/artifacts/report/README.md)はそのActor側のReportを所有する。今回それらを移設・統合せず、Humanが指定した共通のReports領域へ主題別の作品を置いた。過去の全Reportに対する新規性比較は行っていない。
 
 初回制作時に確認した範囲では、専用のwrite-report共有原本・同名の登録実体は見つからなかった。既存のwrite-text・save・自己改善Loopの方法で制作した記録であり、専用Skillの作成・登録まで完了したとは扱わない。後日の登録状態はその時点の実体で確認する。
 

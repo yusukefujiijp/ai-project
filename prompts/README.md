@@ -132,9 +132,9 @@ Plan Modeは[共有Skill](../skills/plan-mode/SKILL.md)と[一つの統一Query]
 
 ### 3.4 AI-to-AI Communication
 
-現在の共通原本は[agents/ai-to-ai-communication/README.md](../agents/ai-to-ai-communication/README.md)。対話する双方が読み、目的・求める判断・役割・能力・実行権限へ適用する。モデル・推論・速度の構成選択、批評と訂正、送達と理解の観測、中断回復、両側の文脈継承を扱う。Humanへ毎回の説明・手動中継を要求せず、現在の権限と利用可能な経路で協働する。
+現在の共通原本は[ai/agents/ai-to-ai-communication/README.md](../ai/agents/ai-to-ai-communication/README.md)。対話する双方が読み、目的・求める判断・役割・能力・実行権限へ適用する。モデル・推論・速度の構成選択、批評と訂正、送達と理解の観測、中断回復、両側の文脈継承を扱う。Humanへ毎回の説明・手動中継を要求せず、現在の権限と利用可能な経路で協働する。
 
-過去の対話本文と成立条件は[同領域のexperiences](../agents/ai-to-ai-communication/experiences/README.md)へ進む。本棚は共通方法や経験本文を複製しない。今回の判断に効く経験を選んで深く読み、当時の成功・AIの解釈・別場面への再現を区別する。
+過去の対話本文と成立条件は[同領域のexperiences](../ai/agents/ai-to-ai-communication/experiences/README.md)へ進む。本棚は共通方法や経験本文を複製しない。今回の判断に効く経験を選んで深く読み、当時の成功・AIの解釈・別場面への再現を区別する。
 
 [旧候補Prompt](ai-to-ai-communication.md)は`v002-candidate / not canonical`の本文と、Alan Kay式Message-centered Lensに由来する設計・historical v001.1 evidenceを保持する研究・形成史の参照先である。本文の移動・削除・全面改訂は行っていない。旧Protocol Arrival、Role Eligibility、Human Re-Binding等を、新しい共通原本の必須Gateとしてこの入口から適用しない。旧版の明示的な検討依頼では、その版の意味と現在の権限を区別して読む。
 
@@ -338,7 +338,7 @@ HumanはMission Owner、Semantic Router、Relevance Filter、Decision Authority�
 
 共通の実行境界・継続回復は[AGENTS.md](../AGENTS.md)第5節が所有する。Plan-only・STOPを保持し、承認済みScope内は必要な確認まで完遂する。物理的な受渡しや作業の委任と、Humanの意味・権限の移管を混同しない。外部送信は現在の承認と利用可能な経路を確認し、文書の保存と相手への送達を区別する。
 
-AI間で通信する双方は[ai-to-ai-communicationの共通原本](../agents/ai-to-ai-communication/README.md)を読み、目的・相手・求める判断・受渡し条件へ適用する。本棚はその方法を複製せず、毎回の複数AI起動や固定の往復数を要求しない。通信Currentは[Board](../board/README.md)と対象Topic、Thread移行は[現行の共通移行契約](ai-next-thread-handoff.md)と適用Runtimeへ接続する。
+AI間で通信する双方は[ai-to-ai-communicationの共通原本](../ai/agents/ai-to-ai-communication/README.md)を読み、目的・相手・求める判断・受渡し条件へ適用する。本棚はその方法を複製せず、毎回の複数AI起動や固定の往復数を要求しない。通信Currentは[Board](../board/README.md)と対象Topic、Thread移行は[現行の共通移行契約](ai-next-thread-handoff.md)と適用Runtimeへ接続する。
 
 ---
 

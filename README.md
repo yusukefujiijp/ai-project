@@ -200,7 +200,7 @@ Ark協働の初回・文脈復元では、[AGENTSの共通入力規約の読取�
 | ArkのRoot・Identity・協働の意味を回復し、成長の仕組みを理解する | [全体説明](#ark-identity)・[Root](#ark-root)・[成長](#ark-growth)・[文書の役割](#document-ownership) |
 | 承認済みの作業を継続・再開する | Current Requestと対象のNearest README / Handoff、[AGENTS.md](AGENTS.md) §4・§5 |
 | Thread・章移行やSupport再接続を準備する | [共有移行契約](prompts/ai-next-thread-handoff.md)と、その依頼に適用されるRuntime |
-| AI間で共通の前提を読み、経験を今回の協働へ生かす | [ai-to-ai-communication](agents/ai-to-ai-communication/README.md)。対話する双方が読む共通マニュアルと経験原本への入口 |
+| AI間で共通の前提を読み、経験を今回の協働へ生かす | [ai-to-ai-communication](ai/agents/ai-to-ai-communication/README.md)。対話する双方が読む共通マニュアルと経験原本への入口 |
 | Domain・方法・経験の保存先を探す | [Repository Router](#5-repository-router--主要入口) |
 
 共通のAgent判断・読取・権限・完了契約はAGENTSが所有する。このREADMEの案内を、追加の承認条件や全資料の読込命令として扱わない。
@@ -309,8 +309,8 @@ Canonical GitHub Reality、Current HumanのLiving Reality、過去の記録、AI
 | [`references/README.md`](references/README.md) | 反応・回復・突破の継承基盤／共有feedback・lessons・success-casesへの入口 | 反応・訂正の読み直し、過ちからの回復、再発防止、価値ある成功の条件など、過去の学びが今回の判断を変える時。専門lessonの複製先や全件必読の追加Bootではない |
 | [`wiki/README.md`](wiki/README.md) | Ark共有Wiki／人物・概念から対象の理解と根拠へ戻る入口 | なぜ重要か、何が分かり、何が未確認で、今の問いへどう関係するかを読む時。初回はLauren Tanとエージェントへの委任・信頼。経験の原本はReferences等の所有先へ |
 | [`records/README.md`](records/README.md) | 全AI横断のAI活用日時記録 | 相談・調査・制作・試験などを日付から辿り、根拠と成果原本へ戻る時 |
-| [`agents/README.md`](agents/README.md) | AI間協働の方法と経験への入口 | 双方が同じ共通原本を読み、今回の目的・役割・権限へ適用する時。通信のCurrentはBoard、Dots固有の運用は既存Dots原本へ |
-| [`agents/dots/README.md`](agents/dots/README.md) | Dots協働の現在方向・Actor・形成記録への入口 | DotsとWorkの関係、誰が何を形成したか、Future AIへの継承を扱う時。全作業の追加Bootではない |
+| [`ai/agents/README.md`](ai/agents/README.md) | AI間協働の方法と経験への入口 | 双方が同じ共通原本を読み、今回の目的・役割・権限へ適用する時。通信のCurrentはBoard、Dots固有の運用は既存Dots原本へ |
+| [`ai/agents/dots/README.md`](ai/agents/dots/README.md) | Dots協働の現在方向・Actor・形成記録への入口 | DotsとWorkの関係、誰が何を形成したか、Future AIへの継承を扱う時。全作業の追加Bootではない |
 | [`board/README.md`](board/README.md) | 協働相手への報告・質問・返信をつなぐ通信入口 | 宛先・版・根拠・実際の受信を辿る時。身元・仕事・変更の原本は各所有先へ |
 | [`control-center/README.md`](control-center/README.md) | 整理整頓の共通目的と対象別の入口 | 整理する対象を選び、専門領域へ接続する時。全案件の進捗や新しい権限契約は持たない |
 | [`control-center/github/README.md`](control-center/github/README.md) | ai-project全体のGitHub整理・構造改善の専門入口 | フォルダ・ファイルの役割、PLAN、アーカイブ案件、変更理由と結果へ直接進む時。PLAN・ARCHIVEの原本はgithub配下。既存変更記録へは専門入口から接続 |

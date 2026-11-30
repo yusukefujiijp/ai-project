@@ -28,7 +28,7 @@ locator の `#` 以降は記録のIDです。GitHubがJSONLのIDへ自動アン�
 意味と行形式は、次の共有契約を参照します。契約本文はここに複製しません。
 
 - feedback は schema 1。[共有Feedback](https://github.com/yusukefujiijp/ai-project/blob/main/references/feedback/README.md)
-- lesson は schema 2。[Dots lessons 第3〜5節](https://github.com/yusukefujiijp/ai-project/blob/main/agents/dots/lessons/README.md#3-%E5%85%A8%E8%A1%8C%E3%81%8Clesson----row-schema-2)
+- lesson は schema 2。[Dots lessons 第3〜5節](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/dots/lessons/README.md#3-%E5%85%A8%E8%A1%8C%E3%81%8Clesson--row-schema-2)
 - success-case は schema 1。[共有Success Cases](https://github.com/yusukefujiijp/ai-project/blob/main/references/success-cases/README.md)
 
 同じ出来事を三本へ全文複製しても、三件の実証には数えません。必要なIDで結びます。

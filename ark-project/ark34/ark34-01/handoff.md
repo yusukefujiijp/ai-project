@@ -64,7 +64,7 @@ Sourceは本設計を行ったArk00の協働AIであり、Human本人として�
 7. [ARK](../../../ARK.md)：Ark Project Home Constitution / v003-candidate互換 / EOF::ARK_PROJECT_HOME_CONSTITUTION::v003-candidate。
 8. [共通移行契約](../../../prompts/ai-next-thread-handoff.md)：AI Next Thread Handoff / v003-human-authorized互換 / EOF::AI_NEXT_THREAD_HANDOFF::v003-human-authorized。
 9. [Domain](../../README.md)：Ark Project / v010-human-authorized互換 / EOF::ARK_PROJECT_DOMAIN_ROUTER::v010-human-authorized。八ライン受入れのCurrent追補と旧四ラインの履歴を区別する。
-10. [AI間通信共通原本](../../../agents/ai-to-ai-communication/README.md)：v001互換 / EOF::ARK_AI_TO_AI_COMMUNICATION::v001。
+10. [AI間通信共通原本](../../../ai/agents/ai-to-ai-communication/README.md)：v001互換 / EOF::ARK_AI_TO_AI_COMMUNICATION::v001。
 
 これは自分の空ライン受入れであり、27〜30の再Bootや全履歴読込ではない。新しいHandoffの核を読むことと、将来の個別仕事で必要になるSourceを読むことは別。リンク先すべてを追加必読にしない。新たな移行・保存・専門作業を依頼された時に、その所有契約と必要なSkillへ進む。
 

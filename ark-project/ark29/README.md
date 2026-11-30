@@ -53,7 +53,7 @@ Chiefの役割と、Dots等の製品機能・Actor identity・記憶・通知・
 
 旧章v002は[固定snapshot](https://github.com/yusukefujiijp/ai-project/blob/2beaee144ba457c9862a9790bbbc97efc0350b8a/ark-project/ark29/README.md)に保持する。旧01のREADME／Handoff／Stateは変更しない。旧01のCurrent-main固定・版条件を本v003で通過したと扱わず、当時の受入れと現在のChief受入れを分ける。置き換えるのは章の現役の役割・入口・Project指示であり、既存の成立履歴・固定Bindingではない。
 
-初穂の[役割とChief／Inbox Correction](../../agents/dots/actors/dot-0000/README.md)、[Dots全体方向](../../agents/dots/README.md)、[Source13 Current receipt](../ark27/ark27-13/state.json)へ接続する。Actor本人のIdentity・出来事・製品機能は引き取らない。Ark30、31–34、専門領域と各担当の成果は保持し、番号から新Supportや再割当を作らない。
+初穂の[役割とChief／Inbox Correction](../../ai/agents/dots/actors/dot-0000/README.md)、[Dots全体方向](../../ai/agents/dots/README.md)、[Source13 Current receipt](../ark27/ark27-13/state.json)へ接続する。Actor本人のIdentity・出来事・製品機能は引き取らない。Ark30、31–34、専門領域と各担当の成果は保持し、番号から新Supportや再割当を作らない。
 
 本章のProject指示原本は次節のみ。別INSTRUCTIONSや00管理Threadを必須にしない。共通条件はAGENTSと共通移行契約、個別仕事のCurrentは実際の担当原本が所有する。非公開会話・会話URL・長期メモリを公開保存しない。
 

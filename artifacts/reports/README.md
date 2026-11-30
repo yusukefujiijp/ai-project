@@ -29,7 +29,7 @@ expected_eof: "EOF::ARTIFACTS_REPORTS_HOME::v005"
 
 Reportの存在や提案は、採用・送信・実行・予定変更の権限ではない。現在の有効な委任があれば、その範囲は必要な検証まで進める。読むだけで新しいTaskを発生させず、未採用の分析や通常のUnknownを宿題へ変えない。
 
-既存の[Repository Living Review](https://github.com/yusukefujiijp/ai-project/blob/main/repository-reviews/README.md)は時点間のRepository比較とその方法を、[AI-MammothのReport入口](https://github.com/yusukefujiijp/ai-project/blob/main/agents/muse/artifacts/report/README.md)はそのActor側のReportを所有する。この入口を、それらの自動移設・統合の指示にしない。
+既存の[Repository Living Review](https://github.com/yusukefujiijp/ai-project/blob/main/repository-reviews/README.md)は時点間のRepository比較とその方法を、[AI-MammothのReport入口](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/muse/artifacts/report/README.md)はそのActor側のReportを所有する。この入口を、それらの自動移設・統合の指示にしない。
 
 Root・Teshuvah・Human Foreground One・Correction・STOPとGuardは[ARK](https://github.com/yusukefujiijp/ai-project/blob/main/ARK.md)と[AGENTS](https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md)を保持する。ReportやAIはKeliである。
 

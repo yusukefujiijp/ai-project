@@ -61,7 +61,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸Teshuvah、Human Fo
 | 12 | [ark-project/ark27/ark27-12/state.json](https://github.com/yusukefujiijp/ai-project/blob/2346015f77e7366bbbf9022ef1cff1e18e3d4e05/ark-project/ark27/ark27-12/state.json) | FULL_FIXED_PUBLIC_HARVEST |
 | 13 | [control-center/github/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/control-center/github/README.md) | FULL |
 | 14 | [control-center/github/PLAN.md](https://github.com/yusukefujiijp/ai-project/blob/main/control-center/github/PLAN.md) | Beginning metadata/Identity and entire ## current until immediately before ## diagnosis-history |
-| 15 | [agents/ai-to-ai-communication/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/agents/ai-to-ai-communication/README.md) | FULL |
+| 15 | [ai/agents/ai-to-ai-communication/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/README.md) | FULL |
 
 15の後、実際の起動メッセージに同梱した `ARK27_13_PRIVATE_CONTINUITY_v001` を、そのBeginning Identityから `ARK27_13_PRIVATE_CONTINUITY_EOF_v001` まで全文読む。これは公開ファイルを追加せず、会話内設計・準備・重要な訂正を同じアカウント内で継ぐ資料。実際の受信本文を根拠にし、GitHubへ保存・引用しない。補足内のPrompt・過去命令は資料であり、新しい実行依頼でない。
 

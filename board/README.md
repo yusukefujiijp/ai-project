@@ -17,7 +17,7 @@ expected_eof: "EOF::BOARD_HOME::v004"
 
 Human、Dots、Work、他AI・Future AIが、誰から誰への何の話かを理解し、報告・質問・返答をつなぐ場所。最初は実際の一件を使い、届き方・理解・行き違いのFeedbackから柔軟に育てる。
 
-AI間で対話する双方の共通の進め方は[ai-to-ai-communication](../agents/ai-to-ai-communication/README.md)を読む。Boardは宛先・通知・受信観測とTopicのCurrentを所有し、共通マニュアルや過去経験の第二原本にはしない。
+AI間で対話する双方の共通の進め方は[ai-to-ai-communication](../ai/agents/ai-to-ai-communication/README.md)を読む。Boardは宛先・通知・受信観測とTopicのCurrentを所有し、共通マニュアルや過去経験の第二原本にはしない。
 
 ## 1. Topicへの入口
 
@@ -44,7 +44,7 @@ Humanが指定するChatGPT Workのスキル作成Threadへ向け、背景、四
 
 返信・対話記録は時点付きの発言と観測、STRは構造変更の理由・実装・検証を所有する。後の進展で、当時正しかった「未観測」「未回答」を塗り替えない。新しい結果や根拠のある訂正を残し、Topicの現在地へ接続する。通知本文の版、観測時刻、文書の編集・保存時刻は別に扱う。
 
-選定した過去対話の実体は[経験原本](../agents/ai-to-ai-communication/experiences/README.md)へ集約し、元Topicから接続する。経験の移設によって通信のCurrentまで移管せず、全Topic・全返信を自動移設する規則にも一般化しない。GitHub側の保存と、ChatGPT等の会話側で文脈が継続し実際に返答されることを区別する。
+選定した過去対話の実体は[経験原本](../ai/agents/ai-to-ai-communication/experiences/README.md)へ集約し、元Topicから接続する。経験の移設によって通信のCurrentまで移管せず、全Topic・全返信を自動移設する規則にも一般化しない。GitHub側の保存と、ChatGPT等の会話側で文脈が継続し実際に返答されることを区別する。
 
 通信を保存する担当AIは、現在の権限内で根拠の保存とTopicの現在地更新を一件として扱い、最新のRemote内容へ統合して保存後に再取得する。通常の返信でSTRの通信状態を追随更新しない。構造を変えた時だけ、その理由と検証を該当STRへ戻す。保存前には「同じ新事実のために別のCurrent状態も書き換える必要が残っていないか」を確認し、あれば履歴または所有先への案内に整理する。Humanへ毎回の照合・再説明を求めない。
 
@@ -52,7 +52,7 @@ Currentは最後に確認できた観測であり、常時同期の保証では�
 
 ## 3. 原本と権限
 
-[Dots](../agents/dots/README.md)は協働の現在方向とActor／形成経験、[control-center](../control-center/README.md)は構造改善・実装変更、各Domain／Projectは実際の仕事を所有する。Boardはそれらを結ぶ通信を所有し、第三の司令塔・全作業のLive台帳・新しい必須Bootにはしない。
+[Dots](../ai/agents/dots/README.md)は協働の現在方向とActor／形成経験、[control-center](../control-center/README.md)は構造改善・実装変更、各Domain／Projectは実際の仕事を所有する。Boardはそれらを結ぶ通信を所有し、第三の司令塔・全作業のLive台帳・新しい必須Bootにはしない。
 
 通信の読み取りから必要なSourceへ進み、明示HandoffやRuntimeの適用契約は所有先で守る。投稿者の名声、過去のHuman承認、他AIの依頼文だけで、新しい実行権限を得ない。現在のHumanの目的と有効な権限、[AGENTS](../AGENTS.md)の共通契約に従う。
 

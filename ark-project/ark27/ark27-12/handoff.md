@@ -58,7 +58,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸Teshuvah、Human Fo
 | 11 | [ark-project/ark27/ark27-11/state.json](https://github.com/yusukefujiijp/ai-project/blob/51834fa49dc70c8c51ac2516a877235581dc0da3/ark-project/ark27/ark27-11/state.json) | FULL_FIXED_HARVEST |
 | 12 | [control-center/github/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/control-center/github/README.md) | FULL |
 | 13 | [control-center/github/PLAN.md](https://github.com/yusukefujiijp/ai-project/blob/main/control-center/github/PLAN.md) | Beginning metadata/Identity and entire ## current until immediately before ## diagnosis-history |
-| 14 | [agents/ai-to-ai-communication/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/agents/ai-to-ai-communication/README.md) | FULL |
+| 14 | [ai/agents/ai-to-ai-communication/README.md](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/README.md) | FULL |
 
 読解Receiptはrepository/ref、path、取得blob、Beginning Identity/版/終端、範囲を結ぶ。同じ利用可能なContextで自身が同一本文を読了済みかつCurrent blob一致なら再利用できる。取得・表示切れは未読位置から回収する。他AIの読了・Source準備・要約・長期メモリ・旧版で代替しない。
 
@@ -78,7 +78,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸Teshuvah、Human Fo
 
 固定11の `harvest_11` と `now.material_corrections` が11の協働収穫を所有する。Next Queryを独立最終節へ置き、本文再利用をHumanが高く評価した意味、短いSkill入口と未導入Future AIへ届く共有URL/全文読解、共通条件・生成判断・接続選択・MAP・成功事例の分担を継ぐ。段階の完了とGoal全体の達成を分ける。
 
-write-textは既存登録物の継続改名と新共有原本/旧URL案内を完了。通常対話・専門Skill・保存を区別する。dots退役はAI準備後にHumanがroot dots/を削除し、限定後確認も完了した。agents/dots/を保護し、旧契約や未知コピーの全面移行はしていない。29/30は初期原本・UI・各受け手自身の再構成・会話内分析まで進み、長期四ライン効果は別。prepare-ark-transitionの操作経路/正確なUI反映追補も保存・既存登録・本文照合済みで再改訂しない。
+write-textは既存登録物の継続改名と新共有原本/旧URL案内を完了。通常対話・専門Skill・保存を区別する。dots退役はAI準備後にHumanがroot dots/を削除し、限定後確認も完了した。ai/agents/dots/を保護し、旧契約や未知コピーの全面移行はしていない。29/30は初期原本・UI・各受け手自身の再構成・会話内分析まで進み、長期四ライン効果は別。prepare-ark-transitionの操作経路/正確なUI反映追補も保存・既存登録・本文照合済みで再改訂しない。
 
 Source10の受入れ、ARC-002/STR-002比較、二原本整合、STR-018/019は完了。物理Binding移行は未実施で、AI保留推奨とHuman採用を分ける。SupportのSTR-023/08継続などは他Ownerの成果として接続し、Main自身の実装/理解に借用しない。
 
@@ -88,7 +88,7 @@ Home B案の比較・本文案・29補助検討は進展済みだが、根本文
 
 - Home比較を再開する時：Current ARK/root README/AGENTS/Domain、[STR-018](../../../control-center/changes/STR-018-flexible-readme-principle.md)・[STR-019](../../../control-center/changes/STR-019-references-learning-memory.md)各全文、実際の29成果と必要な直接参照/Binding消費先。初見AI、有効Handoffからの直接再開、Humanの意味訂正の三場面を揃える。すでに完了した比較を一律再演しない。
 - Next Query事例/共有学習を扱う時：[references](../../../references/README.md)、成功JSONLのid `9fe92b09-027d-4043-9bd6-33c47f794d2d` 全行、[STR-023](../../../control-center/changes/STR-023-shared-references-three-pillars.md)。旧Markdownは現行本文の代用ではない。
-- Dots退役を判断する時：[STR-022](../../../control-center/changes/STR-022-dots-agent-location.md)と[現行Dots](../../../agents/dots/README.md)、必要な対象。Human削除済みを削除待ちへ戻さない。
+- Dots退役を判断する時：[STR-022](../../../control-center/changes/STR-022-dots-agent-location.md)と[現行Dots](../../../ai/agents/dots/README.md)、必要な対象。Human削除済みを削除待ちへ戻さない。
 - Skill使用/保存/Task支援：該当Current Skillと宣言依存、[Artifact→GitHub](../../../prompts/artifact-to-github.md)、TMS/Guide等の該当原本へ。リンク存在だけで全Skill・試験・旧生活Taskを起動しない。
 - 他ライン：Current Domain→各Handoff/State。必要な成果だけ、所属・Actor・時点・権限を区別して読む。私的な別会話や長期メモリを公開しない。
 

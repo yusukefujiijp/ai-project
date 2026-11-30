@@ -36,7 +36,7 @@ Harness固有の説明・実装・確認方法は、`harness/`を起点に辿る
 
 ## 配置と所有
 
-`harness/`をRoot直下に置く。複数のActorが使える仕事の実行補助であり、[agents/](../agents/)配下のActorのIdentity・Current・予定を所有しない。ActorはHarnessを利用できるが、Harnessから特定ActorのRuntimeを必須依存にしない。`agents/harness/`はこの関係を逆に読ませるため初版では採用しない。
+`harness/`をRoot直下に置く。複数のActorが使える仕事の実行補助であり、[ai/agents/](../ai/agents/)配下のActorのIdentity・Current・予定を所有しない。ActorはHarnessを利用できるが、Harnessから特定ActorのRuntimeを必須依存にしない。`agents/harness/`はこの関係を逆に読ませるため初版では採用しない。
 
 原本と実行状態を混ぜない。GitHubに置くのは以下の**17ファイル**。実行中のrun、取得キャッシュ、結果、製品設定はこの棚へ書かない。
 

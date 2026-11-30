@@ -15,7 +15,7 @@ expected_eof: "EOF::STR_025_CODEX_HOME::v001"
 
 ## 意図・訂正・承認
 
-Humanは長いログイン過程を繰り返す負担を問題とし、アーカイブ作業を止め、ChatGPT接続成功の継承と再現性を最重要へ変更した。続いてGitHub保存とCodex用の入口を検討し、長く使う初期構成へReferences三本柱を希望した。意味を保持した原文抜粋は[局所Feedback](../../agents/codex/references/feedback/feedback.jsonl)にある。
+Humanは長いログイン過程を繰り返す負担を問題とし、アーカイブ作業を止め、ChatGPT接続成功の継承と再現性を最重要へ変更した。続いてGitHub保存とCodex用の入口を検討し、長く使う初期構成へReferences三本柱を希望した。意味を保持した原文抜粋は[局所Feedback](../../ai/agents/codex/references/feedback/feedback.jsonl)にある。
 
 複数回の計画限定を経て、HumanがこのThreadへ「Mode：対象を限定した実装・GitHub保存を承認します」と明示し、Codex README・runtime・三本柱・agents入口・保存契約上の記録を指定した。通常の修正・検証を一件ごとの再承認で止めないという委任も含む。これは現在の会話本文で直接確認した承認で、正式な会話URL・message ID・正確な発言時刻は未取得。原発言時点のPlan-onlyを遡って実行承認にしない。
 
