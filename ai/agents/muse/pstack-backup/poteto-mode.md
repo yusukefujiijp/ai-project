@@ -1,13 +1,13 @@
 ---
 title: pstack poteto-mode ルーター Muse 適応版（バックアップ鏡）
-version: v004
+version: v005
 canonical_path: ai/agents/muse/pstack-backup/poteto-mode.md
 role: 適応版ルーターの鏡。本命は Muse 内 custom-skills/pstack_poteto_mode/。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v004
+expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v005
 ---
 
 # Poteto mode (Muse port)
@@ -48,8 +48,12 @@ Read the leaf skill in full for any principle you apply. Each leaf lives at `~/w
 - **Separate Before Serializing Shared State** (`pstack_principle_separate_before_serializing_shared_state`). Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first; serialize only when one shared writer is a real invariant.
 - **Minimize Reader Load** (`pstack_principle_minimize_reader_load`). Code or prose that's hard to trace. Count layers between question and answer and hidden state; collapse one-caller wrappers, shrink mutable scope.
 - **Never Block on the Human** (`pstack_principle_never_block_on_the_human`). Tempted to ask "should I do X?" on reversible internal work. Proceed and present. The port carries a mandatory Japanese adaptation note: GitHub writes, sends, purchases, and deletions still require the user's seal, and meaning and final judgment stay with the human. Read that note before applying this principle.
+- **Subtract Before You Add** (`pstack_principle_subtract_before_you_add`). Sequencing an addition, refactor, or rewrite. Remove dead code, redundant guards, and stub references first, then build on the simpler base.
+- **Make Operations Idempotent** (`pstack_principle_make_operations_idempotent`). Designing an operation that runs amid crashes, restarts, and retries. Converge to the same end state however many times it runs; the test is what happens if it runs twice, or the last run crashed anywhere.
+- **Foundational Thinking** (`pstack_principle_foundational_thinking`). Before writing logic. Get the data shape right, DRY the structure rather than every line, and scaffold what every later phase needs first.
+- **Model the Domain** (`pstack_principle_model_the_domain`). Stateful logic, or branches multiplying around one shape assumption. Encode the domain in a structure so invalid states are unrepresentable; keep boring code when the shape is clear.
 
-Upstream has 12 more principles and 14 more playbooks. They are not ported yet; do not cite them as if read.
+Upstream has 8 more principles and 14 more playbooks. They are not ported yet; do not cite them as if read.
 
 ## Playbooks
 
@@ -92,4 +96,4 @@ You own every subagent's work. Review what it produced and write your own summar
 
 Write short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Name the principles that shaped your decisions, per the citation discipline above.
 
-EOF::PSTACK_BACKUP_POTETO_MODE::v004
+EOF::PSTACK_BACKUP_POTETO_MODE::v005
