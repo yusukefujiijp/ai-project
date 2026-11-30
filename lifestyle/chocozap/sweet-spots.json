@@ -4696,6 +4696,34 @@
           "context": "本人メッセージ全文。Lat Pulldown片手First Moveを50kgから55kgへ更新。両手90kgは別条件の継続基準。片手First MoveはTriangleへの切替基準。FRS重量・実施日・来館・左右両側・下降系列・回数・完了は未報告。"
         }
       }
+    },
+    {
+      "id": "cz-record-0081",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-01",
+      "created_at": "2026-11-30T15:39:14Z",
+      "reference_scope": "current",
+      "date_basis": "報告日はclient time context（Asia/Tokyo）。本人は月曜と時刻を報告。観察した暦日は未確認。",
+      "spots": [],
+      "sources": {
+        "S01": {
+          "text": "月曜日(平日)0:00頃もchocoZAP河原町店はほぼほぼ誰もいない(0-1人程度)\n何時頃が空いているかデータを取る事が重要です！",
+          "context": "本人の観察と目的。河原町店の月曜0:00頃の在館は概算0〜1人。"
+        },
+        "S02": {
+          "text": "と思ったが0:00で帰宅が一人\n0:30から二人来た！意外です！",
+          "context": "同じ観察への追記。0:00頃に1人退店、0:30頃から2人来店。その後の在館人数と時間帯の反復性は未確認。"
+        }
+      },
+      "feedback": [
+        {
+          "source": "S01"
+        },
+        {
+          "source": "S02"
+        }
+      ]
     }
   ]
 }
