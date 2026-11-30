@@ -1,13 +1,13 @@
 ---
 title: pstack poteto-mode ルーター Muse 適応版（バックアップ鏡）
-version: v002
+version: v003
 canonical_path: ai/agents/muse/pstack-backup/poteto-mode.md
 role: 適応版ルーターの鏡。本命は Muse 内 custom-skills/pstack_poteto_mode/。
 status: backup-mirror
-created: 2026-11-27
+created: 2026-12-01
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v002
+expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v003
 ---
 
 # Poteto mode (Muse port)
@@ -18,7 +18,7 @@ expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v002
 >
 > What this port keeps: the non-negotiables, the citation discipline for principles, the autonomy stance, the fresh-subagent default, and the reply style.
 > What this port adapts: Cursor's Task tool and `poteto-agent` subagent type become Muse subagents (`subagent.spawn`); playbook and skill references point at the ported skills under `~/workspace/custom-skills/pstack_*`.
-> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Four playbooks are ported (authoring-a-skill, investigation, session-pickup, eval — see the Playbooks section below); the other 18 are not ported. Where this skill and Muse's own approval rules differ, Muse's rules win.
+> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Seven playbooks are ported (authoring-a-skill, investigation, session-pickup, eval, bug-fix, multi-phase-plan, prototype — see the Playbooks section below); the other 15 are not ported. Where this skill and Muse's own approval rules differ, Muse's rules win.
 
 ## Non-negotiables
 
@@ -49,11 +49,11 @@ Read the leaf skill in full for any principle you apply. Each leaf lives at `~/w
 - **Minimize Reader Load** (`pstack_principle_minimize_reader_load`). Code or prose that's hard to trace. Count layers between question and answer and hidden state; collapse one-caller wrappers, shrink mutable scope.
 - **Never Block on the Human** (`pstack_principle_never_block_on_the_human`). Tempted to ask "should I do X?" on reversible internal work. Proceed and present. The port carries a mandatory Japanese adaptation note: GitHub writes, sends, purchases, and deletions still require the user's seal, and meaning and final judgment stay with the human. Read that note before applying this principle.
 
-Upstream has 12 more principles and 18 more playbooks. They are not ported yet; do not cite them as if read.
+Upstream has 12 more principles and 15 more playbooks. They are not ported yet; do not cite them as if read.
 
 ## Playbooks
 
-When a ported playbook matches the task, copy its steps into the todo list before starting work, and work the list. Ported playbooks: Authoring a Skill, Investigation, Session Pickup, Eval.
+When a ported playbook matches the task, copy its steps into the todo list before starting work, and work the list. Ported playbooks: Authoring a Skill, Investigation, Session Pickup, Eval, Bug Fix, Multi-Phase Plan, Prototype.
 
 When no playbook matches, or the work is large, multi-part, or will be reviewed after the user steps away, route to **Figure It Out** (`pstack_figure_it_out`): design the workflow first — a falsifiable definition of done, rigor scaled to the task, a hypothesis loop, and a decision trail.
 
@@ -69,6 +69,9 @@ Before routing, read the **Muse adapter** (`pstack_muse_adapter`) once: it maps 
 - **Figure It Out** (`pstack_figure_it_out`). No playbook fits, or the work is large and reviewed later: design an auditable workflow first, then run it as a hypothesis loop with a decision trail.
 - **Correct** (`pstack_correct`). The same correction has landed twice: group the mistakes into classes and make each impossible — architecture first, checks next, docs last. Hand-run only.
 - **Eval** (`pstack_playbook_eval`, a playbook upstream). Judging a variant of a skill or canon text: blinded candidates, one blinded judge, verification from the record, not self-report. Heavy; reserve for major changes.
+- **Bug Fix** (`pstack_playbook_bug_fix`, a playbook upstream). A bug to fix: reproduce it yourself on the matching surface, binary-search the cause with runtime evidence, ship the smallest justified fix, verify on the same surface.
+- **Multi-Phase Plan** (`pstack_playbook_multi_phase_plan`, a playbook upstream). A change too big for one unit: the plan is the deliverable — units in landing order, a dependency graph, verification boxes; execution starts only on the user's explicit go.
+- **Prototype** (`pstack_playbook_prototype`, a playbook upstream). A design decision to settle: build a throwaway instrument, variants behind one switcher, observation as the test; the deliverable is the decision.
 
 ## Autonomy
 
@@ -88,4 +91,4 @@ You own every subagent's work. Review what it produced and write your own summar
 
 Write short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Name the principles that shaped your decisions, per the citation discipline above.
 
-EOF::PSTACK_BACKUP_POTETO_MODE::v002
+EOF::PSTACK_BACKUP_POTETO_MODE::v003

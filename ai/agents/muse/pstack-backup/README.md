@@ -1,20 +1,20 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v003
+version: v004
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v003
+expected_eof: EOF::PSTACK_BACKUP_README::v004
 ---
 
 # pstack-backup — 差分だけを保存する
 
 ## これは何か
 
-Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ移植した22本のうち、**我々のカスタムが入っているものだけ**のバックアップ。原文のままの移植はここに置かない。本体は上流にあり、毎朝のウォッチが上流を向いている。丸ごとの複製は版の化石化を招く（原則: 参照は原本へ）。
+Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ移植した25本のうち、**我々のカスタムが入っているものだけ**のバックアップ。原文のままの移植はここに置かない。本体は上流にあり、毎朝のウォッチが上流を向いている。丸ごとの複製は版の化石化を招く（原則: 参照は原本へ）。
 
 ## 編集の方向（厳守）
 
@@ -39,10 +39,13 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
+| bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
+| multi-phase-plan.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_multi_phase_plan/ |
+| prototype.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_prototype/ |
 
 （2026-12-01 の backup 束で、適応の入った移植は全て鏡を持つようになった。残りの原文移植は、上流＋下記の固定点＋再建手順から再建する。）
 
-## 移植レジストリ（上流 v0.15.48 から、2026-11-27 時点で22本）
+## 移植レジストリ（22本は上流 v0.15.48 から 2026-11-27、3本は v0.15.49 から 2026-12-01、計25本）
 
 - ルーター: pstack_poteto_mode（適応版）
 - アダプタ: pstack_muse_adapter（Muse 原作）
@@ -61,7 +64,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 ## ベースライン固定点（差分の物差し）
 
-- 移植22本の基準は上流 pstack **v0.15.48**、上流コミット **9e278fe**（cursor/plugins、2026-11-24 時点）。
+- 移植25本の基準: 22本は上流 pstack **v0.15.48**、上流コミット **9e278fe**（cursor/plugins、2026-11-24 時点）。2026-12-01 に追加した3プレイブック（bug-fix／multi-phase-plan／prototype）の基準は **v0.15.49** の main 原文。
 - 基準スナップショットの所在: Muse 内 `~/workspace/pstack-port/upstream/`（全48ファイル: 移植対象の原文、原則24本の原文、ガイド01〜10、README、claude-code ハーネス文書ほか）。本文は複製しない ── 上流の当該コミットから再取得できる。ファイルが増減したら、この固定点の記録を更新すること。
 - ウォッチは上流の前進を毎日検知する。前進したら、移植分の本文が変わった時だけ差分を報告する（方針は移行記録 第6層）。
 
@@ -70,11 +73,11 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 状態の本命は各所有者（ウォッチは goal の hidden_files/state.md、スキル実物は custom-skills、対応表は ~/AGENTS.md）が持つ。ここは、ローカルが失われた時に「どこまで進んでいたか」を再開するための最小シードであり、**復旧時は必ず上流・原典と照合してから使う**こと（日付つきの写しであり、化石化を避けるため現行の主張には使わない）。
 
 - ウォッチ: cron `poteto-pstack-daily`、毎日 **18:00 JST**、配信先は pstack LANE の部屋（chat_id f678e707-8b1f-4986-8998-d2c34470a753）。形式は2表（新規ポスト／pstack 変化）＋解釈一行＋未確認。
-- 上流の現在: pstack **v0.15.49**（2026-11-29、commit 4d5593e、/statechart に Lean 4）。移植22本に差分なし。
+- 上流の現在: pstack **v0.15.49**（2026-11-29、commit 4d5593e、/statechart に Lean 4）。移植22本に差分なし。2026-12-01 にプレイブック3本（bug-fix／multi-phase-plan／prototype）を追加移植し、計25本。
 - 既読の到達点: @poteto のポストは 2127183911050690606（2026-11-30 08:32 JST、「empirical(ly)」のチートコード）まで報告済み。長く未確認だった /no-comments 引用ポスト 2123898792487576021 は 2026-11-30 に直接読取で確定済み。
 - PR 数の扱い: 動詞・期間・分母を必ず添える（結論: 2,000→3,000→4,000 は成長線。詳細は移行記録 第14層）。
 - レンダラ: 素の Playwright chromium が `~/workspace/tools/renderer-venv` で稼働。再建は `python3 -m venv ~/workspace/tools/renderer-venv && ~/workspace/tools/renderer-venv/bin/pip install playwright && ~/workspace/tools/renderer-venv/bin/python -m playwright install --only-shell chromium`。確認は `~/workspace/tools/renderer_smoke.py`（無ければ AGENTS.md の手順から再作成）。製品専用の /opt/meta-chromium/chrome は使わない（ポリシーの gate で起動しない ── B0 の根本原因）。
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v003
+EOF::PSTACK_BACKUP_README::v004
