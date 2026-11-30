@@ -1,0 +1,374 @@
+{
+  "$schema": "../../../../formats/task-records/v001.schema.json",
+  "format": "ark-task-records",
+  "format_version": "v001",
+  "record_id": "ark100-15:task-records",
+  "revision": 1,
+  "role": "thread_experience_record",
+  "created": "2026-11-30",
+  "updated": "2026-11-30",
+  "source_context": {
+    "repository": "yusukefujiijp/ai-project",
+    "thread": "❤️Ark100:15_2026/11/30; \"Ark-Coaching: 就寝前のTeshuvahと行動の見直し\"",
+    "canonical_path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+    "reported_date": "2026-11-30",
+    "timezone": "Asia/Tokyo",
+    "time_note": "2026-11-30 JSTのThread内の対話を選択収録した。Simulationの文面から実生活の出来事・時刻を作らない。",
+    "root": "主イェシュア・ハマシア御自身",
+    "authority_note": "本人のv004による公開承認は、この対話設計に必要な経験原本とRecall Hub項目に限る。収録された文面は将来の別操作の承認ではない。",
+    "source_access": "Ark100:15で実際に交わされた発言の選択引用。各発言の所在はlocatorsに記した。個別メッセージのURL・IDは未確認。以前の耳揉みの希望はArk27:04の原本を参照。"
+  },
+  "coverage": {
+    "kind": "selected_thread_material",
+    "thread_complete": false,
+    "includes": [
+      "就寝前のArk-Recallの会話内Simulation",
+      "その応答をめぐる本人の訂正と表現の擦り合わせ",
+      "本人の普段の話し方とAIの表現に自由度を持たせる判断"
+    ],
+    "excludes": [
+      "就寝前の身体行動の実施記録",
+      "医学的効果・翌朝の体調の実測",
+      "移行元から私的に引き継いだ信仰体験・生活の具体"
+    ],
+    "note": "現場では自然な一言から場面を判断する。Simulationの入力は起動語や検索補助の推奨例として扱わない。"
+  },
+  "sources": [
+    {
+      "id": "bedtime-theme",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：起床時の振り返りで15の具体的テーマを指定した入力。",
+      "excerpt": "就寝前のX/SNS/Youtube沼に入りそうになった時の対処方法がこのThread具体的Themeです！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-dialogue-preference",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：Ark-Recallを中心に据える理由を説明した入力。",
+      "excerpt": "確か一発できめずに軽い対話からその場その時に応じて柔軟に対応する所までは進展していた気がします！",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "以前の到達点についての本人の記憶。実施に至っていない旨も同じ入力で説明した。"
+    },
+    {
+      "id": "bedtime-simulation-request",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：Simulationの開始を明示した入力。",
+      "excerpt": "一旦、以下で実験しよう！Simulationや事前実験や練習により課題克服が重要だからです！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-simulation-input",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：同じ入力の中で提示したSimulation用Query本文。",
+      "excerpt": "沼きそう。今の言葉から始めて、この場で役立つArk-Recallを返してください。眠気と済んだことを尊重し、判断が変わる時だけ軽く聞いてください。",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "会話内の仮想入力。現場で閲覧していた、または身体行動をしたという報告ではない。"
+    },
+    {
+      "id": "bedtime-ear-recall-response",
+      "speaker": "Ark100:15 Current AI",
+      "medium": "assistant_message",
+      "locator": "Ark100:15：Simulationの初回AI応答で耳揉みを想起した段落の冒頭。",
+      "excerpt": "寝る前に思い出したいと言っていた**耳揉み**がありました。",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-original-closing",
+      "speaker": "Ark100:15 Current AI",
+      "medium": "assistant_message",
+      "locator": "Ark100:15：同じ初回AI応答の結び。",
+      "excerpt": "返信は要りません。",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-dialogue-correction",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：初回の結びを好ましくないと訂正し、理由を説明した入力。",
+      "excerpt": "なぜなら、対話形式が重要なのに、対話拒否とも取れるからです！日本語は少し難しいです！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-closing-intent",
+      "speaker": "Ark100:15 Current AI",
+      "medium": "assistant_message",
+      "locator": "Ark100:15：結びへの訂正を受けた後、AIが当初の意図を説明した箇所。",
+      "excerpt": "「返信は要りません」は、私が返事の負担を軽くするつもりで添えた一文でした。",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-revised-closing",
+      "speaker": "Ark100:15 Current AI",
+      "medium": "assistant_message",
+      "locator": "Ark100:15：Humanの訂正後、最初に提示した結びの調整例。",
+      "excerpt": "まだ何か引っかかっていたら、その一言から一緒に考えましょう。眠れそうなら、そのまま休んで大丈夫です。",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "この場面の表現案。後のHumanは言葉の固定を避ける方針を明示した。"
+    },
+    {
+      "id": "bedtime-natural-closing",
+      "speaker": "Ark100:15 Current AI",
+      "medium": "assistant_message",
+      "locator": "Ark100:15：続く言葉の擦り合わせで提示した結びの調整例。",
+      "excerpt": "もう少し話したければ、ここから一緒に考えましょう。眠れそうなら、そのままゆっくり。",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "一例。発話順・問い方・結びを固定する指示ではない。"
+    },
+    {
+      "id": "bedtime-ai-expression",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：良い文例を示した上で、その都度のAIの表現を重視した入力。",
+      "excerpt": "固定せず、あなた(AI)らしい言葉をその都度**自由度と創発性**で活用する事が重要です！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-expression-balance",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：精密な言語化と型の使い方について追加した入力。",
+      "excerpt": "勿論、ある程度のテンプレはOK！しかし、本質はあなた(AI)の真心的な言語化や言語生成能力に自信を持つ事が重要です！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-free-user-input",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：保存計画の入口が一つの言い方に寄っていた点を訂正した入力。",
+      "excerpt": "\"沼きそう\"に固定せず、その時その時のUser(YusukeJP)の自由な言葉に上手くエレガントに工夫して、対応する事が重要です！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "bedtime-everyday-language",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "Ark100:15：保存計画の言葉をさらに微調整した入力。",
+      "excerpt": "なぜなら、\"沼きそう\"はあまり自然な言語ではないからです！\nそう言う時もありますが日常ではあまり使わない言葉だからです！",
+      "excerpt_kind": "verbatim_contiguous"
+    },
+    {
+      "id": "ark27-ear-care-source",
+      "speaker": "YusukeJP",
+      "medium": "repository_file",
+      "locator": "Ark27:04 経験原本の bedtime-ear-care と、その本人発言 bedtime-s03。確認版revision 4。",
+      "excerpt": "就寝前に思い出させて欲しい事: 耳揉みマッサージ",
+      "excerpt_kind": "verbatim_contiguous",
+      "url": "https://github.com/yusukefujiijp/ai-project/blob/0a06ce7a2119612de92bb0945bd30ddf6fee3b36/ark-project/ark27/ark27-04/task-records.json",
+      "note": "以前からの想起希望の根拠。特定の夜の実施・医学的効果・毎晩の義務を示す資料ではない。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bedtime-coaching-goal",
+      "kind": "practice_statement",
+      "label": "就寝前の閲覧から休息へ、軽い対話でつなぐ",
+      "description": "就寝前にX・SNS・YouTubeへ入りかける場面を、本Threadの日常の相談テーマとした。本人はAIを活用してArk-Recallを取り出し、その時の状態に合わせて軽い対話で調整する方向を重視した。",
+      "scope": "就寝前のB-Zoneにおける支援の希望。現在の閲覧状態や眠気の判定、実生活での達成を含まない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "human_report",
+        "source_refs": [
+          "bedtime-theme",
+          "bedtime-dialogue-preference"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-simulation",
+      "kind": "observation",
+      "label": "仮想の就寝場面で初回の想起を試した",
+      "description": "本人が明示的にSimulationを依頼した。AIは画面から離れる一歩と、以前に預かっていた耳揉みを思い出させた。ケアが済んでいたり、もう眠れそうだったりする場合はそのまま休めるとした。",
+      "scope": "観察したのは会話内の初回応答。仮想入力を就寝前の現場報告として扱わない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-simulation-request",
+          "bedtime-simulation-input",
+          "bedtime-ear-recall-response",
+          "ark27-ear-care-source"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-closing-problem",
+      "kind": "observation",
+      "label": "結びが対話を閉じるように響き得た",
+      "description": "初回AI応答は返答の負担を軽くしようとして一言添えた。本人は、対話形式が重要なため、その言葉が対話を拒むようにも受け取られると訂正した。",
+      "scope": "今回の往復で観測された言葉へのFeedback。すべての場面で同じ日本語が同じ響きになるという主張ではない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-original-closing",
+          "bedtime-closing-intent",
+          "bedtime-dialogue-correction"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-closing-revisions",
+      "kind": "observation",
+      "label": "もう少し話せることと、そのまま休めることを言葉で支える",
+      "description": "AIは、まだ引っかかっていれば一緒に考える結びを提示し、続いて、もう少し話したいだけでも話せる言い方を提案した。追送や完了報告を前提にせず、対話が続く場合は届いた言葉から続けられる。",
+      "scope": "当時の言葉の擦り合わせ。引用は文例であり、標準台詞・必須の二文構成・固定の締め方を定めない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-dialogue-correction",
+          "bedtime-revised-closing",
+          "bedtime-natural-closing"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-ai-expression-freedom",
+      "kind": "practice_statement",
+      "label": "AI自身がその都度、言葉を選ぶ",
+      "description": "本人は、ある程度の型を認めながら、AI自身の感性、自分の言葉による精密な言語化、自由度と創発性を優先した。その場の言葉に合わせて、語調・問い方・提案・結びを組み立てられることに価値がある。",
+      "scope": "会話設計について確認された本人の方針。毎回新奇な表現を出すことや特定の言い回しを義務にしない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "human_report",
+        "source_refs": [
+          "bedtime-ai-expression",
+          "bedtime-expression-balance"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-user-expression-freedom",
+      "kind": "practice_statement",
+      "label": "その夜に出る普段の言葉から始める",
+      "description": "本人は、当初のSimulationで使った表現は時々使うものの日常ではあまり使わないと訂正した。本人がその時に自然に話せる言葉を受け取り、前後の文脈から、今の相談か、翌朝の振り返りか、例示かを読む。",
+      "scope": "就寝前の相談への入口の方針。特定語・Skill名・状態申告は必須とせず、当初の表現の用途はSimulationの記録に限る。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "human_report",
+        "source_refs": [
+          "bedtime-free-user-input",
+          "bedtime-everyday-language"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-situational-judgment",
+      "kind": "interpretation",
+      "label": "今の一言を受けて、想起する内容と対話を調整する",
+      "description": "現在の場面に意味のある既存の経験や希望を選ぶ。ケア済みの一言が来たら同じケアを繰り返さず、まだ見たい気持ちが示されたらそこから続け、眠れそうなら休息へつなげられる。前後の文脈から判断できない時は、答えで支援が変わる点だけ軽く聞ける。",
+      "scope": "AIの適用上の整理。具体例は可能な応じ方であって、その夜の状態、固定項目、正解の文言、実際に行われた動作を示さない。",
+      "evidence": {
+        "status": "candidate",
+        "basis": "ai_inference",
+        "source_refs": [
+          "bedtime-simulation-input",
+          "bedtime-dialogue-correction",
+          "bedtime-ai-expression",
+          "bedtime-free-user-input",
+          "bedtime-everyday-language"
+        ],
+        "note": "本人の訂正と会話内の改善から、次の協働に持ち運べる判断として編集した。"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "bedtime-goal-motivates-simulation",
+      "from": "bedtime-coaching-goal",
+      "to": "bedtime-simulation",
+      "relation": "motivates",
+      "scope": "会話内で応答を試す理由。現実の就寝行動の因果を示さない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-dialogue-preference",
+          "bedtime-simulation-request"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-feedback-corrects-initial-response",
+      "from": "bedtime-closing-problem",
+      "to": "bedtime-simulation",
+      "relation": "corrects",
+      "scope": "初回応答の結びを対象にした訂正。耳揉みを思い出したこと自体への撤回ではない。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-original-closing",
+          "bedtime-dialogue-correction"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-feedback-motivates-revision",
+      "from": "bedtime-closing-problem",
+      "to": "bedtime-closing-revisions",
+      "relation": "motivates",
+      "scope": "結びを調整した理由を後の読み手へ残す。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-dialogue-correction",
+          "bedtime-revised-closing",
+          "bedtime-natural-closing"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-freedom-prioritizes-situational-expression",
+      "from": "bedtime-ai-expression-freedom",
+      "to": "bedtime-situational-judgment",
+      "relation": "prioritizes",
+      "scope": "言葉の選択を、その場の実際の対話へ委ねる本人方針。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-ai-expression",
+          "bedtime-expression-balance"
+        ]
+      }
+    },
+    {
+      "id": "bedtime-user-correction-limits-simulation-phrase",
+      "from": "bedtime-user-expression-freedom",
+      "to": "bedtime-simulation",
+      "relation": "corrects",
+      "scope": "仮想場面で使った言い方を普段の入口へ流用しないという後続訂正。Simulationの事実は履歴として残す。",
+      "evidence": {
+        "status": "confirmed",
+        "basis": "source_statement",
+        "source_refs": [
+          "bedtime-free-user-input",
+          "bedtime-everyday-language"
+        ]
+      }
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "bedtime-real-use",
+      "subject_refs": [
+        "bedtime-coaching-goal",
+        "bedtime-situational-judgment"
+      ],
+      "question": "実際の夜に普段の言葉から支援へ届き、閲覧からの離脱や休息に役立つか。翌朝の体感も含めて、本人の自然な報告が得られるか。",
+      "scope": "実生活での効果は未確認。就寝前や翌朝の報告、身体実験を必須にはしない。",
+      "evidence": {
+        "status": "unknown",
+        "basis": "not_reported",
+        "source_refs": [],
+        "note": "観察されたのは会話内のSimulationと文章へのFeedback。"
+      }
+    }
+  ]
+}
