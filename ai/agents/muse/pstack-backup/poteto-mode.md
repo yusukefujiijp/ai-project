@@ -1,13 +1,13 @@
 ---
 title: pstack poteto-mode ルーター Muse 適応版（バックアップ鏡）
-version: v001
+version: v002
 canonical_path: ai/agents/muse/pstack-backup/poteto-mode.md
 role: 適応版ルーターの鏡。本命は Muse 内 custom-skills/pstack_poteto_mode/。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v001
+expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v002
 ---
 
 # Poteto mode (Muse port)
@@ -18,7 +18,7 @@ expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v001
 >
 > What this port keeps: the non-negotiables, the citation discipline for principles, the autonomy stance, the fresh-subagent default, and the reply style.
 > What this port adapts: Cursor's Task tool and `poteto-agent` subagent type become Muse subagents (`subagent.spawn`); playbook and skill references point at the ported skills under `~/workspace/custom-skills/pstack_*`.
-> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Playbooks are not ported yet. Where this skill and Muse's own approval rules differ, Muse's rules win.
+> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Four playbooks are ported (authoring-a-skill, investigation, session-pickup, eval — see the Playbooks section below); the other 18 are not ported. Where this skill and Muse's own approval rules differ, Muse's rules win.
 
 ## Non-negotiables
 
@@ -88,4 +88,4 @@ You own every subagent's work. Review what it produced and write your own summar
 
 Write short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Name the principles that shaped your decisions, per the citation discipline above.
 
-EOF::PSTACK_BACKUP_POTETO_MODE::v001
+EOF::PSTACK_BACKUP_POTETO_MODE::v002
