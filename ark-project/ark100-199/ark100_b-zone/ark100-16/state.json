@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "state_id": "ARK100_16_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 1,
+    "owner": "Ark100:16",
+    "created": "2026-12-01",
+    "updated": "2026-12-01",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "15→16の受入れ準備"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:15",
+    "source_confirmed_title": "❤️Ark100:15_2026/11/30; \"Ark-Coaching: 就寝前のTeshuvahと行動の見直し\"",
+    "target": "Ark100:16",
+    "confirmed_title": "❤️Ark100:16_2026/12/01; \"Ark-Coaching: 就寝前のArk-Recallと実践\""
+  },
+  "bindings": {
+    "type": "Current owner identity and compatible meaning, with pinned experience evidence",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-16/README.md",
+        "identity": "ARK100_16_RUNTIME",
+        "end": "EOF::ARK100_16_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-16/handoff.md",
+        "identity": "ARK100_15_TO_16_HANDOFF",
+        "end": "EOF::ARK100_15_TO_16_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-16/state.json",
+        "identity": "ARK100_16_CURRENT_STATE",
+        "end": "EOF::ARK100_16_CURRENT_STATE::v001"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+        "identity": "record_id = ark100-15:task-records / revision 1",
+        "end": "JSON全体",
+        "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+        "blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e"
+      }
+    ]
+  },
+  "authority": {
+    "source": "2026-12-01 JST Human input v001",
+    "scope": [
+      "16三原本のmain保存・再取得照合と16 Stateの受入れ結果追記",
+      "同一Project内の16一件の作成または一致先再利用、起動本文送達、16自身の受入れと確定Titleの実表示確認",
+      "受入れと実表示を確認して活動先を16へ切替。並行利用しない15の先頭の活動目印だけを解除して再表示確認。"
+    ],
+    "private_handoff": "本人固有の信仰体験は、再開に必要な範囲で同一Project内の起動本文が扱う。"
+  },
+  "now": {
+    "priority": "就寝前の実際の場面が届いた時に、普段の言葉からArk-Recallと対話を始める。",
+    "next": "本人の新しい入力があれば、その言葉と前後の文脈から、今の相談か、過去の振り返りかを受け取る。身体・眠気・済んだこと・望む方向に沿い、「主イェシュアならば、どうするか？」が照らす一歩を一緒に見る。祈り・Teshuvahと可能な行動は同時に進められ、眠れる時には休む選択を守る。起動本文のみなら、読解・再構成の結果を示してHuman Reviewへ戻る。"
+  },
+  "evidence": {
+    "source_thread_url": "https://chatgpt.com/g/g-p-6ad7138ef51c8191bb4f648e0fbea785/c/6b0c8b26-5630-83e8-9d6c-3f644fb4b7c2",
+    "source_snapshot_commit": "31a4c669056e95e7841a01e2fc3aa6b36351e98a",
+    "source_snapshot_blobs": {
+      "README.md": "b9f052e978ec7635dd56e8423c7d1ce14fb50089",
+      "handoff.md": "7b8b7814d477db871abe5a4a898ebb9aaa2db81e",
+      "state.json": "ac33c4bceb84f9ca1f22904528f7ce4a097e1f00"
+    },
+    "experience_commit": "4c797568990d940848e28ef9b59584b8d751093a",
+    "experience_blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e",
+    "recall_index_at_experience_commit_blob": "6c277da04b7ca256a19c526b4e4b8ae80719c353",
+    "recall_index_current_route": {
+      "path": "ark-recall-portal/items.json",
+      "scene": "bedtime-care",
+      "item_id": "bedtime-recall-conversation"
+    },
+    "record_status": "15の経験原本と索引を保存・再取得し、15で会話内の文脈別応答を点検した。実生活での効果は未確認。"
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "準備版。公開後再取得照合前",
+    "delivery": "未送達",
+    "target_reconstruction": "未観測",
+    "target_title_display": "未観測",
+    "activity_destination": "16への切替は未確認",
+    "source_heart_removal": "15の表示操作前",
+    "human_access": "16のHuman到達・実利用は未観測"
+  },
+  "eof_sentinel": "EOF::ARK100_16_CURRENT_STATE::v001"
+}
