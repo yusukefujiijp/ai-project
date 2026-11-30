@@ -77,7 +77,7 @@ Source07の承認範囲は、07 State、本08 README/Handoff/State、Ark28章REA
 - 三本柱の書込・構図変更は[shared References](../../../references/README.md)が案内する三README・JSONLと[STR-023](../../../control-center/changes/STR-023-shared-references-three-pillars.md)へ。レコードの正確な引用・改訂では元本文へ戻る。完成Promptを読むことは新しい構築の実行命令ではない。
 - Recallの実利用・編集は[recall-hub](../../../skills/recall-hub/README.md)とCurrent Skill、データ住所ark-recall-portal/の原本へ。GCI改訂や実設定照合は[共有GCI](../../../_system/chatgpt/global-custom-instructions.md)と実際の反映面へ。登録・保存・使用・効果を分ける。
 - B-Zoneの現在相談や当該成果の精密検証は[Ark100意味原本](../../ark100-199/ark100_b-zone/README.md)、00、Current b-zone Skillへ。Ark99、Podcast、MAP、Dotsはその仕事が判断を変える時に固定Sourceに記されたCurrent ownerへ進み、閉じた対話を再開しない。
-- 実際の移行・保存・送信はCurrent prepare-ark-transition、artifact-to-github、[AI-to-AI共通マニュアル](../../../agents/ai-to-ai-communication/README.md)と現在の権限へ。Ark全体のIdentityをさらに回復する場合は[ARK.md](../../../ARK.md)。読取だけから実行権限は増えない。
+- 実際の移行・保存・送信はCurrent prepare-ark-transition、artifact-to-github、[AI-to-AI共通マニュアル](../../../ai/agents/ai-to-ai-communication/README.md)と現在の権限へ。Ark全体のIdentityをさらに回復する場合は[ARK.md](../../../ARK.md)。読取だけから実行権限は増えない。
 
 ## 4. 受け継ぐ盤面
 
