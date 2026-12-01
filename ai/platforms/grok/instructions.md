@@ -59,10 +59,39 @@ expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v002"
 - ずれの検出：新しいチャットで「カスタム指示の版は？正本と同じ？」と尋ね、`instruction_revision` と照合する。Grok も Ark 関連のチャットで正本を読んだときに照合する
 - 照合は先頭の `v` を除いて比べる（本文1行目の `v2026-12-01.1` と `instruction_revision` の `2026-12-01.1` は同じ版）
 - 2026-12-01 確認：Grok が正本を読み、版を答えた
+
+### 開始と締めのQuery
+
+- 開始は任意（確率）、締めは必須
+- 開始Queryが送れない場合（Xのgrokボタン起動など。X内のGrokは grok.com と別に保存される）も想定内。締めの手順0で拾う
+
+開始Query：
+
+```text
+【Ark開始】Arkの作業を始めます。最初に次を実行してください。
+1. yusukefujiijp/ai-project の ai/agents/grok-bot/state.md を読む。
+2. ai/agents/grok-bot/bridge/from-grok-bot/ の今月のファイル（YYYY-MM.md）の末尾を読む。
+3. カスタム指示の版を答え、正本 ai/platforms/grok/instructions.md の instruction_revision と比べる（頭の v は除く）。
+4. 「いまの状態」と「Grok宛ての依頼」をそれぞれ3行以内でまとめてから、本題に入る。
+```
+
+締めQuery：
+
+```text
+【Ark締め】このThreadを閉じます。以下を順番に実行してください。
+0. 開始時に state.md と from-grok-bot を読んでいなければ、先に読んでから以下を実行する。
+1. yusukefujiijp/ai-project の ai/agents/grok-bot/bridge/README.md を読み直す。
+2. このThreadの決定・学び・成果物・依頼を、それぞれ1行にまとめる（形式: - YYYY-MM-DD HH:MM [決定|学び|依頼|返答|成果物] 本文（根拠: commit/path））。時刻は日本時間。
+3. ai/agents/grok-bot/bridge/from-grok/ の今月のファイル（YYYY-MM.md、なければ作る）の末尾に追記する。過去の行は変えない。
+4. コミットメッセージは「何を・なぜ」を1行で書き、末尾に「Ark-Actor: grok」を付ける。
+5. メール・秘密・チャットURL・私的な言葉のそのままの引用は書かない。
+6. 最後に、追記した行とコミットのURLを返す。
+```
 - grok.com で直接変えたときは、先にこの文書へ戻す。Chief Bot はブラウザで設定を見に行かない
 
 ## 5. 更新記録
 
+- 2026-12-01 / v002（本文は変更なし）：§4 に開始Query（任意）と締めQuery（必須、手順0で開始漏れを拾う）を追加
 - 2026-12-01 / v002（本文は変更なし）：貼付確認。上限4000文字をHumanの画面で確認。§4 に照合の問いと「先頭の v を除いて比べる」を追加
 - 2026-12-01 / v002：簡潔化（1387→1034文字）。本文1行目に版と正本、Ark関連のチャットに限定、フルパス、過去会話・メモリの札幌を採用しない一文、Skillの場所、版ずれの通知を追加。メタデータと§1〜§5を追加
 - 2026-11-22 / v001：現在の指示を top-level の instructions.md へ昇格（のち ai/platforms/grok/ へ移転）

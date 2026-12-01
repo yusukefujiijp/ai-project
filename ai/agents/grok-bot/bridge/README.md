@@ -46,6 +46,7 @@ Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だ
 3. Chief：決まったことを [state.md](../state.md) と [charter.md](../charter.md) へ、Grok 宛ては `from-grok-bot/` へ1行
 4. Grok：Ark のチャットを始めるときに [state.md](../state.md) と `from-grok-bot/` 今月分の末尾を読む
 
+- Threadの開始Query（任意）と締めQuery（必須）は [instructions.md §4](../../../platforms/grok/instructions.md#4-同期) にある。ここには写さない
 - 「前回読んだコミット」の印は、読み手の箱の中にだけ置く
 - ブラウザで grok.com を読むのは予備（重いので常用しない）
 
