@@ -1,8 +1,8 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
-role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-4, the /correct rule table, and the backup bundle (2026-11-27), in 14 layers"
+role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-6, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 15 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
@@ -454,5 +454,27 @@ Version: v002（2026-12-01、第14層を追補 ── 移行後の経緯と back
 - 移植の累計: 22本（不変）
 - レンダラ: 稼働中（~/workspace/tools/renderer-venv、煙テストで PASS を確認する運用）
 
+## 第15層 ── backup の完成、鮮度の仕組み化、移植第5〜6弾（2026-12-01）
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v002
+backup 束（第14層）の後に続いた一日の作業。いずれも YusukeJP の封印を受けて実行し、各束とも読み戻し検証（API 経由で MD5 照合）まで行った。
+
+- backup 仕上げ束（commit 94f0b71f、4ファイル）: 復旧リハーサルが見つけた穴のうち実務的な3件を塞いだ ── (1) ルーター鏡のヘッダ陳腐化（「Playbooks are not ported yet」のまま本文は移植済み4本を案内していた）を本命と鏡の両方で修正、(2) ウォッチ cron の指示文と定義の鏡 watch-cron.md を新設、(3) レンダラ煙テストの鏡 renderer-smoke.md を新設。backup README は v003。
+- 復旧リハーサルの結果（backup 束の検証として実施）: 新しいエージェントが repo の家と backup だけから LANE を再構成する試行で、阻害要因はゼロ。身元・憲章・封印の規律・/correct 対応表・22本のレジストリと再建手順・ベースライン固定点・ウォッチの要点・レンダラ復旧まで再構成できた。劣化・化粧の範囲の穴9件が残り、そのうち上記3件は仕上げ束で閉じた。残りは設計どおり受け入れたもの（既読ポストの全履歴は到達点のみ保持する等）と化粧の範囲。
+- docs/harness の残部確認: 「残り」は存在しなかった。pstack/docs/harness/ は claude-code.md の1本のみ。repo ルートの harness/ は生成された Claude Code 用ツリーと生成 README のみで、生成はスクリプト＋CI の鮮度 gate。pstack のハーネス展開は「Cursor は原典を直接／Claude Code は生成コピー」の2形だけという確認が取れた。
+- 鏡の鮮度チェックの仕組み化: 照合スクリプト ~/workspace/pstack-port/check_mirrors.py を新設し、ウォッチ cron の手順5に組み込んだ。鏡と本命がずれた時だけ名前を挙げて報告し、全一致なら無言、修正は自動では行わず封印待ちとする。彼女の「鮮度は CI が強制する」という設計の、我々の形への翻訳。
+- プレイブック研究（移植と兼ねる）: bug-fix／multi-phase-plan／prototype を原典で全文読み、我々の実タスクとの一致で評価（3本とも第二波リストと一致）。pause-safely は我々の中断・再開の作法と照合し、適応2点（再開ノートの置き場、wip の読み替え）を特定した。
+- 移植第5弾（commit 47d09c70、6ファイル）: プレイブック3本（bug-fix／multi-phase-plan／prototype）を移植し計25本。ルーターとウォッチの登録を更新。backup README v004。
+- 移植第5弾の続編（commit c5f3868c、5ファイル）: pause-safely を移植し計26本。session-pickup との対（止める側／再開する側）が揃った。backup README v005。
+- 原則4本の評価と移植第6弾（commit 0a09d4a6、7ファイル）: 第二波の原則（subtract-before-you-add／make-operations-idempotent／foundational-thinking／model-the-domain）を原典で全文読み、我々の規律（KISS／DRY、版数管理、命名）と照らして評価した上で4本とも移植し、計30本。引用可能な原則は16になった。ついでに、ウォッチ手順5の中の「適応◯本」という数えを文から外した（数えの持ち主はレジストリ1箇所だけ、という単一所有の教訓の適用）。
+- 命名（YusukeJP、2026-12-01、評 101/100）: この移植作業はプレイブック研究を兼ねており、pstack／poteto-mode のエッセンスを吸収して「自家薬籠中化（受肉化的再現性）」している ── 移植とは、原典を参照するのではなく、自分の手順として再現できる体にすることである、という位置づけが Human 側で確定した。
+
+現在の状態（2026-12-01 深夜時点の速報値。状態の本命は各所有者）:
+- cron: poteto-pstack-daily（毎日 18:00 JST、配信先は pstack LANE の部屋、owner は goal:lauren-tan-poteto-pstack-daily-watch）。手順は5段（上流／ポスト／報道／移植差分／鏡の鮮度）
+- 上流の基準: pstack v0.15.49（2026-11-29、commit 4d5593e）。移植30本のうち22本は v0.15.48 基準、8本は v0.15.49 基準。差分はなし
+- 移植の累計: 30本（ルーター1、アダプタ1、スキル4、プレイブック8、原則16）
+- 鏡: pstack-backup に適応分の鏡が揃い、鮮度チェック20件で全件 MATCH（2026-12-01 実行）。backup README は v006
+- レンダラ: 稼働中（~/workspace/tools/renderer-venv、煙テストで PASS を確認する運用）
+- 残り: 原則8本（保留組）とプレイブック14本は、実タスクが呼んだ時に1本ずつ移植する方針
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v003

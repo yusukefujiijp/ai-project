@@ -1,13 +1,13 @@
 ---
 title: "pstack-lane/ ── pstack LANE の家（入口と憲章）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/README.md"
 role: "Entrance and charter of the pstack LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / lane created 2026-11-27 by YusukeJP's instruction in TOWER; house built the same day with the migration record"
 created: "2026-11-27"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v002"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v003"
 ---
 
 # pstack-lane/ ── pstack LANE の家
@@ -18,7 +18,7 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v002"
 
 ## 中身
 
-- [migration_2026-11-27.md](migration_2026-11-27.md) ── 移行記録 v002（2026-11-27 の14層＋第14層で 2026-12-01 までの続編を追補）：TOWER で行われた追跡開始から移植第4弾・/correct 初版・バックアップ束までの全経緯と、その後の決着・B0 解決・配信移管・住所移行・backup 束。この LANE の成り立ちの原本。以後の経緯は、この家に層を足して記録する。
+- [migration_2026-11-27.md](migration_2026-11-27.md) ── 移行記録 v003（15層）：TOWER で行われた追跡開始から移植第4弾・/correct 初版までの全経緯（第1〜13層）と、その後の決着・B0 解決・配信移管・住所移行・backup 束（第14層）、backup の完成・鮮度の仕組み化・移植第5〜6弾で計30本（第15層）。この LANE の成り立ちの原本。以後の経緯は、この家に層を足して記録する。
 
 ## 住み分け（ポインタ）
 
@@ -48,4 +48,4 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v002"
 4. **訂正は構造へ** ── 同じ訂正が2回来たら /correct の作法でクラス化し、対応表（本命は Muse 内 ~/AGENTS.md、鏡は pstack-backup/rule-table.md）へ反映する。
 5. **封印の規律** ── 実行は YusukeJP の封印がある時だけ。GitHub 書き込みは 1バンドル1 push、認識数を先に述べる。
 
-EOF::AI_MAMMOTH_PSTACK_LANE_README::v002
+EOF::AI_MAMMOTH_PSTACK_LANE_README::v003
