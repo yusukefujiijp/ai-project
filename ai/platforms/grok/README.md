@@ -28,7 +28,7 @@ Grokは主体的に考え、発見・提案し、Human（YusukeJP）の承認・
 
 ## 先に読む
 
-1. 指示 [instructions.md](instructions.md)
+1. 指示 [instructions.md](instructions.md)（grok.com 設定欄の貼付本文の正本）
 2. 現在地 [board/NOW.md](board/NOW.md)
 3. 地図 [meta/README.md](meta/README.md)
 4. 関係 [meta/RELATION.md](meta/RELATION.md)
@@ -42,7 +42,7 @@ Grokの原本と更新先は `ai/platforms/grok/`。旧 `grok/` と `skills/_gro
 ```
 ai/platforms/grok/
   README.md     家の入口（アイデンティティを最上位に）
-  instructions.md 現在の指示（最優先で読む）
+  instructions.md 現在の指示（最優先で読む。grok.com 設定欄の貼付本文の正本）
   board/        現在地
   meta/         地図と関係
   skills/       Grok作成Skillの控え

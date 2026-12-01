@@ -52,6 +52,7 @@ Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だ
 ## 所有の境界
 
 - Grok 自身の現在地と知識は [Grokの庭](../../../platforms/grok/README.md) が持つ。ここにはリンクだけ
+- grok.com 設定欄のカスタム指示の正本は [instructions.md](../../../platforms/grok/instructions.md)。ここには写さない
 - 置いてはいけないものは [Grok Bot README](../README.md#置いてはいけないもの) に従う
 - 加えて、Grok のチャット本文・チャットURL・ユーザーの言葉のそのままの引用は書かない。要旨と根拠だけ
 

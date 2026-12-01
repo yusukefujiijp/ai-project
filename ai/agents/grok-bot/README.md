@@ -39,6 +39,7 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 | [bots/](bots/chief.md) | 各Botの役割 |
 | [routines/meeting.md](routines/meeting.md) | 毎日3回の会議の運び |
 | [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
+| [Grokのカスタム指示](../../platforms/grok/instructions.md) | 正本はGrokの庭。ここはリンクだけ |
 
 ## 後から足す場所（今は作らない）
 
