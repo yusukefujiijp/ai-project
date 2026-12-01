@@ -57,7 +57,7 @@ Choose the angle, explanation, examples, and amount of research to fit the topic
 ## Reproducibility patterns
 
 When generating sections that explain principles or metaphors (typically §4 equivalent):
-- Apply **比喩・原則の現場翻訳と方向付け**: Immediately after presenting a metaphor or principle, state the real-world meaning and the consequence in one clear sentence so that the reader understands the direction of what to check next.
+- Apply **比喻・原則の現場翻訳と方向付け**: Immediately after presenting a metaphor or principle, state the real-world meaning and the consequence in one clear sentence so that the reader understands the direction of what to check next.
 - Maintain format consistency across sections (prefer bullets where used in adjacent sections) to reduce cognitive load.
 
 For the final section (§5 equivalent):
@@ -71,7 +71,7 @@ These patterns support reproducibility across future posts without hardcoding to
 For a new post or a substantive revision, carry out distinct editorial passes rather than treating a one-shot draft as their completion:
 
 1. Establish a coherent draft with its claims, reasons, and evidence. Reuse the latest accepted or human-praised draft when it fits the current request, preserving what works instead of rebuilding it needlessly. Initial drafting may already use lists; human approval of a draft is not evidence of audience reach or engagement.
-2. Apply Living Review to that draft: assess its working value, problems, and useful possibilities against the current purpose, readers, evidence, and corrections, then make the warranted content changes. Use the living-review skill when available and applicable; the review purpose here remains usable without a particular skill system.
+2. Apply Living Review to that draft: assess its working value, problems, and useful possibilities against the current purpose, readers, evidence, and corrections, then make the warranted content changes. Use the living-review skill when available and applicable; the review purpose here remains usable without a particular skill system. 最終節の一手が、読者の多くが持つリソースや文脈とずれていないか（例：本の所有を前提にしていないか、特別な実験環境を必要としていないか）を確認する。
 3. Make a separate readability pass over the reviewed content. Improve the flow, sectioning, paragraphs, and selective use of lists. Actively consider bullets where readers can locate and understand points more accurately, following the shared prompt's detailed guidance. Compare the result with the reviewed draft for both readability and preservation of meaning, qualifications, attribution, and reasoning connections.
 
 Continue to the final checks and exact length measurement below. If shortening or reformatting changes a claim or its conditions, revisit the affected content before recounting. For a narrow correction, reuse completed work and check the affected scope instead of restarting every pass. Do not require intermediate files, reports, or approval at each pass; honor the user's requested checkpoints and STOP, and keep the default delivery post-only.
