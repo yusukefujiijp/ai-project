@@ -13,6 +13,8 @@ description: >-
 
 Turn the user's current conversation and material into a standalone public post. Preserve the meaning developed together, accurate attribution, and useful explanation for readers who did not see the conversation. Make the actual human–AI collaboration visible using the audience-facing AI name defined by the shared writing source.
 
+For design rationale, progressive disclosure principles, role separation between this skill and the external writing source, and notes for other/Future AIs, see the "設計意図と他AIへの注意（メタ層）" section in [README.md](README.md). The `references/` directory is not yet present; short skill-specific supplements may be added there in the future while keeping the shared external prompt as the single source of detailed writing conditions.
+
 ## Bind the current assignment
 
 Resolve the topic, intended audience, accepted draft, latest corrections, and requested changes from the available conversation. Reuse supplied information instead of requiring a new form. Keep the public article focused on the selected topic rather than exporting unrelated conversation details.
