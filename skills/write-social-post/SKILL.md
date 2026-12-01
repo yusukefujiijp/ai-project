@@ -13,7 +13,13 @@ description: >-
 
 Turn the user's current conversation and material into a standalone public post. Preserve the meaning developed together, accurate attribution, and useful explanation for readers who did not see the conversation. Make the actual human–AI collaboration visible using the audience-facing AI name defined by the shared writing source.
 
-For design rationale, progressive disclosure principles, role separation between this skill and the external writing source, and notes for other/Future AIs, see the "設計意図と他AIへの注意（メタ層）" section in [README.md](README.md). The `references/` directory is not yet present; short skill-specific supplements may be added there in the future while keeping the shared external prompt as the single source of detailed writing conditions.
+For design rationale, progressive disclosure principles, role separation between this skill and the external writing source, and notes for other/Future AIs, see the "設計意図と他AIへの注意（メタ層）" section in [README.md](README.md).
+
+Short skill-specific supplements (loaded only when needed):
+- Collaboration statement rule: [references/collaboration-statement.md](references/collaboration-statement.md)
+- Term format guidance: [references/term-format.md](references/term-format.md)
+
+The shared external prompt remains the single source of detailed writing conditions.
 
 ## Bind the current assignment
 
@@ -43,7 +49,7 @@ When a linked social post supplies essential material and its full text is missi
 
 Resolve the narrator from the actual collaboration, then apply the shared source's public-facing naming policy and the user's latest correction. Do not substitute a technical runtime name for the familiar public name selected for the intended audience. The ChatGPT, Grok, and Claude examples are not a closed list or a choice of persona. Keep an AI mentioned in source material distinct from the current author, and describe the human collaboration according to what actually occurred. Do not guess a model generation or attribute human lived experience to the AI.
 
-For this user's public posts, refer to the human collaborator as 投稿者YusukeJP(@yusuke_fujii_jp) in the collaboration statement (§0), following the shared prompt. This makes credit and responsibility clear.
+For this user's public posts, refer to the human collaborator as 投稿者YusukeJP(@yusuke_fujii_jp) in the collaboration statement (§0), following the shared prompt. This makes credit and responsibility clear. See also [references/collaboration-statement.md](references/collaboration-statement.md) for the short skill-specific rule.
 
 Choose the angle, explanation, examples, and amount of research to fit the topic. Use relational analysis or Graph Mode when it helps; do not require a diagram or fixed reasoning template. Do not manufacture novelty, urgency, or certainty to make the article more engaging.
 
