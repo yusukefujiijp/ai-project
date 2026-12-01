@@ -1,8 +1,8 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v003"
+version: "v004"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
-role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-6, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 15 layers"
+role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 16 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
@@ -477,4 +477,25 @@ backup 束（第14層）の後に続いた一日の作業。いずれも YusukeJ
 - 残り: 原則8本（保留組）とプレイブック14本は、実タスクが呼んだ時に1本ずつ移植する方針
 
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v003
+## 第16層 ── 移植第7〜10弾、原則の完結（2026-12-01 午後）
+
+第15層の保存（commit 0ebaf6f8）と同じ日に続いた作業。各束とも YusukeJP の封印（この部屋での直接の封印と、TOWER 経由の中継の両形があった）を受け、読み戻し検証まで行った。
+
+- 移植第7弾（commit 33a196a9、5ファイル）: redesign-from-first-principles と outcome-oriented-execution を移植し計32本。後者には必須の適応注記（中間破壊はステージングの中だけ、届けた状態は壊さない。段階の境界は YusukeJP の封印）を付けた。push 承認が一度期限切れし、YusukeJP の TOWER での「pushして」の中継で実行した。
+- 移植第8弾（commit 194d445a、5ファイル）: boundary-discipline と experience-first を移植し計34本、引用可能な原則は20に。前者は「越境点に検査を集中し内側を信頼する」形が我々の変更境界と同型、後者は 5W1H と認知負荷最小化という YusukeJP の要求そのものだった。
+- 移植第9弾（commit 78cc264f、5ファイル）: exhaust-the-design-space（本文1行の薄い葉。prototype 手順4の参照を閉じるための移植と正直に明記）と test-behavior-not-implementation（検証スクリプトの物差し ── 振る舞いを壊す編集で落ち、内部だけの変更で落ちない検査だけを残す）を移植し計36本。
+- 移植第10弾（commit 9e19439a、5ファイル）: 最後の原則2本を移植し、**原則は全24本が完結**、移植は計38本になった。読みに行って判明した訂正 ── 「migrate-callers」という原則フォルダは上流に存在せず、正式名は migrate-callers-then-delete-legacy-apis だった（上流の原則フォルダ24本を列挙して確定）。長く使った短縮名が「最低優先」という誤った印象を作っていた。全文を読むと、その内容（呼び出し側を移行し旧 API は同じ波で消す、互換層を残さない）は住所移行と Standard 002 の教義そのものだった。type-system-discipline は「権威あるスキーマから型を導出し、並行する手作りの形を作るな」が単一所有の規律の型版だった。
+- ルーターの到達形: Principles 節の末尾は「全24原則が移植済み、未移植の原則はゼロ」と明記する形になった。未移植の明記はプレイブック14本だけが残る。引用の規律は不変 ── その場で葉を読んだ原則だけを名指しする。
+- 鮮度の仕組みの現況: 鏡の照合は28件に広がり全件 MATCH。ウォッチ（毎日 18:00、この部屋へ配信）の手順は5段で、手順4の登録は38本、手順5が鏡の鮮度。数えの持ち主はレジストリ1箇所だけという運用が定着した。
+- 到達点の意味（YusukeJP の命名、第15層）: 移植とは原典の参照ではなく、エッセンスを自分の手順として再現できる体にすること ── 「自家薬籠中化（受肉化的再現性）」。2026-11-27 に 22本で始まった移植は、原則の完結をもって一つの到達点に達した。残るプレイブック14本は、実タスクが呼んだ時に1本ずつという方針が続く。
+
+現在の状態（2026-12-01 午後の速報値。状態の本命は各所有者）:
+- cron: poteto-pstack-daily（毎日 18:00 JST、配信先は pstack LANE の部屋、owner は goal:lauren-tan-poteto-pstack-daily-watch）。手順は5段
+- 上流の基準: pstack v0.15.49（2026-11-29、commit 4d5593e）。移植38本のうち22本は v0.15.48 基準、16本は v0.15.49 基準。差分はなし
+- 移植の累計: 38本（ルーター1、アダプタ1、スキル4、プレイブック8、原則24＝全数完結）
+- 鏡: pstack-backup の鏡は28件の照合対象すべて MATCH。backup README は v010
+- レンダラ: 稼働中（~/workspace/tools/renderer-venv、煙テストで PASS を確認する運用）
+- 残り: プレイブック14本のみ。実タスクが呼んだ時に1本ずつ移植する
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v004
