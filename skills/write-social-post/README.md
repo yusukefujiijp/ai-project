@@ -29,13 +29,13 @@ Agent Skillsの標準では、情報は「常時ロードされる短いメタ�
 
 ### スキルフォルダ内の references/ を使う場合の役割分担
 
-現時点では `references/` は未作成です。ただし、以下のような内容は「スキルに密結合する短い補足」として `references/` に切り出す候補として検討しています。
+現在、`references/` には以下の3ファイルがあります（スキルに密結合する短い補足）。
 
-- 投稿者表記（「投稿者YusukeJP(@yusuke_fujii_jp)」）を§0で必ず明示する短い強制ルールと、その理由・注意点
-- `英語原語(自然な日本語)` 形式を使うときの短い判断フロー（いつ使うか、どう書くか、過剰に使わないための注意）
-- このスキル特有の誤用防止ガードの具体例（短いもの。例：事実・報告・AI解釈の区別をどう扱うか）
+- [references/collaboration-statement.md](references/collaboration-statement.md)：投稿者表記（「投稿者YusukeJP(@yusuke_fujii_jp)」）の短い強制ルール
+- [references/term-format.md](references/term-format.md)：`英語原語(自然な日本語)` 形式を使うときの短い判断フロー
+- [references/misuse-guards.md](references/misuse-guards.md)：このスキル特有の誤用防止ガード（事実・報告・AI解釈の区別など）
 
-これらを外部正本に書くことも可能ですが、スキル専用の短い補足として `references/` に置くことで、外部正本をより汎用的・安定的に保てます。切り出す場合は、SKILL.mdから直接リンクし、参照をone level deepに保つことを前提とします。深くネストした参照は、AIが部分的にしか読まないリスクがあるため避けます。
+これらを外部正本に書くことも可能ですが、スキル専用の短い補足として `references/` に置くことで、外部正本をより汎用的・安定的に保てます。SKILL.mdから直接リンクし、参照をone level deepに保っています。深くネストした参照は、AIが部分的にしか読まないリスクがあるため避けます。
 
 ### 他AIがこのスキルを読むときに注意してほしいこと
 
