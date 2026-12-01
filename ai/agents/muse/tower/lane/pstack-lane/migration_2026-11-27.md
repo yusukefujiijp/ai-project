@@ -1,13 +1,13 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v005"
+version: "v006"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
 role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 17 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v002"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v006"
 ---
 
 
@@ -539,4 +539,4 @@ Ark への抽出（対応表 ── 抽出とは、原則を我々の既存の�
 - ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段
 
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v005
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v006
