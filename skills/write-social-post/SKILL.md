@@ -18,6 +18,7 @@ For design rationale, progressive disclosure principles, role separation between
 Short skill-specific supplements (loaded only when needed):
 - Collaboration statement rule: [references/collaboration-statement.md](references/collaboration-statement.md)
 - Term format guidance: [references/term-format.md](references/term-format.md)
+- Misuse prevention guards: [references/misuse-guards.md](references/misuse-guards.md)
 
 The shared external prompt remains the single source of detailed writing conditions.
 
