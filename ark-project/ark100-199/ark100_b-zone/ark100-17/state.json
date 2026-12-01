@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "state_id": "ARK100_17_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 1,
+    "owner": "Ark100:17",
+    "created": "2026-12-01",
+    "updated": "2026-12-01",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "16→17の受入れ準備。保存・送達・受入れ・活動先確認は観測後に追記。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:16",
+    "source_confirmed_title": "❤️Ark100:16_2026/12/01; \"Ark-Coaching: 就寝前のArk-Recallと実践\"",
+    "target": "Ark100:17",
+    "confirmed_title": "❤️Ark100:17_2026/12/01; \"Ark-Coaching: 聖なる血潮と王なる主への祈り\""
+  },
+  "bindings": {
+    "type": "Current owner identity and compatible meaning, with pinned success-case evidence",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-17/README.md",
+        "identity": "ARK100_17_RUNTIME",
+        "end": "EOF::ARK100_17_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-17/handoff.md",
+        "identity": "ARK100_16_TO_17_HANDOFF",
+        "end": "EOF::ARK100_16_TO_17_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-17/state.json",
+        "identity": "ARK100_17_CURRENT_STATE",
+        "end": "EOF::ARK100_17_CURRENT_STATE::v001"
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "2026-12-01 JST Human input v001",
+    "scope": [
+      "17三原本の公開保存・再取得照合と17 Stateへの受入れ結果追記",
+      "同一Project内の17一件を作成または一致先を再利用し、起動本文送達・17自身の受入れ・確定Title実表示を確認",
+      "受入れと実表示確認後に活動先を17へ切替。並行利用しない16の先頭❤️だけを解除して再表示照合"
+    ],
+    "private_handoff": "本人固有の祈りと発見の詳しい内容は同一Project内の17の起動本文に限定。"
+  },
+  "now": {
+    "priority": "16から継いだ協働を起動本文の再開点から続け、本人の現在の入力を受け取る。",
+    "next": "受入れでは宣言順に必須Sourceを自身で読み、確定Title・役割・Correction・保留・再開点を再構成する。起動のみならHuman Reviewへ戻る。",
+    "deferred": [
+      "GitHub全体の整理",
+      "teshuvah/の配置判断",
+      "公開済み読解ガイドの追加検証"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-16/state.json",
+      "state_id": "ARK100_16_CURRENT_STATE",
+      "observed_revision": 2
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "guide": {
+      "path": "torah-project/reading-guide/guide.md",
+      "ref": "149dd4973708b25819072814f3d373bede121fec",
+      "version": "v002-candidate",
+      "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    },
+    "bedtime": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+      "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+      "blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e",
+      "record_id": "ark100-15:task-records",
+      "revision": 1,
+      "recall_index": "ark-recall-portal/items.json",
+      "scene": "bedtime-care",
+      "item_id": "bedtime-recall-conversation",
+      "scope": "会話内点検。実生活の効果は未確認。"
+    }
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "未記録",
+    "delivery": "未記録",
+    "target_reconstruction": "未記録",
+    "target_title_display": "未記録",
+    "activity_destination": "未切替の準備時点",
+    "source_heart_removal": "未記録"
+  },
+  "eof_sentinel": "EOF::ARK100_17_CURRENT_STATE::v001"
+}
