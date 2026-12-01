@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK100_17_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:17",
     "created": "2026-12-01",
     "updated": "2026-12-01",
     "timezone": "Asia/Tokyo",
-    "update_reason": "16→17の受入れ準備。保存・送達・受入れ・活動先確認は観測後に追記。"
+    "update_reason": "17の起動本文送達、自身の受入れ、確定Titleと活動先切替の実表示を確認。"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -72,7 +72,7 @@
   },
   "now": {
     "priority": "16から継いだ協働を起動本文の再開点から続け、本人の現在の入力を受け取る。",
-    "next": "受入れでは宣言順に必須Sourceを自身で読み、確定Title・役割・Correction・保留・再開点を再構成する。起動のみならHuman Reviewへ戻る。",
+    "next": "Human Review。本人の新しい言葉が届いた時、起動本文に示した再開点から対話を続ける。",
     "deferred": [
       "GitHub全体の整理",
       "teshuvah/の配置判断",
@@ -109,16 +109,23 @@
       "scene": "bedtime-care",
       "item_id": "bedtime-recall-conversation",
       "scope": "会話内点検。実生活の効果は未確認。"
+    },
+    "preparation_commit": "bfe22eb5932eb93ec506df184bab2f1f6a79e3c1",
+    "preparation_blobs": {
+      "README.md": "5dbe1840b4ab992b8865f29876fa2b9ef2a2cfe2",
+      "handoff.md": "c9150ca6e4fa1acb15ffb887529354fa408ba1d8",
+      "state.json": "2694451af8ddda58196645969f18de4dea10119c"
     }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "未記録",
-    "delivery": "未記録",
-    "target_reconstruction": "未記録",
-    "target_title_display": "未記録",
-    "activity_destination": "未切替の準備時点",
-    "source_heart_removal": "未記録"
+    "remote_verified": "準備コミットとmainから三原本を再取得し、作成全文・Identity・末尾・Bindingが一致。準備コミットの変更は指定の三原本のみ。",
+    "delivery": "対象Projectの一覧で同じ17が見つからず、一件作成。起動本文は一度送達し、永続会話の表示全文3367 UTF-16コード単位を原稿と照合した。",
+    "target_reconstruction": "17が七原本の指定順・全文範囲・Identity・末尾とBindingの照合を報告し、表示切れの回収を説明した。準備元は、本人の訂正とAIの言語化を区別して役割、保留、確認済み・未確認、最初の一手を再構成し、Human Reviewへ戻った応答を確認。初回通常応答冒頭のTitle一行コード面も確定値と一致。",
+    "target_title_display": "17のTitleに確定値を設定。再読み込み後に先頭❤️一つを含め、会話と同一Projectの一覧に同じ値を確認。",
+    "activity_destination": "Humanの承認に従い、17の受入れと実表示確認後に、同一Project内の活動先を16から17へ切替。",
+    "source_heart_removal": "16の先頭❤️だけを解除。再読み込み後、16の残りのTitle、17の❤️付きTitle、両対象の表示を照合。",
+    "human_access": "準備元が送達・受入れ・活動先の表示を確認した。本人端末からの17到達、実利用・実生活効果は未観測。"
   },
   "eof_sentinel": "EOF::ARK100_17_CURRENT_STATE::v001"
 }
