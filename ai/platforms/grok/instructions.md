@@ -3,13 +3,13 @@ title: "Grok Custom Instructions（grok.com カスタム指示）"
 canonical_path: "ai/platforms/grok/instructions.md"
 version: "v002"
 instruction_revision: "2026-12-01.1"
-status: "GitHub保存 / 設定欄への貼付は未確認"
+status: "GitHub保存 / 貼付確認 2026-12-01"
 role: "grok.com設定欄の貼付本文の正本。設定そのものの操作はしない"
 created: "2026-11-22"
 updated: "2026-12-01"
 payload_character_count: 1034
 payload_limit: 4000
-payload_limit_note: "公開情報による値（2026年3月以降の報告）。Humanの画面での確認が必要"
+payload_limit_note: "2026-12-01 Humanの画面で確認（100文字ごとの印を入れた試験で4000文字は保存でき、4001文字は保存できない）"
 count_method: "Unicode code points、改行を含む、fenceと末尾の改行を除く"
 previous_revision:
   version: "v001"
@@ -26,7 +26,7 @@ expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v002"
 - grok.com の設定欄（Customize Grok → Custom Instructions）へは、§2 の text ブロックの中だけを貼る
 - Metadata・説明・EOF は貼らない
 - 変更は新しいチャットから効く
-- 本文は 1034文字。上限は約4000文字（要Human画面確認）
+- 本文は 1034文字。上限は4000文字（2026-12-01 Humanの画面で確認）
 
 ## 2. 貼付本文
 
@@ -56,11 +56,14 @@ expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v002"
 - 意味の持ち主は Human（YusukeJP）。書き換えは Human の承認後に Chief Bot か Grok が行う
 - 変えるたびに `version`・`instruction_revision`・本文1行目の版をそろえ、§5 に1行、bridge に1行
 - Human が貼って新しいチャットを開き、貼付を確認したら `status` を「貼付確認 YYYY-MM-DD」へ
-- ずれの検出：新しいチャットで指示の版を尋ね、`instruction_revision` と照合する。Grok も Ark 関連のチャットで正本を読んだときに照合する
+- ずれの検出：新しいチャットで「カスタム指示の版は？正本と同じ？」と尋ね、`instruction_revision` と照合する。Grok も Ark 関連のチャットで正本を読んだときに照合する
+- 照合は先頭の `v` を除いて比べる（本文1行目の `v2026-12-01.1` と `instruction_revision` の `2026-12-01.1` は同じ版）
+- 2026-12-01 確認：Grok が正本を読み、版を答えた
 - grok.com で直接変えたときは、先にこの文書へ戻す。Chief Bot はブラウザで設定を見に行かない
 
 ## 5. 更新記録
 
+- 2026-12-01 / v002（本文は変更なし）：貼付確認。上限4000文字をHumanの画面で確認。§4 に照合の問いと「先頭の v を除いて比べる」を追加
 - 2026-12-01 / v002：簡潔化（1387→1034文字）。本文1行目に版と正本、Ark関連のチャットに限定、フルパス、過去会話・メモリの札幌を採用しない一文、Skillの場所、版ずれの通知を追加。メタデータと§1〜§5を追加
 - 2026-11-22 / v001：現在の指示を top-level の instructions.md へ昇格（のち ai/platforms/grok/ へ移転）
 
