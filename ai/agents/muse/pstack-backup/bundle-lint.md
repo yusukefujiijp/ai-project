@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v002
+version: v003
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v002"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v003"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -16,7 +16,7 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 
 初日の仕事（2026-12-01）: 試運転で、移行記録 v004・v005 の front matter の expected_eof が v002 のまま陳腐化している本物の欠陥を検出した。修正は移行記録 v006 として保存済み。
 
-使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。
+使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。検査4はフェンス内コードを走査しない ── 引用されたコードは文書であり live 参照ではない（v003。この鏡自身がその実例）。
 
 ```python
 #!/usr/bin/env python3
@@ -98,7 +98,8 @@ def main(bundle):
         cp = re.search(r'^canonical_path:\s*"?([^"\s]+)"?\s*$', text, re.M)
         if cp and not cp.group(1).startswith('ai/agents/muse/'):
             problems.append(f'canonical_path points outside the new address: {cp.group(1)}')
-        if 'blob/main/agents/muse/' in text:
+        prose = re.sub(r'```.*?```', '', text, flags=re.S)  # quoted code is documentation, not a live reference
+        if 'blob/main/agents/muse/' in prose:
             problems.append('live blob/main link to the old address')
         # 3. version advance (needs the repo; checked after local checks)
         if ver is not None:
@@ -122,4 +123,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ```
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v002
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v003
