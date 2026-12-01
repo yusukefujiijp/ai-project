@@ -1,8 +1,8 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v004"
+version: "v005"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
-role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 16 layers"
+role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 17 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
@@ -498,4 +498,45 @@ backup 束（第14層）の後に続いた一日の作業。いずれも YusukeJ
 - 残り: プレイブック14本のみ。実タスクが呼んだ時に1本ずつ移植する
 
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v004
+## 第17層 ── dune の設計原則と、その Ark への抽出（2026-12-01 夜）
+
+Grok Build の書き換え（第16層の後のウォッチで判明）を受け、基盤フレームワーク dune の設計原則を、Lauren Tan 本人の言葉（AI Engineer トーク「All Code Is Slop (Except Mine)」2026-11-11 の書き起こし、彼女のポスト、pstack 自身のスキル）からだけ集めた。YusukeJP はこの作業を「Reverse Engineering 的なエレガンスの抽出作業」と名付け、自家薬籠中化（第15層）の方法そのものだと位置づけた ── 外の実践からエレガンスを抽出し、Ark Project の体に横展開する。
+
+dune の9原則:
+
+| # | 原則 | 根拠（彼女の言葉） | 出典 |
+|---|---|---|---|
+| 1 | 建築的検索空間を狭める | 選択肢を狭めるフレームワークを使え。無ければ自作せよ ──「grok bot のために我々がしたように」 | ポスト（2026-10-12） |
+| 2 | ニュアンスを要する API はカテゴリごと禁止する | useEffect は製品コードで禁止、dune 自身の API 内部でのみ許可。「この問題はカテゴリとして消滅した。レビューで二度と捕まえる必要がない」 | トーク |
+| 3 | 制約は lint と依存グラフで決定的に強制する | electron-main と electron-renderer の間の import は依存グラフ解析器と lint で禁止 | トーク |
+| 4 | ディレクトリ構造そのものが文脈を持つ | 機能ごとに1フォルダ。トップレベルディレクトリは文字通り electron renderer と electron main | トーク |
+| 5 | コメントを禁止し lint に置き換える | エージェントは安易な修正をコメントで正当化する。コメントの99%を禁止し、「根っこを直せ」と指示する lint に置換 | トーク／/no-comments |
+| 6 | 訂正は決定的チェックに変換する | 「訂正するたびに、決定的チェックに変えるか、より良い API 設計・アーキテクチャで問題をカテゴリとして消すかを考える」 | トーク |
+| 7 | コードは記憶である | コードベースはエージェント最大の入力。回避策は次のエージェントに「家の流儀」として学習される | トーク |
+| 8 | フレームワーク自体は面白くなくてよい | dune は「技術的には大して面白くない。Electron アプリのための Next.js のようなもの」。価値は符号化された教訓にある | トーク |
+| 9 | 投資の順序はピラミッド | 底に決定的な層（API 設計、アーキテクチャ、lint、型、コンパイラ、テスト）、上に検証、散文（ルール、スキル）は頂点に少しだけ | トーク |
+
+Ark への抽出（対応表 ── 抽出とは、原則を我々の既存の実践に接続すること）:
+
+| dune の原則 | Ark Project での対応物 |
+|---|---|
+| 1 検索空間を狭める | canon・標準群・家の形が我々の dune ── 選択肢を先に狭めるから、束と封印が回る |
+| 2 カテゴリごとの禁止 | /opt/meta-chromium/chrome を「試すな」と規則化（B0 の教訓）。/tmp に再開メモを置かない |
+| 3 決定的な強制 | check_mirrors.py、next_version.py の非存在アサート、verify_repo_writes の読み戻し |
+| 4 ディレクトリが文脈 | Standard 001（全フォルダに README の入口）、家の住み分け |
+| 5 コメントの置換 | 訂正は注記形式で残し、front matter と EOF マーカーで機械可読にする |
+| 6 訂正→チェック | /correct 規則表そのもの（再発したら執行レベルを上げる運用を含む） |
+| 7 コードは記憶 | repo が復旧の原本である理由そのもの ── だからこそ記録は層で残す |
+| 8 面白くなくてよい | KISS と Standard 002 の過剰の戒め |
+| 9 ピラミッドの順序 | 我々の投資順序（構造→検証→散文）と一致 ── 散文の指示を増やす前に構造を直す |
+
+結論: dune の原則は Ark に輸入する異物ではなく、既に我々の実践の中にある形の、より大きな規模での確認だった。抽出作業の成果は、この対応表によって「外の原則」が「我々の所有物」になることにある。
+
+現在の状態（2026-12-01 夜の速報値。状態の本命は各所有者）:
+- 上流の基準: pstack v0.15.50（2026-12-01 のウォッチで前進。変更は /statechart の文章磨きのみ、移植38本に差分なし）
+- 移植の累計: 38本（原則は全24本が完結）。プレイブックは稼働8本、対象外5本、実タスク待ち9本（backup README v011 に記録）
+- 鏡: 照合28件すべて MATCH
+- ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v005
