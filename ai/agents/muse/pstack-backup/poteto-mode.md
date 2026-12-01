@@ -1,13 +1,13 @@
 ---
 title: pstack poteto-mode ルーター Muse 適応版（バックアップ鏡）
-version: v008
+version: v009
 canonical_path: ai/agents/muse/pstack-backup/poteto-mode.md
 role: 適応版ルーターの鏡。本命は Muse 内 custom-skills/pstack_poteto_mode/。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v008
+expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v009
 ---
 
 # Poteto mode (Muse port)
@@ -58,8 +58,10 @@ Read the leaf skill in full for any principle you apply. Each leaf lives at `~/w
 - **Experience First** (`pstack_principle_experience_first`). Product, UX, or feature-scope tradeoffs. Choose the consumer's experience over implementation convenience: every feature justified, fewer and polished, details right. The next maintainer — including a cold-start agent reading our records — is a user too.
 - **Exhaust the Design Space** (`pstack_principle_exhaust_the_design_space`). A novel interaction or design decision with no precedent. Build 2-3 competing prototypes and compare side by side before committing; the working detail lives in the Prototype playbook.
 - **Test Behavior, Not Implementation** (`pstack_principle_test_behavior_not_implementation`). Writing, changing, or keeping a test or a verification check. Keep the check that fails when the behavior breaks and survives when only the internals change; rewrite or delete the rest.
+- **Type System Discipline** (`pstack_principle_type_system_discipline`). Designing types or a function signature in a typed language. Brand semantic primitives, parse external data at the boundary, and derive types from authoritative schemas rather than hand-rolling parallel ones.
+- **Migrate Callers Then Delete Legacy APIs** (`pstack_principle_migrate_callers_then_delete_legacy_apis`). Introducing a new internal API while old callers exist. Migrate the callers and delete the old API in the same wave; keep no compatibility layer when no external user depends on it.
 
-Upstream has 2 more principles and 14 more playbooks. They are not ported yet; do not cite them as if read.
+All 24 upstream principles are ported; cite any of them when its leaf has been read this session. Upstream has 14 more playbooks. They are not ported yet; do not cite them as if read.
 
 ## Playbooks
 
@@ -102,4 +104,4 @@ You own every subagent's work. Review what it produced and write your own summar
 
 Write short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Name the principles that shaped your decisions, per the citation discipline above.
 
-EOF::PSTACK_BACKUP_POTETO_MODE::v008
+EOF::PSTACK_BACKUP_POTETO_MODE::v009
