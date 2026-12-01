@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v001
+version: v002
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v001"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v002"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -16,7 +16,7 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 
 初日の仕事（2026-12-01）: 試運転で、移行記録 v004・v005 の front matter の expected_eof が v002 のまま陳腐化している本物の欠陥を検出した。修正は移行記録 v006 として保存済み。
 
-使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。
+使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。
 
 ```python
 #!/usr/bin/env python3
@@ -38,17 +38,28 @@ Checks (per .md file):
      mentions of the old address are records, not references, and pass.
 
 Exit code 0 = all pass, 1 = any fail.
+
+Fetch route (fixed 2026-12-01): the current repo file is read from
+raw.githubusercontent.com, NOT the unauthenticated REST API — the shared-IP
+API quota (60/hour) was exhausted by a day of checks. Raw can lag behind
+main; if check 3 fails unexpectedly, confirm the repo version through the
+GitHub connector before concluding. A failed fetch is UNKNOWN and fails
+the gate — it is never silently treated as "new file".
 """
-import base64, json, pathlib, re, subprocess, sys
+import pathlib, re, subprocess, sys
 
 def repo_file(path):
-    r = subprocess.run(['curl', '-s', f'https://api.github.com/repos/yusukefujiijp/ai-project/contents/{path}?ref=main'],
+    """Return (status, text): status is 'ok', 'absent', or 'unknown'."""
+    r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}',
+                        f'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/{path}'],
                        capture_output=True)
-    try:
-        d = json.loads(r.stdout)
-        return base64.b64decode(d['content']).decode()
-    except Exception:
-        return None
+    out = r.stdout.decode('utf-8', 'replace')
+    body, _, code = out.rpartition('\n')
+    if code == '200':
+        return 'ok', body
+    if code == '404':
+        return 'absent', None
+    return 'unknown', None
 
 def parse_version(text):
     m = re.search(r'^version:\s*"?v(\d+)"?\s*$', text, re.M)
@@ -91,14 +102,14 @@ def main(bundle):
             problems.append('live blob/main link to the old address')
         # 3. version advance (needs the repo; checked after local checks)
         if ver is not None:
-            cur = repo_file(rel)
-            if cur is None:
-                print(f'PASS {rel} (NEW file; local checks ok)' if not problems else f'FAIL {rel}: ' + '; '.join(problems))
-                fails += 1 if problems else 0
-                continue
-            cver = parse_version(cur)
-            if cver is not None and ver <= cver:
-                problems.append(f'version v{ver:03d} not advanced over repo v{cver:03d} (already pushed?)')
+            status, cur = repo_file(rel)
+            if status == 'unknown':
+                problems.append('repo fetch failed (UNKNOWN) — version advance unverified; confirm via the connector')
+            elif status == 'ok':
+                cver = parse_version(cur)
+                if cver is not None and ver <= cver:
+                    problems.append(f'version v{ver:03d} not advanced over repo v{cver:03d} (already pushed?)')
+            # status == 'absent': genuinely new file, nothing to advance over
         if problems:
             fails += 1
             print(f'FAIL {rel}: ' + '; '.join(problems))
@@ -111,4 +122,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ```
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v001
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v002
