@@ -14,6 +14,6 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF::v001"
 - 毎日 0:00・12:00・18:00（日本時間。使用量が迫った週は18:00だけ、[charter.md](../charter.md)）に、Egg Bot と Mail Bot へ1対1で会議を始める
 - 相手の発言は要約せず、原文に近い引用で橋渡しする
 - ユーザーへの報告は表で届ける
-- 判断待ちKANBANボードを書き換えるのは Chief Bot だけ（Log Bot を作るまでは）
+- 判断待ちKANBANボードを書き換えるのは Chief Bot（止まったときだけ Egg Bot が予備。Log Bot を作るまでは）
 
 EOF::ARK_GROK_BOT_CHIEF::v001
