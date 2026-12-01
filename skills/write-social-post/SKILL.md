@@ -54,6 +54,18 @@ For this user's public posts, refer to the human collaborator as 投稿者Yusuke
 
 Choose the angle, explanation, examples, and amount of research to fit the topic. Use relational analysis or Graph Mode when it helps; do not require a diagram or fixed reasoning template. Do not manufacture novelty, urgency, or certainty to make the article more engaging.
 
+## Reproducibility patterns
+
+When generating sections that explain principles or metaphors (typically §4 equivalent):
+- Apply **比喩・原則の現場翻訳と方向付け**: Immediately after presenting a metaphor or principle, state the real-world meaning and the consequence in one clear sentence so that the reader understands the direction of what to check next.
+- Maintain format consistency across sections (prefer bullets where used in adjacent sections) to reduce cognitive load.
+
+For the final section (§5 equivalent):
+- Provide a context-specific Call to Action: prompt a concrete next action that fits the topic, using bullets for examples or steps when it improves clarity. Do not title the section with "CTA" or equivalent meta terms; the title should describe the action itself.
+- The action should be directional and low-friction.
+
+These patterns support reproducibility across future posts without hardcoding topic-specific terms.
+
 ## Review, then refine readability
 
 For a new post or a substantive revision, carry out distinct editorial passes rather than treating a one-shot draft as their completion:
