@@ -1,11 +1,11 @@
 ---
 title: "Grok Bot — Ark Projectチームの復元入口"
 canonical_path: "ai/agents/grok-bot/README.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
 updated: "2026-12-01"
 role: "Grok Bot team save/restore after unexpected box reset"
-expected_eof: "EOF::ARK_GROK_BOT_HOME::v001"
+expected_eof: "EOF::ARK_GROK_BOT_HOME::v002"
 ---
 
 # Grok Bot
@@ -27,6 +27,8 @@ Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)�
 6. 私的な情報（メールアドレスなど）が要るときは、箱の中のローカル専用ファイルを使う。中身はGitHubに無い
 7. 旧「Ark Project 会議室」へは投稿しない（読み取り専用・廃止の流れ）
 
+Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/](bridge/README.md) の `from-grok-bot/` 今月分の末尾を読む。
+
 ## ファイル
 
 | 原本 | 持つもの |
@@ -36,10 +38,11 @@ Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)�
 | [state.md](state.md) | いまの状態（公開してよいことだけ） |
 | [bots/](bots/chief.md) | 各Botの役割 |
 | [routines/meeting.md](routines/meeting.md) | 毎日3回の会議の運び |
+| [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
 
 ## 後から足す場所（今は作らない）
 
-- 会議やカイゼンが溜まったら `log.md`（追記専用。将来の Log Bot の受け皿）
+- 会議やカイゼンが溜まったら `log/`（月ごとのファイル、追記専用。将来の Log Bot の受け皿）
 - 公開してよい原本資料が出てから `raw/`（LLMは書き換えない）
 - 新しい公式Botは、関所を通してから `bots/` に1ファイル
 
@@ -55,4 +58,4 @@ Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)�
 
 書き方は短い箇条書きと表。KISS / DRY / YAGNI / Lean / SRP。
 
-EOF::ARK_GROK_BOT_HOME::v001
+EOF::ARK_GROK_BOT_HOME::v002

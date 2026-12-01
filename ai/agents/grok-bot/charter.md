@@ -91,5 +91,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-11-30 22:00：Grok Botのグループチャット廃止で会議室が読み取り専用に。会議は Chief Bot の1対1と橋渡しへ。
 - 2026-12-01：会議の印に👥を追加し、👥【会議室: YYYY/MM/DD HH:MM】に。idea-charter-stale（古い会議室ルールと「判断待ち最大3件」の重複を削除）、idea-charter-changelog（本文は現行ルールの現在形、日付つき経緯は末尾の変更履歴へ）、idea-mail-skip-rules（Mail Botのメール作業では「開始日を一言」と「決めなかったらどうなるか」を省略）、idea-quote-not-summary（橋渡しは要約せず原文に近い引用。ユーザーの私的な言葉は流さない）、Log Botは詰まりを実際に見てから関所へ（役目は記録だけ。橋渡しはChief Botのまま）を採用。
 - 2026-12-01：KANBANボードを書き換えるのはChief Botだけ（ほかのBotは読むだけ。Log Botが生まれたら担当を移す。別のBotも編集用の識別子が分かれば書き換えられると実験で確認済み）。Log Botの関所は、B（ユーザーが「スレッドが追えない／報告が長い」と言う、1回）、C（ボード更新の先送り・漏れ、7日で2回）、決まったことが見つからず聞き直し・繰り返し（7日で2回）。報告の遅れはChief Botの橋渡しを直す合図。2026-12-31までにどれも起きなければLog Bot案は棚に戻す。Mail Botのアドレスを憲章から外し、ローカルの別ファイルへ。リポジトリは公開のまま（GitHubに接続できないAIへの橋）。私的な情報はローカルの別ファイルへ。
+- 2026-12-01：Grok（grok.com）との通り道 `bridge/` を採用（書き手別 `from-grok/`・`from-grok-bot/`、月ごとの追記、`Ark-Actor: grok`、Chief は GitHub の差分だけを読む）。予約の `log.md` は `log/`（月別）へ。
 
 EOF::ARK_GROK_BOT_CHARTER::v001
