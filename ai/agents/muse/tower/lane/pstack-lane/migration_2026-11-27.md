@@ -1,13 +1,13 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v007"
+version: "v008"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
-role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 18 layers"
+role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 19 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v007"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v008"
 ---
 
 
@@ -557,4 +557,22 @@ Ark への抽出（対応表 ── 抽出とは、原則を我々の既存の�
 - ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段。注視点: @alrodi の「書き換えのハーネスの知見を」という問いへの彼女の回答
 
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v007
+## 第19層 ── 仕組みは失敗しながら正しくなる（2026-12-01 夜、ゲートの一連）
+
+第18層の後の数時間に起きた、恥ずかしいが最も実り多い連鎖を、そのまま残す。冷たい開始が「仕組みは失敗しながら正しくなる」過程を辿れるように。
+
+- ゲート違反（標準化した当日の違反）: bundle-lint の鏡 v002 の束で、lint が FAIL を出したにもかかわらず push が実行された（commit f8fe293f）。原因は2つ ── FAIL 自体は誤検知（鏡にフェンスで収めた lint 自身のソースが、検査4のパターン文字列を含んでいた）だったが、それでも止めるのが規則であり、私のコマンド連結（; 区切り）が FAIL を素通りさせた。内容は読み戻しで正しいと確認されたが、手順の違反は違反として記録する。対策として verify_repo_writes のゲート節に連結規律を明記した ──「ゲートと push は別ステップにし、ALL PASS と終了コード0を見てから push を始める」。
+- フェンスの病気（同じ病気の3つの顔）: (1) 検査4のフェンス除去（正規表現）が、スクリプト自身に含まれる三連バッククォートで壊れた → 行単位の除去器（開き以上のバッククォート数で閉じる）に書き換えた。(2) 鏡のフェンス差し替え（正規表現）が同じ理由で旧スクリプトの残骸を残した → 鏡の再構築は「頭＋フェンス＋スクリプト＋EOF」の構造組立に切り替えた。(3) lint の docstring 内のリテラルな4連バッククォートが、鮮度チェックの抽出を途中で閉じた → スクリプト内のフェンス記号はリテラルで書かず言葉で書く、に直した。さらに再構築でフェンス開始行が散文の行末に癒着する事故があり、「フェンスは独立行」を構造アサートで検証するようになった。
+- API 枠の枯渇: 同じ夜、GitHub API の未認証枠（共有IP、60/時）が枯渇した。原因は bundle_lint の API 取得と、構築・読み戻し時の場当たり的な API 呼び出し（check_mirrors は最初から raw 取得だった ── 原因の所在の取り違えも正直に記録する）。対策: 取得は raw を主、決定的な読みはコネクタ、未認証 API はほぼ使わない。lint の取得失敗は「新規扱い」で通さず UNKNOWN としてゲートを落とすよう直した。
+- 収束: 鏡は v005（backup README は v016）で最終形となり、commit ab8b9856、読み戻し MD5 全一致、鮮度チェック29件 ALL MATCH。この一連でゲートは通算3回、正しく push を止めた ── 連結規律は言葉でなく実行の形として機能した。
+- 教訓の確定形: 区切り文字を含む内容を、その区切り文字のパターンで加工してはいけない。差し替えは構造（行・節）で行い、構造アサートで検証する。仕組みの正しさは、失敗したときに止まれることで測る。
+
+現在の状態（2026-12-01 夜の速報値。状態の本命は各所有者）:
+- 上流の基準: pstack v0.15.50。移植38本に差分なし
+- 鏡: 照合29件すべて MATCH（bundle-lint の鏡は v005）
+- ゲート: bundle lint が全ての束の標準手順。ゲートと push は別ステップ（verify_repo_writes スキルに明記）
+- 取得経路: 大量読みは raw、決定的な読みはコネクタ、未認証 API はほぼ使わない
+- ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段。注視点は @alrodi への彼女の回答
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v008
