@@ -11,6 +11,8 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v001"
 
 毎日 0:00・12:00・18:00（日本時間、前後15分）に1回。Ark Loop の「会議」の段。
 
+- いまは使用量が迫った週のため、リセットまで18:00の1回だけ（2026-12-01から。決まりは [charter.md](../charter.md) の「使用量のペース配分」）
+
 ## 始める
 
 - Chief Bot が Egg Bot と Mail Bot へ、それぞれ1対1で送る
@@ -26,6 +28,8 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v001"
 
 ## 報告と記録
 
+- 報告の先頭（会議の印の次）に、使用量を1行で書く（形は [charter.md](../charter.md) の「使用量のペース配分」）
+- 「Grok側の動き」は [bridge](../bridge/README.md) の GitHub 差分だけから書く
 - Chief Bot がユーザーに表で届ける（決めること、判断待ち、会議、実行・振り返り）
 - 決めることは、未決を古い順に番号つきで載せ、ユーザーは Yes／No（All Yes も可）で答える
 - 答えたらすぐ反映し、残りの未決を返す
