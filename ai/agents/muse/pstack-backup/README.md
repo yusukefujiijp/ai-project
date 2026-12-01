@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v010
+version: v011
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v010
+expected_eof: EOF::PSTACK_BACKUP_README::v011
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -66,6 +66,34 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - スキル4: reframe / sharpen / figure_it_out / correct
 - プレイブック4: authoring_a_skill / investigation / session_pickup / eval
 
+## プレイブックの棚卸し（2026-12-01 ── 未移植14本の切り分け）
+
+上流のプレイブックは全22本。移植済みは8本（authoring-a-skill／investigation／session-pickup／eval／bug-fix／multi-phase-plan／prototype／pause-safely）。残り14本は以下のとおり切り分けた。原則と違い、プレイブックは「発動条件が実在する実タスクが呼んだ時に1本ずつ」が方針 ── この節は、後の冷たい開始が再判定しなくて済むための記録である。
+
+移植しない（確定 ── 2026-11-27 の第1〜4弾で決定）:
+
+| プレイブック | 理由 |
+|---|---|
+| autopilot-full | 自動マージが YusukeJP の封印制と正面衝突する |
+| autopilot-stack | 積み上げ PR の自動運転 ── 同じ衝突。push は一束主義 |
+| worktree-cleanup | Cursor の worktree 運用の後始末で、Muse に対応物がない |
+| runtime-forensics | Cursor のランタイム痕跡の解析で、対象が存在しない |
+| trace-forensics | トレース基盤が Cursor 側のもので、対象が存在しない |
+
+実タスク待ち（発動条件が来たら移植する）:
+
+| プレイブック | 発動条件 |
+|---|---|
+| visual-parity | Herd LANE のデッキ描画検証が進む時（レンダラ B0 は解決済み） |
+| refactoring | canon やデッキの大規模な組み替えが発生した時 |
+| feature | figure-it-out と multi-phase-plan で回らない規模の機能構築が来た時 |
+| perf-issue | 測れる性能問題が実際に問題化した時 |
+| hillclimb | 数値目標を登る反復改善の仕事が来た時 |
+| autonomous-run | 夜間の自律実行を本当に走らせる仕事が来た時（現在の cron は観測のみ） |
+| shipping | リリースとして出す作業が発生した時 |
+| babysit | PR をマージ可能まで見守る流れを採用した時 |
+| opening-a-pr | PR ベースの流れを採用した時（現状は bug-fix の最終段の参照として部分的に効くだけ） |
+
 ## 再建手順（原文移植が失われた場合）
 
 1. 上流 cursor/plugins の pstack から、対象スキルの SKILL.md（プレイブックは skills/poteto-mode/playbooks/<name>.md）を取得する。
@@ -93,4 +121,4 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v010
+EOF::PSTACK_BACKUP_README::v011
