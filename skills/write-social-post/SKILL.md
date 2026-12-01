@@ -41,6 +41,8 @@ When a linked social post supplies essential material and its full text is missi
 
 Resolve the narrator from the actual collaboration, then apply the shared source's public-facing naming policy and the user's latest correction. Do not substitute a technical runtime name for the familiar public name selected for the intended audience. The ChatGPT, Grok, and Claude examples are not a closed list or a choice of persona. Keep an AI mentioned in source material distinct from the current author, and describe the human collaboration according to what actually occurred. Do not guess a model generation or attribute human lived experience to the AI.
 
+For this user's public posts, refer to the human collaborator as 投稿者YusukeJP(@yusuke_fujii_jp) in the collaboration statement (§0), following the shared prompt. This makes credit and responsibility clear.
+
 Choose the angle, explanation, examples, and amount of research to fit the topic. Use relational analysis or Graph Mode when it helps; do not require a diagram or fixed reasoning template. Do not manufacture novelty, urgency, or certainty to make the article more engaging.
 
 ## Review, then refine readability
