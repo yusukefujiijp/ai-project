@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v004
+version: v005
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v004"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v005"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -17,6 +17,7 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 初日の仕事（2026-12-01）: 試運転で、移行記録 v004・v005 の front matter の expected_eof が v002 のまま陳腐化している本物の欠陥を検出した。修正は移行記録 v006 として保存済み。
 
 使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。検査4はフェンス内コードを走査しない ── 引用されたコードは文書であり live 参照ではない。フェンスの除去は行単位で、開きフェンス以上のバッククォート数で閉じる。この鏡のフェンスは4つのバッククォート ── スクリプト自身が三連バッククォートを含むため、3つでは途中で閉じてしまう（v004）。
+
 ````python
 #!/usr/bin/env python3
 """bundle_lint.py — pre-push gate for repo bundles (pstack LANE, 2026-12-01).
@@ -68,7 +69,7 @@ def parse_version(text):
 def strip_fences(text):
     """Remove fenced code blocks (``` or longer fences), line by line.
     A closing fence needs at least as many backticks as its opener, so a
-    script that itself contains ``` sequences stays inside a ```` fence."""
+    script whose own text mentions fence markers stays inside a longer fence."""
     out, fence = [], 0
     for line in text.split('\n'):
         stripped = line.lstrip()
@@ -138,4 +139,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v004
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v005
