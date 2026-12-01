@@ -1,13 +1,13 @@
 ---
 title: "pstack LANE 移行記録 ── TOWER における全経緯の完全引き継ぎ"
-version: "v006"
+version: "v007"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/migration_2026-11-27.md"
-role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 17 layers"
+role: "The complete migration record of the pstack LANE: from the start of the Lauren Tan watch (2026-11-25) through port rounds 1-10 and the completion of all 24 principles, the /correct rule table, the backup system and its restore rehearsal (2026-11-27 to 2026-12-01), in 18 layers"
 status: "canonical record / written in TOWER at migration, 2026-11-27"
 created: "2026-11-27"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v006"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v007"
 ---
 
 
@@ -539,4 +539,22 @@ Ark への抽出（対応表 ── 抽出とは、原則を我々の既存の�
 - ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段
 
 
-EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v006
+## 第18層 ── 2026-12-01 の到達点（v0.15.50、Grok Build、dune の抽出、bundle lint の誕生）
+
+この層は一日の記録である。朝の第15層の保存から始まり、夜のゲートの標準化まで ── 冷たい開始がこの一日を辿り直せるように残す。
+
+- ウォッチの本番（18:00、手順5段の初回）: pstack は v0.15.50 に前進（commit eb55343、/statechart の文章磨きのみ、移植38本に差分なし）。同日の彼女のポスト（2127474814063645003）が一級のニュースだった ── Cursor が Grok Build に改名し、その中核を Grok Bot と同じ基盤 dune の上に、エージェントの群れで約6週間でゼロから書き換えて完全な同等性に到達した。始まりは paulr_co 一人が Projects で回した PoC で、公式発表は「月単位の予定が週単位に」と述べる。YusukeJP の評は 101/100。
+- dune の抽出（第17層の続きの作業）: スレッドの会話36件を読み、dune の9原則を彼女本人の言葉からだけ表にした。YusukeJP はこの方法を「Reverse Engineering 的なエレガンスの抽出作業」と名付け、自家薬籠中化の方法そのものと位置づけた。抽出対応表の自己診断で、弱い行が3つ特定された ── 第2行（カテゴリ禁止が散文の規律頼み）、第9行（決定的な層が薄い）、第6行（規則表の執行者が機械化されていない行が多い）。
+- bundle lint の誕生: 弱さへの一手として push 前ゲート ~/workspace/tools/bundle_lint.py を試作した（検査4点: パス／front matter と EOF の一致／版数の前進／旧住所への live 参照なし）。試運転で合格・不合格の判定が正しく出ることを示した上で、実物の束 out14 にかけたところ、本物の欠陥を検出した ── この移行記録 v004・v005 の front matter の expected_eof が v002 のまま陳腐化していた（構築時に末尾だけ差し替えた漏れ）。修正は v006（commit 261ed69c）として、ゲートを通してから push した。
+- 標準手順化: ゲートを verify_repo_writes スキルの新節「Gate the bundle before you push」に組み込み（置き場の判断理由: 読み戻し検証の前半であり、他 LANE の push にも届く場所はスキル）、スクリプトの正本を ~/workspace/tools/ に移した。さらに鏡を pstack-backup に bundle-lint.md（v001）として置き、鮮度チェックの対象は29件になった（backup README は v012）。
+- この日のもう一つの学び（YusukeJP の問いに答えた記録）: 最も印象に残ったのは migrate-callers の一件 ── 短縮した誤った名前が「最低優先」という印象を数日作り、原典の正式名で読み直したら最も深く実践済みの教義だった。命名の重要性の裏側として記録する。
+
+現在の状態（2026-12-01 夜の速報値。状態の本命は各所有者）:
+- 上流の基準: pstack v0.15.50（変更は /statechart の文章のみ、移植に差分なし）
+- 移植の累計: 38本（原則は全24本が完結）。プレイブックは稼働8本、対象外5本、実タスク待ち9本
+- 鏡: 照合29件すべて MATCH
+- ゲート: bundle lint が全ての束の標準手順（verify_repo_writes スキルに明記）。ALL PASS でなければ push しない
+- ウォッチ: 毎日 18:00、この部屋へ配信。手順は5段。注視点: @alrodi の「書き換えのハーネスの知見を」という問いへの彼女の回答
+
+
+EOF::AI_MAMMOTH_PSTACK_LANE_MIGRATION::v007
