@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v001
+version: v002
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v001"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v002"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -45,19 +45,32 @@ Scope — what is compared:
   body match).
 - Script mirrors carry their script in exactly one fence of the
   expected kind. Zero blocks, or two or more, is UNKNOWN (ambiguous
-  form) — the checker never silently takes the first block.
+  form) — the checker never silently takes the first block. A block
+  left open at the end of the file is UNKNOWN too, and a target fence
+  appearing inside some OTHER fence (a script quoted as an example)
+  does not count as a block at all.
 - The rule table is compared as content: the table rows of the local
   AGENTS.md and of the mirror, normalized cell by cell, as an ordered
   list. (Until 2026-12-03 this item only checked that seven heading
   strings were present; the hand-written heading list was itself a
-  second copy inside the checker, and it has been removed.)
+  second copy inside the checker, and it has been removed.) Declared
+  premise: the table uses the leading-pipe format, and an extraction
+  of zero rows on either side is UNKNOWN — empty is never evidence
+  of agreement.
+- Decoding is asymmetric on purpose: mirror text is decoded with
+  replacement, so corruption in a mirror surfaces as DRIFT (the safe
+  direction), while a local file that is not valid UTF-8 is UNKNOWN.
 
 Coverage — the registry is the inventory's single owner:
 - The backup README (the registry) is fetched and its registered
   mirror file names are reconciled with the set this checker actually
-  checks. A registered mirror with no check is UNCOVERED; a checked
-  mirror the registry does not know is UNREGISTERED; both are named
-  and fail the run.
+  checks. Names are extracted by line structure — table rows only,
+  first column, any name characters — never by a character pattern
+  over the prose: a registered name the pattern cannot spell would
+  be invisible to the reconciliation, and a name in prose must not
+  pose as a registration. A registered mirror with no check is
+  UNCOVERED; a checked mirror the registry does not know is
+  UNREGISTERED; both are named and fail the run.
 - The one declared exception is README.md itself: the registry is the
   checker's input and cannot be its own checked item.
 - Declared residual: a file placed in the repo folder with no registry
@@ -87,7 +100,14 @@ were fixed per the TOWER–LANE converged design. The same day, on
 YusukeJP's judgment (Task A), this checker gained a mirror of its own
 (check-mirrors.md in the backup) and checks it like the other fence
 items — until then the freshness checker was the one custom verifier
-with no backup copy, a hole in the restore story.
+with no backup copy, a hole in the restore story. Later the same day,
+the six groups of the post-change /interrogate round were fixed:
+registry extraction is line-structural; the table comparison refuses
+empty extractions and splits cells on unescaped pipes only; fence
+extraction counts unterminated blocks and does not adopt a target
+fence nested inside another fence; mirror_body strips front matter
+by lines and removes only the declared EOF line; a curl that cannot
+start is UNKNOWN; and the decode asymmetry is declared above.
 """
 import os, re, subprocess, sys, pathlib
 HOME = pathlib.Path.home()
@@ -103,9 +123,16 @@ def report(kind, label, detail=''):
     print(f"{kind} {label}" + (f" ({detail})" if detail else ""))
 
 def fetch(name):
-    """Return (status, text): 'ok', 'missing' (404), or 'unknown'."""
-    r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}', RAW + name],
-                       capture_output=True)
+    """Return (status, text): 'ok', 'missing' (404), or 'unknown'.
+
+    A curl that cannot even be started (missing binary, broken PATH)
+    is 'unknown', never a traceback: the RESULT line always prints.
+    """
+    try:
+        r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}', RAW + name],
+                           capture_output=True)
+    except OSError:
+        return 'unknown', None
     if r.returncode != 0:
         return 'unknown', None
     out = r.stdout.decode('utf-8', 'replace')
@@ -119,48 +146,122 @@ def fetch(name):
 def normalize(text):
     return text.replace('\r\n', '\n').replace('\r', '\n')
 
+FM_DELIM = re.compile(r'^---[ \t]*$')
+EOF_DECL = re.compile(r'^expected_eof:\s*(.+?)\s*$')
+
 def mirror_body(text):
-    # strip front matter (--- ... ---) and trailing EOF marker line
+    """The mirror's body: front matter and the EOF marker line removed.
+
+    Both removals are line-based, never a pattern over the whole text:
+    the front matter is the first line if it is a --- delimiter (a
+    trailing space is allowed, as in bundle_lint's DELIM) through the
+    next delimiter line — an EMPTY front matter therefore swallows
+    nothing behind it. The EOF removal takes at most one trailing
+    line, and only when it is exactly the expected_eof value the
+    front matter declares (a mirror without the declaration falls
+    back to one trailing line starting with EOF::).
+    """
     text = normalize(text)
-    text = re.sub(r'\A---\n.*?\n---\n', '', text, flags=re.S)
-    text = re.sub(r'\nEOF::[^\n]*\n?$', '', text)
-    return text.strip('\n')
+    lines = text.split('\n')
+    expected = None
+    if lines and FM_DELIM.match(lines[0]):
+        for i in range(1, len(lines)):
+            if FM_DELIM.match(lines[i]):
+                for bl in lines[1:i]:
+                    m = EOF_DECL.match(bl)
+                    if m:
+                        expected = m.group(1).strip().strip('"').strip("'")
+                lines = lines[i + 1:]
+                break
+    for j in range(len(lines) - 1, -1, -1):
+        if lines[j].strip():
+            tail = lines[j].strip()
+            if expected is not None:
+                if tail == expected:
+                    del lines[j]
+            elif tail.startswith('EOF::'):
+                del lines[j]
+            break
+    return '\n'.join(lines).strip('\n')
 
 def local_body(path):
     return normalize(pathlib.Path(path).read_text()).strip('\n')
 
+FENCE_LINE = re.compile(r'(`{3,}|~{3,})')
+
 def fence_blocks(text, fence):
-    """All blocks of one fence kind ('```python', '````python', '```text').
+    """(blocks, unterminated): the closed blocks of one fence kind,
+    and whether a block of that kind was still open at the end.
 
     Extraction is line-based, never a delimiter pattern over the whole
-    text: a block opens on a line that is exactly the fence string and
-    closes on a line of only backticks, at least as many as the opener.
-    A script that itself mentions fence strings mid-line (this checker
-    does, for the items it checks) therefore cannot truncate its own
-    extraction — the same structural lesson as bundle_lint's fences.
+    text: a block opens on a line whose stripped form is exactly the
+    fence string and closes on a line of only backticks, at least as
+    many as the opener. A script that itself mentions fence strings
+    mid-line (this checker does, for the items it checks) therefore
+    cannot truncate its own extraction — the same structural lesson
+    as bundle_lint's fences.
+
+    The scan tracks the document's fence structure generally: while
+    inside ANY other fence, target openers do not count — a script
+    quoted as an example inside another fence has no adoptable block.
+    An unterminated target block counts against the item (the caller
+    reports UNKNOWN): "exactly one block" must never be satisfied by
+    simply not closing the second one.
     """
     ticks = len(fence) - len(fence.lstrip('`'))
     blocks, current = [], None
+    other = None  # (char, run length) of a non-target fence being skipped
     for line in normalize(text).split('\n'):
         s = line.strip()
-        if current is None:
-            if s == fence:
-                current = []
-        elif s and set(s) == {'`'} and len(s) >= ticks:
-            blocks.append('\n'.join(current))
-            current = None
-        else:
-            current.append(line)
-    return blocks
+        if current is not None:
+            if s and set(s) == {'`'} and len(s) >= ticks:
+                blocks.append('\n'.join(current))
+                current = None
+            else:
+                current.append(line)
+            continue
+        if other is not None:
+            if s and set(s) == {other[0]} and len(s) >= other[1]:
+                other = None
+            continue
+        if s == fence:
+            current = []
+            continue
+        m = FENCE_LINE.match(s)
+        if m and (m.end() == len(s) or s[m.end()] not in '`~'):
+            other = (m.group(1)[0], len(m.group(1)))
+    return blocks, current is not None
+
+def split_cells(line):
+    """The cells of a leading-pipe table row.
+
+    Split on UNESCAPED pipes only; an escaped pipe is cell content and
+    is restored to a literal | — so a cell containing a pipe can never
+    be silently re-read as two cells. Exactly one leading and one
+    trailing pipe (the row's frame) are removed, not all of them.
+    """
+    core = line.strip()[1:]
+    if core.endswith('|') and not core.endswith('\\|'):
+        core = core[:-1]
+    return [re.sub(r'\s+', ' ', c.strip()).replace('\\|', '|')
+            for c in re.split(r'(?<!\\)\|', core)]
+
 
 def table_rows(text):
-    """Normalized table rows: separator rows dropped, cells collapsed."""
+    """Normalized table rows: separator rows dropped, cells collapsed.
+
+    Declared premise: the table uses the leading-pipe format. An
+    extraction of ZERO rows is never evidence of agreement — the
+    caller treats an empty side as UNKNOWN (see check_rule_table).
+    A data row made only of dashes and colons is indistinguishable
+    from a separator row in Markdown itself; that is a property of
+    the format, declared here rather than silently absorbed.
+    """
     rows = []
     for line in normalize(text).split('\n'):
-        s = line.strip()
-        if not s.startswith('|'):
+        if not line.strip().startswith('|'):
             continue
-        cells = [re.sub(r'\s+', ' ', c.strip()) for c in s.strip('|').split('|')]
+        cells = split_cells(line)
         if all(re.fullmatch(r':?-+:?', c) for c in cells):
             continue  # separator row
         rows.append(' | '.join(cells))
@@ -217,7 +318,9 @@ def check_fence(label, local_path, mirror_name, fence):
         report('MISSING', label); return
     if status != 'ok':
         report('UNKNOWN', label, 'fetch failed'); return
-    blocks = fence_blocks(text, fence)
+    blocks, unterminated = fence_blocks(text, fence)
+    if unterminated:
+        report('UNKNOWN', label, f'unterminated {fence} block — form not closed'); return
     if len(blocks) != 1:
         report('UNKNOWN', label, f'expected exactly 1 {fence} block, found {len(blocks)}'); return
     report('MATCH' if blocks[0].strip('\n') == lb else 'DRIFT', label)
@@ -234,6 +337,9 @@ def check_rule_table():
     if status != 'ok':
         report('UNKNOWN', label, 'fetch failed'); return
     local_rows, mirror_rows = table_rows(agents), table_rows(text)
+    if not local_rows or not mirror_rows:
+        report('UNKNOWN', label,
+               'table extraction empty on one side — empty is not agreement'); return
     if local_rows == mirror_rows:
         report('MATCH', label); return
     detail = f'{len(mirror_rows)} rows in mirror vs {len(local_rows)} local'
@@ -242,11 +348,32 @@ def check_rule_table():
             detail = f'row {i + 1} differs'; break
     report('DRIFT', label, detail)
 
+def registered_names(text):
+    """Registered mirror names, extracted by line structure.
+
+    Only table rows (lines starting with a pipe) speak, and the
+    registry's first column is the file name — that is the registry's
+    own format, read structurally. Any name characters are accepted:
+    a pattern that only knows lowercase-hyphen names would make a
+    legally registered mirror invisible to the very reconciliation
+    meant to catch it, and a name appearing in prose (an example line)
+    must not pose as a registration.
+    """
+    names = set()
+    for line in normalize(text).split('\n'):
+        if not line.strip().startswith('|'):
+            continue
+        cells = split_cells(line)
+        if cells and cells[0].endswith('.md'):
+            names.add(cells[0])
+    return names
+
+
 def check_coverage(checked_names):
     status, text = fetch('README.md')
     if status != 'ok':
         report('UNKNOWN', 'registry coverage', 'registry fetch failed'); return
-    registered = set(re.findall(r'\|\s*([a-z0-9][a-z0-9\-]*\.md)\s*\|', text))
+    registered = registered_names(text)
     uncovered = sorted(registered - checked_names - {'README.md'})
     unregistered = sorted(checked_names - registered)
     for name in uncovered:
@@ -286,4 +413,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v001
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v002
