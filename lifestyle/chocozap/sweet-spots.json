@@ -4858,6 +4858,42 @@
           "context": "本人メッセージ全文。Dips片手First Moveを55kgから60kgへ更新。片手はTriangle切替基準。両手75kgと同マシンの表示上限75kgは既報告。FRS重量・実施日・来館・完了は未報告。"
         }
       }
+    },
+    {
+      "id": "cz-record-0087",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-02",
+      "created_at": "2026-12-02T10:26:23Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-02（Asia/Tokyo）に本人報告を受領。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [
+        {
+          "id": "O001",
+          "machine": "バイセップスカール",
+          "mode": "両手",
+          "kg": 30,
+          "source": "S01",
+          "report_kind": "update",
+          "previous_ref": "cz-record-0063/O001"
+        },
+        {
+          "id": "O002",
+          "machine": "バイセップスカール",
+          "mode": "片手",
+          "kg": 20,
+          "source": "S01",
+          "report_kind": "update",
+          "previous_ref": "cz-record-0064/O001"
+        }
+      ],
+      "sources": {
+        "S01": {
+          "text": "Biceps Curl\n両手: 30kg\n片手: 20kg\nに更新しました！",
+          "reported_date": "2026-12-02",
+          "context": "本人メッセージ全文。会話のFirst Move更新として、Biceps Curl両手25kgから30kg、片手15kgから20kgへ更新。両手は下降開始基準、片手はTriangle切替基準。FRS重量・コース内の位置・実施日・来館・完了は未報告。"
+        }
+      }
     }
   ]
 }
