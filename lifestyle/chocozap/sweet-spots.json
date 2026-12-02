@@ -4894,6 +4894,28 @@
           "context": "本人メッセージ全文。会話のFirst Move更新として、Biceps Curl両手25kgから30kg、片手15kgから20kgへ更新。両手は下降開始基準、片手はTriangle切替基準。FRS重量・コース内の位置・実施日・来館・完了は未報告。"
         }
       }
+    },
+    {
+      "id": "cz-record-0088",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-02",
+      "created_at": "2026-12-02T10:41:46Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-02（Asia/Tokyo）に本人報告を受領。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [],
+      "sources": {
+        "S01": {
+          "text": "Treadmillは1.0(最遅)にSpeed Downした！\nゆっくりじっくりストレッチ的な運動\n腿上げ\nアキレス腱\nヒラメ筋他",
+          "reported_date": "2026-12-02",
+          "context": "本人メッセージ全文。Treadmillの表示速度を1.1から1.0（本人の利用機で最遅）に下げ、ゆっくりじっくり行うストレッチ的な動きとして、腿上げ・アキレス腱・ヒラメ筋などを報告。旧方針はcz-record-0076/S01。深い呼吸・肩肘ストレッチ・交互インターバル・腿上げオールアウトの今後の扱い、具体的な動作、ベルト稼働中か停止後か、所要、実施日・来館・完了は今回未報告。"
+        }
+      },
+      "feedback": [
+        {
+          "source": "S01"
+        }
+      ]
     }
   ]
 }
