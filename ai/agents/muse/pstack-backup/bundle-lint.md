@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v007
+version: v008
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v007"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v008"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -52,13 +52,17 @@ Checks (per .md file):
      advance is not a pass.
   4. No live references to the old address: canonical_path must start
      with ai/agents/muse/, and no blob/main/agents/muse/ URLs in prose.
-     Prose means the text outside code: fenced blocks (backtick or tilde
-     fences, indented at most 3 spaces; a closing fence carries no info
-     string; blockquote prefixes are stripped before detection) and
-     indented code lines (4 or more spaces) are excluded. Historical
-     prose mentions of the old address are records, not references, and
-     pass. Known limitation: fences nested inside list items are not
-     specially handled.
+     Prose means the text outside fenced code: fenced blocks (backtick
+     or tilde fences, indented at most 3 spaces; a closing fence carries
+     no info string; blockquote prefixes are stripped before detection;
+     fence state does not cross a blockquote boundary) are excluded.
+     Indented code is NOT excluded (round 3): an indented continuation
+     of a paragraph or list item is prose, and no line-based rule can
+     tell it from an indented code block — code examples belong in
+     fences (house style), and an old-address example in indented code
+     will fail. Historical prose mentions of the old address are
+     records, not references, and pass. Known limitation: fences nested
+     inside list items are not specially handled.
 
 Non-.md files get checks 1 and 4 only, and their text is scanned raw —
 fence rules are a Markdown concept and are never applied to them (an
@@ -85,6 +89,16 @@ real YAML parser instead of regular expressions; fence handling follows
 CommonMark lines and applies to Markdown only; version digits are
 bounded; read errors are caught per file. Regression fixtures for both
 rounds live in ~/workspace/codex-experiment/interrogate/fixtures/.
+2026-12-03 round 3, the five further problems found after the PyYAML
+rewrite, plus one of the same type the TOWER measured directly: the
+indented-code exclusion is removed (it hid prose continuations);
+fence state no longer crosses a blockquote boundary; parser failure
+of any kind (including RecursionError) is a per-file failure, never
+a dead gate; duplicate YAML keys are refused by a dedicated loader;
+a non-string canonical_path fails instead of skipping the check; and
+a curl that cannot be started makes the fetch UNKNOWN, not a crash.
+Fixtures: the rounds' fixture directories under
+~/workspace/codex-experiment/interrogate/.
 """
 import pathlib, re, subprocess, sys
 
@@ -103,10 +117,18 @@ DELIM = re.compile(r'^---[ \t]*\r?$')
 VERSION_RE = re.compile(r'^v(\d{1,10})$')
 
 def repo_file(path):
-    """Return (status, text): status is 'ok', 'absent', or 'unknown'."""
-    r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}',
-                        f'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/{path}'],
-                       capture_output=True)
+    """Return (status, text): status is 'ok', 'absent', or 'unknown'.
+
+    If curl cannot even be started (missing binary, broken PATH), the
+    fetch is UNKNOWN — the gate fails that file's advance check rather
+    than dying with a traceback and no RESULT line.
+    """
+    try:
+        r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}',
+                            f'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/{path}'],
+                           capture_output=True)
+    except OSError:
+        return 'unknown', None
     out = r.stdout.decode('utf-8', 'replace')
     body, _, code = out.rpartition('\n')
     if code == '200':
@@ -132,12 +154,40 @@ def parse_front_matter(text):
     else:
         return None, 'front matter block never closes'
     try:
-        data = yaml.safe_load(block)
-    except yaml.YAMLError:
+        data = yaml.load(block, Loader=_UniqueKeyLoader)
+    except Exception:
+        # YAMLError, and also the parser's own failure modes on hostile
+        # input (e.g. RecursionError from pathological nesting): any of
+        # them means "not parseable", a per-file failure — the gate
+        # itself must never die without its RESULT line.
         return None, 'front matter is not valid YAML'
     if not isinstance(data, dict):
         return None, 'front matter is not a mapping'
     return data, None
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that refuses duplicate mapping keys.
+
+    Plain safe_load silently keeps the last value, so a file declaring
+    `version` twice would be checked against a value nobody declared
+    on purpose. A duplicate is invalid input for a gate: fail it.
+    """
+
+    def construct_mapping(self, node, deep=False):
+        seen = []
+        for key_node, _ in node.value:
+            if key_node.tag == 'tag:yaml.org,2002:value':
+                continue  # the merge key '<<' is not a literal key
+            key = self.construct_object(key_node, deep=True)
+            try:
+                hash(key)
+            except TypeError:
+                continue  # unhashable keys fail later, in the mapping build
+            if key in seen:
+                raise yaml.YAMLError(f'duplicate key in front matter: {key!r}')
+            seen.append(key)
+        return super().construct_mapping(node, deep=deep)
 
 def version_of(fm):
     """Version integer from a parsed front-matter mapping, or None."""
@@ -178,21 +228,40 @@ def _unquote_block(line):
             return s
         s = s[m.end():]
 
+def _is_quoted(raw):
+    """True when the raw line sits inside a blockquote (up to 3 spaces, >)."""
+    return re.match(r'^[ ]{0,3}>', raw) is not None
+
+
 def prose_of_md(text):
-    """The prose of a Markdown text: code removed, line by line.
+    """The prose of a Markdown text: fenced code removed, line by line.
 
     Fences (backtick runs or tilde runs) open with at most 3 leading
     spaces and may carry an info string; a closing fence uses the same
-    marker, is at least as long, and carries nothing after it. Lines
-    indented 4 or more spaces outside a fence are indented code.
+    marker, is at least as long, and carries nothing after it. Fence
+    state does not cross a blockquote boundary: a fence opened inside a
+    quote ends where the quote ends (and one opened in prose ends where
+    a quote begins) — a line-based machine cannot carry container
+    state, so the boundary closes the fence instead of leaking it.
+
+    Indented code is NOT excluded (round 3, decided with the LANE):
+    an indented line that continues a paragraph or a list item is
+    prose in CommonMark, and a line-based rule cannot tell it apart
+    from an indented code block — the old exclusion hid live links in
+    exactly those lines. House style writes code examples in fences;
+    an old-address example placed in indented code will fail this
+    gate, so fence it. Known limitation: fences nested inside list
+    items are not specially handled, and a change of blockquote depth
+    (not just quoted / not-quoted) is not treated as a boundary.
     """
-    out, fence_char, fence_len = [], None, 0
+    out, fence_char, fence_len, fence_quoted = [], None, 0, False
     for raw in text.split('\n'):
+        quoted = _is_quoted(raw)
+        if fence_char is not None and quoted != fence_quoted:
+            fence_char, fence_len = None, 0  # container boundary
         line = _unquote_block(raw)
         stripped = line.lstrip(' ')
         indent = len(line) - len(stripped)
-        if fence_char is None and indent >= 4:
-            continue  # indented code block line
         marker = None
         if stripped.startswith('```'):
             marker = '`'
@@ -202,7 +271,7 @@ def prose_of_md(text):
             run = len(stripped) - len(stripped.lstrip(marker))
             rest = stripped[run:]
             if fence_char is None:
-                fence_char, fence_len = marker, run
+                fence_char, fence_len, fence_quoted = marker, run, quoted
                 continue
             if marker == fence_char and run >= fence_len and rest.strip() == '':
                 fence_char, fence_len = None, 0
@@ -263,10 +332,17 @@ def main(bundle):
                     problems.append('expected_eof carries no version')
                 elif ver is not None and int(mv.group(1)) != ver:
                     problems.append(f'EOF version v{mv.group(1)} != front matter v{ver}')
-            # 4 (cont). canonical_path, from the front matter only
-            cp = str_of(fm, 'canonical_path')
-            if cp is not None and not cp.startswith('ai/agents/muse/'):
-                problems.append(f'canonical_path points outside the new address: {cp}')
+            # 4 (cont). canonical_path, from the front matter only.
+            # Absence is fine (not every file declares one); a present
+            # but non-string value, or one pointing outside the new
+            # address, is a failure — symmetric with version and
+            # expected_eof, whose wrong types are refused too.
+            if fm is not None and 'canonical_path' in fm:
+                cp = fm.get('canonical_path')
+                if not isinstance(cp, str):
+                    problems.append('canonical_path is not a string')
+                elif not cp.startswith('ai/agents/muse/'):
+                    problems.append(f'canonical_path points outside the new address: {cp}')
             # 3. version advance (needs the repo; checked after local checks)
             if ver is not None:
                 status, cur = repo_file(rel)
@@ -291,4 +367,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v007
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v008
