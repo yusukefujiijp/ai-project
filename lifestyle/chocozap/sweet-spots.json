@@ -4795,6 +4795,42 @@
           "source": "S01"
         }
       ]
+    },
+    {
+      "id": "cz-record-0085",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-02",
+      "created_at": "2026-12-02T10:08:40Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-02（Asia/Tokyo）に本人報告を受領。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [
+        {
+          "id": "O001",
+          "machine": "ショルダープレス",
+          "mode": "両手",
+          "kg": 65,
+          "source": "S01",
+          "report_kind": "update",
+          "previous_ref": "cz-record-0060/O002"
+        },
+        {
+          "id": "O002",
+          "machine": "ショルダープレス",
+          "mode": "片手",
+          "kg": 40,
+          "source": "S01",
+          "report_kind": "update",
+          "previous_ref": "cz-record-0077/O001"
+        }
+      ],
+      "sources": {
+        "S01": {
+          "text": "Shoulder Press\n両手: 65kg\n片手: 40kgに更新しました！",
+          "reported_date": "2026-12-02",
+          "context": "本人メッセージ全文。会話のFirst Move更新として、両手60kgから65kg、片手35kgから40kgへ更新。両手は下降開始基準、片手はTriangle切替基準。機械の表示上限、FRS重量、実施日・来館・完了は未報告。"
+        }
+      }
     }
   ]
 }
