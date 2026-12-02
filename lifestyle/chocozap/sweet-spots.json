@@ -4773,6 +4773,28 @@
           "source": "S02"
         }
       ]
+    },
+    {
+      "id": "cz-record-0084",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-02",
+      "created_at": "2026-12-02T09:18:30Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-02（Asia/Tokyo、client time context）の本人補足。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [],
+      "sources": {
+        "S01": {
+          "text": "dips 75kgもMaxです！",
+          "reported_date": "2026-12-02",
+          "context": "試作表のDips両手First Move 75kg（cz-record-0078/O001）への本人補足。本人が利用するDipsマシンの表示上限も75kg。既存の両手・片手のFirst Moveに新しい重量観察を追加しない。"
+        }
+      },
+      "feedback": [
+        {
+          "source": "S01"
+        }
+      ]
     }
   ]
 }
