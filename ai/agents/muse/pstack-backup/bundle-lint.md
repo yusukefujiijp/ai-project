@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v006
+version: v007
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v006"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v007"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -18,6 +18,10 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 
 2026-12-02 の /interrogate 検査と修正: 別家系の Codex にゲート自身を攻撃させ、裏づけ済みの欠陥7件（repo 側の版が解析不能だと版前進チェックが静かに消える／front matter の実在を見ていない／.md 以外は無検査／版番号のない EOF が素通り／チルダ囲みフェンスを剥がさない／不正 UTF-8 でゲート全体が落ちる／引数省略でトレースバック）をすべて修正した。回帰確認は攻撃用フィクスチャ全10束＋単体確認で実施し、全件の修正を出力で裏づけた。この鏡は修正後の v006。
 
+依存の宣言（2026-12-03）: このゲートは front matter の解析に PyYAML（yaml モジュール）を必要とする。本機の python3 には同梱済み（6.0.1、2026-12-02 実測）。読み込めない環境では弱い解析へ静かに降格せず、理由を名指しして停止する。
+
+2026-12-03 の第2ラウンド修正: 変更後のゲートへの遡及 /interrogate（新ルール「検証器自身への変更が発動条件」の初回遡及実施）で裏づけられた新規6群を修正した ── front matter は正規表現をやめて実 YAML パーサで解析／フェンス処理は CommonMark の線引き（3空白まで・閉じフェンスに接尾辞なし・引用ブロック対応・4空白インデントはコード）に従い Markdown のみに適用／版番号は10桁上限／読み取りエラーはファイル単位で捕捉。回帰はフィクスチャ全20束＋実物ファイル8件（同版は前進なしで不合格、版上げは合格）で確認済み。
+
 使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。検査4はフェンス内コードを走査しない ── 引用されたコードは文書であり live 参照ではない。フェンスの除去は行単位で、開きフェンス以上のバッククォート数で閉じる。この鏡のフェンスは4つのバッククォート ── スクリプト自身が三連バッククォートを含むため、3つでは途中で閉じてしまう（v004）。
 
 ````python
@@ -27,27 +31,42 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 Usage: python3 bundle_lint.py <bundle_dir>
 The bundle dir mirrors repo paths (files under <bundle_dir>/ai/agents/muse/...).
 
+Dependency: PyYAML (the yaml module), used to parse front matter. It is
+part of this machine's python3 image (6.0.1, verified 2026-12-02). If the
+module cannot be imported, this gate stops immediately and says so —
+it never falls back to a weaker parser silently.
+
 Checks (per .md file):
   1. Path is under ai/agents/muse/ (the free-change zone).
-  2. A front-matter block (the leading --- ... --- section) exists and holds
-     version + expected_eof; the file's last non-empty line equals
-     expected_eof; expected_eof ends with a version and it matches the
-     front-matter version. Keys written in the body do not count.
+  2. A front-matter block exists: the file opens with a --- line at
+     column 0 and the block closes with another column-0 --- line. The
+     block is parsed as YAML; version + expected_eof are read from the
+     parsed mapping (comments, quoting and escapes follow YAML, because
+     a real parser reads them). The file's last non-empty line equals
+     expected_eof; expected_eof ends with a version (at most 10 digits)
+     and it matches the front-matter version.
   3. Version is strictly greater than the version currently on repo main
-     (a new file passes as NEW). Equal or lower fails — re-pushing the same
-     version is exactly what this gate exists to stop. If the repo file's
-     version cannot be parsed, that fails too: an unverifiable advance is
-     not a pass.
-  4. No live references to the old address: canonical_path must start with
-     ai/agents/muse/, and no blob/main/agents/muse/ URLs outside fenced
-     code blocks (backtick fences and tilde fences alike). Historical prose
-     mentions of the old address are records, not references, and pass.
+     (a new file passes as NEW). Equal or lower fails — re-pushing the
+     same version is exactly what this gate exists to stop. If the repo
+     file's version cannot be parsed, that fails too: an unverifiable
+     advance is not a pass.
+  4. No live references to the old address: canonical_path must start
+     with ai/agents/muse/, and no blob/main/agents/muse/ URLs in prose.
+     Prose means the text outside code: fenced blocks (backtick or tilde
+     fences, indented at most 3 spaces; a closing fence carries no info
+     string; blockquote prefixes are stripped before detection) and
+     indented code lines (4 or more spaces) are excluded. Historical
+     prose mentions of the old address are records, not references, and
+     pass. Known limitation: fences nested inside list items are not
+     specially handled.
 
-Non-.md files get checks 1 and 4 only (they carry no front matter or
-version): a live old-address link in an .html file fails the gate.
+Non-.md files get checks 1 and 4 only, and their text is scanned raw —
+fence rules are a Markdown concept and are never applied to them (an
+.html file has no fences to hide behind).
 
-A file that is not valid UTF-8 fails as a file problem; the gate still
-prints its RESULT line. Missing arguments print usage, exit 1.
+A file that cannot be read, or is not valid UTF-8, fails as a file
+problem; the gate still prints its RESULT line. Missing arguments print
+usage, exit 1.
 
 Exit code 0 = all pass, 1 = any fail.
 
@@ -58,15 +77,30 @@ main; if check 3 fails unexpectedly, confirm the repo version through the
 GitHub connector before concluding. A failed fetch is UNKNOWN and fails
 the gate — it is never silently treated as "new file".
 
-Fix history: 2026-12-02, the seven defects found by the /interrogate pass
-(Codex, orchestrated from the TOWER) were fixed — repo-side version parse
-no longer silently skips the advance check; front matter must be a real
-leading block; non-.md files are checked for live old-address links; an
-EOF without a version fails; tilde fences are stripped; invalid UTF-8
-fails per-file instead of crashing the gate; missing argument prints
-usage instead of a traceback.
+Fix history: 2026-12-02 round 1, the seven defects found by the first
+/interrogate pass (Codex, orchestrated from the TOWER) were fixed.
+2026-12-03 round 2, the six further groups found by the retrospective
+/interrogate of the rewritten gate: front matter is now parsed with a
+real YAML parser instead of regular expressions; fence handling follows
+CommonMark lines and applies to Markdown only; version digits are
+bounded; read errors are caught per file. Regression fixtures for both
+rounds live in ~/workspace/codex-experiment/interrogate/fixtures/.
 """
 import pathlib, re, subprocess, sys
+
+try:
+    import yaml
+except ImportError:
+    print('FATAL: bundle_lint requires PyYAML (the "yaml" module) to parse '
+          'front matter, and it is not importable by this python3. '
+          'Install PyYAML or run with the platform image python3. '
+          'The gate does not fall back to a weaker parser.',
+          file=sys.stderr)
+    sys.exit(1)
+
+OLD_ADDR = 'blob/main/agents/muse/'
+DELIM = re.compile(r'^---[ \t]*\r?$')
+VERSION_RE = re.compile(r'^v(\d{1,10})$')
 
 def repo_file(path):
     """Return (status, text): status is 'ok', 'absent', or 'unknown'."""
@@ -81,46 +115,45 @@ def repo_file(path):
         return 'absent', None
     return 'unknown', None
 
-def unquote(value):
-    value = value.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
-        return value[1:-1]
-    return value
+def parse_front_matter(text):
+    """Return (mapping, error): the leading front-matter block as YAML.
 
-def front_matter(text):
-    """Return the leading front-matter block's text, or None.
-
-    The block must open with a --- line at the very start of the file and
-    close with another --- line. Keys anywhere else are body text.
+    Delimiters count only at column 0, so an indented --- is content,
+    and a --- inside a block scalar (whose lines are indented) cannot
+    close the block early. Any YAML error is reported, never guessed at.
     """
     lines = text.split('\n')
-    if not lines or lines[0].strip() != '---':
-        return None
+    if not lines or not DELIM.match(lines[0]):
+        return None, 'no front matter block'
     for i in range(1, len(lines)):
-        if lines[i].strip() == '---':
-            return '\n'.join(lines[1:i])
-    return None
+        if DELIM.match(lines[i]):
+            block = '\n'.join(lines[1:i])
+            break
+    else:
+        return None, 'front matter block never closes'
+    try:
+        data = yaml.safe_load(block)
+    except yaml.YAMLError:
+        return None, 'front matter is not valid YAML'
+    if not isinstance(data, dict):
+        return None, 'front matter is not a mapping'
+    return data, None
 
-def parse_version(fm_text):
-    """Version integer from a front-matter block, or None.
+def version_of(fm):
+    """Version integer from a parsed front-matter mapping, or None."""
+    if not fm:
+        return None
+    v = fm.get('version')
+    if not isinstance(v, str):
+        return None
+    m = VERSION_RE.match(v.strip())
+    return int(m.group(1)) if m else None
 
-    Accepts every YAML quoting of the scalar (plain, double-quoted,
-    single-quoted): the gate reads the format, not the house's current
-    quoting habit.
-    """
-    if fm_text is None:
+def str_of(fm, key):
+    if not fm:
         return None
-    m = re.search(r'^version:\s*(\S+)\s*$', fm_text, re.M)
-    if not m:
-        return None
-    mv = re.fullmatch(r'v(\d+)', unquote(m.group(1)))
-    return int(mv.group(1)) if mv else None
-
-def fm_value(fm_text, key):
-    if fm_text is None:
-        return None
-    m = re.search(r'^' + key + r':\s*(.+?)\s*$', fm_text, re.M)
-    return unquote(m.group(1)) if m else None
+    v = fm.get(key)
+    return v if isinstance(v, str) else None
 
 def advance_problem(ver, status, cur_text):
     """Check 3 as a pure function: a problem string, or None to pass."""
@@ -128,35 +161,50 @@ def advance_problem(ver, status, cur_text):
         return 'repo fetch failed (UNKNOWN) — version advance unverified; confirm via the connector'
     if status == 'absent':
         return None  # genuinely new file, nothing to advance over
-    cver = parse_version(front_matter(cur_text))
+    cur_fm, err = parse_front_matter(cur_text)
+    cver = version_of(cur_fm) if err is None else None
     if cver is None:
         return 'repo version unparseable — version advance unverified; confirm via the connector'
     if ver <= cver:
         return f'version v{ver:03d} not advanced over repo v{cver:03d} (already pushed?)'
     return None
 
-def strip_fences(text):
-    """Remove fenced code blocks, line by line.
+def _unquote_block(line):
+    """Strip leading blockquote markers (up to 3 spaces, >, one space)."""
+    s = line
+    while True:
+        m = re.match(r'^[ ]{0,3}>[ ]?', s)
+        if not m:
+            return s
+        s = s[m.end():]
 
-    Both fence markers count (backtick runs and tilde runs, per
-    CommonMark). A closing fence uses the same marker character as its
-    opener and is at least as long, so a script whose own text mentions
-    fence markers stays inside a longer fence.
+def prose_of_md(text):
+    """The prose of a Markdown text: code removed, line by line.
+
+    Fences (backtick runs or tilde runs) open with at most 3 leading
+    spaces and may carry an info string; a closing fence uses the same
+    marker, is at least as long, and carries nothing after it. Lines
+    indented 4 or more spaces outside a fence are indented code.
     """
     out, fence_char, fence_len = [], None, 0
-    for line in text.split('\n'):
-        stripped = line.lstrip()
+    for raw in text.split('\n'):
+        line = _unquote_block(raw)
+        stripped = line.lstrip(' ')
+        indent = len(line) - len(stripped)
+        if fence_char is None and indent >= 4:
+            continue  # indented code block line
         marker = None
         if stripped.startswith('```'):
             marker = '`'
         elif stripped.startswith('~~~'):
             marker = '~'
-        if marker is not None:
+        if marker is not None and indent <= 3:
             run = len(stripped) - len(stripped.lstrip(marker))
+            rest = stripped[run:]
             if fence_char is None:
                 fence_char, fence_len = marker, run
                 continue
-            if marker == fence_char and run >= fence_len:
+            if marker == fence_char and run >= fence_len and rest.strip() == '':
                 fence_char, fence_len = None, 0
                 continue
         if fence_char is None:
@@ -178,25 +226,31 @@ def main(bundle):
         # 1. path zone (every file in the bundle)
         if not rel.startswith('ai/agents/muse/'):
             problems.append('path outside ai/agents/muse/')
+        text = None
         try:
-            text = f.read_bytes().decode('utf-8')
-        except UnicodeDecodeError:
-            problems.append('file is not valid UTF-8')
-            text = None
+            raw = f.read_bytes()
+        except OSError as e:
+            problems.append(f'cannot read file ({e.strerror or e})')
+            raw = None
+        if raw is not None:
+            try:
+                text = raw.decode('utf-8')
+            except UnicodeDecodeError:
+                problems.append('file is not valid UTF-8')
         if text is not None:
             # 4. live old-address references (every text file)
-            prose = strip_fences(text)  # quoted code is documentation, not a live reference
-            if 'blob/main/agents/muse/' in prose:
+            prose = prose_of_md(text) if f.suffix == '.md' else text
+            if OLD_ADDR in prose:
                 problems.append('live blob/main link to the old address')
         if f.suffix == '.md' and text is not None:
-            fm = front_matter(text)
+            fm, fm_err = parse_front_matter(text)
             # 2. front matter + EOF
-            ver = parse_version(fm)
-            eof_expected = fm_value(fm, 'expected_eof')
+            ver = version_of(fm)
+            eof_expected = str_of(fm, 'expected_eof')
             lines = [l for l in text.split('\n') if l.strip()]
             last = lines[-1].strip() if lines else ''
-            if fm is None:
-                problems.append('no front matter block')
+            if fm_err is not None:
+                problems.append(fm_err)
             if ver is None:
                 problems.append('no version in front matter')
             if eof_expected is None:
@@ -204,13 +258,13 @@ def main(bundle):
             elif last != eof_expected:
                 problems.append(f'EOF mismatch: last line is "{last[:60]}"')
             else:
-                mv = re.search(r'v(\d+)\s*$', eof_expected)
+                mv = re.search(r'v(\d{1,10})\s*$', eof_expected)
                 if not mv:
                     problems.append('expected_eof carries no version')
                 elif ver is not None and int(mv.group(1)) != ver:
                     problems.append(f'EOF version v{mv.group(1)} != front matter v{ver}')
             # 4 (cont). canonical_path, from the front matter only
-            cp = fm_value(fm, 'canonical_path')
+            cp = str_of(fm, 'canonical_path')
             if cp is not None and not cp.startswith('ai/agents/muse/'):
                 problems.append(f'canonical_path points outside the new address: {cp}')
             # 3. version advance (needs the repo; checked after local checks)
@@ -223,7 +277,8 @@ def main(bundle):
             fails += 1
             print(f'FAIL {rel}: ' + '; '.join(problems))
         elif f.suffix == '.md':
-            print(f'PASS {rel} (v{parse_version(front_matter(text)):03d})')
+            fm, _ = parse_front_matter(text)
+            print(f'PASS {rel} (v{version_of(fm):03d})')
         else:
             print(f'PASS {rel} (non-md: address checks only)')
     print('RESULT:', 'ALL PASS' if fails == 0 else f'{fails} FILE(S) FAILED')
@@ -236,4 +291,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v006
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v007
