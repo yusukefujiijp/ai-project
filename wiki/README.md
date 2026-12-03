@@ -22,6 +22,7 @@ Rootは主イェシュア・ハマシア御自身。中央軸はTeshuvah、Human
 |---|---|
 | Lauren TanはなぜArkにとって重要なのか | [Laurenの統合理解](people/lauren-tan/README.md) |
 | 人物名を知らなくても、AIへ仕事を任せる条件を考えたい | [エージェントへの委任と信頼](concepts/agent-trust/README.md) |
+| AIが出した案に結果を返すと、次の案は本当に良くなるか | [AIの提案とFeedbackを、同じ探索予算でどう確かめるか](concepts/equal-budget-llm-search/README.md) |
 | 誰の資料が、どの問いに役立つか | [人物索引](people/README.md) |
 | 次の人物追加・訂正・読解確認に、制作経験を生かしたい | [Wiki References](references/README.md) |
 | 主張の原典・取得経路・証明しない範囲を調べたい | [Laurenの根拠と読み方](people/lauren-tan/README.md#evidence-guide) |
