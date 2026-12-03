@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v002
+version: v003
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v002"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v003"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -50,13 +50,16 @@ Scope — what is compared:
   appearing inside some OTHER fence (a script quoted as an example)
   does not count as a block at all.
 - The rule table is compared as content: the table rows of the local
-  AGENTS.md and of the mirror, normalized cell by cell, as an ordered
-  list. (Until 2026-12-03 this item only checked that seven heading
-  strings were present; the hand-written heading list was itself a
-  second copy inside the checker, and it has been removed.) Declared
-  premise: the table uses the leading-pipe format, and an extraction
-  of zero rows on either side is UNKNOWN — empty is never evidence
-  of agreement.
+  AGENTS.md and of the mirror, as an ordered list of CELL TUPLES
+  (joining cells into a string for comparison would erase the very
+  boundaries the split recovered). Rows inside a fence do not count
+  — one fence map (fence_regions) serves every extractor in this
+  script. (Until 2026-12-03 this item only checked that seven
+  heading strings were present; the hand-written heading list was
+  itself a second copy inside the checker, and it has been removed.)
+  Declared premise: the table uses the leading-pipe format, and an
+  extraction of zero rows on either side is UNKNOWN — empty is never
+  evidence of agreement.
 - Decoding is asymmetric on purpose: mirror text is decoded with
   replacement, so corruption in a mirror surfaces as DRIFT (the safe
   direction), while a local file that is not valid UTF-8 is UNKNOWN.
@@ -64,13 +67,16 @@ Scope — what is compared:
 Coverage — the registry is the inventory's single owner:
 - The backup README (the registry) is fetched and its registered
   mirror file names are reconciled with the set this checker actually
-  checks. Names are extracted by line structure — table rows only,
-  first column, any name characters — never by a character pattern
-  over the prose: a registered name the pattern cannot spell would
-  be invisible to the reconciliation, and a name in prose must not
-  pose as a registration. A registered mirror with no check is
-  UNCOVERED; a checked mirror the registry does not know is
-  UNREGISTERED; both are named and fail the run.
+  checks. Names are extracted by structure, scoped to the registry's
+  own section (the lines under its '## 保存物' heading): other tables
+  in the document are not registrations. Within the section, only
+  table rows outside any fence speak, and the name is the first cell
+  taken RAW by an identity extraction kept separate from comparison
+  normalization — no internal-whitespace compression (the reported
+  name is the name as written), one pair of surrounding backticks
+  unwrapped, the .md test case-insensitive. A registered mirror with
+  no check is UNCOVERED; a checked mirror the registry does not know
+  is UNREGISTERED; both are named and fail the run.
 - The one declared exception is README.md itself: the registry is the
   checker's input and cannot be its own checked item.
 - Declared residual: a file placed in the repo folder with no registry
@@ -108,6 +114,18 @@ extraction counts unterminated blocks and does not adopt a target
 fence nested inside another fence; mirror_body strips front matter
 by lines and removes only the declared EOF line; a curl that cannot
 start is UNKNOWN; and the decode asymmetry is declared above.
+Still later the same day, the six groups of the second round were
+fixed: rows compare as cell tuples (joining is display-only); one
+fence_regions map serves every extractor, so a table or a registry
+row quoted inside a code example no longer poses as the real thing;
+registry extraction is scoped to the registry's '## 保存物' section
+and takes names raw, by identity; cell splitting is a scan whose
+escape test is the parity of the backslash run; a backtick fence
+whose info string contains a backtick is not a fence; and the EOF
+removal compares the raw line to the declared value, exactly as
+declared. Note for the fixture models: the registry section heading
+is part of the format this checker reads — a fixture README must
+carry the '## 保存物' heading over its registry table.
 """
 import os, re, subprocess, sys, pathlib
 HOME = pathlib.Path.home()
@@ -175,11 +193,13 @@ def mirror_body(text):
                 break
     for j in range(len(lines) - 1, -1, -1):
         if lines[j].strip():
-            tail = lines[j].strip()
+            # The comparison is against the RAW line, exactly as
+            # declared: a marker padded with spaces is not the marker,
+            # and stays in the body where the comparison can see it.
             if expected is not None:
-                if tail == expected:
+                if lines[j] == expected:
                     del lines[j]
-            elif tail.startswith('EOF::'):
+            elif lines[j].startswith('EOF::'):
                 del lines[j]
             break
     return '\n'.join(lines).strip('\n')
@@ -187,69 +207,117 @@ def mirror_body(text):
 def local_body(path):
     return normalize(pathlib.Path(path).read_text()).strip('\n')
 
-FENCE_LINE = re.compile(r'(`{3,}|~{3,})')
+FENCE_RUN = re.compile(r'(`{3,}|~{3,})')
+
+def fence_regions(text):
+    """(regions, masked): every fence region of the document, once.
+
+    A region is (start_line, end_line, opener_text); end_line is None
+    when the fence never closes. masked is the set of line indexes
+    that delimit or sit inside any fence. ONE scan of the document's
+    fence structure, shared by every extractor in this script — the
+    round-2 report's core finding was a lesson applied to one
+    extractor and left unapplied in its siblings.
+
+    A backtick fence's info string may not contain a backtick
+    (CommonMark): such a line is not a fence at all. Tilde fences
+    carry no such restriction.
+    """
+    lines = normalize(text).split('\n')
+    regions, masked = [], set()
+    open_run = None  # (char, length, start_idx, opener_text)
+    for idx, line in enumerate(lines):
+        s = line.strip()
+        if open_run is not None:
+            masked.add(idx)
+            char, length, start, opener = open_run
+            if s and set(s) == {char} and len(s) >= length:
+                regions.append((start, idx, opener))
+                open_run = None
+            continue
+        m = FENCE_RUN.match(s)
+        if m:
+            run = m.group(1)
+            if run[0] == '`' and '`' in s[m.end():]:
+                continue  # not a fence: backtick in the info string
+            open_run = (run[0], len(run), idx, s)
+            masked.add(idx)
+    if open_run is not None:
+        regions.append((open_run[2], None, open_run[3]))
+    return regions, masked
+
 
 def fence_blocks(text, fence):
     """(blocks, unterminated): the closed blocks of one fence kind,
     and whether a block of that kind was still open at the end.
 
-    Extraction is line-based, never a delimiter pattern over the whole
-    text: a block opens on a line whose stripped form is exactly the
-    fence string and closes on a line of only backticks, at least as
-    many as the opener. A script that itself mentions fence strings
-    mid-line (this checker does, for the items it checks) therefore
-    cannot truncate its own extraction — the same structural lesson
-    as bundle_lint's fences.
-
-    The scan tracks the document's fence structure generally: while
-    inside ANY other fence, target openers do not count — a script
-    quoted as an example inside another fence has no adoptable block.
-    An unterminated target block counts against the item (the caller
-    reports UNKNOWN): "exactly one block" must never be satisfied by
-    simply not closing the second one.
+    Built on fence_regions: a block counts only when its opener line
+    is exactly the fence string and the region is its own — a script
+    quoted as an example inside another fence is inside THAT fence's
+    region and has no adoptable block. An unterminated target block
+    counts against the item (the caller reports UNKNOWN): "exactly
+    one block" must never be satisfied by not closing the second one.
     """
-    ticks = len(fence) - len(fence.lstrip('`'))
-    blocks, current = [], None
-    other = None  # (char, run length) of a non-target fence being skipped
-    for line in normalize(text).split('\n'):
-        s = line.strip()
-        if current is not None:
-            if s and set(s) == {'`'} and len(s) >= ticks:
-                blocks.append('\n'.join(current))
-                current = None
-            else:
-                current.append(line)
+    regions, _ = fence_regions(text)
+    lines = normalize(text).split('\n')
+    blocks, unterminated = [], False
+    for start, end, opener in regions:
+        if opener != fence:
             continue
-        if other is not None:
-            if s and set(s) == {other[0]} and len(s) >= other[1]:
-                other = None
-            continue
-        if s == fence:
-            current = []
-            continue
-        m = FENCE_LINE.match(s)
-        if m and (m.end() == len(s) or s[m.end()] not in '`~'):
-            other = (m.group(1)[0], len(m.group(1)))
-    return blocks, current is not None
+        if end is None:
+            unterminated = True
+        else:
+            blocks.append('\n'.join(lines[start + 1:end]))
+    return blocks, unterminated
 
 def split_cells(line):
-    """The cells of a leading-pipe table row.
+    """The cells of a leading-pipe table row, as a list of strings.
 
-    Split on UNESCAPED pipes only; an escaped pipe is cell content and
-    is restored to a literal | — so a cell containing a pipe can never
-    be silently re-read as two cells. Exactly one leading and one
-    trailing pipe (the row's frame) are removed, not all of them.
+    The split is a scan, not a pattern: a backslash pair is consumed
+    as one literal backslash and an escaped pipe as one literal pipe,
+    so a pipe is
+    a delimiter exactly when the backslash run before it is EVEN —
+    a one-character lookbehind gets the parity of longer runs wrong.
+    Escapes are resolved during the scan, symmetrically for both
+    sides of every comparison. Exactly one leading and one trailing
+    pipe (the row's frame) are removed, not all of them.
     """
     core = line.strip()[1:]
-    if core.endswith('|') and not core.endswith('\\|'):
-        core = core[:-1]
-    return [re.sub(r'\s+', ' ', c.strip()).replace('\\|', '|')
-            for c in re.split(r'(?<!\\)\|', core)]
+    cells, cur, i = [], [], 0
+    ended_on_delim = False
+    while i < len(core):
+        ch = core[i]
+        if ch == '\\' and i + 1 < len(core) and core[i + 1] in '\\|':
+            cur.append(core[i + 1])
+            i += 2
+            ended_on_delim = False
+            continue
+        if ch == '|':
+            cells.append(''.join(cur))
+            cur = []
+            i += 1
+            ended_on_delim = True
+            continue
+        cur.append(ch)
+        i += 1
+        ended_on_delim = False
+    cells.append(''.join(cur))
+    if ended_on_delim:
+        cells.pop()  # the trailing frame pipe leaves an empty cell
+    return [re.sub(r'\s+', ' ', c.strip()) for c in cells]
 
 
 def table_rows(text):
-    """Normalized table rows: separator rows dropped, cells collapsed.
+    """Table rows as TUPLES of cells: separator rows dropped.
 
+    Rows are compared as cell tuples, never joined back into a
+    string — joining with ' | ' would erase exactly the cell
+    boundaries the split worked to recover (a cell containing a
+    literal pipe must not read as two cells). Joining happens only
+    when a row is displayed in a report line.
+
+    Lines inside any fence are skipped (the shared fence_regions
+    map): a table quoted inside a code example is not the table.
     Declared premise: the table uses the leading-pipe format. An
     extraction of ZERO rows is never evidence of agreement — the
     caller treats an empty side as UNKNOWN (see check_rule_table).
@@ -257,14 +325,15 @@ def table_rows(text):
     from a separator row in Markdown itself; that is a property of
     the format, declared here rather than silently absorbed.
     """
+    _, masked = fence_regions(text)
     rows = []
-    for line in normalize(text).split('\n'):
-        if not line.strip().startswith('|'):
+    for idx, line in enumerate(normalize(text).split('\n')):
+        if idx in masked or not line.strip().startswith('|'):
             continue
         cells = split_cells(line)
         if all(re.fullmatch(r':?-+:?', c) for c in cells):
             continue  # separator row
-        rows.append(' | '.join(cells))
+        rows.append(tuple(cells))
     return rows
 
 pairs = [
@@ -345,27 +414,70 @@ def check_rule_table():
     detail = f'{len(mirror_rows)} rows in mirror vs {len(local_rows)} local'
     for i, (a, b) in enumerate(zip(local_rows, mirror_rows)):
         if a != b:
-            detail = f'row {i + 1} differs'; break
+            # Display the tuples themselves: a joined display would
+            # erase the boundary difference that made the rows differ.
+            detail = f'row {i + 1} differs: {b!r} vs {a!r}'
+            break
     report('DRIFT', label, detail)
 
-def registered_names(text):
-    """Registered mirror names, extracted by line structure.
+def _first_cell_raw(line):
+    """The first cell of a table row, RAW: edge-trimmed only.
 
-    Only table rows (lines starting with a pipe) speak, and the
-    registry's first column is the file name — that is the registry's
-    own format, read structurally. Any name characters are accepted:
-    a pattern that only knows lowercase-hyphen names would make a
-    legally registered mirror invisible to the very reconciliation
-    meant to catch it, and a name appearing in prose (an example line)
-    must not pose as a registration.
+    Identity extraction, kept separate from the comparison
+    normalization in split_cells on purpose: a name is an identity,
+    so its internal spacing is never compressed (a compressed name
+    would be reported as a name nobody wrote), and the scan stops at
+    the first unescaped pipe.
     """
-    names = set()
-    for line in normalize(text).split('\n'):
-        if not line.strip().startswith('|'):
+    core = line.strip()[1:]
+    out, i = [], 0
+    while i < len(core):
+        ch = core[i]
+        if ch == '\\' and i + 1 < len(core) and core[i + 1] == '|':
+            out.append('|')
+            i += 2
             continue
-        cells = split_cells(line)
-        if cells and cells[0].endswith('.md'):
-            names.add(cells[0])
+        if ch == '|':
+            break
+        out.append(ch)
+        i += 1
+    return ''.join(out).strip()
+
+
+def registered_names(text):
+    """Registered mirror names, extracted by structure.
+
+    Scope: the registry's own section of the backup README — the
+    lines under its '## 保存物' heading, up to the next '## '
+    heading. Other tables in the document (inventories, retirement
+    lists) are not registrations, whatever their first cells say;
+    if the section is missing, the registered set is empty and every
+    checked item reports UNREGISTERED — loud, never silent.
+
+    Within the section, only table rows outside any fence speak (the
+    shared fence_regions map: a row inside a code example is not a
+    registration). The name is the first cell taken raw — surrounding
+    backticks (a code span around the file name) are presentation and
+    are unwrapped once; the .md test is case-insensitive, because a
+    registered UPPER.MD must be just as visible to the reconciliation
+    as any other name. Names are reported exactly as written.
+    """
+    lines = normalize(text).split('\n')
+    _, masked = fence_regions(text)
+    names = set()
+    in_section = False
+    for idx, line in enumerate(lines):
+        s = line.strip()
+        if s.startswith('## '):
+            in_section = s.startswith('## 保存物')
+            continue
+        if not in_section or idx in masked or not s.startswith('|'):
+            continue
+        name = _first_cell_raw(line)
+        if len(name) >= 2 and name.startswith('`') and name.endswith('`'):
+            name = name[1:-1].strip()
+        if name.lower().endswith('.md'):
+            names.add(name)
     return names
 
 
@@ -413,4 +525,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v002
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v003
