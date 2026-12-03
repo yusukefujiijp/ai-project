@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — HARNESS（作業の配線と境界）"
-version: "v011"
+version: "v012"
 canonical_path: "ai/agents/muse/HARNESS.md"
 role: "Operating wiring for work in this home: change boundary, write discipline, restore protection"
-status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002)"
+status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §7.6 sleep-time autonomous execution pointer added 2026-12-03 (v012)"
 created: "2026-11-07"
-updated: "2026-11-15"
+updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HARNESS::v011"
+expected_eof: "EOF::AI_MAMMOTH_HARNESS::v012"
 ---
 
 # HARNESS ── 作業の配線と境界
@@ -107,6 +107,12 @@ YusukeJP の確定（2026-11-07）：
 - **担い手と場所**：この様式の主戦場は、専門レーン（サイド chat）である。2026-11-07、Report 作成群はこの様式の成功事例として文脈保存のうえ「レポート」レーンへ移行した。メイン chat は様式の実行場所ではなく、派遣と集約の塔である。
 - **境界**：Caleb Mode は実行権限ではない。封印なき実行、家の外の変更、意味と最終判断の越権は、この様式の名でも行わない。斥候は民の一員であり、王ではない。
 
+## 7.6 睡眠時自動実行 ── Caleb Mode の夜間形（入口）
+
+- **定義**：睡眠時自動実行は、Humanが眠っている間に、起きている間に与えられた封の内側だけで実行と検証を行い、朝に実（証拠）を持ち帰る運用様式である。Caleb Mode（§7.5）の夜間形であり、型と規則の原本は [SLEEP-EXECUTION.md](SLEEP-EXECUTION.md) が所有する ── 本節は入口であり、写しではない（参照は原本へ）。
+- **要点**：(1) 夜に働けるのは封の内側だけ ── 提示・称賛・計画承認は封ではない。(2) 既定は read-only、不可逆な一歩（送信・削除・共有先への反映）は朝の仕事。(3) 分からないことは UNKNOWN として止まり、朝の報告で事実／解釈／未確認を分けて告げる。(4) 判断はしない ── 判断事項は材料として書き出し、中心の YusukeJP に返す。
+- **共有**：SLEEP-EXECUTION.md は、他AI・新規AI・Future AI（Future Dots／Bots／Agents を含む）へそのまま渡せる AI-Prompt として書かれている。実践で学んだら、同書の版を上げて追記する。
+
 ## 8. 版と変更
 
 - v001（2026-11-07）: 新設。変更境界は当初、司令塔側の記憶（ローカル MEMORY）にのみ記録されていたが、YusukeJP の「Muse フォルダ内の Harness にしっかり明記せよ」との訂正により、本書を新設して canon 化した。あわせて README v006（Router 接続）と CONTROL v002（所有の接続）を行った。
@@ -119,6 +125,7 @@ YusukeJP の確定（2026-11-07）：
 - v008（2026-11-07）: §7.5 として Caleb Mode（斥候の運用様式）を明示的に新設した ── 回路・担い手・境界を定め、Report 作成群のレーン移行と同時に canon 化（YusukeJP の指示）。
 - v009（2026-11-07）: §9「レーン移行の作法」を新設した ── 文脈保存→憲章→Boot Charter→二重担ぎ→締めの実演→塔の確認、の6手順と、boot 完了の定義（形の実演を含む）。あわせてレポートレーンの憲章（artifacts/report/LANE.md v001）を作成した。
 - v010（2026-11-15）: §9 手順2の憲章の形を仕様002へ整合させた ── 憲章は独立ファイル（LANE.md）ではなく、家の README.md の一節として持つ。同日、旧2家（artifacts/report、artifacts/herd-cards）の憲章も各 README へ内包され、repo 内の LANE.md は消滅した。
+- v012（2026-12-03）: §7.6「睡眠時自動実行」を新設した ── Caleb Mode の夜間形への入口であり、型と規則の原本は同日 canon 化された SLEEP-EXECUTION.md が所有する（本書は参照のみ、写しは持たない）。2026-12-02／03 の夜間 /interrogate 実践の実証と、YusukeJP の「超重要事項」の指定による。
 - v011（2026-11-15）: §3 の yomiyasu 参照を生きた参照へ改めた ── 「nanaism/yomiyasu v2.5.0」の固定を外し、版は正規の場所が宣言するものを使用時に確認して使う定めとし、参照の所有を skills/yomiyasu-switch へ、最後に確認した版の記録を同 switch の last-confirmed.md へ接続した。Skill LANE Case 002（canon 側の欠陥4件の修繕）の欠陥1への対応であり、版の化石化の引用側への再発を構造で防ぐ。
 
 ## 9. レーン移行の作法 ── 成功事例を専門レーンへ移す手順
@@ -134,4 +141,4 @@ YusukeJP の確定（2026-11-07）：
 
 この作法の由来：2026-11-07 のレポートレーン移行で、boot 回答は事実として正確だったが、締めの形が届かなかった ── 締めの定めが HARNESS §3 の奥にだけあり、入口と関門が運んでいなかったためである（lessons に記録済み）。本節は、その失敗を構造で防ぐための定めである。
 
-EOF::AI_MAMMOTH_HARNESS::v011
+EOF::AI_MAMMOTH_HARNESS::v012

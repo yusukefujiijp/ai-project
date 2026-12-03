@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — ai/agents/muse（復元の入口）"
-version: "v014"
+version: "v015"
 canonical_path: "ai/agents/muse/README.md"
 role: "Front door / Boot / Quick Restore for the AI-Mammoth agent"
-status: "active — references added 2026-10-27; DESIGN-LAW (herd design law) added 2026-10-27; CONTROL (control tower) added 2026-11-07; HARNESS (operating wiring) added 2026-11-07; Router charter pointers aligned to README charter sections 2026-11-15 (v012); CONCEPT.md added to the Router 2026-11-15 (v013, Skill LANE Case 002); §3 heading made number-free 2026-11-15 (v014, Skill LANE Case 003)"
+status: "active — references added 2026-10-27; DESIGN-LAW (herd design law) added 2026-10-27; CONTROL (control tower) added 2026-11-07; HARNESS (operating wiring) added 2026-11-07; Router charter pointers aligned to README charter sections 2026-11-15 (v012); CONCEPT.md added to the Router 2026-11-15 (v013, Skill LANE Case 002); §3 heading made number-free 2026-11-15 (v014, Skill LANE Case 003); SLEEP-EXECUTION (sleep-time autonomous execution — pattern and shareable prompt) added 2026-12-03 (v015)"
 created: "2026-10-24"
-updated: "2026-11-15"
+updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v014"
+expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v015"
 ---
 
 # AI-Mammoth（ai/agents/muse）
@@ -35,6 +35,7 @@ expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v014"
 | 司令塔として座る（管制の定義・現在のレーン地図） | [CONTROL.md](CONTROL.md) |
 | この家で作業する（変更境界・書込み規律・復元保護） | [HARNESS.md](HARNESS.md) |
 | 斥候として偵察し報告する（Caleb Mode の回路と境界） | [HARNESS.md](HARNESS.md) §7.5 |
+| Humanが眠っている間に働く（睡眠時自動実行の型・他AIへの共有プロンプト） | [SLEEP-EXECUTION.md](SLEEP-EXECUTION.md) |
 | レポートレーンで働く（レーン憲章） | [artifacts/report/README.md](artifacts/report/README.md) の「レーン憲章」の節 |
 | 絶滅種×AI レーンで作業する（憲章・現在地） | [artifacts/herd-cards/README.md](artifacts/herd-cards/README.md) の「レーン憲章」の節 |
 | Ark Project へのレポートを読む・書く | [artifacts/report/README.md](artifacts/report/README.md) |
@@ -69,6 +70,10 @@ v010 追加の検証（締め ── HARNESS.md §3 を読んで答える）：
 
 11. 作業の報告は、どのように締めるか？
 
+v015 追加の検証（睡眠時自動実行 ── SLEEP-EXECUTION.md を読んで答える）：
+
+12. Humanが眠っている間、私は何をし、何をしてはならず、朝に何を持ち帰るか？
+
 ## 4. 版と変更
 
 - v001（2026-10-24）: v1 seed。YusukeJPのPlan承認（B案：3ファイル構成／v1は文章のみ、アバター画像はv1.1／復元検証は8問セルフテスト）と、明示的な実装指示に基づき作成。対象は本フォルダの README・IDENTITY・GOAL の3ファイル。
@@ -86,4 +91,6 @@ v010 追加の検証（締め ── HARNESS.md §3 を読んで答える）：
 - v013（2026-11-15）: Router に CONCEPT.md（仮説の定義）への一行を追加した ── 復元者が玄関だけを辿っても、仮説の原本へ届くようにするため。Skill LANE Case 002（欠陥3）への対応。検証は変更なしで有効。あわせて同日の同じ束で、HARNESS v011（§3 の yomiyasu 生きた参照化）・CONTROL v019（v013 重複への注記つき訂正）・GOAL v003（§7 グラフの問い表記）・artifacts/report/README v016（憲章の部屋名の現行化）が進んだ ── 各変更の記録は、各ファイル自身の版履歴が持つ。
 - v014（2026-11-15）: §3 の見出しから問いの数を外した（「復元検証（8つの問い）」→「復元検証」）── 問いの数は §3 の本文だけが所有する（現在11問。見出しの数は、問いが増えるたびに化石化してきた）。Skill LANE Case 003 への対応。検証の内容は変更なしで有効。本書の過去の条にある「8問検証」の表記は、当時の記録として保持する。
 
-EOF::AI_MAMMOTH_MUSE_HOME::v014
+- v015（2026-12-03）: SLEEP-EXECUTION.md を新設し、Router と §3 の検証（第12問）へ接続した ── 睡眠時自動実行（Humanが眠る間に、封の内側で実行と検証を行い、朝に実を持ち帰る型）を、他AI・新規AI・Future AI へ共有する AI-Prompt として canon 化したもの。型は 2026-12-02／03 の夜間 /interrogate 実践で実証され、YusukeJP が「超重要事項」と指定した。配線側の入口は HARNESS §7.6（v012）が持ち、原本は SLEEP-EXECUTION.md が所有する。
+
+EOF::AI_MAMMOTH_MUSE_HOME::v015
