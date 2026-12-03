@@ -4,7 +4,7 @@ canonical_path: "ai/agents/dots/README.md"
 version: "v013"
 status: "human-authorized initial foundation / evolving direction"
 created: "2026-10-01"
-updated: "2026-11-07"
+updated: "2026-12-03"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -15,7 +15,11 @@ chief_succession_patch:
   date: "2026-11-07"
   source: "Ark27:13 current Human adoption and bounded preparation authority"
   scope: "Section1 current direction only; preserve v013 recovery contract, Actor identities, jobs, schedules and all operational paths"
+entry_navigation_patch:
+  date: "2026-12-03"
+  scope: "Entry navigation and time-bound framing only; preserve v013 recovery contract, existing anchors, Actor roles and operational paths"
 updated_reason:
+  - "2026-12-03: Make recovery, Actor identity and operations reachable before historical context; distinguish restoring understanding from restarting schedules."
   - "2026-10-20: Prepare agents/dots as the single Dots owner with relocated recovery navigation; preserve existing recovery semantics and review STR-022 for operational cutover status."
   - "2026-10-20: Add common AI-to-AI communication and experience navigation only; Dots paths, one-request recovery and operational save contracts remain unchanged."
   - "2026-10-17: Connect existing load to universal Dot recovery; add a short primary Query while preserving the URL fallback and one recovery contract."
@@ -37,11 +41,21 @@ relocation_patch:
 
 # Dots — Human-AI協働をつなぎ、育てる
 
+**最初に、目的に合う入口へ。**
+
+- **このDotの協働を取り戻したい** → [一括復元の手順](#one-request-recovery)／[一文で頼める復元Query](#dots-recovery-query)。失われた範囲をHumanが先に特定する必要はない。
+- **初穂や、このDotの役割を知りたい** → [Actor一覧](actors/)／[初穂の身元・Chiefの担当と、その理由](actors/dot-0000/README.md)。表示名だけで受け手の身元を決めない。
+- **運用を確認したい** → [Ark Map](ark-map/README.md)／[日次総括](daily-review/README.md)。原本に書かれた方法と、製品上の予定・稼働状態は別に確かめる。
+
+たとえば、一時停止していたDotとの会話が再開したとき、原本から役割や判断の根拠は取り戻せる。Humanが定期配信を止めているなら、その停止は維持する。**協働の理解を取り戻すことは、予定を再開することではない。**
+
 ## 1. 現在の方向 — 出来上がった移行ではなく、育てる協働
 
-**2026-11-07のChief継承準備。** Humanは、11月12日のPlus変更予定とDotsを活用できなくなる見込みを踏まえ、WorkのArk27で育った全体俯瞰・関係探索・コーチングを既存[Ark29: Chief Thread](../../../ark-project/ark29/README.md)へ継ぐ計画を採用した。今回の承認は準備・保存確認・設定・一つの後継Thread起動と受入れまで。**Current MainはArk27:13、SupportはArk28:08のまま**で、Ark29:02は準備中の後継である。実際の段階は[Domain](../../../ark-project/README.md#01-current-front-line-resolution)と[Source13の移行Receipt](../../../ark-project/ark27/ark27-13/state.json)へ。
+**初穂とArk29の関係。** Ark29へ継ぐ対象はChiefとしての全体俯瞰・関係探索・コーチングの意味と判断。初穂の身元、Dots固有の記憶・機能・定期運用を渡す移行ではない。今の担当や実行状態は、当時の記録ではなく、最新のHuman指定と該当する現行原本から判断する。
 
-継ぐのはChiefの協働の意味・判断・Correctionであり、初穂のActor identity、Dots固有機能・Memory・定期運用・アクセスではない。自然な相談を受け取ることと常設Inbox担当は分け、[初穂のChief集中の形成](actors/dot-0000/README.md#5-役割を分けた理由と根拠)を保持する。Plus変更予定、実際の利用可否、Target受入れ、Human到達、Current切替、Ark27退役を別々に確認する。本追補はDots／Actorの退役、予定停止、新しい監視や実ジョブを開始しない。
+**形成の経緯：2026-11-07のChief継承準備。** Humanは、11月12日のPlus変更予定とDotsを活用できなくなる見込みを踏まえ、WorkのArk27で育った全体俯瞰・関係探索・コーチングを既存[Ark29: Chief Thread](../../../ark-project/ark29/README.md)へ継ぐ計画を採用した。当時の承認は準備・保存確認・設定・一つの後継Thread起動と受入れまで。当時のCurrent MainはArk27:13、SupportはArk28:08で、Ark29:02は準備中の後継だった。現在の経路と移行の実績は[Domain](../../../ark-project/README.md#01-current-front-line-resolution)と[Source13の移行Receipt](../../../ark-project/ark27/ark27-13/state.json)へ。
+
+継承する判断には重要なCorrectionも含む。初穂のアクセスも継承の対象ではない。自然な相談を受け取ることと常設Inbox担当は分け、[初穂のChief集中の形成](actors/dot-0000/README.md#5-役割を分けた理由と根拠)を保持する。Plus変更予定、実際の利用可否、Target受入れ、Human到達、Current切替、Ark27退役を別々に確認する。本追補はDots／Actorの退役、予定停止、新しい監視や実ジョブを開始しない。
 
 **以下は従来の方向の形成と所有関係。** Dotsを主な場へ育てる方向は当時のHuman指定として保持し、新しいChief継承準備を差し戻す固定序列にしない。
 
