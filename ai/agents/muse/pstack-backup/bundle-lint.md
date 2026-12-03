@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v008
+version: v009
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v008"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v009"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -52,10 +52,15 @@ Checks (per .md file):
      advance is not a pass.
   4. No live references to the old address: canonical_path must start
      with ai/agents/muse/, and no blob/main/agents/muse/ URLs in prose.
-     Prose means the text outside fenced code: fenced blocks (backtick
-     or tilde fences, indented at most 3 spaces; a closing fence carries
-     no info string; blockquote prefixes are stripped before detection;
-     fence state does not cross a blockquote boundary) are excluded.
+     Prose means the text outside fenced code and outside the front
+     matter: fenced blocks (backtick or tilde fences, indented at most
+     3 spaces; a closing fence carries no info string; blockquote
+     prefixes are stripped before detection; a fence opened inside a
+     blockquote ends where the quote ends) are excluded, and so is
+     the front-matter block — it is parsed structurally, its comments
+     are not references, and canonical_path carries its own check.
+     Declared limitation: a URL in an arbitrary front-matter string
+     field is not scanned.
      Indented code is NOT excluded (round 3): an indented continuation
      of a paragraph or list item is prose, and no line-based rule can
      tell it from an indented code block — code examples belong in
@@ -99,6 +104,15 @@ a non-string canonical_path fails instead of skipping the check; and
 a curl that cannot be started makes the fetch UNKNOWN, not a crash.
 Fixtures: the rounds' fixture directories under
 ~/workspace/codex-experiment/interrogate/.
+2026-12-03 round 4, the five problems found in the round-3 mechanisms
+themselves: the blockquote boundary is now asymmetric (only a fence
+opened inside a quote ends at the boundary; quoted lines inside a
+prose fence are literal content); the duplicate-key loader exempts
+the merge key by its correct tag (2002:merge), restoring valid YAML
+the round-3 scan had regressed; a tab after a blockquote marker is
+accepted as the marker's blank; the front-matter block is excluded
+from the prose scan; and a curl transfer failure (nonzero exit) is
+UNKNOWN, its trailer untrusted.
 """
 import pathlib, re, subprocess, sys
 
@@ -128,6 +142,11 @@ def repo_file(path):
                             f'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/{path}'],
                            capture_output=True)
     except OSError:
+        return 'unknown', None
+    if r.returncode != 0:
+        # curl ran but the transfer failed (interruption, DNS, TLS):
+        # the trailer cannot be trusted, so the fetch is UNKNOWN —
+        # the counterpart of "curl could not start" above.
         return 'unknown', None
     out = r.stdout.decode('utf-8', 'replace')
     body, _, code = out.rpartition('\n')
@@ -177,8 +196,12 @@ class _UniqueKeyLoader(yaml.SafeLoader):
     def construct_mapping(self, node, deep=False):
         seen = []
         for key_node, _ in node.value:
-            if key_node.tag == 'tag:yaml.org,2002:value':
-                continue  # the merge key '<<' is not a literal key
+            if key_node.tag == 'tag:yaml.org,2002:merge':
+                # The merge key '<<' is not a literal key (PyYAML tags
+                # it 2002:merge). Merged-in keys never appear as pairs
+                # here, so they are never counted as duplicates of an
+                # explicit key either — explicit wins, per the spec.
+                continue
             key = self.construct_object(key_node, deep=True)
             try:
                 hash(key)
@@ -220,10 +243,15 @@ def advance_problem(ver, status, cur_text):
     return None
 
 def _unquote_block(line):
-    """Strip leading blockquote markers (up to 3 spaces, >, one space)."""
+    """Strip leading blockquote markers (up to 3 spaces, >, one blank).
+
+    The blank after > may be a space or a tab — CommonMark accepts a
+    tab there, so '>\t```' opens a fence inside the quote just as
+    '> ```' does.
+    """
     s = line
     while True:
-        m = re.match(r'^[ ]{0,3}>[ ]?', s)
+        m = re.match(r'^[ ]{0,3}>[ \t]?', s)
         if not m:
             return s
         s = s[m.end():]
@@ -233,16 +261,33 @@ def _is_quoted(raw):
     return re.match(r'^[ ]{0,3}>', raw) is not None
 
 
+def _fm_block_lines(text):
+    """How many leading lines form the front-matter block (0 if none).
+
+    The block is the column-0 --- line through its closing --- line.
+    A block that never closes has no well-defined extent and returns
+    0, so the caller scans the whole text (the safe direction; the
+    file fails the front-matter check anyway).
+    """
+    lines = text.split('\n')
+    if not lines or not DELIM.match(lines[0]):
+        return 0
+    for i in range(1, len(lines)):
+        if DELIM.match(lines[i]):
+            return i + 1
+    return 0
+
+
 def prose_of_md(text):
     """The prose of a Markdown text: fenced code removed, line by line.
 
     Fences (backtick runs or tilde runs) open with at most 3 leading
     spaces and may carry an info string; a closing fence uses the same
-    marker, is at least as long, and carries nothing after it. Fence
-    state does not cross a blockquote boundary: a fence opened inside a
-    quote ends where the quote ends (and one opened in prose ends where
-    a quote begins) — a line-based machine cannot carry container
-    state, so the boundary closes the fence instead of leaking it.
+    marker, is at least as long, and carries nothing after it. The
+    blockquote boundary is asymmetric, as in CommonMark: a fence
+    opened inside a quote ends where the quote ends, but a fence
+    opened in prose treats quoted lines as literal content — a line
+    starting with > inside it is code, not a container change.
 
     Indented code is NOT excluded (round 3, decided with the LANE):
     an indented line that continues a paragraph or a list item is
@@ -258,7 +303,15 @@ def prose_of_md(text):
     for raw in text.split('\n'):
         quoted = _is_quoted(raw)
         if fence_char is not None and quoted != fence_quoted:
-            fence_char, fence_len = None, 0  # container boundary
+            if fence_quoted:
+                # The fence was opened inside a quote, and the quote
+                # has ended: the fence ends with its container.
+                fence_char, fence_len = None, 0
+            else:
+                # The fence was opened in prose: a quoted line inside
+                # it is literal code content, never a marker — the
+                # boundary is asymmetric, as in CommonMark.
+                continue
         line = _unquote_block(raw)
         stripped = line.lstrip(' ')
         indent = len(line) - len(stripped)
@@ -307,8 +360,18 @@ def main(bundle):
             except UnicodeDecodeError:
                 problems.append('file is not valid UTF-8')
         if text is not None:
-            # 4. live old-address references (every text file)
-            prose = prose_of_md(text) if f.suffix == '.md' else text
+            # 4. live old-address references (every text file). For
+            # Markdown, the front-matter block is excluded from the
+            # scan (round 4): front matter is parsed structurally,
+            # its comments are not references, and the one field that
+            # carries an address (canonical_path) has its dedicated
+            # check below. Declared limitation: a URL written into an
+            # arbitrary front-matter string field is not scanned.
+            if f.suffix == '.md':
+                body = '\n'.join(text.split('\n')[_fm_block_lines(text):])
+                prose = prose_of_md(body)
+            else:
+                prose = text
             if OLD_ADDR in prose:
                 problems.append('live blob/main link to the old address')
         if f.suffix == '.md' and text is not None:
@@ -367,4 +430,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v008
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v009
