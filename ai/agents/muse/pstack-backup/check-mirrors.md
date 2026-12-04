@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v004
+version: v005
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v004"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v005"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -24,7 +24,10 @@ Compares each pstack-backup mirror in the repo (ai/agents/muse/pstack-backup/)
 against its local original. One line per item, with the state named:
 
   MATCH    the bodies agree (see "scope" below)
-  DRIFT    both sides were read and they disagree
+  DRIFT    both sides were read and they disagree; the line carries a
+           direction hint (which side looks ahead, from the newest
+           date / highest semver in the compared texts) — a hint
+           only, never part of the classification
   MISSING  the mirror is not in the repo (HTTP 404) — a real state of
            its own, never folded into DRIFT
   UNKNOWN  something could not be read or verified (fetch failure,
@@ -139,6 +142,7 @@ matter makes its item UNKNOWN; and _first_cell_raw consumes
 backslash pairs with the same parity as split_cells.
 """
 import os, re, subprocess, sys, pathlib
+from datetime import datetime
 try:
     import yaml
 except ImportError:
@@ -416,6 +420,56 @@ pairs = [
     ("migrate-callers-then-delete-legacy-apis", CS/"pstack_principle_migrate_callers_then_delete_legacy_apis/SKILL.md", "migrate-callers-then-delete-legacy-apis.md"),
 ]
 
+DATE_RE = re.compile(r'\b(20\d{2}-\d{2}-\d{2})\b')
+SEMVER_RE = re.compile(r'\bv(\d{1,9})\.(\d{1,9})\.(\d{1,9})\b')
+
+
+def direction_hint(local_text, mirror_text):
+    """A diagnostic hint for a DRIFT: which side looks ahead.
+
+    The edit-direction rule (backup README) is one-way, local ->
+    repo; a drift where the MIRROR is ahead suggests a reverse edit
+    and deserves a human look. The hint compares the newest VALID
+    date and the highest semver found in each side's compared text.
+    It is a hint only: it never changes the MATCH/DRIFT
+    classification, and when the evidence is tied or absent it says
+    UNKNOWN. Declared limitations (round 4, 2026-12-04): a quoted
+    version or date inside the compared text counts like any other
+    (the hint cannot tell an item's own version from a quotation),
+    and for pair items the hint inherits the comparison's scope —
+    mirror front matter is stripped before comparison, local front
+    matter (today: none) would not be.
+    """
+    def newest(text):
+        dates = []
+        for cand in DATE_RE.findall(text):
+            try:
+                datetime.strptime(cand, '%Y-%m-%d')
+            except ValueError:
+                continue  # an impossible date is not evidence
+            dates.append(cand)
+        vers = [tuple(int(x) for x in m) for m in SEMVER_RE.findall(text)]
+        return (max(dates) if dates else None,
+                max(vers) if vers else None)
+    ld, lv = newest(local_text)
+    md, mv = newest(mirror_text)
+    if ld != md:
+        if ld is None:
+            return 'direction hint: mirror ahead — check for a reverse edit'
+        if md is None:
+            return 'direction hint: local ahead — pending sync'
+        return ('direction hint: mirror ahead — check for a reverse edit'
+                if md > ld else 'direction hint: local ahead — pending sync')
+    if lv != mv:
+        if lv is None:
+            return 'direction hint: mirror ahead — check for a reverse edit'
+        if mv is None:
+            return 'direction hint: local ahead — pending sync'
+        return ('direction hint: mirror ahead — check for a reverse edit'
+                if mv > lv else 'direction hint: local ahead — pending sync')
+    return 'direction hint: UNKNOWN'
+
+
 def check_pair(label, local_path, mirror_name):
     try:
         lb = local_body(local_path)
@@ -430,7 +484,10 @@ def check_pair(label, local_path, mirror_name):
         mb = mirror_body(text)
     except ValueError as e:
         report('UNKNOWN', label, str(e)); return
-    report('MATCH' if lb == mb else 'DRIFT', label)
+    if lb == mb:
+        report('MATCH', label)
+    else:
+        report('DRIFT', label, direction_hint(lb, mb))
 
 def check_fence(label, local_path, mirror_name, fence):
     try:
@@ -447,7 +504,10 @@ def check_fence(label, local_path, mirror_name, fence):
         report('UNKNOWN', label, f'unterminated {fence} block — form not closed'); return
     if len(blocks) != 1:
         report('UNKNOWN', label, f'expected exactly 1 {fence} block, found {len(blocks)}'); return
-    report('MATCH' if blocks[0].strip('\n') == lb else 'DRIFT', label)
+    if blocks[0].strip('\n') == lb:
+        report('MATCH', label)
+    else:
+        report('DRIFT', label, direction_hint(lb, blocks[0]))
 
 def check_rule_table():
     label = 'rule-table'
@@ -473,6 +533,12 @@ def check_rule_table():
             # erase the boundary difference that made the rows differ.
             detail = f'row {i + 1} differs: {b!r} vs {a!r}'
             break
+    # The hint reads the same evidence as the comparison — the
+    # extracted rows, not the full documents (a fenced example in
+    # either document must not move it). Round 4, 2026-12-04.
+    rows_text = lambda rows: '\n'.join(' | '.join(r) for r in rows)
+    detail += '; ' + direction_hint(rows_text(local_rows),
+                                    rows_text(mirror_rows))
     report('DRIFT', label, detail)
 
 def _first_cell_raw(line):
@@ -594,4 +660,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v004
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v005
