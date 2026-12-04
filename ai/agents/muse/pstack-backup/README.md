@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v027
+version: v028
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v027
+expected_eof: EOF::PSTACK_BACKUP_README::v028
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -67,6 +67,8 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 原則12: prove_it_works / encode_lessons_in_structure / attack_the_premise / laziness_protocol / sequence_verifiable_units / guard_the_context_window / build_the_lever / fix_root_causes / explain_the_number / separate_before_serializing_shared_state / minimize_reader_load / never_block_on_the_human（適応注記つき）
 - スキル4: reframe / sharpen / figure_it_out / correct
 - プレイブック4: authoring_a_skill / investigation / session_pickup / eval
+- 追加の原則12（2026-12-01、第5〜10弾）: subtract_before_you_add / make_operations_idempotent / foundational_thinking / model_the_domain / redesign_from_first_principles / outcome_oriented_execution / boundary_discipline / experience_first / exhaust_the_design_space / test_behavior_not_implementation / type_system_discipline / migrate_callers_then_delete_legacy_apis ── これで上流の原則は全24本が揃った
+- 追加のプレイブック4（2026-12-01、第5〜10弾）: bug_fix / multi_phase_plan / prototype / pause_safely ── 移植済みプレイブックは計8本
 
 ## プレイブックの棚卸し（2026-12-01 ── 未移植14本の切り分け）
 
@@ -115,6 +117,8 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-04・F9）：check_mirrors に編集方向の診断（DRIFT 行の direction hint）を追加し、鏡を v005 に同期した。/interrogate 第4ラウンドで攻撃済み ── 所見5件のうち3件を修正（巨大な版数値での異常終了、不可能な日付の証拠化、対応表のヒントの証拠範囲）、2件は宣言済みの限界として docstring に明記。回帰は統合ランナー 37/37。
 
+更新記録（2026-12-04・リハーサル gap G4 の閉鎖）：移植レジストリの箇条書き列挙を38本全てに揃えた（従来は最初の22本までで、全体像は保存物表との突合せが必要だった）。
+
 ## ベースライン固定点（差分の物差し）
 
 - 移植38本の基準: 22本は上流 pstack **v0.15.48**、上流コミット **9e278fe**（cursor/plugins、2026-11-24 時点）。2026-12-01 に追加した16本（プレイブック4: bug-fix／multi-phase-plan／prototype／pause-safely、原則12: subtract-before-you-add／make-operations-idempotent／foundational-thinking／model-the-domain／redesign-from-first-principles／outcome-oriented-execution／boundary-discipline／experience-first／exhaust-the-design-space／test-behavior-not-implementation／type-system-discipline／migrate-callers-then-delete-legacy-apis）の基準は **v0.15.49** の main 原文。
@@ -133,4 +137,4 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v027
+EOF::PSTACK_BACKUP_README::v028
