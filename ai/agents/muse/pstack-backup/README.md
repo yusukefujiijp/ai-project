@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v028
+version: v029
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v028
+expected_eof: EOF::PSTACK_BACKUP_README::v029
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -70,6 +70,26 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 追加の原則12（2026-12-01、第5〜10弾）: subtract_before_you_add / make_operations_idempotent / foundational_thinking / model_the_domain / redesign_from_first_principles / outcome_oriented_execution / boundary_discipline / experience_first / exhaust_the_design_space / test_behavior_not_implementation / type_system_discipline / migrate_callers_then_delete_legacy_apis ── これで上流の原則は全24本が揃った
 - 追加のプレイブック4（2026-12-01、第5〜10弾）: bug_fix / multi_phase_plan / prototype / pause_safely ── 移植済みプレイブックは計8本
 
+
+### 出典URL（鏡のない原文移植12本）
+
+鏡を持つ移植は鏡自身が頭注で出典を示す。鏡のない原文移植（原則10・スキル2）は、復元の際に類推なしで原本へ辿れるよう、出典URLをここに集める（各移植の頭注から採取した一次情報）。
+
+| 移植 | 出典（上流 cursor/plugins） |
+|---|---|
+| prove_it_works | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md |
+| encode_lessons_in_structure | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md |
+| attack_the_premise | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md |
+| laziness_protocol | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-laziness-protocol/SKILL.md |
+| sequence_verifiable_units | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md |
+| guard_the_context_window | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md |
+| build_the_lever | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md |
+| fix_root_causes | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md |
+| separate_before_serializing_shared_state | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md |
+| minimize_reader_load | https://github.com/cursor/plugins/blob/main/pstack/skills/principle-minimize-reader-load/SKILL.md |
+| reframe | https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md |
+| sharpen | https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md |
+
 ## プレイブックの棚卸し（2026-12-01 ── 未移植14本の切り分け）
 
 上流のプレイブックは全22本。移植済みは8本（authoring-a-skill／investigation／session-pickup／eval／bug-fix／multi-phase-plan／prototype／pause-safely）。残り14本は以下のとおり切り分けた。原則と違い、プレイブックは「発動条件が実在する実タスクが呼んだ時に1本ずつ」が方針 ── この節は、後の冷たい開始が再判定しなくて済むための記録である。
@@ -119,6 +139,8 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-04・リハーサル gap G4 の閉鎖）：移植レジストリの箇条書き列挙を38本全てに揃えた（従来は最初の22本までで、全体像は保存物表との突合せが必要だった）。
 
+更新記録（2026-12-04・リハーサル gap G1 の閉鎖）：鏡のない原文移植12本の出典URLを移植レジストリへ集約した。復元時に同型の鏡からの類推なしで原本へ辿れる。
+
 ## ベースライン固定点（差分の物差し）
 
 - 移植38本の基準: 22本は上流 pstack **v0.15.48**、上流コミット **9e278fe**（cursor/plugins、2026-11-24 時点）。2026-12-01 に追加した16本（プレイブック4: bug-fix／multi-phase-plan／prototype／pause-safely、原則12: subtract-before-you-add／make-operations-idempotent／foundational-thinking／model-the-domain／redesign-from-first-principles／outcome-oriented-execution／boundary-discipline／experience-first／exhaust-the-design-space／test-behavior-not-implementation／type-system-discipline／migrate-callers-then-delete-legacy-apis）の基準は **v0.15.49** の main 原文。
@@ -137,4 +159,4 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v028
+EOF::PSTACK_BACKUP_README::v029
