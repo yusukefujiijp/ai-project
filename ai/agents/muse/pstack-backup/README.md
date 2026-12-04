@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v025
+version: v026
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v025
+expected_eof: EOF::PSTACK_BACKUP_README::v026
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -111,6 +111,8 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 5. 機械照合する: 上流の本文行が移植側に全て存在すること（見出し記号の差は許容し、報告する）。
 6. ルーターの Playbooks 節と原則インデックスが、新しい構成と一致するよう直す。
 
+更新記録（2026-12-04）：Eval プレイブックの移植を上流 v0.15.51 の改訂に合わせて更新した（eval.md 鏡 v002）。他の移植37件は従来のベースラインのまま。
+
 ## ベースライン固定点（差分の物差し）
 
 - 移植38本の基準: 22本は上流 pstack **v0.15.48**、上流コミット **9e278fe**（cursor/plugins、2026-11-24 時点）。2026-12-01 に追加した16本（プレイブック4: bug-fix／multi-phase-plan／prototype／pause-safely、原則12: subtract-before-you-add／make-operations-idempotent／foundational-thinking／model-the-domain／redesign-from-first-principles／outcome-oriented-execution／boundary-discipline／experience-first／exhaust-the-design-space／test-behavior-not-implementation／type-system-discipline／migrate-callers-then-delete-legacy-apis）の基準は **v0.15.49** の main 原文。
@@ -129,4 +131,4 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v025
+EOF::PSTACK_BACKUP_README::v026
