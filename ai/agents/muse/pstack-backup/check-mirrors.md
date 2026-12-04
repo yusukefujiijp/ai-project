@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v003
+version: v004
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-03"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v003"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v004"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -126,8 +126,24 @@ removal compares the raw line to the declared value, exactly as
 declared. Note for the fixture models: the registry section heading
 is part of the format this checker reads — a fixture README must
 carry the '## 保存物' heading over its registry table.
+On 2026-12-04, the six groups of the third round were fixed:
+separator recognition is positional (only a run's first
+separator-shaped row is the delimiter; later ones are data); masked
+lines are not interpreted at all, not even as headings; the registry
+section heading matches exactly; fence lines are indent-aware (at
+most 3 leading spaces on the raw line, as bundle_lint has always
+required); the declared expected_eof is read by parsing the front
+matter with PyYAML — this script now depends on the yaml module,
+like bundle_lint, and stops loudly without it; an unparseable front
+matter makes its item UNKNOWN; and _first_cell_raw consumes
+backslash pairs with the same parity as split_cells.
 """
 import os, re, subprocess, sys, pathlib
+try:
+    import yaml
+except ImportError:
+    sys.exit('check_mirrors.py needs PyYAML (the yaml module) to read '
+             'front matter; it never guesses at YAML with a weaker reader.')
 HOME = pathlib.Path.home()
 RAW = os.environ.get(
     'PSTACK_MIRROR_RAW_BASE',
@@ -165,19 +181,22 @@ def normalize(text):
     return text.replace('\r\n', '\n').replace('\r', '\n')
 
 FM_DELIM = re.compile(r'^---[ \t]*$')
-EOF_DECL = re.compile(r'^expected_eof:\s*(.+?)\s*$')
 
 def mirror_body(text):
     """The mirror's body: front matter and the EOF marker line removed.
 
-    Both removals are line-based, never a pattern over the whole text:
-    the front matter is the first line if it is a --- delimiter (a
-    trailing space is allowed, as in bundle_lint's DELIM) through the
-    next delimiter line — an EMPTY front matter therefore swallows
-    nothing behind it. The EOF removal takes at most one trailing
-    line, and only when it is exactly the expected_eof value the
-    front matter declares (a mirror without the declaration falls
-    back to one trailing line starting with EOF::).
+    The front matter's EXTENT is found by lines (the first line if it
+    is a --- delimiter, a trailing space allowed, through the next
+    delimiter line — an EMPTY front matter therefore swallows nothing
+    behind it), but its declared expected_eof VALUE is read by parsing
+    the block with PyYAML: a regex over the scalar's source spelling
+    cannot decode YAML quoting and escapes, and comparing spellings
+    instead of values lets a marker be removed that the declaration
+    never named. An unparseable front matter raises ValueError — the
+    caller reports the item UNKNOWN, never a silent fallback.
+    The EOF removal takes at most one trailing line, and only when it
+    is exactly the declared value (a mirror without the declaration
+    falls back to one trailing line starting with EOF::).
     """
     text = normalize(text)
     lines = text.split('\n')
@@ -185,10 +204,12 @@ def mirror_body(text):
     if lines and FM_DELIM.match(lines[0]):
         for i in range(1, len(lines)):
             if FM_DELIM.match(lines[i]):
-                for bl in lines[1:i]:
-                    m = EOF_DECL.match(bl)
-                    if m:
-                        expected = m.group(1).strip().strip('"').strip("'")
+                try:
+                    fm = yaml.safe_load('\n'.join(lines[1:i]))
+                except yaml.YAMLError:
+                    raise ValueError('front matter is not valid YAML')
+                if isinstance(fm, dict) and isinstance(fm.get('expected_eof'), str):
+                    expected = fm['expected_eof']
                 lines = lines[i + 1:]
                 break
     for j in range(len(lines) - 1, -1, -1):
@@ -207,7 +228,31 @@ def mirror_body(text):
 def local_body(path):
     return normalize(pathlib.Path(path).read_text()).strip('\n')
 
-FENCE_RUN = re.compile(r'(`{3,}|~{3,})')
+FENCE_OPEN = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+
+def _fence_open(line):
+    """(char, run_length, opener_text) if the RAW line opens a fence.
+
+    A fence line may be indented by at most 3 spaces (CommonMark); a
+    line indented 4 or more — or led by a tab — is an indented code
+    block, never a fence. A backtick fence's info string may not
+    contain a backtick: such a line is not a fence at all. Tilde
+    fences carry no such restriction.
+    """
+    m = FENCE_OPEN.match(line)
+    if not m:
+        return None
+    run, rest = m.group(1), m.group(2)
+    if run[0] == '`' and '`' in rest:
+        return None
+    return run[0], len(run), (run + rest).strip()
+
+def _fence_close(line, char, length):
+    """True if the RAW line closes a fence of the given kind: at most
+    3 leading spaces, a run of the same marker at least as long as
+    the opener, and nothing after it but spaces and tabs."""
+    m = re.match(r'^ {0,3}(' + re.escape(char) + r'+)[ \t]*$', line)
+    return bool(m) and len(m.group(1)) >= length
 
 def fence_regions(text):
     """(regions, masked): every fence region of the document, once.
@@ -217,30 +262,26 @@ def fence_regions(text):
     that delimit or sit inside any fence. ONE scan of the document's
     fence structure, shared by every extractor in this script — the
     round-2 report's core finding was a lesson applied to one
-    extractor and left unapplied in its siblings.
-
-    A backtick fence's info string may not contain a backtick
-    (CommonMark): such a line is not a fence at all. Tilde fences
-    carry no such restriction.
+    extractor and left unapplied in its siblings. Fence lines are
+    judged on the RAW line with the CommonMark indent limit (at most
+    3 spaces): an indented code block is not a fence, however much
+    its stripped form looks like one.
     """
     lines = normalize(text).split('\n')
     regions, masked = [], set()
     open_run = None  # (char, length, start_idx, opener_text)
     for idx, line in enumerate(lines):
-        s = line.strip()
         if open_run is not None:
             masked.add(idx)
             char, length, start, opener = open_run
-            if s and set(s) == {char} and len(s) >= length:
+            if _fence_close(line, char, length):
                 regions.append((start, idx, opener))
                 open_run = None
             continue
-        m = FENCE_RUN.match(s)
-        if m:
-            run = m.group(1)
-            if run[0] == '`' and '`' in s[m.end():]:
-                continue  # not a fence: backtick in the info string
-            open_run = (run[0], len(run), idx, s)
+        parsed = _fence_open(line)
+        if parsed is not None:
+            char, length, opener = parsed
+            open_run = (char, length, idx, opener)
             masked.add(idx)
     if open_run is not None:
         regions.append((open_run[2], None, open_run[3]))
@@ -321,18 +362,28 @@ def table_rows(text):
     Declared premise: the table uses the leading-pipe format. An
     extraction of ZERO rows is never evidence of agreement — the
     caller treats an empty side as UNKNOWN (see check_rule_table).
-    A data row made only of dashes and colons is indistinguishable
-    from a separator row in Markdown itself; that is a property of
-    the format, declared here rather than silently absorbed.
+    Separator recognition is POSITIONAL: within one run of
+    consecutive table rows, only the first separator-shaped row is
+    the delimiter; a separator-shaped row after it is data.
     """
     _, masked = fence_regions(text)
     rows = []
+    in_run, sep_seen = False, False
     for idx, line in enumerate(normalize(text).split('\n')):
         if idx in masked or not line.strip().startswith('|'):
+            in_run, sep_seen = False, False
             continue
         cells = split_cells(line)
         if all(re.fullmatch(r':?-+:?', c) for c in cells):
-            continue  # separator row
+            if not sep_seen:
+                sep_seen = True
+                in_run = True
+                continue  # this run's one delimiter row
+            # A separator-shaped row AFTER the delimiter is a data
+            # row (in GFM the delimiter occurs once, as the table's
+            # second row) — position is information, and dropping it
+            # would let an appended dash-only row vanish silently.
+        in_run = True
         rows.append(tuple(cells))
     return rows
 
@@ -375,7 +426,11 @@ def check_pair(label, local_path, mirror_name):
         report('MISSING', label); return
     if status != 'ok':
         report('UNKNOWN', label, 'fetch failed'); return
-    report('MATCH' if lb == mirror_body(text) else 'DRIFT', label)
+    try:
+        mb = mirror_body(text)
+    except ValueError as e:
+        report('UNKNOWN', label, str(e)); return
+    report('MATCH' if lb == mb else 'DRIFT', label)
 
 def check_fence(label, local_path, mirror_name, fence):
     try:
@@ -433,8 +488,12 @@ def _first_cell_raw(line):
     out, i = [], 0
     while i < len(core):
         ch = core[i]
-        if ch == '\\' and i + 1 < len(core) and core[i + 1] == '|':
-            out.append('|')
+        if ch == '\\' and i + 1 < len(core) and core[i + 1] in '\\|':
+            # Consume the pair, exactly as split_cells does: a pipe
+            # after an EVEN backslash run is the cell boundary, so
+            # the scan must not let the second backslash of a pair
+            # pose as an escape for it. The raw spelling is kept.
+            out.append(core[i:i + 2])
             i += 2
             continue
         if ch == '|':
@@ -448,11 +507,13 @@ def registered_names(text):
     """Registered mirror names, extracted by structure.
 
     Scope: the registry's own section of the backup README — the
-    lines under its '## 保存物' heading, up to the next '## '
-    heading. Other tables in the document (inventories, retirement
-    lists) are not registrations, whatever their first cells say;
-    if the section is missing, the registered set is empty and every
-    checked item reports UNREGISTERED — loud, never silent.
+    lines under its '## 保存物' heading, matched EXACTLY, up to the
+    next '## ' heading. Other tables in the document (inventories,
+    retirement lists — including a '## 保存物（廃止済み）' section)
+    are not registrations, whatever their first cells say; if the
+    section is missing, the registered set is empty and every
+    checked item reports UNREGISTERED — loud, never silent. Masked
+    (fenced) lines are not interpreted at all, not even as headings.
 
     Within the section, only table rows outside any fence speak (the
     shared fence_regions map: a row inside a code example is not a
@@ -467,11 +528,19 @@ def registered_names(text):
     names = set()
     in_section = False
     for idx, line in enumerate(lines):
+        if idx in masked:
+            # A masked line is not interpreted AT ALL — not even as
+            # a heading: a heading quoted inside a code example must
+            # not switch the section scope.
+            continue
         s = line.strip()
         if s.startswith('## '):
-            in_section = s.startswith('## 保存物')
+            # The section heading matches EXACTLY: a prefixed test
+            # would let a retired section ('## 保存物（廃止済み）')
+            # pose as the registry.
+            in_section = (s == '## 保存物')
             continue
-        if not in_section or idx in masked or not s.startswith('|'):
+        if not in_section or not s.startswith('|'):
             continue
         name = _first_cell_raw(line)
         if len(name) >= 2 and name.startswith('`') and name.endswith('`'):
@@ -525,4 +594,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v003
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v004
