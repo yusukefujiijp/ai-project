@@ -3,7 +3,7 @@ title: "Grok Bot — Ark Projectチームの復元入口"
 canonical_path: "ai/agents/grok-bot/README.md"
 version: "v002"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-05"
 role: "Grok Bot team save/restore after unexpected box reset"
 expected_eof: "EOF::ARK_GROK_BOT_HOME::v002"
 ---
@@ -37,8 +37,9 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 | [charter.md](charter.md) | チーム憲章（現行ルールと変更履歴） |
 | [state.md](state.md) | いまの状態（公開してよいことだけ） |
 | [bots/](bots/chief.md) | 各Botの役割 |
-| [routines/meeting.md](routines/meeting.md) | 毎日3回の会議の運び |
+| [routines/meeting.md](routines/meeting.md) | 毎日18:00の会議の運び |
 | [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
+| [references/success-cases/](references/success-cases/README.md) | Grok Botチームの成功事例（想定内化 ほか） |
 | [Grokのカスタム指示](../../platforms/grok/instructions.md) | 正本はGrokの庭。ここはリンクだけ |
 
 ## 後から足す場所（今は作らない）
