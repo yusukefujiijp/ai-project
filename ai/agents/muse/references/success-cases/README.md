@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth References — success-cases（成功の柱）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/references/success-cases/README.md"
 role: "Contract for recording what worked, why it mattered, and under what conditions"
 status: "active — built 2026-10-27"
 created: "2026-10-27"
 updated: "2026-10-27"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v001"
+expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v002"
 ---
 
 # success-cases ── 成功の意味と成立条件を残す
@@ -24,7 +24,7 @@ expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v001"
 ## 行形式（JSONL契約）
 
 - UTF-8、LF区切り、1物理行に1つのJSON object。非空ファイルは末尾LFを持つ。0件は0バイト。BOM・空行・配列の外枠・行間カンマ・Markdown fenceをデータに入れない。
-- 共通必須field：`schema_version`（整数 **1**）、`id`（UUID v4。訂正や再試行で付け直さない）、`created_at`／`updated_at`（UTC、`YYYY-MM-DDTHH:mm:ssZ`。登録と意味更新の時刻。初回は同値）、`sources`（1件以上の object 配列。各要素は非空文字列 `locator` と `supports` を持つ）。
+- 共通必須field：`schema_version`（整数 **1**）、`id`（UUID v4。訂正や再試行で付け直さない）、`created_at`／`updated_at`（UTC、`YYYY-MM-DDTHH:mm:ssZ`。登録と意味更新の時刻。初回は同値）、`sources`（1件以上の object 配列。各要素は非空文字列 `locator` と `supports` を持つ。`kind`（出典の種別）は任意の追加 field。移行形：2026-12-04 より前に登録された記録では `supports` の代わりに `kind` のみを持つ形も正とする ── 新規記録では使わない）。
 - 柱の必須field：`case`（非空の自然言語文字列。何が成功し、なぜ重要で、どの条件・根拠があり、どこが解釈・未確認かを記す）。収録単位は一つの独立して役立つ成功を基本とし、重要な条件とCorrectionは一緒に保つ。
 - 任意：`title`（非空文字列）、`caveat`（非空文字列）。
 - 未知fieldは保持する。既知項目だけで行を再生成しない。
@@ -36,6 +36,7 @@ expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v001"
 
 ## 版と変更
 
+- v002（2026-12-04）: 契約と実データの乖離を裁定し、機構化した。`schema_version` の文字列形を整数へ正規化（データ側）。`sources` の `kind` のみの形を 2026-12-04 以前の記録の移行形として明記（新規は `supports` 必須）。検証は validate_references.py が担う。
 - v001（2026-10-27）: 柱を新設。success-cases.jsonl は0件で開始し、初期記録はモデルケース（GIF系）から同日収録する。
 
-EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v001
+EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v002
