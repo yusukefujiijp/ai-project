@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v010
+version: v011
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v010"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v011"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -68,8 +68,21 @@ Checks (per .md file):
      will fail. Historical prose mentions of the old address are
      records, not references, and pass. Known limitation: fences nested
      inside list items are not specially handled.
+  5. No binary content: the repo holds text records only (house rule,
+     2026-11-27). The test is the byte content itself, not the
+     extension: a file fails when its bytes carry a NUL or any C0
+     control byte other than TAB, LF, FF and CR, or a DEL — bytes that
+     UTF-8 text records do not use. A .md carrying a NUL fails, and a
+     binary file renamed to .txt fails the same way (round 6: a raw
+     PGM whose bytes were all printable-or-high UTF-8 passed the
+     NUL-only test; the control-byte test closes that). Declared
+     limit: the test is a heuristic over byte values — a binary format
+     crafted to avoid control bytes entirely would pass it; the rule
+     it enforces exactly is "UTF-8 text without control bytes", which
+     is the house's actual format. (A file that is not valid UTF-8
+     also fails, under the read rule below.)
 
-Non-.md files get checks 1 and 4 only, and their text is scanned raw —
+Non-.md files get checks 1, 4 and 5 only, and their text is scanned raw —
 fence rules are a Markdown concept and are never applied to them (an
 .html file has no fences to hide behind).
 
@@ -421,6 +434,12 @@ def main(bundle):
             problems.append(f'cannot read file ({e.strerror or e})')
             raw = None
         if raw is not None:
+            # 5. binary content (the repo holds text records only):
+            # NUL, C0 controls other than TAB/LF/FF/CR, and DEL are
+            # the binary markers, whatever the extension (round 6).
+            if any(b < 0x09 or b == 0x0B or 0x0E <= b <= 0x1F or b == 0x7F
+                   for b in raw):
+                problems.append('binary content (control bytes present; the repo holds text records only)')
             try:
                 text = raw.decode('utf-8')
             except UnicodeDecodeError:
@@ -458,7 +477,10 @@ def main(bundle):
             if eof_expected is None:
                 problems.append('no expected_eof in front matter')
             elif last != eof_expected:
-                problems.append(f'EOF mismatch: last line is "{last[:60]}"')
+                if last == eof_expected + '\r':
+                    problems.append('EOF line ends with CR (CRLF line endings; the house writes LF)')
+                else:
+                    problems.append(f'EOF mismatch: last line is "{last[:60]}"')
             else:
                 mv = re.search(r'v(\d{1,10})\s*$', eof_expected)
                 if not mv:
@@ -489,7 +511,7 @@ def main(bundle):
             fm, _ = parse_front_matter(text)
             print(f'PASS {rel} (v{version_of(fm):03d})')
         else:
-            print(f'PASS {rel} (non-md: address checks only)')
+            print(f'PASS {rel} (non-md: address + binary checks only)')
     print('RESULT:', 'ALL PASS' if fails == 0 else f'{fails} FILE(S) FAILED')
     return 0 if fails == 0 else 1
 
@@ -500,4 +522,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v010
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v011
