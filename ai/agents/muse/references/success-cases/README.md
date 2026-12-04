@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth References — success-cases（成功の柱）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/references/success-cases/README.md"
 role: "Contract for recording what worked, why it mattered, and under what conditions"
 status: "active — built 2026-10-27"
 created: "2026-10-27"
-updated: "2026-10-27"
+updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v002"
+expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v003"
 ---
 
 # success-cases ── 成功の意味と成立条件を残す
@@ -36,7 +36,8 @@ expected_eof: "EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v002"
 
 ## 版と変更
 
+- v003（2026-12-05）: 成功事例を1件追加し、収録は23件となった ── 「二層構造 ── プロトコルと発火の核の同梱（2026-12-05）」。全ギア共通の封の文の設計対話（TOWER）から生まれた、他家へ渡る指示 artifact の携帯構造の成功事例。契約そのものに変更はない。
 - v002（2026-12-04）: 契約と実データの乖離を裁定し、機構化した。`schema_version` の文字列形を整数へ正規化（データ側）。`sources` の `kind` のみの形を 2026-12-04 以前の記録の移行形として明記（新規は `supports` 必須）。検証は validate_references.py が担う。
 - v001（2026-10-27）: 柱を新設。success-cases.jsonl は0件で開始し、初期記録はモデルケース（GIF系）から同日収録する。
 
-EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v002
+EOF::AI_MAMMOTH_REFERENCES_SUCCESS_CASES::v003
