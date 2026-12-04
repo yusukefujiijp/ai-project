@@ -1,13 +1,13 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v009
+version: v010
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
 updated: "2026-12-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v009"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v010"
 ---
 
 # bundle-lint ── push 前ゲート
@@ -113,6 +113,17 @@ the round-3 scan had regressed; a tab after a blockquote marker is
 accepted as the marker's blank; the front-matter block is excluded
 from the prose scan; and a curl transfer failure (nonzero exit) is
 UNKNOWN, its trailer untrusted.
+2026-12-04 round 5, the seven problems found in the round-4
+mechanisms, all false PASSes: blockquote nesting is tracked as a
+depth (a literal > among fence content can no longer pose as a
+marker, and the closer is judged at the fence's own depth); a
+backtick fence's info string may not contain a backtick (the rule
+check_mirrors learned in its round 2, now applied here too); tabs
+expand to tab stops before column reasoning; the closing fence's
+tail forgives only spaces and tabs, not Unicode whitespace; merge
+sources are scanned recursively for duplicate keys; at most one
+merge key per mapping; and the EOF comparison uses the raw last
+line (the strictness check_mirrors adopted in its round 2).
 """
 import pathlib, re, subprocess, sys
 
@@ -194,13 +205,31 @@ class _UniqueKeyLoader(yaml.SafeLoader):
     """
 
     def construct_mapping(self, node, deep=False):
-        seen = []
-        for key_node, _ in node.value:
+        self._scan_mapping(node)
+        return super().construct_mapping(node, deep=deep)
+
+    def _scan_mapping(self, node):
+        seen, merges = [], 0
+        for key_node, val_node in node.value:
             if key_node.tag == 'tag:yaml.org,2002:merge':
                 # The merge key '<<' is not a literal key (PyYAML tags
-                # it 2002:merge). Merged-in keys never appear as pairs
-                # here, so they are never counted as duplicates of an
-                # explicit key either — explicit wins, per the spec.
+                # it 2002:merge), and merged-in keys are never counted
+                # as duplicates of an explicit key — explicit wins,
+                # per the spec. But the exemption is not a blind spot:
+                # at most ONE merge key per mapping (the canonical
+                # multi-source form is one '<<' with a sequence), and
+                # each merge SOURCE is scanned recursively — a source
+                # is spliced into the parent without ever passing
+                # through construct_mapping itself, so duplicates
+                # inside it would otherwise never be seen.
+                merges += 1
+                if merges > 1:
+                    raise yaml.YAMLError('more than one merge key in one mapping')
+                sources = (val_node.value if isinstance(val_node, yaml.SequenceNode)
+                           else [val_node])
+                for src in sources:
+                    if isinstance(src, yaml.MappingNode):
+                        self._scan_mapping(src)
                 continue
             key = self.construct_object(key_node, deep=True)
             try:
@@ -210,7 +239,6 @@ class _UniqueKeyLoader(yaml.SafeLoader):
             if key in seen:
                 raise yaml.YAMLError(f'duplicate key in front matter: {key!r}')
             seen.append(key)
-        return super().construct_mapping(node, deep=deep)
 
 def version_of(fm):
     """Version integer from a parsed front-matter mapping, or None."""
@@ -256,9 +284,25 @@ def _unquote_block(line):
             return s
         s = s[m.end():]
 
-def _is_quoted(raw):
-    """True when the raw line sits inside a blockquote (up to 3 spaces, >)."""
-    return re.match(r'^[ ]{0,3}>', raw) is not None
+def _quote_depth(line):
+    """How many blockquote markers lead this line (0 = not quoted)."""
+    depth, s = 0, line
+    while True:
+        m = re.match(r'^[ ]{0,3}>[ \t]?', s)
+        if not m:
+            return depth
+        depth += 1
+        s = s[m.end():]
+
+def _unquote_n(line, n):
+    """Strip at most n leading blockquote markers."""
+    s = line
+    for _ in range(n):
+        m = re.match(r'^[ ]{0,3}>[ \t]?', s)
+        if not m:
+            break
+        s = s[m.end():]
+    return s
 
 
 def _fm_block_lines(text):
@@ -282,12 +326,16 @@ def prose_of_md(text):
     """The prose of a Markdown text: fenced code removed, line by line.
 
     Fences (backtick runs or tilde runs) open with at most 3 leading
-    spaces and may carry an info string; a closing fence uses the same
-    marker, is at least as long, and carries nothing after it. The
-    blockquote boundary is asymmetric, as in CommonMark: a fence
-    opened inside a quote ends where the quote ends, but a fence
-    opened in prose treats quoted lines as literal content — a line
-    starting with > inside it is code, not a container change.
+    spaces and may carry an info string (a backtick fence's info may
+    not itself contain a backtick); a closing fence uses the same
+    marker, is at least as long, and carries nothing after it but
+    spaces and tabs. Blockquote nesting is tracked as a DEPTH, not a
+    boolean: a fence remembers the depth at which it opened; a line
+    of lesser depth ends its container (and the fence with it), a
+    line of greater depth is literal content, and at equal depth the
+    closer is judged on the line unquoted by exactly that depth.
+    Tabs are expanded to tab stops of 4 before any of this, so
+    column arithmetic follows CommonMark.
 
     Indented code is NOT excluded (round 3, decided with the LANE):
     an indented line that continues a paragraph or a list item is
@@ -299,19 +347,38 @@ def prose_of_md(text):
     items are not specially handled, and a change of blockquote depth
     (not just quoted / not-quoted) is not treated as a boundary.
     """
-    out, fence_char, fence_len, fence_quoted = [], None, 0, False
-    for raw in text.split('\n'):
-        quoted = _is_quoted(raw)
-        if fence_char is not None and quoted != fence_quoted:
-            if fence_quoted:
-                # The fence was opened inside a quote, and the quote
-                # has ended: the fence ends with its container.
-                fence_char, fence_len = None, 0
-            else:
-                # The fence was opened in prose: a quoted line inside
-                # it is literal code content, never a marker — the
-                # boundary is asymmetric, as in CommonMark.
+    out, fence_char, fence_len, fence_depth = [], None, 0, 0
+    for raw0 in text.split('\n'):
+        # Tabs expand to tab stops of 4 BEFORE any column reasoning:
+        # a tab after a quote marker advances to the next multiple
+        # of 4, so what follows it can sit at indent 4 (indented
+        # code), not at the 2 the raw characters suggest.
+        raw = raw0.expandtabs(4)
+        depth = _quote_depth(raw)
+        if fence_char is not None and depth != fence_depth:
+            if depth > fence_depth:
+                # A more deeply quoted line inside the fence is
+                # literal content: its extra markers are code, never
+                # structure. (Depth, not a quoted boolean — a literal
+                # > among the content must not pose as a marker.)
                 continue
+            # A less deeply quoted line: the container that held the
+            # fence has ended, so the fence ends with it; the line
+            # itself is processed fresh below.
+            fence_char, fence_len = None, 0
+        if fence_char is not None:
+            # Same depth as the opener: only a closing fence matters,
+            # judged on the line unquoted by exactly the fence's own
+            # depth. The closer's tail may hold spaces and tabs only
+            # (str.strip() would also forgive a nonbreaking space,
+            # which CommonMark counts as content).
+            line = _unquote_n(raw, fence_depth)
+            stripped = line.lstrip(' ')
+            if len(line) - len(stripped) <= 3 and stripped.startswith(fence_char * 3):
+                run = len(stripped) - len(stripped.lstrip(fence_char))
+                if run >= fence_len and stripped[run:].strip(' \t') == '':
+                    fence_char, fence_len = None, 0
+            continue
         line = _unquote_block(raw)
         stripped = line.lstrip(' ')
         indent = len(line) - len(stripped)
@@ -323,14 +390,13 @@ def prose_of_md(text):
         if marker is not None and indent <= 3:
             run = len(stripped) - len(stripped.lstrip(marker))
             rest = stripped[run:]
-            if fence_char is None:
-                fence_char, fence_len, fence_quoted = marker, run, quoted
+            if marker == '`' and '`' in rest:
+                pass  # not a fence: a backtick fence's info string
+                      # may not contain a backtick (CommonMark)
+            else:
+                fence_char, fence_len, fence_depth = marker, run, depth
                 continue
-            if marker == fence_char and run >= fence_len and rest.strip() == '':
-                fence_char, fence_len = None, 0
-                continue
-        if fence_char is None:
-            out.append(line)
+        out.append(line)
     return '\n'.join(out)
 
 def main(bundle):
@@ -380,7 +446,11 @@ def main(bundle):
             ver = version_of(fm)
             eof_expected = str_of(fm, 'expected_eof')
             lines = [l for l in text.split('\n') if l.strip()]
-            last = lines[-1].strip() if lines else ''
+            # The comparison is against the RAW line, exactly as
+            # declared ("the last non-empty line equals expected_eof"):
+            # strip() decides emptiness only — a marker padded with
+            # spaces is not the marker.
+            last = lines[-1] if lines else ''
             if fm_err is not None:
                 problems.append(fm_err)
             if ver is None:
@@ -430,4 +500,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v009
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v010
