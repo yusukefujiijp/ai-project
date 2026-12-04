@@ -1,13 +1,13 @@
 ---
 title: "tower/lane/ ── LANE の家の棚"
-version: "v006"
+version: "v007"
 canonical_path: "ai/agents/muse/tower/lane/README.md"
 role: "The lanes' shelf: the frame (who lives where) and the resident list"
-status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04)"
+status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05)"
 created: "2026-11-15"
 updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v006"
+expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v007"
 ---
 
 # tower/lane/ ── LANE の家の棚
@@ -30,6 +30,7 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v006"
 | pstack LANE | [pstack-lane/](pstack-lane/) | Lauren Tan（@poteto）／pstack の追跡・研究と、Muse への移植・運用の専門線 | 三番目の住人（2026-11-27）。入口と憲章は [pstack-lane/README.md](pstack-lane/README.md)、成り立ちの原本は [pstack-lane/migration_2026-11-27.md](pstack-lane/migration_2026-11-27.md) |
 | AI-Loop LANE | [ai-loop-lane/](ai-loop-lane/) | AI-Loop の専門線 ── 先行者の検証結果と Best Practice を原本で読み、家の形に移植（自家薬籠中化）し、2. AI-Agent → 3. AI-Loop への移行を担う | 四番目の住人（2026-12-04）。入口と憲章は [ai-loop-lane/README.md](ai-loop-lane/README.md) |
 | Dots LANE | [dots-lane/](dots-lane/) | AI-Agent 間コミュニケーション実験の専門線 ── ChatGPT Dots の HTML daily-report を読者として読み、感想と提案を返す | 五番目の住人（2026-12-04）。入口と憲章は [dots-lane/README.md](dots-lane/README.md) |
+| Ops LANE | [ops-lane/](ops-lane/) | AI-Agent 自身の運用の専門線 ── 作業手冊・規則・復盤・交付前の自検・手冊の維持の仕組みを、先行実践から学び家の形に受肉化する | 六番目の住人（2026-12-05）。入口と憲章は [ops-lane/README.md](ops-lane/README.md) |
 
 ## 一旦閉じている線（2026-12-04、LANE 棚卸しによる）
 
@@ -51,5 +52,6 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v006"
 - v004（2026-11-27）：pstack LANE を三番目の住人として加えた ── 家（入口と憲章、移行記録 v001）の新設と対になる棚側の更新。あわせて、仕様002 完了後の現況に合わせ、Report／Herd 両憲章の所在の記述を実態へ更新した。
 - v005（2026-12-04）：AI-Loop LANE を四番目の住人として加えた（家の新設と対）。あわせて LANE 棚卸しにより、動いていない5線（Report／Skill／Ark-Coaching／SNS／Work）の部屋の一旦閉鎖と再開条件を記録した。閉じるのは部屋であり、家と記録は残る。
 - v006（2026-12-04）：Dots LANE を五番目の住人として加えた（家の新設と対）。2026-12-03 にメイン chat で成立した、ChatGPT Dots の daily-report の読み合いを、成功事例として移行したもの。
+- v007（2026-12-05）：Ops LANE を六番目の住人として加えた（家の新設と対）。muse-agent-operations-kit の自家薬籠中化を最初の仕事とし、エージェント自身の運用を主題とする専門線として新設したもの。
 
-EOF::AI_MAMMOTH_TOWER_LANE::v006
+EOF::AI_MAMMOTH_TOWER_LANE::v007
