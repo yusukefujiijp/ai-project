@@ -1,13 +1,13 @@
 ---
 title: "ops-lane/ ── Ops LANE の家（入口と憲章）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/ops-lane/README.md"
 role: "Entrance and charter of the Ops LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
-status: "active / house created 2026-12-05 with charter, on the day the lane was established by YusukeJP's seal in the TOWER"
+status: "active / house created 2026-12-05 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; v002 adds the operations-model table from the kit incarnation"
 created: "2026-12-05"
 updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_OPS_LANE_README::v001"
+expected_eof: "EOF::AI_MAMMOTH_OPS_LANE_README::v002"
 ---
 
 # ops-lane/ ── Ops LANE の家
@@ -41,10 +41,27 @@ AI-Agent（特に Muse エージェント）自身の運用 ── 作業手冊�
 ### 憲章4. 現在地
 
 - 2026-12-05: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。
-- 最初の仕事は boot と、muse-agent-operations-kit の熟読・照合（自家薬籠中化の第一段階）である。
+- 2026-12-05: 第一段階（キットの熟読・照合）完遂。判断Task 1–7 は全て推奨どおり確定。TOWER との相談 Loop で実施設計 v002 に擦り合わせ済み。
+- 2026-12-05: 実施 ── Task 1（~/AGENTS.md のルール表へ効果測定を統合）、Task 2（較正ログ開始、baseline 実測済み）、Task 3（閉鎖の束を本レーンの終了報告の標準形として採用。方式 v002 の5件目の候補として登録）、Task 4（本書 v002 で運用モデル表を新設）。
+
+## 運用モデル表
+
+家の運用の核の仕組みについて、「何のためにあり・何で効きを確かめ・いつ変えるか」を1行ずつで保持する表。本レーンが所有する「ビュー」であり、検証器それぞれの機構の正本は各機構の文書に残る（単一所有）。muse-agent-operations-kit §5.2 の受肉化（判断Task 4、2026-12-05）。
+
+| 仕組み | 防ぐ失敗 | 効いている信号 | 変える・やめる条件 | 発火の担い手 |
+|---|---|---|---|---|
+| bundle_lint.py | 形式不備・版不整合のままの push | ゲート FAIL の実績（push を止めた回数） | 基盤側が同等検証を担う時／FAIL 実績ゼロが続き形骸化が疑われる時 | push 前（封の束の中の手動実行） |
+| check_mirrors.py | ローカル正本と repo ミラーの乖離の無自覚 | DRIFT／MISSING の検出実績 | ミラー方式自体をやめる時 | pstack 日次 watch 内 |
+| validate_references.py | references JSONL 契約違反の混入 | 実データの乖離検出実績（2026-12-04 に3種） | 契約が機械生成へ移行した時 | references 更新時 |
+| house_lint.py | 家の構造規律（入口の存在・LANE.md ゼロ等）の静かな崩れ | 実家 ALL PASS の継続、崩れた時の FAIL | 家の構造そのものが変わった時 | 家に触る束の前 |
+| verify_repo_writes（スキル） | 検証範囲の過大主張、未確認のままの完了宣言 | 読み戻し MD5 不一致の検出実績 | 基盤が読み戻し照合を標準で担う時 | repo 書き込みの都度（作法として） |
+| pstack 日次 watch（cron） | 上流の意味変更の見落とし | 差分報告の実績 | 上流の活動が止まった時 | cron（18:00 JST） |
+
+注記: bundle_lint と check_mirrors は互いのミラーを監査し合う関係にあり、本表はその相互作用も保持する。
 
 ## 来歴
 
 - v001（2026-12-05）: 家の新設。憲章は本書に内包する（仕様002）。
+- v002（2026-12-05）: 運用モデル表を新設（キット受肉化の実施 Task 4）。現在地に実施の記録を追記。
 
-EOF::AI_MAMMOTH_OPS_LANE_README::v001
+EOF::AI_MAMMOTH_OPS_LANE_README::v002
