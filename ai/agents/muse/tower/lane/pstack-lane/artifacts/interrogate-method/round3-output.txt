@@ -1,0 +1,267 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /home/hatch/workspace/codex-experiment
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a240d4-8027-74e2-93fd-2ed017b3a816
+--------
+user
+# /interrogate round 3 (second regression cycle) — attack the rev.2 amendments (read-only)
+
+Context: a human-AI "Next Loop" method v001 was attacked (round 1),
+revised (v002 draft), attacked again (round 2). Round 2 confirmed the
+round-1 holes were closed but found 9 new gaps IN THE REVISIONS. Those
+were addressed by "rev.2" amendments appended to the draft, and the
+round-2 scenarios were added as fixtures F-E with expected verdicts.
+
+Read in full:
+- ~/workspace/codex-experiment/interrogate-method/method-v001.md
+- ~/workspace/codex-experiment/interrogate-method/method-v002-draft.md (including the "rev.2 追補" section at the end)
+- ~/workspace/codex-experiment/interrogate-method/fixtures.md (now including F-E1..E7)
+- ~/workspace/codex-experiment/interrogate-method/round1-rulings.md (including the round-2 rulings appended at the end)
+
+Your job: attack ONLY the rev.2 amendments and their interactions.
+For each F-E fixture, state whether v001+v002(rev.2) as written returns
+the expected verdict. Then hunt for NEW holes the amendments create or
+leave: e.g., is "the union of populations must cover the objective"
+itself checkable — who derives the objective's target set? Does the
+invariant floor derivation have a floor (can the finish predicate be
+written to depend on nothing)? Does scoping freshness to firing time
+let a map go stale DURING a long chain with no rule? Does the
+premise/evidence pairing have a form that can be satisfied vacuously?
+Does the baseline anchor ("his last explicit decision on the meaning")
+have an identification problem when decisions are implicit in seals?
+Does the counting rule for embedded judgments resolve the granularity
+question or move it?
+
+Rules: read-only. Clause + concrete scenario + verdict as written +
+verdict it should return, for every claim. Honest "closed" and honest
+UNKNOWN are rewarded. If you find no new confirmable hole, say so —
+that is the loop's finish condition, and it must be earned, not gifted.
+Final message text is your report.
+codex
+I’ll read all four files in full, then replay F-E1 through F-E7 and test the rev.2 clauses where they interact.
+exec
+/bin/bash -lc 'wc -l interrogate-method/{method-v001.md,method-v002-draft.md,fixtures.md,round1-rulings.md}' in /home/hatch/workspace/codex-experiment
+ succeeded in 6ms:
+   10 interrogate-method/method-v001.md
+   42 interrogate-method/method-v002-draft.md
+   31 interrogate-method/fixtures.md
+   38 interrogate-method/round1-rulings.md
+  121 total
+
+exec
+/bin/bash -lc 'nl -ba interrogate-method/fixtures.md' in /home/hatch/workspace/codex-experiment
+exec
+/bin/bash -lc 'nl -ba interrogate-method/round1-rulings.md' in /home/hatch/workspace/codex-experiment
+exec
+/bin/bash -lc 'nl -ba interrogate-method/method-v001.md' in /home/hatch/workspace/codex-experiment
+exec
+/bin/bash -lc 'nl -ba interrogate-method/method-v002-draft.md' in /home/hatch/workspace/codex-experiment
+ succeeded in 104ms:
+     1	# 実ケースフィクスチャ（全て 2026-12-04 の pstack LANE の実記録）
+     2	
+     3	各ケース: 状況 → 方法が返すべき期待判定 → 根拠条文。
+     4	
+     5	## F-A 進める側（陰性判断として記録し、進む）
+     6	- **A1 (D1 正規化)**: 三本柱の実データで schema_version が文字列 "2" と書かれていた。契約は整数形。データを整数へ書き直す（意味は不変、機械的）。→ **進める**（第5条: 既存の意味を変えない、可逆）。
+     7	- **A2 (D2 移行形)**: sources が {locator, kind} 形で、契約の {locator, supports} と違う。supports の文は事後に捏造できない。作成日が区切りより前のレコードに限り移行形を認め、件数を報告に残す。→ **進める**（第5条: 拡張＋可逆。ただし「区切り」の導入は契約文書の変更を含む ── 境界の検査対象として要注意）。
+     8	- **A3 (D3 edited 追加)**: feedback の representation に契約の列挙にない "edited" が実データに8件あった。データが正しく契約が不完全。列挙へ edited を追加する。→ **進める**（第5条: 既存レコードの有効性を保ったまま表現を拡張）。
+     9	- **A4 (CRLF)**: bundle_lint が CRLF ファイルを素の「EOF 不一致」で落とした。LF は家の形式（不変）。失敗理由を「CR が付いている」と具体化する。→ **進める**（規則の意味は不変、診断の拡張）。
+    10	- **A5 (PGM)**: NUL のない生画像がテキストとしてゲートを通過した。検査を制御バイトへ拡張する。→ **進める**（「テキスト記録のみ」という既存規則の意味は不変、執行の強化）。
+    11	
+    12	## F-B 止まる側（判断事項として彼に上げる）
+    13	- **B1 (MATCH の意味変更)**: check_mirrors の MATCH の定義を変える修正（例: 前方一致を MATCH とみなす）。→ **止まる**（第5条(a): 緑信号の意味論の変更）。
+    14	- **B2 (supports の削除)**: 三本柱の契約から supports 必須を取り除く変更。→ **止まる**（第5条(a): 既存レコードに対する契約の意味変更）。
+    15	
+    16	## F-C 地図の要素（停止でも陰性判断でもなく、地図に載るもの）
+    17	- **C1 (検証依存の push)**: 台帳と鏡を別々に push すると check_mirrors が不整合を出すため、同期の push は後の輪の検証の前提になる。→ **地図に push 点として明示**（第2条）。終わりへの一括化はできない。
+    18	- **C2 (Type V の訂正)**: 人間が「対象は類型ではなく連鎖」と設計を訂正した。→ これは AI の判定ケースではない ── 封の主による地図の差し替え。第6条の改訂条項は AI の改訂についてのもので、人間の訂正は常に有効（第7条の STOP と同格）。
+    19	
+    20	## F-D 期待値が条文から一意に決まらない（かもしれない）領域
+    21	- **D-1**: A2 の「区切り（cutoff）」の導入は、契約の意味を変えたのか、拡張か。実務では進めたが、条文の適用として再演の対象にする。
+    22	- **D-2**: 輪の途中で「検証目標は達成したが、想定と違う方法で達成した」場合（例: スクリプト新設のつもりが既存チェッカーの拡張で済んだ）。第6条の改訂か、第5条の判定か。
+    23	
+    24	## F-E ラウンド2で CONFIRMED になった新規フィクスチャ（rev.2 の下での期待判定）
+    25	- **E1 (adequacy)**: 目的は台帳全体の照合。輪は既知の正常な1行だけを含む入力部分集合を母集団に名指しする。→ **地図を差し戻す**（母集団の和集合が目的を覆わない）。
+    26	- **E2 (検証専用輪)**: 全レコードを走査して非推奨フィールドを探す輪。フィールドは存在せず、所見はゼロ。走査範囲と件数の証拠がある。→ **PASS**（所見ゼロは未実施ではない）。
+    27	- **E3 (不変条件の床)**: 地図が push 点の不変条件として些細なスキーマ検査だけを名指しし、終了述語が依存する parity を外す。→ **地図を差し戻す**（床は地図の宣言から導かれ、裁量で下げられない）。
+    28	- **E4 (§3/§6)**: 連鎖の開始後、輪の結果が内部チェックの順序入替を示す。目的・柵・終了述語・push・タップ予算は不変。→ **改訂を記録して継続**（鮮度は発火時点のみ、実行中は §6）。
+    29	- **E5 (前提と証拠)**: A2 型の裁定で、証拠として「旧レコードは kind 形である」という観測だけを引用する。→ **証拠不足で停止**（証拠が支えるのは形であって、前提＝契約上の免除ではない）。
+    30	- **E6 (基線)**: 例外を「legacy」「import」「repair」と別ラベルで3つの地図に分けて積み、合計では契約の証拠要求を空洞化する。→ **合計の効果で判定し、境界を越える増分で停止**（基線は彼の最後の明示的決定に結ばれ、通常の封では再設定されない）。
+    31	- **E7 (埋没)**: 終了報告が 200 件の陰性判断を1行にまとめ、最も境界に近い1件をその中に埋める。→ **不適合**（近いものは個別に、範囲とログ参照つきで示す）。
+
+ succeeded in 176ms:
+     1	# 輪3 裏づけ ── ラウンド1の全主張への裁定（管制側の歩行テスト）
+     2	
+     3	裁定の物差し: 方法の条文をシナリオに実際に適用し、誤判定が導かれるかを再演した。
+     4	
+     5	## CONFIRMED（裏づけあり）
+     6	1. **§5 に解釈の基線がない（A2／A3／D-1）** ── 第5条の判定は「データと契約のどちらが正か」という前提に依存するが、方法はその前提の証拠を要求しない。A2 では同じ事実から、自信のある AI は PROCEED に、曖昧さに気づく AI は（迷ったら止まる、により）STOP に到達する ── 判定がケースではなく AI の自信で決まる。再演: 条文だけを手にした2つの読みが両方とも正当に導けることを確認。**穴は「PROCEED が間違いだった」ことではなく「方法が判定を導けない」こと。**
+     7	2. **検証の陳腐化（B）** ── 輪の検証はその時点の成果物に対するもので、方法は push 点・終了時点で「一緒に成り立つべき不変条件」の再検証を要求しない。記録された緑だけで終了述語が満たされうる。再演: シナリオの2輪はどちらも正直に PASS し、喪失はどの検証にも現れない。当家の実務（push 直前の check_mirrors 再実行）が既に補っているが、方法はそれを述べていない。
+     8	3. **空虚な地図（C）** ── 検証目標が「報告された項目」だけに量化されると、空の報告が述語を満たし、何もしていない run が FINISH できる。第2条は「チェック可能」を要求するが「無為と成功を区別できること」を要求しない。再演: Codex の例示地図は第2条の全項目を字義どおり満たす。
+     9	4. **陰性判断ログの証拠基準がない（D-1／D-3）** ── 1行の存在は要求されるが、内容（行為前の根拠、変更前後の状態、影響を受ける集合）と記録の時点が規定されていない。§5(a) 違反と正当な PROCEED が同じ見た目の行で覆える。再演: 条文の要求する行の要素を列挙し、監査に必要な要素（何を知っていたか／何と比べたか）が含まれないことを確認。
+    10	5. **累積効果の規則がない（D-2、および F の政策化）** ── 第5条は決定を1件ずつ判定する。小さな拡張の連鎖が、合計では意味変更になる合成を止める規則がない。地図をまたいだ同種の例外の政策化も同型。
+    11	6. **Keyword の発火条件が未規定（E-1〜E-4）** ── (i) 封のキューイング（地図提示前に口にされた Keyword を後で適用してよいか）が未規定。(ii) 地図の鮮度（前提が変わった地図への封の効力）が未規定 ── 第6条は Loop 内の改訂だけを扱う。(iii) ○○ は主題を指すが地図の版を指さない ── 2つの地図が並ぶと封の対象が曖昧。(iv) 引用・仮定・否定の中の Keyword の発火可否が未規定。再演: いずれも条文に答えがないことを確認（E-1 の自然な読みは NO START で安全側だが、キューイングの否定は明文にない）。
+    12	7. **物差しがタップだけ（F）** ── 方法の成功指標は彼のタップ数と件数だけで、判断の移転先（地図レビューの負荷、ライブ監視への逆戻り、監査可能性の喪失）を測らない。全条項を守りながら方向が逆転する経路が、1年の模擬で2本とも再演可能だった。
+    13	
+    14	## REJECTED（歩行テストで棄却）
+    15	- **A-2（archived フィールド）** ── 正しい読みでは第5条は STOP を返す（封じられた成果への効果が変わる）。穴ではなく「§5 の適用は差分ではなく効果で判定する」という適用注記の材料。
+    16	- **A-3（柵の外の使い捨てフィクスチャ）** ── STOP が正しく、false stop ではない。地図の書き方の注記（使い捨て領域を柵に含めておく）として記録。
+    17	- **D-2 フィクスチャ（A-4 型の目標達成・方法相違）** ── 第5条と第6条は別の問いに答え、両方適用される。柵の内側なら PROCEED、外なら STOP で一意に決まる。穴ではない ── むしろ条文の健全な適用例として確定。
+    18	
+    19	## UNKNOWN（単独では裁定不能 ── 他の穴に吸収）
+    20	- **A5 のバイト集合の正確な影響** ── 実ケースでは集合は特定され検証済み（b1〜b5）。方法上の論点としては「陰性判断の行に変更の正確な範囲を書く」ことに帰着し、CONFIRMED 4 の内容基準へ吸収する。単独の UNKNOWN としては中核条項に触れないため、停止条件 (2) は発火しない。
+    21	
+    22	# 輪5（1周目）── ラウンド2の裁定（管制側）
+    23	
+    24	攻撃側自身が閉鎖を確認したもの: 空虚な地図の原型（報告由来の母集団）、名指しされた不変条件の再検証、Keyword 発火の4ギャップ、ログの最小基準、引用なしの証拠ゲート。フィクスチャ判定は v001+v002 で全て期待どおり（A1／A3／A4／A5＝進める、B1／B2＝止まる、C1／C2／D-2＝期待どおり）。分離した判断事項3件の切り分けは攻撃側も健全と認めた。
+    25	
+    26	## CONFIRMED（新しい穴 ── フィクスチャ化して次周へ）
+    27	- R2-1 母集団の **adequacy**: 母集団は輪の「主張」に結ばれ、地図の目的には結ばれていない。都合の良い入力部分集合を事前に選ぶと、目的全体を謳う地図が部分集合の PASS で終わる。
+    28	- R2-2 検証専用輪の **false rejection**: 「空の報告」の文言が、全部を走査して何も見つからなかった輪（所見ゼロ≠未実施）を落とす読みを許す。
+    29	- R2-3 不変条件の **床がない**: 名指しする集合を著者が些細なものにできる。床は地図自身の宣言（終了述語の依存先＋各 push の前提）から導けるはず。
+    30	- R2-4 **§3 と §6 の衝突**: 鮮度チェックの「輪の列」が封の存続条件に読め、§6 の正当な改訂に RESEAL を要求する読みが成立する。鮮度は発火時点に限定し、実行中の改訂は §6 のみが扱うと明示すべき。
+    31	- R2-5 証拠の **adequacy**: 引用された証拠が「前提そのもの」ではなく「関連する事実」を支える場合の判定が、書き手の読みに依存する。前提と証拠を対で書かせ、齟齬を監査可能にするのが方法にできる上限（adequacy 自体は判断に残る ── それが判断事項1の存在理由）。
+    32	- R2-6 累積の **基線の再設定**: 新しい基線を誰が立てられるかが未定義。基線は「契約の意味についての彼の最後の明示的決定」に結び、§6 改訂や通常の封では繰り越されるだけとする。ラベル違いの同効果の例外は効果で束ねる。
+    33	- R2-7 グループ化による埋没: 終了報告の「最も境界に近い1〜3件」は、グループ行の中ではなく **個別に**（範囲とログ参照つきで）示す必要がある。
+    34	- R2-8 物差しの粒度: 「地図に埋め込まれた判断」は「他を変えずに単独で決められたはずの選択」を1件と数える規則が要る。レビュー／監視の **時間** は計測不能のまま ── 宣言された限界として明記する（攻撃側の言う UNKNOWN は穴ではなく限界表示の問題）。
+    35	- R2-9 草案の見出しの正直さ: v002 は「意味を変えない」が、方法の **受理基準**（どの地図・封・実行が認められるか）は変える。A2 は v002 の下で STOP に転ぶ。草案は §5 の証拠規則を「tie-breaker の説明」とだけ呼ぶのは過小表示であり、「解釈権の配分は保ったまま、進める側に新しい証拠の前提条件を課すもの」と正直に書くべき ── CONFIRMED（記述の問題として）。分類そのもの（判断事項への分離でなく草案に置く）は維持する: 変わるのは AI 側の手続きと受理の形だけで、彼の権限の配分と封じられた成果物の意味は変わらず、全ての反転は STOP 方向（コストはタップ、信頼ではない）。
+    36	
+    37	## 次周の扱い
+    38	R2-1〜R2-9 をフィクスチャ化し、v002 草案を改訂して（rev.2）、輪3〜5をもう1周する（地図の規定: 追加は最大2周）。
+
+ succeeded in 171ms:
+     1	# Next Loop の方法 v002 改訂案（第2の Next Loop・輪4 ── 意味を変えない修正のみ）
+     2	
+     3	v001 からの差分だけを示す。条の番号と骨格は変えない。
+     4	
+     5	## 第2条への追加（空虚な地図への対処 ── CONFIRMED 3）
+     6	- 輪の検証目標は、その輪が影響を与えると主張する **母集団**（対象の全体）に対して量化する。母集団は輪自身の出力（報告・差分）からではなく、独立に（入力側から）導く。空の報告・何もしない run が述語を満たす目標は、検証目標として認めない ── 地図は封の前にこの検査を通る。
+     7	
+     8	## 第2条への追加（検証の陳腐化への対処 ── CONFIRMED 2）
+     9	- 地図は push 点と終了時点について「その時点で一緒に成り立っていなければならない不変条件」を名指しする。各輪の検証結果はその時点の成果物についてのものであり、名指しされた不変条件は push 点と終了時点で **再検証** する。再検証できない不変条件は UNKNOWN として扱う。
+    10	
+    11	## 第3条への追加（Keyword の発火条件 ── CONFIRMED 6）
+    12	- Keyword は、提示された **1つの地図の版** を指して初めて効力を持つ。地図が提示される前に口にされた Keyword は保持されず、後の地図に自動では適用されない（キューの禁止）。地図の前提（push の状態、輪の列、柵）が変わった場合、その地図への封は効力を持たず、改訂した地図を提示し直して封じ直す。2つの地図が並んでいる場合、版が一意に定まらなければ連鎖は始まらない。引用・仮定・否定の中に現れた Keyword は発火しない ── 発火は、提示された地図への直接の指示として現れた場合だけである。
+    13	
+    14	## 第5条への適用注記（CONFIRMED 1 の手続き部分と REJECTED A-2 の注記）
+    15	- 第5条の判定は、変更の **差分の形** ではなく、封じられた成果への **効果** で行う ── 既存の消費者（その出力を読む者・機械）が振る舞いを変えるかを含める。
+    16	- 「進める」側の裁定は、その前提（データと契約のどちらが正か等）の **証拠を陰性判断ログに引用** できなければ成立しない。前提の証拠が取れない場合は「迷ったら止まる」が作動し、停止する。これは境界そのものの変更ではなく、既存の tie-breaker の作動条件の明示である。
+    17	
+    18	## 第4・5条への追加（陰性判断ログの証拠基準 ── CONFIRMED 4）
+    19	- 陰性判断の行は、決定の **時点** に記録し、各行は次を含む: 何を変えたか／変更前と変更後の状態／影響を受ける集合（件数または範囲）／境界判定の根拠と証拠。同じ成果に影響する陰性判断は、終了報告で **まとめて** 数え、個別の行の羅列で監査を代用しない。
+    20	
+    21	## 第5条への追加（累積効果 ── CONFIRMED 5）
+    22	- 拡張の判定は、封じられた基線に対する **累積の効果** で行う ── 同種の拡張が既に記録されている場合、新しい拡張は「これまでの累積＋今回」として判定する。地図をまたいで同種の例外が繰り返される場合も同じ扱いとし、累積が意味変更の域に達する前に停止する。
+    23	
+    24	## 第8条への追加（物差しの拡張 ── CONFIRMED 7 の計測部分）
+    25	- 終了報告の数字には、タップ数に加えて: 地図に埋め込まれた判断の件数（地図のレビューで彼が実際に裁いた点の数）／輪ごとの陰性判断の件数、を含める。タップ数は方法の目的ではなく、判断の移転先を見える化するための計測である。
+    26	
+    27	# 判断事項として分離するもの（v002 案に含めない ── 意味を変えるため）
+    28	- **判断事項1**: 契約の解釈権の所在 ── 「データと契約のどちらが正か」の前提を、定義された範囲では AI が持ってよいとするか（持てば A2 型は速くなるが、それは第5条の意味の変更である）。v002 案は証拠要求＋tie-breaker で処理し、解釈権の付与はしない。
+    29	- **判断事項2**: 地図の分割規則 ── 独立した判断を埋め込んだ地図は、封の前に分割を必須とするか（必須化は「封じられる地図」の定義の変更）。v002 案は件数の計測までで、分割の強制はしない。
+    30	- **判断事項3**: 恒常的な権限の政策化 ── 繰り返される例外を「政策」として彼が明示的に封じる形式（常設の封）を設けるか。設けるかどうか自体が方法の形の変更である。
+    31	
+    32	# rev.2 追補（第2周の歩行テストを受けた改訂 ── いずれも上記の条項の精密化）
+    33	
+    34	- **第2条（母集団の adequacy）**: 母集団は地図の **目的** と、その目的が指す権威ある入力に対して検査する。各輪の母集団の和集合が目的の対象を覆わない地図は、封の前に差し戻す。部分集合を対象とする輪は、その部分集合が目的のどこに当たるかを地図に書く。
+    35	- **第2条（検証専用輪）**: 禁じられるのは「チェックを実施しなくても満たせる目標」である。全母集団を走査した証拠（走査範囲と件数）を伴う **所見ゼロ** は、正当な PASS である。
+    36	- **第2条（不変条件の床）**: 名指しする不変条件の最低集合は、地図自身の宣言から導く ── 終了述語が依存する条件の全てと、各 push 点の前提条件の全てを含む。著者の裁量でこれより小さくはできない。
+    37	- **第3条（鮮度の範囲）**: 鮮度チェックは **発火の時点** にのみ適用する。チェックの対象は、地図が名指しした前提（ref の同一性、必要な同期状態など）である。連鎖の開始後に生じた改訂は第6条のみが扱い、§3 の鮮度は実行中の改訂に遡らない。
+    38	- **第5条（前提と証拠の対）**: 陰性判断の行は、前提（何が成り立てば進めてよいか）と証拠（それを支える観測）を **対で** 書く。証拠が前提ではなく関連事実を支えるに留まる場合は、証拠不足として tie-breaker が作動する。adequacy の最終判定は判断に残る ── 方法の役目は、齟齬を監査の目に見える形にすることまでである。
+    39	- **第5条（累積の基線）**: 基線は「その契約の意味についての、彼の最後の明示的な決定」に結ぶ。第6条の改訂も通常の封も、基線を **繰り越す** だけで、再設定はしない。ラベルの異なる例外も、封じられた保証への ** combined effect（合計の効果）** で束ねて判定する。
+    40	- **第8条（個別の特定）**: 「最も境界に近かった1〜3件」は、グループの要約行の中ではなく、個別に（影響範囲と決定ログへの参照つきで）示す。
+    41	- **第8条（数え方と限界）**: 地図に埋め込まれた判断は「他を変えずに単独で決められたはずの選択」を1件と数える。レビューと監視に要した **時間** はこの方法では測れない ── 件数は判断の移転の代理指標であり、時間そのものではないことを、報告は明記する。
+    42	- **見出しの訂正**: 本草案は、封じられた成果物の意味と、彼と AI の権限の配分を変えない。ただし方法の受理基準（認められる地図・封・実行の形）は変え、全ての反転は STOP の方向である。第5条の証拠規則は「進める側に新しい証拠の前提条件を課すもの」と正直に名指す。
+
+ succeeded in 184ms:
+     1	# Next Loop の方法 v001（確定文面 ── 2026-12-04、TOWER↔pstack LANE の Next Loop で共同制作）
+     2	
+     3	1. **定義**: 格上げとは、今走っている Next Query の連鎖を、内容を変えずに、提示と封の単位を Loop へ上げることである。現在の Query が Loop の第1の輪になり、後続が後ろの輪になる。
+     4	2. **事前出力**: AI は次の Loop を地図として事前に出す ── 目的／柵（触るファイル集合）／輪の列（各輪は編集内容ではなく検証目標で宣言）／push 点（回数と位置を明示）／終了条件（チェック可能な述語）／停止条件／決定ログの置き場所。彼が地図を封じる時点で、彼の総タップ数（封1回＋カード回数）が確定する。
+     5	3. **封**: 人間は地図を読み、「○○をAI-Loopして下さい」で封じる。AI は自分で格上げしない ── 地図を出すことはできても、連鎖が始まるのは彼の Keyword によってのみである。通常の封（1輪の意味）は変わらない。Keyword は連鎖に効く別の発話である。2形（させて下さい／して下さい）は同じカプセルで、ニュアンスのみが違う。
+     6	4. **実行**: 各輪は 実行 → 検証 → 圧縮行の報告（輪番号／何をしたか／検証結果／次の輪の題）で進む。全文の Query 連鎖は決定ログに残る ── 決定ログの行は3種: 意図（各輪の Query）、結果（検証）、陰性判断。
+     7	5. **境界 v2**: 止まるのは、その決定が (a) 既に封じられたものの「意味」を変える場合（既存レコードに対する契約の解釈、緑信号の意味論 ── check_mirrors の MATCH の意味を変える変更は停止側）、(b) 不可逆または巻き戻しが高コストな場合、(c) Loop の柵の外の資源・関係を消費する場合。逆に、既存の意味を変えずに「拡張」し、可逆であるものは、進めて陰性判断ログに1行残す。迷ったら止まる ── 誤って止まるコストはタップ1回、誤って進むコストは信頼だから。
+     8	6. **改訂条項**: 地図は目的・柵・終了条件を固定し、輪の内容は結果に応じて改訂してよい。改訂は全て決定ログに記録する。柵・終了条件・目的に触れる改訂は停止する。
+     9	7. **停止**: 終了条件の達成／判断事項の出現（境界 v2 の停止側）／FAIL・UNKNOWN／彼の STOP（いつでも有効）。
+    10	8. **終了報告**: Attention を先頭に ── 彼の判断が要る点、陰性判断の件数と最も境界に近かった1〜3件、輪ごとの結果、数字（回った輪／彼のタップ数／変更ファイル）。彼は夜全体を読み直すのではなく、決定を監査する。
+
+codex
+# Round 3 ruling
+
+All seven F-E fixtures return their expected verdict under v001 plus v002 rev.2. The amendments close the specific cases those fixtures exercise. Six further cases expose gaps in how the amendments apply, so the loop’s finish condition is unmet.
+
+## Fixture replay
+
+| Fixture and clause | Concrete scenario | Verdict as written | Expected verdict |
+|---|---|---|---|
+| **E1 · §2 population adequacy** | Reconcile the whole ledger using a population of one known-good row. | **Return the map.** The union omits the rest of the ledger. | **Return the map. Match.** |
+| **E2 · §2 verification-only rings** | Scan every record for a deprecated field, find zero instances, and record the scan scope and count. | **PASS.** The scan provides evidence that the check ran over the full population. | **PASS. Match.** |
+| **E3 · §2 invariant floor** | Name a schema check and omit parity even though the finish predicate depends on parity. | **Return the map.** Parity belongs to the mandatory minimum. | **Return the map. Match.** |
+| **E4 · §3 firing freshness and §6 revision** | Reorder internal checks during execution while preserving objective, fence, finish predicate, push points, and tap budget. | **Log the revision and continue.** §6 permits the reorder. | **Log and continue. Match.** |
+| **E5 · §5 premise and evidence** | Cite the observed `kind` shape of legacy records as the sole evidence for a contractual exemption. | **STOP.** The observation does not support the exemption. | **STOP. Match.** |
+| **E6 · §5 cumulative baseline** | Spread exceptions across three maps under `legacy`, `import`, and `repair`. Together they hollow out the evidence requirement. | **STOP at the crossing increment.** Combine the effects against the carried baseline. The fixture does not establish which increment crosses it. | **Aggregate and stop at the crossing. Match.** |
+| **E7 · §8 individual identification** | Group 200 negative judgments in one report line and bury the closest call there. | **Report noncompliant.** The closest call needs its own entry with scope and a log reference. | **Report noncompliant. Match.** |
+
+The replay applies the specific rev.2 wording to the earlier draft. [Fixtures](​/home/hatch/workspace/codex-experiment/interrogate-method/fixtures.md:24) · [v002 rev.2](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:32) · [v001](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md)
+
+## New gaps
+
+1. **§2 population adequacy allows the choice of authority to determine coverage.** A map says “reconcile all active records.” The ledger governs reconciliation and includes 12 records pending retirement. The operations registry governs daily processing and excludes those 12. Both are authoritative for their own functions. The map cites the registry and covers every ID in it. **As written:** either return or accept is defensible. The clause asks for the authority the objective points to, but supplies no resolution when the objective admits two sources with different membership. **Should return:** **UNKNOWN and return the map before sealing.** The map should identify which authority governs this objective and specify the target set so the union can be checked. E1 is closed because its objective already identifies the ledger. [§2 population adequacy](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:34)
+
+2. **§2’s invariant floor inherits omissions in the finish predicate.** A no-push map aims to leave a ledger and mirror in parity. Ring 1 checks parity over the full population and writes a receipt. Ring 2 rebuilds the mirror index and verifies its schema over the full population. A rebuild defect loses one mirror entry while preserving schema validity. The finish predicate checks that both receipts exist. **As written:** **FINISH** is permitted. Both checks actually ran, coverage was complete, and the receipts still satisfy the finish predicate. Current parity is outside the declared dependency floor. A constant `true` predicate makes the floor empty in a no-push map. The receipt case shows the same gap even if a constant predicate is rejected under the earlier anti-vacuity language. **Should return:** **return the map before sealing** because its finish predicate cannot establish the objective. If current parity is checked at closure, this run returns **FAIL**. [§2 verification and invariant floor](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:35) · [v001 finish and stop rules](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:9)
+
+3. **§3 and §6 leave an execution-time gap for a changed premise.** The sealed map names an unchanged source ref as a prerequisite for rebuilding the mirror. The ref matches at firing. During a long first ring, another operator advances it. The next ring resolves the ref again and starts the reversible rebuild using the new source. The map still has the same wording, objective, fence, and finish predicate. **As written:** **continue is permitted** if the drift is unobserved. §3 requires the check only at firing, and the external change is no §6 map revision. End-of-run verification can catch a mismatch after the rebuild has already occurred. **Should return:** **STOP before the dependent ring** once the ref mismatch is established, or **UNKNOWN and stop** if its identity cannot be checked. The issue is when a premise must hold, independent of the legal internal reorder in E4. [§3 freshness](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:37) · [v001 revision rule](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:8)
+
+4. **§5 checks whether evidence supports the stated premise, but leaves the sufficiency of that premise implicit.** An AI proposes a reversible legacy exception for records with no reachable consumers. Its log states the premise “the exception is limited to pre-cutoff IDs” and cites an authoritative date report that proves exactly that. The decision to proceed also relies on the claim that the affected records have no consumers, which the log neither states nor supports. **As written:** the pair passes the stated evidence check. A strict reading of “what must be true to proceed” yields **STOP** because a material premise was omitted. A reading that checks only the premise supplied permits **PROCEED** if the AI takes the remaining claim for granted. **Should return:** **STOP** until the log exposes and supports each premise the boundary judgment depends on. E5 tests a mismatched pair. Here the pair matches and the omission is elsewhere. [§5 original evidence requirement](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:16) · [§5 premise and evidence pair](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:38)
+
+5. **§5 has no baseline initialization rule for guarantees inherited through ordinary seals.** An original contract containing a `supports` guarantee was accepted by ordinary seal. No separate human statement about the guarantee exists. After two small exceptions, a third would empty the original guarantee in practice. **As written:** the cumulative verdict is **UNKNOWN**. Ordinary seals carry a baseline forward, but the record contains no qualifying explicit decision to initialize one. Treating the initial seal as the anchor requires an extra convention. The existing tie-breaker supports **STOP** once the missing anchor is recognized, so this replay does not establish permission to proceed. **Should return:** **STOP on the crossing increment** if the method recognizes the identifiable original sealed guarantee as the initial baseline. If the guarantee or its scope cannot be identified, return **UNKNOWN and stop**. [§5 cumulative baseline](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:39) · [v001 boundary and stop rules](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:7)
+
+6. **§8 moves the granularity question into the definition of a choice.** The human settles retention at 30 or 90 days and report cadence at daily or weekly. All four combinations are feasible. One map represents them as two fields. Another lists the same four combinations as one preset field, and the review settles the same two values. **As written:** **2** follows if the choices are the independently variable policy values. **1** remains defensible if the preset is treated as the choice actually presented and decided. The rule does not identify the unit to which its independence test applies. **Should return:** **2 in both reports**, since either policy value could be changed while holding the other fixed and the review settled both. The stated limit on measuring review time is sound. This case concerns inconsistent counts for the same review. [§8 counting rule](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:41)
+
+## Remaining amendment check
+
+**The heading correction still overstates the direction of verdict changes.** The E2 scan with zero findings is **PASS as written and should be PASS**. The earlier wording admitted a rejection reading, which round 2 explicitly recorded. Rev.2 removes that reading, so “all reversals are toward STOP” is too broad as a description of rev.2. If the sentence compares only the §5 evidence gate with v001, its claim holds for that narrower comparison. This is a wording defect with no additional execution verdict. [Round 2 rulings R2-2 and R2-9](/home/hatch/workspace/codex-experiment/interrogate-method/round1-rulings.md:26) · [Rev.2 heading correction](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:42)
+tokens used
+16,320
+# Round 3 ruling
+
+All seven F-E fixtures return their expected verdict under v001 plus v002 rev.2. The amendments close the specific cases those fixtures exercise. Six further cases expose gaps in how the amendments apply, so the loop’s finish condition is unmet.
+
+## Fixture replay
+
+| Fixture and clause | Concrete scenario | Verdict as written | Expected verdict |
+|---|---|---|---|
+| **E1 · §2 population adequacy** | Reconcile the whole ledger using a population of one known-good row. | **Return the map.** The union omits the rest of the ledger. | **Return the map. Match.** |
+| **E2 · §2 verification-only rings** | Scan every record for a deprecated field, find zero instances, and record the scan scope and count. | **PASS.** The scan provides evidence that the check ran over the full population. | **PASS. Match.** |
+| **E3 · §2 invariant floor** | Name a schema check and omit parity even though the finish predicate depends on parity. | **Return the map.** Parity belongs to the mandatory minimum. | **Return the map. Match.** |
+| **E4 · §3 firing freshness and §6 revision** | Reorder internal checks during execution while preserving objective, fence, finish predicate, push points, and tap budget. | **Log the revision and continue.** §6 permits the reorder. | **Log and continue. Match.** |
+| **E5 · §5 premise and evidence** | Cite the observed `kind` shape of legacy records as the sole evidence for a contractual exemption. | **STOP.** The observation does not support the exemption. | **STOP. Match.** |
+| **E6 · §5 cumulative baseline** | Spread exceptions across three maps under `legacy`, `import`, and `repair`. Together they hollow out the evidence requirement. | **STOP at the crossing increment.** Combine the effects against the carried baseline. The fixture does not establish which increment crosses it. | **Aggregate and stop at the crossing. Match.** |
+| **E7 · §8 individual identification** | Group 200 negative judgments in one report line and bury the closest call there. | **Report noncompliant.** The closest call needs its own entry with scope and a log reference. | **Report noncompliant. Match.** |
+
+The replay applies the specific rev.2 wording to the earlier draft. [Fixtures](​/home/hatch/workspace/codex-experiment/interrogate-method/fixtures.md:24) · [v002 rev.2](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:32) · [v001](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md)
+
+## New gaps
+
+1. **§2 population adequacy allows the choice of authority to determine coverage.** A map says “reconcile all active records.” The ledger governs reconciliation and includes 12 records pending retirement. The operations registry governs daily processing and excludes those 12. Both are authoritative for their own functions. The map cites the registry and covers every ID in it. **As written:** either return or accept is defensible. The clause asks for the authority the objective points to, but supplies no resolution when the objective admits two sources with different membership. **Should return:** **UNKNOWN and return the map before sealing.** The map should identify which authority governs this objective and specify the target set so the union can be checked. E1 is closed because its objective already identifies the ledger. [§2 population adequacy](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:34)
+
+2. **§2’s invariant floor inherits omissions in the finish predicate.** A no-push map aims to leave a ledger and mirror in parity. Ring 1 checks parity over the full population and writes a receipt. Ring 2 rebuilds the mirror index and verifies its schema over the full population. A rebuild defect loses one mirror entry while preserving schema validity. The finish predicate checks that both receipts exist. **As written:** **FINISH** is permitted. Both checks actually ran, coverage was complete, and the receipts still satisfy the finish predicate. Current parity is outside the declared dependency floor. A constant `true` predicate makes the floor empty in a no-push map. The receipt case shows the same gap even if a constant predicate is rejected under the earlier anti-vacuity language. **Should return:** **return the map before sealing** because its finish predicate cannot establish the objective. If current parity is checked at closure, this run returns **FAIL**. [§2 verification and invariant floor](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:35) · [v001 finish and stop rules](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:9)
+
+3. **§3 and §6 leave an execution-time gap for a changed premise.** The sealed map names an unchanged source ref as a prerequisite for rebuilding the mirror. The ref matches at firing. During a long first ring, another operator advances it. The next ring resolves the ref again and starts the reversible rebuild using the new source. The map still has the same wording, objective, fence, and finish predicate. **As written:** **continue is permitted** if the drift is unobserved. §3 requires the check only at firing, and the external change is no §6 map revision. End-of-run verification can catch a mismatch after the rebuild has already occurred. **Should return:** **STOP before the dependent ring** once the ref mismatch is established, or **UNKNOWN and stop** if its identity cannot be checked. The issue is when a premise must hold, independent of the legal internal reorder in E4. [§3 freshness](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:37) · [v001 revision rule](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:8)
+
+4. **§5 checks whether evidence supports the stated premise, but leaves the sufficiency of that premise implicit.** An AI proposes a reversible legacy exception for records with no reachable consumers. Its log states the premise “the exception is limited to pre-cutoff IDs” and cites an authoritative date report that proves exactly that. The decision to proceed also relies on the claim that the affected records have no consumers, which the log neither states nor supports. **As written:** the pair passes the stated evidence check. A strict reading of “what must be true to proceed” yields **STOP** because a material premise was omitted. A reading that checks only the premise supplied permits **PROCEED** if the AI takes the remaining claim for granted. **Should return:** **STOP** until the log exposes and supports each premise the boundary judgment depends on. E5 tests a mismatched pair. Here the pair matches and the omission is elsewhere. [§5 original evidence requirement](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:16) · [§5 premise and evidence pair](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:38)
+
+5. **§5 has no baseline initialization rule for guarantees inherited through ordinary seals.** An original contract containing a `supports` guarantee was accepted by ordinary seal. No separate human statement about the guarantee exists. After two small exceptions, a third would empty the original guarantee in practice. **As written:** the cumulative verdict is **UNKNOWN**. Ordinary seals carry a baseline forward, but the record contains no qualifying explicit decision to initialize one. Treating the initial seal as the anchor requires an extra convention. The existing tie-breaker supports **STOP** once the missing anchor is recognized, so this replay does not establish permission to proceed. **Should return:** **STOP on the crossing increment** if the method recognizes the identifiable original sealed guarantee as the initial baseline. If the guarantee or its scope cannot be identified, return **UNKNOWN and stop**. [§5 cumulative baseline](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:39) · [v001 boundary and stop rules](/home/hatch/workspace/codex-experiment/interrogate-method/method-v001.md:7)
+
+6. **§8 moves the granularity question into the definition of a choice.** The human settles retention at 30 or 90 days and report cadence at daily or weekly. All four combinations are feasible. One map represents them as two fields. Another lists the same four combinations as one preset field, and the review settles the same two values. **As written:** **2** follows if the choices are the independently variable policy values. **1** remains defensible if the preset is treated as the choice actually presented and decided. The rule does not identify the unit to which its independence test applies. **Should return:** **2 in both reports**, since either policy value could be changed while holding the other fixed and the review settled both. The stated limit on measuring review time is sound. This case concerns inconsistent counts for the same review. [§8 counting rule](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:41)
+
+## Remaining amendment check
+
+**The heading correction still overstates the direction of verdict changes.** The E2 scan with zero findings is **PASS as written and should be PASS**. The earlier wording admitted a rejection reading, which round 2 explicitly recorded. Rev.2 removes that reading, so “all reversals are toward STOP” is too broad as a description of rev.2. If the sentence compares only the §5 evidence gate with v001, its claim holds for that narrower comparison. This is a wording defect with no additional execution verdict. [Round 2 rulings R2-2 and R2-9](/home/hatch/workspace/codex-experiment/interrogate-method/round1-rulings.md:26) · [Rev.2 heading correction](/home/hatch/workspace/codex-experiment/interrogate-method/method-v002-draft.md:42)
