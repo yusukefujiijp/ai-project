@@ -1,18 +1,22 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
-status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER"
+status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v001"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v002"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
 
 AI-Loop LANE の入口と憲章。この家は入口であり、成果物の倉庫ではない（成果物は artifacts/ へ、状態は各所有者へ）。
+
+## 中身
+
+- [artifacts/](artifacts/README.md) ── 成果物の入口。Next Loop の方法の定義（単一所有）と、2026-12-04 の実験記録（誕生の道筋と最初の3つの Loop）を持つ。
 
 ## 憲章
 
@@ -41,9 +45,11 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 
 - 2026-12-04: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。
 - 最初の仕事は、起動クエリへの応答（中心と仕事と境界の自分の言葉での要約）と、最初の斥候の提案である。
+- 2026-12-04 夜: Next Loop の方法が、TOWER↔pstack LANE の対話を Next Loop として回す中で共同制作され（初の Next Loop）、同夜に外部の家（Codex）の /interrogate による監査Loop（第2の Next Loop）も回った。方法の定義と実験記録は artifacts/ に収蔵した（第3の Next Loop ── 記録の Loop ── による）。いずれも実験記録であり、正典化ではない。未決事項（判断事項4件・未封の鎖の地図）は実験記録が持つ。
 
 ## 来歴
 
 - v001（2026-12-04）: 家の新設。憲章は本書に内包する（仕様002）。
+- v002（2026-12-04）: 中身の節を追加し、artifacts/（方法の定義と実験記録）を登録。現在地に同夜の Next Loop 実験の到達点を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v001
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v002

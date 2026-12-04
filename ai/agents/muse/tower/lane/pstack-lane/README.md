@@ -1,13 +1,13 @@
 ---
 title: "pstack-lane/ ── pstack LANE の家（入口と憲章）"
-version: "v007"
+version: "v008"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/README.md"
 role: "Entrance and charter of the pstack LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / lane created 2026-11-27 by YusukeJP's instruction in TOWER; house built the same day with the migration record"
 created: "2026-11-27"
-updated: "2026-12-01"
+updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v007"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v008"
 ---
 
 # pstack-lane/ ── pstack LANE の家
@@ -28,6 +28,7 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v007"
 - ウォッチの状態（基準版・既読・レジストリ）は、ウォッチの所有者（goal ワークスペースの hidden_files/state.md）が持つ。家は状態を複製しない。
 - レーン地図はルートの CONTROL.md §3 が所有する。
 - 棚の枠と住人の一覧は [../README.md](../README.md) が示す。
+- Next Loop の方法と実験記録は [AI-Loop LANE の家](../ai-loop-lane/artifacts/README.md) が持つ ── 2026-12-04 夜、方法はこの LANE と TOWER の対話Loopで共同制作され、監査Loop（/interrogate）はこの LANE の内側で回った。監査の素材（dossier・フィクスチャ・各ラウンド記録・v002 草案）の本命は Muse 内 `~/workspace/codex-experiment/interrogate-method/`。
 
 ---
 
@@ -48,4 +49,4 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v007"
 4. **訂正は構造へ** ── 同じ訂正が2回来たら /correct の作法でクラス化し、対応表（本命は Muse 内 ~/AGENTS.md、鏡は pstack-backup/rule-table.md）へ反映する。
 5. **封印の規律** ── 実行は YusukeJP の封印がある時だけ。GitHub 書き込みは 1バンドル1 push、認識数を先に述べる。
 
-EOF::AI_MAMMOTH_PSTACK_LANE_README::v007
+EOF::AI_MAMMOTH_PSTACK_LANE_README::v008
