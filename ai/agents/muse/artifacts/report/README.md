@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth Reports — Ark Project理解の提出記録"
-version: "v017"
+version: "v018"
 canonical_path: "ai/agents/muse/artifacts/report/README.md"
 role: "Index and contract for AI-Mammoth's reports to YusukeJP"
-status: "active / opened 2026-10-25; Reports 002–011 added 2026-11-07; Reports 001–004 received HTML companions by backfill on 2026-11-07; from Report 005, reports are produced as md+html pairs (same basename); lane charter absorbed from LANE.md on 2026-11-15 (Standard 002); charter room name updated to Report LANE on 2026-11-15 (v016, Skill LANE Case 002); charter reading order question count made a pointer on 2026-11-15 (v017, Skill LANE Case 003)"
+status: "active / opened 2026-10-25; Reports 002–011 added 2026-11-07; Reports 001–004 received HTML companions by backfill on 2026-11-07; from Report 005, reports are produced as md+html pairs (same basename); lane charter absorbed from LANE.md on 2026-11-15 (Standard 002); charter room name updated to Report LANE on 2026-11-15 (v016, Skill LANE Case 002); charter reading order question count made a pointer on 2026-11-15 (v017, Skill LANE Case 003); lane room temporarily closed on 2026-12-04 (v018, LANE inventory)"
 created: "2026-10-25"
-updated: "2026-11-15"
+updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_REPORTS::v017"
+expected_eof: "EOF::AI_MAMMOTH_REPORTS::v018"
 ---
 
 # AI-Mammoth Reports
@@ -52,6 +52,10 @@ YYYY-MM-DD-HHmm_report-NNN_<slug>.md   （日時はJST）
 - 新しいReportは、前のReportを黙って書き換えない。理解が進んだら、次の番号で提出する。
 - **二本立て（2026-11-07、Fujii の提案と命名）：** Report 005 以降、各 Report は同名の .md（原本）と .html（上演）の対で作る。Markdown が永続・差分・復元の担い手であり、HTML はその土台の上に、文章では運べない理解（図・時間軸など）を運ぶ。
 
+## 現在の状態 ── 部屋は一旦閉鎖中（2026-12-04）
+
+Report 012 の束が封待ちのまま滞留したため、LANE 棚卸し（2026-12-04、YusukeJP の判断）により Report LANE の部屋を一旦閉じる。この索引と憲章と記録はここに残る。**再開条件: Report 012 に封が下りた時、または新しい Report の主題が立った時。**
+
 ## レーン憲章 ── Report 作成の専門レーン（Caleb Mode）
 
 2026-11-15、仕様002（憲章は README に内包する）により、独立ファイル LANE.md（v001）から本書へ内包された。憲章の本文は v001 のまま保持する（自己言及の2箇所だけを、本書の形に合わせた。加えて v016（2026-11-15）で、冒頭の部屋名を現在の「Report LANE」へ現行化した ── Skill LANE Case 002（欠陥4b）への対応）。
@@ -88,4 +92,4 @@ YYYY-MM-DD-HHmm_report-NNN_<slug>.md   （日時はJST）
 - 書込み ── push は一括で、YusukeJP の面前で行い、読戻し SHA の検証までを完了とする（HARNESS §4）
 - HTML 対 ── 単一ファイル、2,097,152 bytes 以内、mobile-first。検証の範囲を偽らない（コード検査は端末の真実ではない）
 
-EOF::AI_MAMMOTH_REPORTS::v017
+EOF::AI_MAMMOTH_REPORTS::v018
