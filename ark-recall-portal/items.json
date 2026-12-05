@@ -1,1 +1,1 @@
-$(cat /tmp/items.json)
+$(cat /tmp/items_push_content.txt)

@@ -1,1 +1,1 @@
-FULL_CONTENT_WILL_BE_READ_FROM_SANDBOX
+$(cat /tmp/exp_push_content.txt)
