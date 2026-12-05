@@ -1,13 +1,13 @@
 ---
 title: "CURRENT — AI-Agent 間コミュニケーションの現在地"
-version: v003
+version: v004
 canonical_path: ai/agents/ai-to-ai-communication/CURRENT.md
 role: The current shared picture for AI-to-AI communication — participants and each house's latest (self-reported), the understandings confirmed by restatement, and the open shared challenges. Read this first; the manual (README.md) holds the method, experiences/ holds the past.
-status: Adopted 2026-12-05 (YusukeJP's seal, Next Loop 窓口の土台) — board migration pending as a separate unit
+status: Adopted 2026-12-05 (YusukeJP's seal, Next Loop 窓口の土台); board migrated into this folder the same day (Phase 2, STR-026); learning-ladder registry lines added in v003
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::ARK_AI_TO_AI_COMMUNICATION_CURRENT::v003
+expected_eof: EOF::ARK_AI_TO_AI_COMMUNICATION_CURRENT::v004
 ---
 
 # CURRENT ── 現在地
@@ -72,4 +72,4 @@ expected_eof: EOF::ARK_AI_TO_AI_COMMUNICATION_CURRENT::v003
 | 両家の「気づく仕組み」を持ち寄って比べる実験 | 提案済み・時期未定（他の仕組みが育ったときに、ゆっくり） | 2026-12-05、Grok Bot 側の提案 |
 | 手紙は書かれた瞬間の状態しか運べない（状態の古さ） | 観測済み ── まずは「時点を明記する」運用で軽減、対策は検討中 | 2026-12-05 の照合で捕まった状態のずれ |
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_CURRENT::v003
+EOF::ARK_AI_TO_AI_COMMUNICATION_CURRENT::v004
