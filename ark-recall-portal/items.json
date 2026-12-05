@@ -1,1 +1,598 @@
-$(cat /tmp/items_push_content.txt)
+{
+  "format": "ark-recall-items",
+  "format_version": "v002",
+  "revision": 12,
+  "updated": "2026-12-05",
+  "role": "source-linked recall view; not an independent event ledger",
+  "coverage": {
+    "scope": "初版の休日前準備・Token Reset、2026-10-01 Ark28:01の就寝前フットマッサージ、および2026-10-02 Ark28:02の出勤時タオル想起希望、2026-10-04 Ark28:03の休日前の納豆想起希望、2026-10-07 Ark28:05の休日前ワコー・一日一店以内の方針（2026-10-08明示保存依頼）、2026-10-08 Ark28:05の就寝前サプリ摂取・舌出し運動の想起登録依頼、2026-10-11 Ark99:02の乾燥後・買い物後の帰宅時即仕分けにおけるCaffeineの使い所の発見、および2026-11-01 Ark00で受け取った帰宅時Tシャツの季節メモ（本人が「10月下旬」から「11月から」へ訂正。基点2026/11/01、地域・終期未指定）、および2026-11-30 Ark100:15の就寝前のArk-Recallに関する会話内Simulationと本人の応答・入口への訂正、および2026-12-05 Ark100:16の就寝前三点セット（オープンループ閉じ・呼吸脱力・逆瞬き）の登録",
+    "complete_project_history": false,
+    "note": "ここに無いことと、Ark全履歴に存在しないことは異なる。就寝前の初期希望全件を移植した一覧ではない。その他の就寝前希望はTask Mode Systemの経験索引§3.9から原本へ辿れる。 出勤時は首に巻くタオルの選択登録であり、持ち物全件の網羅ではない。 季節・時期の実体験として、11月からの帰宅時Tシャツの本人報告を収録（2026/11/01の本人訂正を反映、地域・終期未指定）。仙台の天候や衣類の設計例は本番候補に含めない。"
+  },
+  "scenes": [
+    {
+      "id": "pre-holiday-preparation",
+      "label": "休日前の買い物・準備"
+    },
+    {
+      "id": "token-reset-preparation",
+      "label": "Token Reset前の教訓"
+    },
+    {
+      "id": "bedtime-care",
+      "label": "就寝前に思い出したいケア"
+    },
+    {
+      "id": "commute-preparation",
+      "label": "出勤時・出勤前の準備"
+    },
+    {
+      "id": "seasonal-recall",
+      "label": "季節・時期の経験と事前情報"
+    },
+    {
+      "id": "return-home-sorting",
+      "label": "帰宅後の洗濯物・買い物袋の即仕分け"
+    }
+  ],
+  "items": [
+    {
+      "id": "holiday-yogurt",
+      "scene_ids": [
+        "pre-holiday-preparation"
+      ],
+      "label": "休日前にヨーグルトを思い出す",
+      "recall": "休日前の買い物候補として、以前の「ヨーグルトを買っておけばよかった」という反省を取り出す。",
+      "status": "active",
+      "retrieval_hints": [
+        "休日前",
+        "休日前夜",
+        "明日は休み",
+        "休みに備える",
+        "買っておくもの",
+        "買い物",
+        "食材の準備"
+      ],
+      "conditions": {
+        "applies_when": [
+          "休日前の買い物・食材準備を過去の反省から知りたい"
+        ],
+        "do_not_assume": [
+          "現在の在庫",
+          "必要量",
+          "購入の完了",
+          "健康上の目的",
+          "毎回必ず購入すべきという恒久命令"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "holiday-yogurt-reflection"
+          ],
+          "source_ids": [
+            "recall-s06"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "holiday-natto",
+      "scene_ids": [
+        "pre-holiday-preparation"
+      ],
+      "label": "休日前に納豆を思い出す",
+      "recall": "休日前の買物・食材準備で、納豆を買っておく候補として思い出す。",
+      "status": "active",
+      "retrieval_hints": [
+        "休日前",
+        "休日前夜",
+        "明日は休み",
+        "休みに備える",
+        "買っておくもの",
+        "買物",
+        "買い物",
+        "食材の準備",
+        "納豆"
+      ],
+      "conditions": {
+        "applies_when": [
+          "休日前の買物・食材準備について思い出したい内容を尋ねた時、または休日前の準備の合図で案内する時"
+        ],
+        "do_not_assume": [
+          "項目追加の依頼そのものが今まさに休日前の買物を始める合図",
+          "現在の在庫や在庫不足",
+          "必要量・具体的な休日の日程",
+          "購入・摂取の完了",
+          "健康上の目的",
+          "毎回必ず購入すべきという恒久命令"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-03/task-records.json",
+          "record_id": "ark28-03-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "holiday-natto-recall"
+          ],
+          "source_ids": [
+            "holiday-natto-s01"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人の明示追加希望から作った想起用の編集要約。activeは想起候補であり、Taskの未完了・購入実績・実行義務ではない。AIによる新しい買物案はまだ登録していない。"
+    },
+    {
+      "id": "holiday-wako-one-store",
+      "scene_ids": [
+        "pre-holiday-preparation"
+      ],
+      "label": "休日前はワコー・買い物は一日一店以内",
+      "recall": "休日前にスーパーマーケット（ワコー）へ行き、必要な買い物をまとめる方針を思い出す。買い物はできるだけ一日一店以内で閉じ、chocoZAP以外の追加の買い物寄り道を増やさず、帰宅が遅くなり過ぎないようにする。",
+      "status": "active",
+      "retrieval_hints": [
+        "休日前",
+        "休日前夜",
+        "明日は休み",
+        "休みに備える",
+        "買い物",
+        "買物",
+        "食材の準備",
+        "ワコー",
+        "スーパーマーケット",
+        "スーパー",
+        "寄り道",
+        "一日一店",
+        "帰りが遅い",
+        "帰宅",
+        "chocoZAP"
+      ],
+      "conditions": {
+        "applies_when": [
+          "休日前の買い物・準備で思い出したい内容を尋ねた時、または休日前の準備の場面から案内する時"
+        ],
+        "do_not_assume": [
+          "今回の登録依頼そのものが今まさに休日前の買い物を始める合図",
+          "買い物・運動の実行、習慣化、帰宅時刻の改善が確認済み",
+          "ワコーの支店・所在地・営業時間、具体的な曜日・休日・商品・量・在庫",
+          "chocoZAPへ毎回行く義務、行動順や時間配分の確定",
+          "買い物が不要でも一店へ行く義務、全外出・運動の禁止",
+          "追加の店へ寄れば常に全ての価値が失われるという普遍的ルール",
+          "固定時刻の自動起動・Schedule・通知設定"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-05/task-records.json",
+          "record_id": "ark28-05-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "holiday-wako-routine",
+            "holiday-shopping-one-store",
+            "holiday-detour-late-return",
+            "holiday-wako-gym-frame",
+            "holiday-wako-portal-capture"
+          ],
+          "source_ids": [
+            "holiday-wako-s01",
+            "holiday-wako-s02"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人の気づき・Teshuvah・帰宅の遅さを避けたい理由・明示保存依頼から作った想起用の編集要約。『買い物をまとめる』『買い物枠と運動枠の区別』はAIの整理を含み、原文と解釈は原本で分離する。activeは想起候補であり、実行・成功・自動通知の証明ではない。原本と現在のHuman Correction・Body/Sleep等のGuardを優先する。"
+    },
+    {
+      "id": "reset-early-transition",
+      "scene_ids": [
+        "token-reset-preparation"
+      ],
+      "label": "Thread移行の準備を早める",
+      "recall": "Reset情報を受けた段階で、必要なThread移行の準備を早めておきたかったという本人の反省を思い出す。",
+      "status": "active",
+      "retrieval_hints": [
+        "Token Reset",
+        "トークンリセット",
+        "リセット告知",
+        "利用枠",
+        "Thread移行",
+        "引継ぎ"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Reset前の準備や過去の対応を振り返る"
+        ],
+        "do_not_assume": [
+          "今回も移行が必要",
+          "現在の移行先と実行権限",
+          "Resetの確定時刻",
+          "告知からの猶予時間"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "reset-early-transition",
+            "reset-timing-uncertainty"
+          ],
+          "source_ids": [
+            "recall-s01",
+            "recall-s04"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "reset-before-sleep",
+      "scene_ids": [
+        "token-reset-preparation"
+      ],
+      "label": "眠る前にも準備を残せるようにする",
+      "recall": "利用枠を残して眠り、起床時にはResetされていたとの報告を思い出す。必要な準備や文脈保存を起きている間に進められるか考える。",
+      "status": "active",
+      "retrieval_hints": [
+        "寝落ち",
+        "起きたらリセット",
+        "Reset前",
+        "利用枠が残る"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Reset対応が睡眠や生活の区切りに間に合わなかった経験を活かす"
+        ],
+        "do_not_assume": [
+          "今も眠い",
+          "現在の残量",
+          "睡眠を削る必要",
+          "利用枠を使い切ることが目的"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "reset-sleep-report",
+            "reset-timing-uncertainty"
+          ],
+          "source_ids": [
+            "recall-s03",
+            "recall-s04"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "reset-purposeful-work",
+      "scene_ids": [
+        "token-reset-preparation"
+      ],
+      "label": "使うなら意味のある作業へつなぐ",
+      "recall": "本人は以前、GitHub整理整頓への活用を考えたと回想している。現在も必要で承認された作業があるかを確認する材料にする。",
+      "status": "active",
+      "retrieval_hints": [
+        "Tokenの活用",
+        "GitHub整理",
+        "何を進める",
+        "成果を残す"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Reset前にどんな作業へ活用するか検討する"
+        ],
+        "do_not_assume": [
+          "Ark27の過去Taskを今実行してよい",
+          "無目的な大量消費",
+          "古い作業が現在も未完了",
+          "同時作業数を増やせば必ず良い"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "reset-purpose-and-forgetting"
+          ],
+          "source_ids": [
+            "recall-s05"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "reset-settings-review",
+      "scene_ids": [
+        "token-reset-preparation"
+      ],
+      "label": "利用できるAI設定を目的に合わせて見直す",
+      "recall": "本人は普段使わないultraや高速等も活かしたかったと述べた。設定の現行可否と用途への適合が必要なら確認して判断する。",
+      "status": "active",
+      "retrieval_hints": [
+        "ultra",
+        "高速",
+        "推論設定",
+        "Resetの機会"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Reset前のAI活用方法を検討し、設定の選択が判断に関係する"
+        ],
+        "do_not_assume": [
+          "当時の名称が現在も同じ",
+          "現在のプランで選べる",
+          "AIが無断で設定を変更できる",
+          "高速や大量消費そのものが成果"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "reset-settings-review"
+          ],
+          "source_ids": [
+            "recall-s02"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "reset-lessons-retention",
+      "scene_ids": [
+        "token-reset-preparation"
+      ],
+      "label": "今回の教訓と未完の文脈を残す",
+      "recall": "以前の詳細や記録すべきことを忘れたという報告を受け、今回の判断・反省・残点を、許可された保存範囲で後から辿れる形にする。",
+      "status": "active",
+      "retrieval_hints": [
+        "前回を忘れた",
+        "反省",
+        "教訓",
+        "記録",
+        "次回に活かす"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Reset対応の前回の教訓を思い出す、または今回の反省を今後へ残す"
+        ],
+        "do_not_assume": [
+          "本人が忘れた詳細をAIが完全復元できる",
+          "この会話の受領だけで永続保存済み",
+          "保存依頼だけで別Taskも承認済み"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "reset-purpose-and-forgetting",
+            "portal-capture"
+          ],
+          "source_ids": [
+            "recall-s05",
+            "recall-s07"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "原本の本人発言から作った想起用の編集要約。activeは想起候補であることを示し、Taskの未完了や実行命令を意味しない。"
+    },
+    {
+      "id": "bedtime-foot-massage",
+      "scene_ids": [
+        "bedtime-care"
+      ],
+      "label": "メンタームQクリームを使ったフットマッサージ",
+      "recall": "就寝前のケア候補として、メンタームQクリームを活用したフットマッサージを思い出す。製品を使う際は手元の表示と現在の足の状態に合わせ、就寝を遅らせない範囲で扱う。",
+      "status": "active",
+      "retrieval_hints": [
+        "就寝前",
+        "寝る前",
+        "そろそろ寝る",
+        "寝る前に何をする",
+        "フットマッサージ",
+        "足のマッサージ",
+        "足裏",
+        "足のケア",
+        "メンタームQクリーム",
+        "メンタームQ軟膏"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Humanが就寝前に思い出したいケアを尋ねた時、または実際の就寝前の合図で案内する時"
+        ],
+        "do_not_assume": [
+          "項目追加の依頼そのものが今まさに就寝を始める合図",
+          "毎晚必ず行う義務",
+          "医学的効果の実証",
+          "手元の製品名称や足の状態が確認済み"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-01/task-records.json",
+          "record_id": "ark28-01-task-records",
+          "reviewed_revision": 5,
+          "node_ids": [
+            "bedtime-foot-massage-recall",
+            "bedtime-foot-product-label"
+          ],
+          "source_ids": [
+            "bedtime-foot-s01",
+            "bedtime-foot-s02"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人の登録希望から作った想起用の編集要約。activeは想起候補であり、毎晚の実施義務や効果の実証ではない。"
+    },
+    {
+      "id": "bedtime-supplement",
+      "scene_ids": [
+        "bedtime-care"
+      ],
+      "label": "就寝前のサプリ摂取",
+      "recall": "就寝前のケア候補として、サプリの摂取を思い出す。品名・成分・量・用法が分からないまま摂取や再摂取を促さない。",
+      "status": "active",
+      "retrieval_hints": [
+        "就寝前",
+        "寝る前",
+        "そろそろ寝る",
+        "サプリ",
+        "摂取"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Humanが就寝前に思い出したいケアを尋ねた時、または実際の就寝前の合図で案内する時"
+        ],
+        "do_not_assume": [
+          "品名・成分・量・用法が確認済み",
+          "今回の摂取状況",
+          "毎晚必ず摂取する義務",
+          "医学的効果"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-05/task-records.json",
+          "record_id": "ark28-05-task-records",
+          "reviewed_revision": 2,
+          "node_ids": [
+            "bedtime-supplement-recall"
+          ],
+          "source_ids": [
+            "bedtime-recall-s01"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人の明示登録依頼から作った想起用の編集要約。以前の希望はArk27:04に保持。activeは想起候補であり、摂取実施や効果の実証ではない。"
+    },
+    {
+      "id": "bedtime-tongue-exercise",
+      "scene_ids": [
+        "bedtime-care"
+      ],
+      "label": "就寝前の舌出し運動",
+      "recall": "就寝前のケア候補として、舌出し運動を思い出す。方法・回数・時間が分からないまま実施を促さない。",
+      "status": "active",
+      "retrieval_hints": [
+        "就寝前",
+        "寝る前",
+        "そろそろ寝る",
+        "舌出し",
+        "舌出し運動"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Humanが就寝前に思い出したいケアを尋ねた時、または実際の就寝前の合図で案内する時"
+        ],
+        "do_not_assume": [
+          "方法・回数・時間が確認済み",
+          "今回の実施状況",
+          "毎晚必ず行う義務",
+          "医学的効果"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark28/ark28-05/task-records.json",
+          "record_id": "ark28-05-task-records",
+          "reviewed_revision": 2,
+          "node_ids": [
+            "bedtime-tongue-exercise-recall"
+          ],
+          "source_ids": [
+            "bedtime-recall-s01"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人の明示登録依頼から作った想起用の編集要約。activeは想起候補であり、実施や効果の実証ではない。"
+    },
+    {
+      "id": "bedtime-trinity-set",
+      "scene_ids": [
+        "bedtime-care"
+      ],
+      "label": "就寝前三点セット（オープンループ閉じ・呼吸脱力・逆瞬き）",
+      "recall": "就寝前の流れとして、ベッドに入る前にタスクを紙に出す（オープンループを閉じる）。入ったあと呼吸＋身体の脱力を行い、最後に逆瞬きを行う。順番は推奨だが必須ではない。どれか一つだけでも可。道具・スマホ不要。",
+      "status": "active",
+      "retrieval_hints": [
+        "就寝前",
+        "寝る前",
+        "そろそろ寝る",
+        "三点セット",
+        "オープンループ",
+        "タスク書き出し",
+        "呼吸",
+        "脱力",
+        "逆瞬き"
+      ],
+      "conditions": {
+        "applies_when": [
+          "Humanが就寝前に思い出したいケアを尋ねた時、または実際の就寝前の合図で案内する時"
+        ],
+        "do_not_assume": [
+          "毎晚必ず全部行う義務",
+          "順番の固定",
+          "医学的効果の実証",
+          "今回の登録依頼そのものが今まさに就寝を始める合図"
+        ]
+      },
+      "source_refs": [
+        {
+          "path": "ark-project/ark100/ark100-16/task-records.json",
+          "record_id": "ark100-16-task-records",
+          "reviewed_revision": 1,
+          "node_ids": [
+            "bedtime-trinity-set"
+          ],
+          "source_ids": [
+            "bedtime-trinity-s01",
+            "bedtime-trinity-s02"
+          ]
+        }
+      ],
+      "episode_overrides": [],
+      "corrections": [],
+      "evidence_note": "本人が三点セットのバランスを評価し、推奨方向での登録を明示に承認した発言から作った想起用の編集要約。activeは想起候補であり、毎晚の実施義務や効果の実証ではない。"
+    }
+  ]
+}
