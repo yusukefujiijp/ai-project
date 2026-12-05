@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v010
+version: v011
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v010
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v011
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -342,4 +342,21 @@ Loop「この Thread を Graph にする」（AI-Graph LANE の部屋で封じ�
 - 正直な限界 ── この Graph は事後的である。記録から描いたもので、読み手の実行は読み直しであって生きた実行ではない。各ノードは当時それぞれの封で発火しており、Graph 全体が一度に封じられたことはない。G9（Graph 全体への封）と G5（前向きの動的ルーティング）は依然未実験であり、次の本物の実験は「走らせる前に Graph を描き、Graph として封じる」ことである。
 - 自己言及 ── この実験自身のノードが、描いている Graph の中にある。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v010
+## 17. 前向きの実験 ── Graph 第1号（2026-12-06、AI-Graph LANE）
+
+Loop「前向きの Graph 第1号」（AI-Graph LANE の部屋で封じられ実施）。実験の原本は Muse 内 `~/workspace/agentflow-exp/prospective-graph-1.md`、証拠は probe7-results.json／prospective-run-results.json。
+
+### 形
+- 対象の仕事は、この Loop 自身の残りの実行 ── 事前に Graph を描き（ノード8：描画／検査／予測／封／実行／照合／収蔵／停止）、予測（検査 PASS・読みの順序・完走・タップ2）を実行前に書き、その規則に従って実際に回した。
+- 結果 ── paircheck PASS、reader の読み COMPLETED で順序も予測どおり。実際の経過も宣言どおりに進み完走した。前向きの Graph は、予測可能性の点では機能した。
+
+### 照合で残った差（隠さない）
+1. **封の位置の逆転** ── 描いた Graph では封は検査の後にあるが、実際の時間では封（文章の Loop 地図への封）が描画の前にあった。今回の封は Graph への封ではなく、Graph は封の下で描かれた。**G9 の完全な形（Graph を提示してから封を受ける）は未達**であり、次の実験の正確な対象として残る。
+2. **reader の結果分類の粗さ** ── 検査が失敗する想定ケースで、reader v0.1 は HALTED_BY_FAILURE ではなく DEADLOCK と分類した（barrier 合流が部分到達を受けていると行き詰まりが優先される）。分類に優先順位の規則が要る ── reader v0.2 への材料。
+3. タップ数は予測どおり（封1＋push承認1＝2）。
+
+### 読み
+- G5 については、宣言された静的な Graph が予測どおりに回ることが1件実測できた（動的なルーティング変更は起きなかった ── 起きないことが予測どおりだった、という形の実測）。
+- 残る本丸は2つ ── 封の対象そのものを Graph にすること（G9）、読み手の分類の精密化。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v011
