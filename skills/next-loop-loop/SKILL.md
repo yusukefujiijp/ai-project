@@ -7,6 +7,20 @@ description: Run multi-step work as Next Loop Loop — treat a whole Next Loop (
 
 AI-Loop（Next Loop）そのものを1単位として仕事を回す手順。定義の正本は Seed（`ai/agents/ai-to-ai-communication/seeds/seed.jsonl` の id `next-loop-loop`）と方法 v001（`ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-method.md`）が持つ。本スキルは手順だけを持ち、定義を複製しない ── 迷ったら原本を読む。
 
+## 起動 Query（定数形）
+
+このスキルは、次の定数文で起動される。文面は仕事ごとに調整しない ── 対象は文脈（直近に提示された仕事）が持つ。
+
+```
+Next Loop Loop のスキルを起動して下さい。
+
+GitHub リポジトリ yusukefujiijp/ai-project の skills/next-loop-loop/SKILL.md を読み込んで下さい。定義の正本は同リポジトリの ai/agents/ai-to-ai-communication/seeds/seed.jsonl（id: next-loop-loop）と方法 v001 で、スキルと原本が食い違う場合は原本を優先して下さい。読み込めなければ、止まってその旨を報告して下さい ── 即興で補って進めないで下さい。読み込めたら、地図の提示の前に、読み込んだスキルと正本を1行で報告して下さい。
+
+対象は、この会話で直近に提示された仕事です。その仕事を Next Loop Loop の地図（目的／柵／輪の列 ── 各輪は検証目標で宣言／承認点とその回数 ── 私の総タップ数を確定させること／終了条件 ── チェック可能な述語／停止条件／決定ログの置き場所）として提示して下さい。対象が一意に定まらなければ、実行せず、候補を挙げて差し戻して下さい。
+
+地図の提示は承認の要求ではありません。私が封じるまで、実行を始めないで下さい。
+```
+
 ## 水準を取り違えない
 
 - **Next Query Loop**: 単位は Next Query（仕事の1単位）。封は単位ごとに発火し、人間は単位の継ぎ目に座る。
