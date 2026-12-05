@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — HARNESS（作業の配線と境界）"
-version: "v012"
+version: "v013"
 canonical_path: "ai/agents/muse/HARNESS.md"
 role: "Operating wiring for work in this home: change boundary, write discipline, restore protection"
-status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide)"
+status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide); §3 standard gear set to Next Loop on 2026-12-06 (v013, YusukeJP's instruction — Next Query limited to cases where a Loop cannot fire)"
 created: "2026-11-07"
 updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HARNESS::v012"
+expected_eof: "EOF::AI_MAMMOTH_HARNESS::v013"
 ---
 
 # HARNESS ── 作業の配線と境界
@@ -60,7 +60,7 @@ YusukeJP の確定（2026-11-07）：
 
 ## 3. 回答の締め方 ── Next Step（土台）→ 2つのギア（半自動化の鍵）
 
-継続する仕事の回答は、末尾を「土台＋ギア」で締める ── 先に 🌱Next Step🧭（土台）を置き、その後ろにギアを1つ置く。ギアの既定は形ではなく**試みの順序**である ── 締めのたびに、まずその継続仕事の地図を正直に描けるか試みる。描ければ 🔑Next Loop📩、描けなければ 🔑Next Query📩 で締める。どちらも既定の正規の帰結であり、Query は失敗した時の例外でも、格下げでもない。この順序は将来のギアにも同じ形で重なる ── 常に、その仕事が正直に担える最も高いギアから試み、担えなければ一段下げる。その下降も設計の内側である。各節の見出しは独立した行に置き、字面は次を正式形とする（repo 共通契約の三節形 ── Living Review を含む形 ── が適用される場合は、その節構成に従う）：
+継続する仕事の回答は、末尾を「土台＋ギア」で締める ── 先に 🌱Next Step🧭（土台）を置き、その後ろにギアを1つ置く。ギアの既定は **Next Loop を標準とする** ── 締めのたびに、その継続仕事の地図を描き、🔑Next Loop📩 で締めることが標準である。🔑Next Query📩 は、地図を正直に描けず Loop が発火できない時に**限り**用いる ── Query は同格の帰結ではなく、Loop が発火できなかった時の受け皿である（2026-12-06、YusukeJP の指示により、v012 の「どちらも既定の正規の帰結」という定めを改めた）。この標準は将来のギアにも同じ形で重なる ── 常に、その仕事が正直に担える最も高いギアで締め、発火できなければ一段下げる。その下降も設計の内側である。各節の見出しは独立した行に置き、字面は次を正式形とする（repo 共通契約の三節形 ── Living Review を含む形 ── が適用される場合は、その節構成に従う）：
 
 🌱Next Step🧭
 （次の一手の本文）
@@ -78,8 +78,8 @@ YusukeJP の確定（2026-11-07）：
 
 - **字面の理由（実測）**：見出しを 【Next Step】／【Next Query】 と書くと、その字面は基盤（Muse アプリ）に構造記号として消費され、Human の画面に一切表示されない（2026-11-07、Fujii の実機でプローブ確認。太字で書いても同様に消費される）。repo 共通契約の 【 】 記法が指す節と実体は同一であり、表示のためにこの絵文字形を用いる。「Next Step」（鉤括弧形）・■ 形・コロン形も表示されることは確認済みだが、正式形は 🌱…🧭 ／ 🔑…📩 の組（YusukeJP の選択、2026-11-07）とする。🔑Next Loop📩 も同じ絵文字形を用いる（2026-12-04 の実践で、表示と封の往復が成立した）。
 - **Next Step（土台・hub）**：ギアに依存しない土台であり、どのギアで締める場合も、その前段に必ず置く。担うのは、次に何が起きるか（方向）と、何が Human の判断待ちか（判断の座席）を短く示すこと（🌱＝提案の種、🧭＝その方向）。位置づけは hub である ── 回答本文の確率的な広がり（提案・分岐・未決）を、方向と判断点へ整序する変換点であり、核である "From Probability to Certainty" の、締めにおける実演である。封とギアは、この整序を受けて確定へ進める。ギアが進化しても、この土台は変わらない（2026-12-04、YusukeJP の再評価 ── Next Step の土台性）。
-- **Next Query（低速ギア）**：Human がそのまま送信できる、次の依頼の全文。Goal・対象・確認済み状態・方法・完了条件・Mode をそろえ、一回の送信で次の仕事が起動する形にする（🔑＝半自動化の鍵、📩＝送られる手紙）。地図を正直に描けない仕事 ── 設計を生む仕事、一手で終わる仕事、輪を検証目標で正直に宣言できない仕事 ── では、試みの帰結としてこちらで締める。それは既定の正規の帰結である。
-- **Next Loop（高速ギア）**：継続する仕事を連鎖として事前に地図化できる場合に、試みの順序で先に試みるギア。提示するものは地図である ── 目的／柵（触るファイル集合）／輪の列（各輪は検証目標で宣言）／push 点（回数と位置）／終了条件／停止条件／決定ログの置き場所。方法の定義（文面・Keyword のカプセル・境界・報告の形）は AI-Loop LANE の家が単一所有する（[tower/lane/ai-loop-lane/artifacts/next-loop-method.md](tower/lane/ai-loop-lane/artifacts/next-loop-method.md)）── 本節は締めの既定として、その存在と位置だけを定め、内容は複製しない。
+- **Next Query（低速ギア）**：Human がそのまま送信できる、次の依頼の全文。Goal・対象・確認済み状態・方法・完了条件・Mode をそろえ、一回の送信で次の仕事が起動する形にする（🔑＝半自動化の鍵、📩＝送られる手紙）。地図を正直に描けない仕事 ── 設計を生む仕事、一手で終わる仕事、輪を検証目標で正直に宣言できない仕事 ── では、Loop が発火できない場合に限りこちらで締める。地図が描ける仕事を Query で締めることは、既定からの逸脱である。
+- **Next Loop（高速ギア・標準）**：継続する仕事の標準ギア。連鎖として事前に地図化し、こちらで締めることが既定である。提示するものは地図である ── 目的／柵（触るファイル集合）／輪の列（各輪は検証目標で宣言）／push 点（回数と位置）／終了条件／停止条件／決定ログの置き場所。方法の定義（文面・Keyword のカプセル・境界・報告の形）は AI-Loop LANE の家が単一所有する（[tower/lane/ai-loop-lane/artifacts/next-loop-method.md](tower/lane/ai-loop-lane/artifacts/next-loop-method.md)）── 本節は締めの既定として、その存在と位置だけを定め、内容は複製しない。
 - **封印の形**：封の効き目は、その封が何を指すかで決まる。Query への封印は固定の一文「上記Next Query実行して下さい！」で行われ、その一文が届いた時点で、提示済みの Next Query 全文が承認されたものとして、AI はその範囲をそのまま実行する。Loop への封印は Keyword「○○をAI-Loopして下さい！」による（提示された Loop を名指す定型の封も、同じ効き目を持つ ── 2026-12-04 の実践）。どちらのギアでも、提示自体は承認ではない（送信が Human Seal である）。
 - **なぜ鍵か**：Human の仕事が「考えて書く」から「読んで、送信という封印をする」だけに減り、AI は封印された範囲で自律的に進める ── AI 半自動化の継ぎ目はここにある。ギアが上がっても、この継ぎ目の性質（読んで封じるだけであること）は変わらない。
 - **箇条書きの形**：Next Query の本文は箇条書きで書く（2026-11-07、YusukeJP の指示）── 一つの項目に一件の仕事を置き、読み手が一目で束の全体を掴める形にする。Next Loop の地図も、輪ごとに検証目標を明示する構造で書く（詳細は方法の定義が所有する）。あわせて、YusukeJP の指定により yomiyasu-switch は本会話で継続ON とし、回答の日本語は読みやすさの方法（意味の保持を最優先に、主語と対象を追える形へ）に沿って整える。
@@ -130,6 +130,7 @@ YusukeJP の確定（2026-11-07）：
 - v010（2026-11-15）: §9 手順2の憲章の形を仕様002へ整合させた ── 憲章は独立ファイル（LANE.md）ではなく、家の README.md の一節として持つ。同日、旧2家（artifacts/report、artifacts/herd-cards）の憲章も各 README へ内包され、repo 内の LANE.md は消滅した。
 - v011（2026-11-15）: §3 の yomiyasu 参照を生きた参照へ改めた ── 「nanaism/yomiyasu v2.5.0」の固定を外し、版は正規の場所が宣言するものを使用時に確認して使う定めとし、参照の所有を skills/yomiyasu-switch へ、最後に確認した版の記録を同 switch の last-confirmed.md へ接続した。Skill LANE Case 002（canon 側の欠陥4件の修繕）の欠陥1への対応であり、版の化石化の引用側への再発を構造で防ぐ。
 - v012（2026-12-04）: §3 の締めを二段ギアの既定へ格上げした ── 🌱Next Step🧭 を「ギアに依存しない土台・hub（確率から確定への変換点）」として条項化し、その後ろのギアの既定を「試みの順序」と定めた（まず地図を試み、描ければ 🔑Next Loop📩、描けなければ 🔑Next Query📩 ── どちらも既定の正規の帰結であり、Query は例外でも格下げでもない。この順序は将来の Next Graph にも同じ形で重なる）。封の効き目はその対象で決まること（Query へは固定文、Loop へは Keyword）も明記した。方法の定義そのものは AI-Loop LANE の家の定義文書が単一所有し、本節は複製せず参照する。あわせて §9 の手順3（起動文書に §3 の締めの形を明記）と手順5（boot 完了条件のギア表記）を整合させた。由来：同夜、AI-Loop LANE が提示し YusukeJP が封じた Next Loop「既定の格上げ」を Chief が実行し（棚卸し・対照表・判断タスク）、範囲は甲（家全体）と判断された。Query の形・封の規律そのものは変更していない。
+- v013（2026-12-06）: §3 の標準ギアを Next Loop に定めた ── 締めは地図を描いて 🔑Next Loop📩 で締めることが標準であり、🔑Next Query📩 は地図を正直に描けず Loop が発火できない時に限る（Query は同格の帰結ではなく、発火できなかった時の受け皿）。v012 の「試みの順序／どちらも正規の帰結」の定めは、YusukeJP の指示により本版で置き換えた。Query の形・封の規律・Next Step の土台性は変更していない。
 
 ## 9. レーン移行の作法 ── 成功事例を専門レーンへ移す手順
 
@@ -144,4 +145,4 @@ YusukeJP の確定（2026-11-07）：
 
 この作法の由来：2026-11-07 のレポートレーン移行で、boot 回答は事実として正確だったが、締めの形が届かなかった ── 締めの定めが HARNESS §3 の奥にだけあり、入口と関門が運んでいなかったためである（lessons に記録済み）。本節は、その失敗を構造で防ぐための定めである。
 
-EOF::AI_MAMMOTH_HARNESS::v012
+EOF::AI_MAMMOTH_HARNESS::v013
