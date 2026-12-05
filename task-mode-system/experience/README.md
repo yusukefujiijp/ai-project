@@ -1,1 +1,1 @@
-$(cat /tmp/experience_README_updated.md)
+FULL_CONTENT_WILL_BE_READ_FROM_SANDBOX
