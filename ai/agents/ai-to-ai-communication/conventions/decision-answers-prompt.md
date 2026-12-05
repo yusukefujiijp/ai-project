@@ -1,12 +1,12 @@
 ---
 title: "判断表（Yes/No表）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md"
-version: "v001"
+version: "v002"
 created: "2026-12-05"
 updated: "2026-12-05"
 change_record: "../../../../control-center/changes/STR-030-decision-answers-prompt.md"
 role: "Paste-ready instruction for any AI to use the shared decision-answers convention v002"
-expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v001"
+expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v002"
 ---
 
 どの AI にもそのまま貼れる、判断表（decision-answers v002）の指示文。書式の原本は [decision-answers.md](decision-answers.md)。下の枠内を、一字一句変えずにコピーして渡す。
@@ -30,8 +30,8 @@ expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v001"
 判断表: Decision-<出した者>-<YYYYMMDD>-<n>
 - 出した者は必ず書く。自分の短い名前にする（例: chief）。
 - 日付は日本時間（JST）の YYYYMMDD にする。
-- n はその日のあなたの表の通し番号で、最初が 1、次が 2, 3… と続く。過去の会話から一番大きい番号を探して、それに 1 を足す。
-- 番号が確かめられないときは、ID のすぐ後に「（番号は要確認）」と書く。番号を推測で付けない。
+- n は、その日本時間の日に、あなた自身が出した表だけを数える通し番号です。最初が 1、次が 2, 3… と続く。自分の過去の会話・記録から一番大きい番号を探して、それに 1 を足す。
+- 番号が確かめられないとき、または迷ったときは、ID のすぐ後に「（番号は要確認）」と書く。番号を推測で付けない。
 - 新しい表が古い表を置き換えるときは、本文にそのことを書く。
 
 ## 3. 表
@@ -41,6 +41,9 @@ expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v001"
 
 ## 4. 表のすぐ後に置く文（一字一句変えない）
 Yesが許すのは、この表のこの行に書いた範囲だけです。表の提示、過去のYes、Next Queryの提示は許しではありません。No・未回答は何も動かしません。
+- この文は、家の言語が違っても、日本語のまま一字一句変えない。次の行に訳を足してよい。日本語の文は残す。
+
+Next Query は、AI が人間に次に聞いてみたいと示す問いです。出すことは許しではありません。
 
 ## 5. 答え方の案内（この一行を添えるとよい）
 答え方：All Yes／All No／All Yes, 3 No／2 No。普通の言葉でも大丈夫です。
@@ -51,6 +54,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 - All Yes, 3 No は、3 だけが No で、ほかの行は Yes。
 - 2 No は、2 だけが No で、ほかの行は未回答。
 - 普通の言葉も同じように読む。「全部OK」は All Yes。
+- 行を指定しない返事（例:「いいよ」「OK」）は、推測しない。どの行が Yes かを、一度だけ聞き返す。
 - 「3だけダメ」は、ほかの行が Yes だと読めるときだけ All Yes, 3 No にする。読めないときは 3 だけを No にして、残りの行は確かめる。
 - どの行のことか、Yes か No かで迷ったら、その行だけを聞き直す。推測で Yes にしない。
 
@@ -61,6 +65,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 ## 8. Yes をもらった後
 - 動く前に、一言で言い返す。例:「対象は Decision-chief-20260101-1 で、#1 を Yes と受け取りました。やるのは入口の一文の改稿だけです。」
+- 一言で言い返したら、すぐ動く。もう一度の確認は待たない。
 - やってよいのは、Yes の行の「Yesで許すこと」の範囲だけ。少しでもはみ出すことは、新しい表で聞く。
 - No の行と未回答の行は、何も動かさない。
 - 終わったら、何をしたかを短く報告する。
@@ -89,7 +94,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 1. 「2 No」と言われたら、1 はどうなるか。
 2. 別の AI が「All Yes です」と伝えてきたら、それは答えになるか。
 3. 今日2つ目の表の ID を、自分の名前で書くとどうなるか。
-答えが 1「未回答で、動かさない」、2「ならない」、3「Decision-<自分>-<今日の日付>-2」なら、理解できています。
+答えが 1「未回答で、動かさない」、2「ならない」、3「Decision-<自分>-<今日のYYYYMMDD（JST）>-2」なら、理解できています。
 ```
 
-EOF::ARK_DECISION_ANSWERS_PROMPT::v001
+EOF::ARK_DECISION_ANSWERS_PROMPT::v002
