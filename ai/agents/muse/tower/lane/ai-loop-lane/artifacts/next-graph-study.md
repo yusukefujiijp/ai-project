@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v012
+version: v013
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v012
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v013
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -372,4 +372,26 @@ YusukeJP の指示による2件 ── セクション名の brushup と、そ�
 - 規則 ── blocked_by_failure は推移的に定まる。真の DEADLOCK は、到達が1つ以上あり、不足している前任者が全て not taken で、失敗に blocked されていない合流だけ。結果の優先順位は HALTED_BY_FAILURE > DEADLOCK > COMPLETED。
 - 予測を先に書き、8シナリオ（従来の7件＋前向き Graph の check 失敗ケース）を実行した ── **全て予測どおり**。check 失敗ケースは v0.1 の DEADLOCK から HALTED_BY_FAILURE に正しく変わった。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v012
+## 19. G 改訂の場の設計（2026-12-06、AI-Graph LANE）
+
+Loop「G 改訂の場の設計」（AI-Graph LANE の部屋で封じられ実施）。§15 の改訂材料と §16〜§18 の実践の証拠を受けて、G1〜G9 の改訂を進める順序と判断の形を設計した。**これは場の設計であり、定義の採用ではない。**
+
+### 改訂の順序（証拠の厚い順）
+1. **G2 合流規則** ── 証拠が最も厚い（§12 宣言の保持／§13 読み手の成立と fail-closed／§14 対の規則の機械検査）。改訂文面の候補は §14 に既にある。
+2. **G3／G8 の語彙** ── reader の結果分類（COMPLETED／DEADLOCK／HALTED_BY_FAILURE／UNKNOWN）と not taken の概念（§13／§17／§18 で実測）。
+3. **G1 表記の併記** ── 地図（文章）＋図（agentflow）の併記を表記の候補とする（§12／§16）。
+4. **G4 判断の停止** ── 実践の証拠は1件（§16、判断は側枝に座る）。文面化の前に、停止の意味の擦り合わせが要る。
+5. **G5／G9** ── G9 は完全な形の実測が1件（§18、図＋文章の契約の提示形）。G5 の動的ルーティングは未実測。どちらも形の確定は熟議の後。
+6. **G6／G7** ── 実験の圧力なし。今回は触らない。
+
+### 判断の分離
+- **判断表で進められるもの**（行ごとの Yes/No で足りる）：G2 改訂文面の草案としての確定／G3・G8 の語彙の追加／G1 表記の併記の注記／セクション名 brushup の HARNESS §3 への反映（家の正典に触れるため、判断は YusukeJP、文面は擦り合わせの後）。
+- **要熟議のもの**（選択肢の前に意味の擦り合わせが要る）：G4 ── 生きた Graph の中で「判断事項の停止」と「分岐の選択」をどう見分けるか／G5 ── 動的ルーティングをどこまで許すか（宣言されたノード種別の内側か、それ以上か）／G9 ── 封のカプセルの正確な形（提示＝図＋文章の契約、という §18 の実測形を正典の形とするか）。
+
+### 擦り合わせ文面（AI-Loop LANE 宛て ── 用意まで。送信は別の単位）
+>
+> Next Graph の定義草案（G1〜G9）について、図の実験と実践の実験の結果が溜まりました（研究記録 §12〜§18）。改訂の場の設計を §19 に置きました ── 順序は証拠の厚い順（G2 → G3／G8 の語彙 → G1 → G4 → G5／G9、G6／G7 は触らない）、判断は表で進めるものと要熟議のものに分離してあります。
+> 方法の番人として、特に3点の言語化の照合をお願いしたい ── (1) G2 の改訂文面候補（§14）が方法 v001／v002 の条文と衝突しないか。(2) セクション名の brushup（提示セクション名は単位のギアに一致させる）を HARNESS §3 へ反映する形。(3) G9 のカプセルの形 ── 提示＝図＋文章の契約、という実測形をどう扱うか。
+> これは擦り合わせのお願いであり、定義の採用や方法への反映の実行は含みません。そちらの言語化が戻れば、改訂の場を開く材料が揃います。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v013
