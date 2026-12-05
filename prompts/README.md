@@ -338,7 +338,7 @@ HumanはMission Owner、Semantic Router、Relevance Filter、Decision Authority�
 
 共通の実行境界・継続回復は[AGENTS.md](../AGENTS.md)第5節が所有する。Plan-only・STOPを保持し、承認済みScope内は必要な確認まで完遂する。物理的な受渡しや作業の委任と、Humanの意味・権限の移管を混同しない。外部送信は現在の承認と利用可能な経路を確認し、文書の保存と相手への送達を区別する。
 
-AI間で通信する双方は[ai-to-ai-communicationの共通原本](../ai/agents/ai-to-ai-communication/README.md)を読み、目的・相手・求める判断・受渡し条件へ適用する。本棚はその方法を複製せず、毎回の複数AI起動や固定の往復数を要求しない。通信Currentは[Board](../board/README.md)と対象Topic、Thread移行は[現行の共通移行契約](ai-next-thread-handoff.md)と適用Runtimeへ接続する。
+AI間で通信する双方は[ai-to-ai-communicationの共通原本](../ai/agents/ai-to-ai-communication/README.md)を読み、目的・相手・求める判断・受渡し条件へ適用する。本棚はその方法を複製せず、毎回の複数AI起動や固定の往復数を要求しない。通信Currentは[Board](../ai/agents/ai-to-ai-communication/board/README.md)と対象Topic、Thread移行は[現行の共通移行契約](ai-next-thread-handoff.md)と適用Runtimeへ接続する。
 
 ---
 

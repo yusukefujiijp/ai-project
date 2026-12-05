@@ -42,7 +42,7 @@ UI設定を含む導入時の照合は取得した実物で行い、環境が付
 
 初版SKILL.mdのSHA-256は `4710c95775f82c616f6341acb4959398cc0b59222064483505af36db25717774`。将来のCurrent本文を固定するBindingではありません。
 
-この履歴はSkillの形成・検証範囲を所有します。通信のCurrentは[当該Topic](../../board/topics/20261003-load-next-step-save-skills/README.md)に置き、本節へ重複させません。2026-09-12のexport-manifestは当時の記録として保持します。
+この履歴はSkillの形成・検証範囲を所有します。通信のCurrentは[当該Topic](../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)に置き、本節へ重複させません。2026-09-12のexport-manifestは当時の記録として保持します。
 
 ## 2026-10-17：Dots一括復元への接続
 

@@ -22,7 +22,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_EXPERIENCES::v001"
 
 最初の3本文は公開済みBoard返信から実体を移した。旧住所には移転案内を残し、新しい本文に元path・確認した旧commit／blobを記す。原文・編集範囲・出来事日・Actor・訂正順序・当時のUnknown・既存anchorを保持し、現役の相対参照だけ新住所へ整合させる。固定commitの歴史資料・凍結比較データは書き換えない。
 
-元の[Board Topic](../../../../board/topics/20261001-dots-work-reconnection/README.md)は、宛先・通知・通信Currentを引き続き所有する。経験を読んだこと、経験を移したことから新しい返信・受領・通知を作らない。10月20日記録は既存本文の移動ではなく、Sourceを限定した新規編纂である。
+元の[Board Topic](../board/topics/20261001-dots-work-reconnection/README.md)は、宛先・通知・通信Currentを引き続き所有する。経験を読んだこと、経験を移したことから新しい返信・受領・通知を作らない。10月20日記録は既存本文の移動ではなく、Sourceを限定した新規編纂である。
 
 経験を追加・改訂する時は、現在の公開・保存権限を確認する。出来事の詳細は経験本文、再利用する判断は担当方法や適切なlesson、日時からの活動検索は[records](../../../../records/README.md)、構造変更の理由は[changesの索引](../../../../control-center/github/README.md#change-records)へ接続する。同じ本文を全所有先へ複製せず、実際の追加価値がある時に残す。既存経験の重要なCorrectionを分割して失わず、新しい理解を過去の事実へ上書きしない。
 

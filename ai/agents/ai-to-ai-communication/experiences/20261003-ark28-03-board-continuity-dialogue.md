@@ -8,7 +8,7 @@ sender_actor_id: "dot-0000"
 sender_display_name: "Dot00:00; 初穂"
 recipient: "Ark28:03"
 role: "時点付きの送受信本文、観測、訂正、判断理由"
-current_state_owner: "../../../../board/topics/20261001-dots-work-reconnection/README.md §6 Current"
+current_state_owner: "../board/topics/20261001-dots-work-reconnection/README.md §6 Current"
 expected_eof: "EOF::ARK28_03_BOARD_CONTINUITY_DIALOGUE::v001"
 relocation:
   date_jst: "2026-10-20"

@@ -8,7 +8,7 @@ repository: "yusukefujiijp/ai-project"
 scope: "ai-project全体。ark-project/内だけに限定せず、他Repositoryへ自動拡張しない"
 primary_reader: "Current AI / other AI / Future AI"
 created: "2026-10-06"
-updated: "2026-10-31"
+updated: "2026-12-05"
 lesson_index_patch: "Link STR-015; existing domain ownership and prior cases retained"
 problem_solving_index_patch: "Link STR-016 foundation and STR-017 naming and skill connection; problem-level judgment remains with problem-solving"
 references_index_patch: "STR-018/019: flexible README principle and complementary learning memory; implementation evidence remains with each record"
@@ -19,7 +19,8 @@ change_record: "../changes/STR-014-super-special-prompt-modernization.md"
 harness_index_patch: "STR-024: seventeen-file Harness foundation, fixed-version focused trial and bounded entry adoption; no Root consolidation or Actor takeover"
 shared_references_triad_patch: "STR-023: shared Feedback, nine complete case narratives in JSONL, domain contract links and legacy routes"
 codex_home_index_patch: "STR-025: Codex home and local references; shared connection method and success case retained"
-expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.10"
+board_consolidation_index_patch: "STR-026: board consolidated into ai/agents/ai-to-ai-communication as the single window; living references re-pointed, historical records untouched"
+expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.11"
 ---
 
 # GitHub整理
@@ -127,6 +128,8 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 - [STR-025: Codexの入口・実行条件・References三本柱](../changes/STR-025-codex-home-and-reference-pillars.md)：HumanのSeedと初期構成への希望、共有原本を保ったCodex固有のFeedback・lesson、入口の接続と限定した確認。
 
+- [STR-026: board の ai-to-ai-communication への一括化](../changes/STR-026-board-consolidation-into-ai-to-ai-communication.md)：窓口の一括化、参照68件の棚卸しと分類、付け替え16件・移転9件・旧住所の案内、Dots 経路の扱いと確認範囲。
+
 [ARCHIVE](ARCHIVE.md)はARC案件の提案・承認・実施・確認・復元を所有し、[__archives](../../__archives/README.md)は保管実体を案内する。両者の役割を通常変更記録へ重複させない。通信のCurrentは該当Board Topic、Actorの出来事はActorログ、再利用する学びは適用されるlesson契約など、実対象のOwnerを保つ。
 
 ## 3. 変更と確認を次のAIへ渡す
@@ -139,4 +142,4 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 Root・Teshuvah・Human Foreground One・HumanのCorrection／STOP／Final SealとGuardを保持する。AI・GitHub・この入口はKeliであり、Rootや王座ではない。
 
-EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.10
+EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.11

@@ -29,7 +29,7 @@ expected_eof: "EOF::ARK_AGENTS_HOME::v005"
 
 **AIがHumanの目的を受け取り、他AIと共通理解から協働し、その経験を次の判断へ使えるようにする領域。** 最初の中心は[ai-to-ai-communication](ai-to-ai-communication/README.md)。対話する双方が読む共通マニュアルと、条件・訂正・根拠を保った[経験の実体](ai-to-ai-communication/experiences/README.md)を同じ領域で育てる。
 
-何を読むかは目的から選ぶ。AI間対話を始める双方は共通マニュアルへ、過去の中断・受領・構成選択などが今回の判断に効く時は経験へ進む。通信の宛先・通知・未返信等のCurrentは[Board](../../board/README.md)と対象Topicが所有する。ここに全Actorの状態や全通信履歴を複製しない。
+何を読むかは目的から選ぶ。AI間対話を始める双方は共通マニュアルへ、過去の中断・受領・構成選択などが今回の判断に効く時は経験へ進む。通信の宛先・通知・未返信等のCurrentは[Board](ai-to-ai-communication/board/README.md)と対象Topicが所有する。ここに全Actorの状態や全通信履歴を複製しない。
 
 [Dots](dots/README.md)の固有原本と更新先は`ai/agents/dots/`。2026年10月のroot `dots/` 退役時のデータ照合と当時の設定確認は[STR-022](../../control-center/changes/STR-022-dots-agent-location.md#dots-retirement-preparation)に残る。今回の `agents/` 移設で、予定や登録Skillの指示に残る読取・書込パスは別途照合する。Actor IDと各Missionの所有を保持し、新Actorの作成、他Missionの移管、空の将来分類やBot導入の予約は行わない。
 

@@ -311,7 +311,7 @@ Canonical GitHub Reality、Current HumanのLiving Reality、過去の記録、AI
 | [`records/README.md`](records/README.md) | 全AI横断のAI活用日時記録 | 相談・調査・制作・試験などを日付から辿り、根拠と成果原本へ戻る時 |
 | [`ai/agents/README.md`](ai/agents/README.md) | AI間協働の方法と経験への入口 | 双方が同じ共通原本を読み、今回の目的・役割・権限へ適用する時。通信のCurrentはBoard、Dots固有の運用は既存Dots原本へ |
 | [`ai/agents/dots/README.md`](ai/agents/dots/README.md) | Dots協働の現在方向・Actor・形成記録への入口 | DotsとWorkの関係、誰が何を形成したか、Future AIへの継承を扱う時。全作業の追加Bootではない |
-| [`board/README.md`](board/README.md) | 協働相手への報告・質問・返信をつなぐ通信入口 | 宛先・版・根拠・実際の受信を辿る時。身元・仕事・変更の原本は各所有先へ |
+| [`ai/agents/ai-to-ai-communication/board/README.md`](ai/agents/ai-to-ai-communication/board/README.md) | 協働相手への報告・質問・返信をつなぐ通信入口 | 宛先・版・根拠・実際の受信を辿る時。身元・仕事・変更の原本は各所有先へ |
 | [`control-center/README.md`](control-center/README.md) | 整理整頓の共通目的と対象別の入口 | 整理する対象を選び、専門領域へ接続する時。全案件の進捗や新しい権限契約は持たない |
 | [`control-center/github/README.md`](control-center/github/README.md) | ai-project全体のGitHub整理・構造改善の専門入口 | フォルダ・ファイルの役割、PLAN、アーカイブ案件、変更理由と結果へ直接進む時。PLAN・ARCHIVEの原本はgithub配下。既存変更記録へは専門入口から接続 |
 | [`ark-project/README.md`](ark-project/README.md) | 番号付きArk領域の案内 / current topology router | 番号付きProject・Threadの現在の入口と担当を探す時 |

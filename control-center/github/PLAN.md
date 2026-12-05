@@ -123,7 +123,7 @@ Source10/11とSupport/別担当の成果を未着手へ戻さない。Support28:
 - D04はSTR-001での分離設計を経て、[STR-003](../changes/STR-003-persistent-collaboration-foundation.md)の明示版移行・Remote確認へ進んだ。下の旧診断にある「固定参照が現在も残る」は、その記録時点で読む。別のGraph／One-Table移行とは区別する。
 - [ARC-007](ARCHIVE.md#arc-007)の三ディレクトリ、[ARC-009](ARCHIVE.md#arc-009)の旧Note、[ARC-010](ARCHIVE.md#arc-010)の旧Systemは、各案件の保管・現役案内整理・確認まで進んだ成果である。原本や当時の証拠を未着手へ戻さない。その他の案件はARCHIVEの該当記録へ進む。
 - [2026-10-03整理指針](../20261003-cleanup-direction.md)は時点付きの判断である。当時のJSONL候補は、その後の[STR-009](../changes/STR-009-headerless-lessons-adoption.md)で採用・移設済みへ進んだ。形式採用、原本保存、実際の自動読込・利用効果を分ける。
-- Boardの有限対話と後続の所有先修正は[STR-006](../changes/STR-006-board-communication-foundation.md)と[該当Topic](../../board/topics/20261001-dots-work-reconnection/README.md#current)へ。通信のCurrentはTopicが所有し、STRへ二重管理しない。
+- Boardの有限対話と後続の所有先修正は[STR-006](../changes/STR-006-board-communication-foundation.md)と[該当Topic](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)へ。通信のCurrentはTopicが所有し、STRへ二重管理しない。
 - 整理指針で候補だったPrompt棚の権限案内は、[STR-011](../changes/STR-011-prompt-shelf-authority-alignment.md)で限定整合を実施した。指針当時の未確定だけから同じ作業を再提案しない。
 
 ### 残点・候補・目的変更終了を分ける
