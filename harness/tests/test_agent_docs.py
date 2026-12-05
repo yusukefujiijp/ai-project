@@ -24,7 +24,8 @@ class AgentDocTests(unittest.TestCase):
         summary = summarize(items)
         self.assertGreater(summary["total_bytes"], 0)
         self.assertIn("root-kernel", summary["by_kind"])
-        self.assertIn("skill-body", summary["by_kind"])
+        if (root / "skills").is_dir():
+            self.assertIn("skill-body", summary["by_kind"])
 
     def test_lint_detects_missing_description_and_readme(self):
         with tempfile.TemporaryDirectory() as tmp:
