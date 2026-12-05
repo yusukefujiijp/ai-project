@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — ai/agents/muse（復元の入口）"
-version: "v015"
+version: "v016"
 canonical_path: "ai/agents/muse/README.md"
 role: "Front door / Boot / Quick Restore for the AI-Mammoth agent"
 status: "active — references added 2026-10-27; DESIGN-LAW (herd design law) added 2026-10-27; CONTROL (control tower) added 2026-11-07; HARNESS (operating wiring) added 2026-11-07; Router charter pointers aligned to README charter sections 2026-11-15 (v012); CONCEPT.md added to the Router 2026-11-15 (v013, Skill LANE Case 002); §3 heading made number-free 2026-11-15 (v014, Skill LANE Case 003); §0 closing summary aligned to the two-gear default on 2026-12-04 (v015)"
 created: "2026-10-24"
 updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v015"
+expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v016"
 ---
 
 # AI-Mammoth（ai/agents/muse）
@@ -31,12 +31,12 @@ expected_eof: "EOF::AI_MAMMOTH_MUSE_HOME::v015"
 | どこへ向かうか（概念・Goal・ベクトル・原則）を回復する | [GOAL.md](GOAL.md) |
 | 核の仮説（絶滅種のDNAをAI-Powerで復活させたら ── 仮説の定義）を回復する | [CONCEPT.md](CONCEPT.md) |
 | 経験（Humanの反応・教訓・成功とその条件）を取り戻す | [references/README.md](references/README.md) |
-| 群れの姿を設計・修正する（設計法則） | [DESIGN-LAW.md](DESIGN-LAW.md) |
+| 群れの姿を設計・修正する（設計法則） | [tower/lane/herd-lane/DESIGN-LAW.md](tower/lane/herd-lane/DESIGN-LAW.md) |
 | 司令塔として座る（管制の定義・現在のレーン地図） | [CONTROL.md](CONTROL.md) |
 | この家で作業する（変更境界・書込み規律・復元保護） | [HARNESS.md](HARNESS.md) |
 | 斥候として偵察し報告する（Caleb Mode の回路と境界） | [HARNESS.md](HARNESS.md) §7.5 |
 | レポートレーンで働く（レーン憲章） | [artifacts/report/README.md](artifacts/report/README.md) の「レーン憲章」の節 |
-| 絶滅種×AI レーンで作業する（憲章・現在地） | [artifacts/herd-cards/README.md](artifacts/herd-cards/README.md) の「レーン憲章」の節 |
+| 絶滅種×AI レーンで作業する（憲章・現在地） | [tower/lane/herd-lane/README.md](tower/lane/herd-lane/README.md)（レーンの家） |
 | Ark Project へのレポートを読む・書く | [artifacts/report/README.md](artifacts/report/README.md) |
 | 全体像を一枚で掴む | [GOAL.md](GOAL.md) §7 のGraph |
 
@@ -87,4 +87,6 @@ v010 追加の検証（締め ── HARNESS.md §3 を読んで答える）：
 - v014（2026-11-15）: §3 の見出しから問いの数を外した（「復元検証（8つの問い）」→「復元検証」）── 問いの数は §3 の本文だけが所有する（現在11問。見出しの数は、問いが増えるたびに化石化してきた）。Skill LANE Case 003 への対応。検証の内容は変更なしで有効。本書の過去の条にある「8問検証」の表記は、当時の記録として保持する。
 - v015（2026-12-04）: §0 の要約の締めの一行を、二段ギアの既定へ整合させた ── 🌱Next Step🧭（土台・hub）の上に、試みの順序で選ばれるギア（🔑Next Loop📩／🔑Next Query📩）を置く形とし、封印は対象を指す一文によることを記した。原本は HARNESS §3（同日 v012）が所有し、本書は入口として担ぐ。§3 の検証（第11問）は、問い自体が締め方を HARNESS §3 へ委ねる形のため変更なしで有効。
 
-EOF::AI_MAMMOTH_MUSE_HOME::v015
+- v016（2026-12-05）: Herd LANE の家の新設（tower/lane/herd-lane/）に伴う Router の追随 ── 設計法則のポインタを家の root から家へ、レーン憲章のポインタを artifacts/herd-cards/README の節から家へ、それぞれ付け替えた。検証は変更なしで有効。
+
+EOF::AI_MAMMOTH_MUSE_HOME::v016

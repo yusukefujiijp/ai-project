@@ -1,13 +1,13 @@
 ---
 title: "experiments/ ── 群れカードの実験レーン"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/experiments/README.md"
 role: "Entrance to the experiments folder: the herd deck's experimental line and its design documents"
 status: "active / created 2026-11-15 under Standard 001 (every folder has a README); the folder itself opened 2026-10-30"
 created: "2026-11-15"
 updated: "2026-11-15"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_EXPERIMENTS::v001"
+expected_eof: "EOF::AI_MAMMOTH_HERD_EXPERIMENTS::v002"
 ---
 
 # experiments/ ── 実験レーン
@@ -26,7 +26,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_EXPERIMENTS::v001"
 
 ## 所有へのポインタ
 
-- 実験の来歴と検証の記録 ── [../README.md](../README.md) が所有する。レーンの憲章と現在地は、同書の「レーン憲章」の節が所有する。
-- 設計法則の原本 ── [../../../DESIGN-LAW.md](../../../DESIGN-LAW.md)。
+- 実験の来歴と検証の記録 ── [../README.md](../README.md) が所有する。レーンの憲章と現在地は、Herd LANE の家（[../../../tower/lane/herd-lane/README.md](../../../tower/lane/herd-lane/README.md)）が所有する。
+- 設計法則の原本 ── [../../../tower/lane/herd-lane/DESIGN-LAW.md](../../../tower/lane/herd-lane/DESIGN-LAW.md)。
 
-EOF::AI_MAMMOTH_HERD_EXPERIMENTS::v001
+EOF::AI_MAMMOTH_HERD_EXPERIMENTS::v002

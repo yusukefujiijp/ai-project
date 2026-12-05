@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — CONTROL（司令塔／the Tower）"
-version: "v023"
+version: "v024"
 canonical_path: "ai/agents/muse/CONTROL.md"
 role: "Definition of the main chat as control tower, and the current lane map"
-status: "active — created 2026-11-07 after the structure was named on 2026-11-05; lane map refreshed 2026-11-15 (v018); duplicate v013 in the version log annotated on 2026-11-15 (v019, Skill LANE Case 002); Skill LANE row updated after Case 002 completion on 2026-11-15 (v020); Skill LANE row updated after Case 003 completion on 2026-11-15 (v021); §3 map completed with three lane rows (pstack LANE, Ark-Coaching LANE, Inbox LANE) and Skill LANE row updated after the Case 004 audit record on 2026-11-27 (v022); §3 map refreshed after the restoration rehearsal and the lane lifecycle execution on 2026-12-04 (v023)"
+status: "active — created 2026-11-07 after the structure was named on 2026-11-05; lane map refreshed 2026-11-15 (v018); duplicate v013 in the version log annotated on 2026-11-15 (v019, Skill LANE Case 002); Skill LANE row updated after Case 002 completion on 2026-11-15 (v020); Skill LANE row updated after Case 003 completion on 2026-11-15 (v021); §3 map completed with three lane rows (pstack LANE, Ark-Coaching LANE, Inbox LANE) and Skill LANE row updated after the Case 004 audit record on 2026-11-27 (v022); §3 map refreshed after the restoration rehearsal and the lane lifecycle execution on 2026-12-04 (v023); Herd LANE house built and the design-law pointer moved to it on 2026-12-05 (v024)"
 created: "2026-11-07"
 updated: "2026-12-04"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_CONTROL::v023"
+expected_eof: "EOF::AI_MAMMOTH_CONTROL::v024"
 ---
 
 # CONTROL ── 司令塔の定義とレーン地図
@@ -35,7 +35,7 @@ expected_eof: "EOF::AI_MAMMOTH_CONTROL::v023"
 ```mermaid
 flowchart TD
     H["YusukeJP（Human）<br/>現実・意味・訂正・STOP・最終承認"] --> T["メイン ＝ 司令塔<br/>管制と構造化"]
-    T <--> L1["絶滅種×AI レーン<br/>家：artifacts/herd-cards/"]
+    T <--> L1["絶滅種×AI レーン<br/>家：tower/lane/herd-lane/"]
     T <--> L2["将来のレーン<br/>芽生えたら部屋を立てる"]
     T -.-> SUB["共通基盤<br/>references／DESIGN-LAW／report"]
 ```
@@ -44,10 +44,10 @@ flowchart TD
 
 | レーン | 部屋 | 家（原本の場所） | 現在地 |
 |---|---|---|---|
-| 絶滅種×AI（復活の群れ） | サイドチャット「絶滅種×AI」（2026-11-05 開設） | [artifacts/herd-cards/](artifacts/herd-cards/) ── 憲章は [README.md](artifacts/herd-cards/README.md) の「レーン憲章」の節 | デッキ v022（LP実験版）repo 収蔵済み／v021 が戻り先。実機判定（v021・v022）と判断Task 群が未了 ── 詳細は同フォルダの judgment-tasks.md が所有 |
+| 絶滅種×AI（復活の群れ） | サイドチャット「絶滅種×AI」（2026-11-05 開設） | [tower/lane/herd-lane/](tower/lane/herd-lane/) ── 憲章は [README.md](tower/lane/herd-lane/README.md)、正典は同家の DESIGN-LAW.md。成果物は [artifacts/herd-cards/](artifacts/herd-cards/) が所有 | デッキ v022（LP実験版）repo 収蔵済み／v021 が戻り先。実機判定（v021・v022）と判断Task 群が未了 ── 詳細は同フォルダの judgment-tasks.md が所有 |
 | Ark Project レポート | メイン／必要時に部屋化 | [artifacts/report/](artifacts/report/) | Report 001〜Report 011 提出済み（010「中心の精読」・011「沈黙の精読」は、移行後のサイド chat「レポート」レーンで執筆・提出された。Caleb Mode、憲章は artifacts/report/README.md の「レーン憲章」の節、移行の作法は HARNESS §9）── メインはレーンとして一行で把握する。接続（Report 007 の甲）は差分案まで用意済み、判断は YusukeJP。部屋（サイドチャット「レポート」）は 2026-12-04 に一旦閉鎖 ── 家と憲章は残り、Report の仕事が来た時に再開する |
 | 経験の基盤（三本柱） | ── | [references/](references/) | feedback 34／lessons 21／success-cases 22（2026-12-04 現在）。契約は v002（2026-12-04 改訂 ── schema_version の整数形への正規化、sources の kind 移行形、feedback の representation への edited 追加）となり、検証は validate_references.py が担う。追記は出来事のあった時に |
-| 設計法則 | ── | [DESIGN-LAW.md](DESIGN-LAW.md) | v003。覚醒・状態の文法・一つの画布の canon 化は判断Task 10 |
+| 設計法則 | ── | [DESIGN-LAW.md](tower/lane/herd-lane/DESIGN-LAW.md) | v003。覚醒・状態の文法・一つの画布の canon 化は判断Task 10 |
 | スキル修正・改善（Skill LANE） | サイドチャット「Skill LANE」（2026-11-15 開設） | [tower/lane/skill-lane/](tower/lane/skill-lane/) ── 憲章は [README.md](tower/lane/skill-lane/README.md) の「憲章」の節、組織層の入口は [tower/README.md](tower/README.md) | モデルケース第1号（yomiyasu-switch の生きた参照化）を保持。Case 002（canon 側の欠陥4件の修繕）は 2026-11-15 に実行済み ── HARNESS v011／README v013／GOAL v003／artifacts/report/README v016 と、本書 v019（v013 重複への注記つき訂正）。Case 003（問いの数の化石化の修繕）も同日に実行済み ── README v014／artifacts/report/README v017。記録は [cases/002_canon-defects-repair.md](tower/lane/skill-lane/cases/002_canon-defects-repair.md) と [cases/003_question-count-fossil.md](tower/lane/skill-lane/cases/003_question-count-fossil.md) が所有。Case 004（skills/ の生きた参照の初監査、2026-11-16 実行）は化石化の欠陥0件の監査であり、その記録は [cases/004_skills-living-reference-audit.md](tower/lane/skill-lane/cases/004_skills-living-reference-audit.md) が所有。部屋は 2026-12-04 に一旦閉鎖 ── 家は残り、スキルの仕事が来た時に再開する |
 | GitHub 構造化（GitHub LANE） | サイドチャット「GitHub LANE」（2026-11-15 開設） | [tower/lane/github-lane/](tower/lane/github-lane/) ── 憲章は [README.md](tower/lane/github-lane/README.md) の「憲章」の節、組織層の入口は [tower/README.md](tower/README.md) | 新設。repo（特に ai/agents/muse）のフォルダ・ファイル構図の鳥瞰と構造化を担う専門線。初回構図診断（diagnoses/001）と構図の仕様001〜003を保持し、診断と設計まで ── 移動・改名は各部の判断と封印による |
 | Lauren Tan／pstack（pstack LANE） | サイドチャット「pstack LANE」（2026-11-27 開設） | [tower/lane/pstack-lane/](tower/lane/pstack-lane/) ── 憲章は [README.md](tower/lane/pstack-lane/README.md) の「憲章」の節、成り立ちの原本は同フォルダの migration_2026-11-27.md | 毎日 18:00 JST のウォッチ稼働中（基準は上流 pstack v0.15.51）。Muse へ38本を移植済み（全24原則を含む。Eval は 2026-12-04 に上流 v0.15.51 へ更新済み）、カスタム差分の鏡は [pstack-backup/](pstack-backup/)。2026-12-04 にエージェント向けテキスト監査のステップ1（棚卸しと3分類）を完了し、ステップ2（機構化）を順次実行中。未決の判断Task は部屋側で保持 |
@@ -95,4 +95,6 @@ repo の範囲を超える専門部門の部屋は、ここには登録しない
 - v022（2026-11-27）: §3 の地図の Skill LANE 行の現在地を現行化し、あわせて §3 統括マップへ3行を追加した（pstack LANE の新設 2026-11-27、および未登録だった Ark-Coaching LANE・Inbox LANE の分）。pstack LANE の行は TOWER からの折り込み。Skill LANE 行の追随は Case 004（skills/ の生きた参照の初監査、2026-11-16 実行 ── 化石化の欠陥0件）を受けたもので、監査の記録は家の cases/004 が所有する。本版は、監査の完了と地図の完成を受けた追随である。
 - v023（2026-12-04）: 復元リハーサル（同日、pstack LANE で定例化の初回を実施 ── 11問全て合格、ブロッカーなし）の gap と、同日のレーン棚卸し・ライフサイクル実行を受けた §3 の追随。三本柱の件数を実物に合わせ（feedback 34／lessons 21／success-cases 22、契約 v002 と検証器に言及）、pstack LANE 行を現行化し（毎日 18:00 JST、上流 v0.15.51、移植38本）、一旦閉鎖した部屋（Report／Skill／Ark-Coaching／SNS）を地図に明記し、AI-Loop LANE と SNS LANE の行を追加した。本書の更新案は pstack LANE が用意し、封は TOWER／YusukeJP による。
 
-EOF::AI_MAMMOTH_CONTROL::v023
+- v024（2026-12-05）: Herd LANE の家の新設（tower/lane/herd-lane/）を受けた §3 の追随 ── 絶滅種×AI レーンの家と憲章のポインタを家へ付け替え、設計法則のポインタも家の root から家へ移した。成果物の所有（artifacts/herd-cards/）は変更なし。
+
+EOF::AI_MAMMOTH_CONTROL::v024
