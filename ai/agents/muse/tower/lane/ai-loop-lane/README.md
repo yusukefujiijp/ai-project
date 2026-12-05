@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v007"
+version: "v008"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v007"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v008"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -53,6 +53,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-05 夜: 実験記録を v002 に上げ、本レーンの部屋に一次形で保持していた登録（Loop 4・5、Ops↔TOWER 相談 Loop、封の差し戻しの実験、窓口の土台 Loop の判断ログ）を正式に追記した。未決事項には判断事項の第5候補（閉鎖の束）と、v002 反映候補（差し戻し文面の作法）が加わった。
 - 2026-12-05 夜: 他家間コミュニケーション斥候が第3回（MCP と AGNTCY の一次発表の確認 ── 両件とも verified）までで一巡し、斥候記録（inter-agent-communication-scout-2026-12-05.md）として収蔵した。照合の判断候補4件は未決のまま保持する。
 - 2026-12-05 夜〜12-06: Seed 2件（Next Query Loop／Next Loop Loop）を共有の棚（ai/agents/ai-to-ai-communication/seeds/）へ収蔵し、履修の梯子と台帳を設計・実装した（CURRENT v003 に履修行）。Next Loop Loop の実行スキル（skills/next-loop-loop）が棚の形（README＋SKILL＋agents/openai.yaml＋Hub 登録）で完成し、梯子の定義（learning-ladder.md）を本 artifacts に収蔵した。
+- 2026-12-06: 実験記録を v003 に上げ、今夜の連鎖（Seed／台帳／スキル／梯子）と Phase 2 の判断ログを正式に追記した。未決事項には F1・F2 が加わった。
 
 ## 来歴
 
@@ -63,5 +64,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v005（2026-12-05）: 現在地に実験記録 v002 への追記（一次形で保持していた登録群の正式化）を記録。
 - v006（2026-12-05）: 現在地に他家間コミュニケーション斥候の一巡と斥候記録の収蔵を記録。
 - v007（2026-12-06）: 現在地に Seed の収蔵・履修の梯子と台帳の設計と実装・スキルの完成・梯子の定義の収蔵を記録。
+- v008（2026-12-06）: 現在地に実験記録 v003 への追記を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v007
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v008
