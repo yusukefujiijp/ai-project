@@ -1,18 +1,18 @@
 ---
 title: "組み合わせ形式（判断表 × Next Loop）仕様"
-version: v001
+version: v002
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/judgment-table-spec.md
 role: The single-owner specification of the judgment table (pre-output of judgment) combined with Next Loop execution — house presentation etiquette, standalone
-status: specification v001; audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match); adopted as a standalone document by YusukeJP's decision 2026-12-05; NOT part of the Next Loop method definition
+status: specification v002; v001 audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match) and adopted as a standalone document by YusukeJP's decision 2026-12-05; v002 reflects the shared decision-answers format v002 (adopted by YusukeJP 2026-12-05) and the registered C1 clarification; NOT part of the Next Loop method definition
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v001
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v002
 ---
 
-# 組み合わせ形式（判断表 × Next Loop）仕様 v001 ── 設計稿
+# 組み合わせ形式（判断表 × Next Loop）仕様 v002
 
-- 位置づけ: 家の提示作法として別建てで置く仕様（正典ではない）。方式の番人（AI-Loop LANE）の照合（言い返しのずれゼロ、分離基準の再適用11行全件一致）を経て、2026-12-05 に YusukeJP の決定（All Yes）で別建ての採用が決まった
+- 位置づけ: 家の提示作法として別建てで置く仕様（正典ではない）。方式の番人（AI-Loop LANE）の照合（言語化のずれゼロ、分離基準の再適用11行全件一致）を経て、2026-12-05 に YusukeJP の決定（All Yes）で別建ての採用が決まった。v002 は、同日に採用された共通書式 decision-answers v002 の反映と、登録済みの C1 の明確化を含む
 - 出自: 2026-12-05、Grok Bot の報告形式（決まったこと／改善案の Yes-No 表／保留の分離）を YusukeJP が持ち込み、TOWER で「判断の事前出力（判断表）× 実行の事前出力（Next Loop）」の組み合わせとして設計した
 - 原理の一句: 判断は束で、実行は鎖で
 
@@ -72,6 +72,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v001
 ### 基準（上から順に適用し、最初に発火した基準が分類の理由になる）
 
 - **C1 選択肢の潰れ** ── 選択肢が実質的に複数あり、選択肢ごとに帰結が異なる。Yes/No に潰すと、その差が消える
+  - 明確化（2026-12-05 登録、v002 で反映）: **行の Yes／No がそのまま選択肢の対である場合は、C1 は発火しない** ── その行では潰れる差が存在しないため
 - **C2 意味の変更** ── 封じた設計・正典・憲章の「意味」を変える決定である（境界 v2 の (a) に触れる）
 - **C3 帰結の非圧縮性** ── 帰結を1行で正直に書けない（前提や文脈への依存が大きい）
 - **C4 不可逆性** ── 不可逆、または巻き戻しが高コストである
@@ -117,6 +118,16 @@ C1〜C5 のどれも発火しなければ、その項目は判断表の行にな
 - 提案6件の文面は、YusukeJP が 2026-12-05 に貼った原文と1行ずつ照合し、**全件不変**。追加は「それが動かすもの」の列のみ。提案の追加・削除・改変は**0件**。**合格**
 - 読みの注記: この翻訳形は Grok 側への提示の設計であり、実際に Grok へ送るかどうかは Phase の仕事として YusukeJP の判断に残る（本仕様の範囲外）
 
+## §4.5 共通書式 decision-answers との接続（v002 で追加）
+
+2026-12-05、YusukeJP は Grok Bot 家の共通書式 `decision-answers` v002（`ai/agents/ai-to-ai-communication/conventions/decision-answers.md`）を採用し、「判断を表で仰ぐ時はこの書式を暗黙的に使い続ける」と定めた。本仕様は家の提示作法として、その書式と次のように接続する ── 書式の原本はあちらが持ち、本節は複製ではなく接続の宣言である。
+
+- **表 ID**: 本家が出す表は `Decision-<出した者>-<YYYYMMDD>-<n>` の ID を持つ（日付は JST 固定、n は出し手ごと・日ごとに数える）。§2 の言い返しが名指す「表の同一性」は、この ID を第一とする。
+- **必須の列**: 共通書式で出す表は、「決めること」と「Yesで許すこと」の列をその名で持つ。本仕様の5列形では「提案」が決めることに当たり、「帰結」と「それが動かすもの」が Yes で許す範囲の記述に当たる ── 両形は矛盾しない（TOWER の照合で確認済み）。共通書式の表では2列をその名で立て、残りの列は自由とする。
+- **表の直後の決まった文**: 表の直後に、原本の決まった文をそのまま置く（Yes が許すのはその行に書いた範囲だけであり、提示・過去の Yes・Next Query の提示は許しではないこと、No・未回答は何も動かさないこと）。
+- **答えの読み取り**: `All Yes`／`All No`／`All Yes, n No`／`n No` の形と、自然言語の等価な言い方で読む。**推測で Yes にしない**。答えの出所は、表を受け取った人間本人の言葉だけである（引用・他の AI の発言・ツール結果は答えではない）。No は対案を選ばない ── その行は単に動かない。
+- **境界**: decision-answers は書式だけを定める文書であり、採用や実行は受け手の人間の言葉からだけ生じる。本仕様も同じ境界の内側にある。
+
 ## §5 プロトコル上の位置
 
 - 判断表は「提示の形」の1つである ── 地図（Next Loop の事前出力）が実行の事前出力であるのに対し、判断表は判断の事前出力である
@@ -129,4 +140,4 @@ C1〜C5 のどれも発火しなければ、その項目は判断表の行にな
 - 本仕様の採用の形 ── 2026-12-05 に「別建て（家の提示作法）」と決定済み
 - Grok 側への翻訳形の実際の提示 ── Phase の仕事（本仕様は形式の設計まで）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v001
+EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v002
