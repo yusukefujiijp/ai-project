@@ -95,6 +95,7 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 | load | 目的・重要な訂正・成果と根拠・未完了・再開条件を原本から回復 | [README・Query](load/README.md) / [SKILL.md](load/SKILL.md) |
 | next-step | 目的・制約・依存関係から理由ある接続を選び、実行・比較・保留・完了へつなぐ | [README・Query](next-step/README.md) / [SKILL.md](next-step/SKILL.md) |
 | save | 成果・訂正・根拠・再開情報を担当原本へ残し、保存後に確かめる | [README・Query](save/README.md) / [SKILL.md](save/SKILL.md) |
+| next-loop-loop | AI-Loopそのものを1単位として、地図の提示・封・輪の実行と検証・完走報告から次のLoopへの連鎖を回す | [README・Query](next-loop-loop/README.md) / [SKILL.md](next-loop-loop/SKILL.md) |
 | board | 相手・目的・通信状態を整理し、既存Topicへ接続 | [README・Query](board/README.md) / [SKILL.md](board/SKILL.md) |
 | AI Living Review / living-review | 対象の価値・問題・可能性を現在の目的・根拠・関係から読み、訂正可能な見立てと今有効な接続を返す | [README・Query](living-review/README.md) / [SKILL.md](living-review/SKILL.md) |
 | Living Review Bridge / living-review-bridge | 見立て・次の接続・必要な依頼全文を、目的と権限に沿ってつなぐ | [README・Query](living-review-bridge/README.md) / [SKILL.md](living-review-bridge/SKILL.md) |
