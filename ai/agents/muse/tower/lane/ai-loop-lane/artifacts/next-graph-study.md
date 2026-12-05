@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v011
+version: v012
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v011
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v012
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -359,4 +359,17 @@ Loop「前向きの Graph 第1号」（AI-Graph LANE の部屋で封じられ実
 - G5 については、宣言された静的な Graph が予測どおりに回ることが1件実測できた（動的なルーティング変更は起きなかった ── 起きないことが予測どおりだった、という形の実測）。
 - 残る本丸は2つ ── 封の対象そのものを Graph にすること（G9）、読み手の分類の精密化。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v011
+## 18. セクション名の brushup と reader v0.2（2026-12-06、AI-Graph LANE）
+
+YusukeJP の指示による2件 ── セクション名の brushup と、その形で封じられた reader v0.2 の Graph の実行。証拠は Muse 内 `~/workspace/agentflow-exp/`（results.md 第5実験／reader2.py／reader2-results.json）。
+
+### セクション名の brushup
+- 締めの提示セクション名は、提示する単位のギアに一致させる ── Graph の単位は 🔑Next Graph📩、Loop の単位は 🔑Next Loop📩、Query は 🔑Next Query📩（「封は定数、ギアは提示の側」の、名前の側への適用）。
+- reader v0.2 の単位は Graph として提示され、その形で封じられた ── **G9 の完全な形（Graph を提示してから封を受ける）の最初の実測**である。ただし提示には図の周りに文章の契約（柵・タップ・停止条件）が伴った ── 「構造は図、契約は文章」という §12 の読みと一致する形であり、図だけが単独で単位になる形ではない。
+- 家全体の正典（HARNESS §3 の締めの型）への反映は、この LANE から一方的には行わない ── TOWER／AI-Loop LANE（方法の番人）との擦り合わせ事項として置く。
+
+### reader v0.2 ── 結果分類の優先順位
+- 規則 ── blocked_by_failure は推移的に定まる。真の DEADLOCK は、到達が1つ以上あり、不足している前任者が全て not taken で、失敗に blocked されていない合流だけ。結果の優先順位は HALTED_BY_FAILURE > DEADLOCK > COMPLETED。
+- 予測を先に書き、8シナリオ（従来の7件＋前向き Graph の check 失敗ケース）を実行した ── **全て予測どおり**。check 失敗ケースは v0.1 の DEADLOCK から HALTED_BY_FAILURE に正しく変わった。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v012

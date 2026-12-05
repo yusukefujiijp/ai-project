@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v009"
+version: "v010"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v009"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v010"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -51,7 +51,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Loop「G 草案の改訂材料の統合」が完走した ── §12〜§14 の実験結果を G1〜G9 に対応づけた改訂材料表を研究記録 v009（§15）に収蔵した。実験の圧力は G2（合流）と G3／G8 の語彙に集中し、G4／G5／G9 は実践の側の実験で測る項として残った。Next Graph の図の実験は、ここでひと段落。
 - 2026-12-06: Loop「この Thread を Graph にする」が完走した ── この部屋の Loop の連鎖を Next Graph として agentflow で描き、paircheck PASS／reader COMPLETED で読み直した。G4 の方向と一致する実践の証拠（判断は側枝に座る）が1件得られ、研究記録 v010（§16）に収蔵した。Graph は事後的であり、G9（Graph 全体への封）と G5 は未実験のまま残る。
 - 2026-12-06: Loop「前向きの Graph 第1号」が完走した ── Graph を事前に描き、予測を書いてから実際に回し、予測と実経過の一致を確認した（研究記録 v011、§17）。照合で残った差は、封の位置の逆転（今回の封は Graph への封ではなく、Graph は封の下で描かれた ── G9 の完全な形は未達）と、reader の結果分類の粗さ。
-- 次の仕事：G9 の完全な形の実験 ── Graph を提示し、Graph として封を受けてから回すこと。あわせて reader v0.2（結果分類の優先順位）の材料整理。
+- 2026-12-06: セクション名の brushup（提示セクション名は単位のギアに一致させる ── Next Graph／Next Loop／Next Query）が行われ、その形で封じられた reader v0.2 の Graph が完走した ── 結果分類の優先順位を実装し、8シナリオ全て予測どおり。G9 の完全な形の最初の実測として研究記録 v012（§18）に収蔵した。正典（HARNESS §3）への反映は擦り合わせ事項として置く。
+- 次の仕事：G 草案の育成 ── §15 の改訂材料と §16〜§18 の実践の証拠を受けた、G1〜G9 改訂の場の設計（AI-Loop LANE との擦り合わせを含む）。
 
 ## 来歴
 
@@ -64,5 +65,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v007（2026-12-06）: Loop「G 草案の改訂材料の統合」の完走を現在地に記録。
 - v008（2026-12-06）: Loop「この Thread を Graph にする」の完走を現在地に記録。
 - v009（2026-12-06）: Loop「前向きの Graph 第1号」の完走を現在地に記録。
+- v010（2026-12-06）: セクション名の brushup と reader v0.2 の完走を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v009
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v010
