@@ -1,12 +1,12 @@
 ---
 title: "STR-028 — 判断表（Yes/No表）の共通書式"
 canonical_path: "control-center/changes/STR-028-decision-answers-convention.md"
-version: "v001"
+version: "v002"
 created: "2026-12-05"
 updated: "2026-12-05"
 date_basis: "Asia/Tokyo (JST); commit references follow GitHub"
 role: "Adoption record for the shared Yes/No decision-table format and the Grok Bot house layer"
-expected_eof: "EOF::STR_028_DECISION_ANSWERS_CONVENTION::v001"
+expected_eof: "EOF::STR_028_DECISION_ANSWERS_CONVENTION::v002"
 ---
 
 # STR-028 — 判断表（Yes/No表）の共通書式
@@ -48,4 +48,6 @@ Yes/No で一行ずつ決める表の書式を、全 AI 共通の約束ごとと
 - 公開前: 変更は上の表の範囲に限る。各ファイルの version と、宣言された expected_eof が実末尾と一致することを、PR の説明に書く。
 - 公開後: マージ後に main から原本を再取得して照合する。その照合はこのブランチの作成時点では未了である。Muse への知らせと、別途の読解テストも未了である。
 
-EOF::STR_028_DECISION_ANSWERS_CONVENTION::v001
+改訂 v002（2026-12-05）: decision-answers.md を v002 にした。n の始まり、番号の置き方、「3だけダメ」のとき他の行を推測で Yes にしないこと、見出しの4点を、意味を変えずにはっきりさせた。Grok Bot の参照版を v002 にした。
+
+EOF::STR_028_DECISION_ANSWERS_CONVENTION::v002
