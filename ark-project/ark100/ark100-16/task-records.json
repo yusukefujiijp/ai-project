@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../formats/task-records/v001.schema.json",
+  "format": "ark-task-records",
+  "format_version": "v001",
+  "record_id": "ark100-16-task-records",
+  "revision": 1,
+  "role": "thread_experience_record",
+  "created": "2026-12-05",
+  "updated": "2026-12-05",
+  "source_context": {
+    "repository": "yusukefujiijp/ai-project",
+    "thread": "Ark100:16",
+    "canonical_path": "ark-project/ark100/ark100-16/task-records.json",
+    "reported_date": "2026-12-05",
+    "timezone": "Asia/Tokyo",
+    "time_note": "就寝前三点セットの登録希望は2026-12-05（Asia/Tokyo）の会話で明示。就寝時刻・実施状況は未報告。",
+    "root": "主イェシュア・ハマシア御自身",
+    "human_foreground_one": "主の完全勝利（祈り・イメージVision・行動）",
+    "authority_note": "Humanは意味・Correction・STOP・Final Sealと適用Guardを保持する。今回は就寝前三点セットをArk-Recallへ登録する明示依頼。毎晚の実施義務や自動通知へ拡張しない。",
+    "source_access": "現在の会話で直接読める本人発言。外部URLやメッセージIDは未提示。"
+  },
+  "coverage": {
+    "kind": "selected_thread_material",
+    "thread_complete": false,
+    "includes": [
+      "就寝前三点セット（オープンループ閉じ・呼吸+身体の脱力・逆瞬き）を一つのまとまった継続的希望として登録する本人の明示依頼",
+      "頭・体・感覚の異なる角度からのバランスを理由とする本人の評価"
+    ],
+    "excludes": [
+      "毎晚の実施義務、医学的効果の宣言、具体的な回数・時間の固定"
+    ],
+    "note": "一つのまとまった流れとして登録。順番は推奨だが必須ではない。どれか一つだけでも可。登録と実施を区別する。"
+  },
+  "sources": [
+    {
+      "id": "bedtime-trinity-s01",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "2026-12-05（Asia/Tokyo）の会話 / 就寝前三点セットの登録希望",
+      "excerpt": "最高です！(101/100: It's the best!) これらはそれぞれ別角度からのアプローチで良いバランスがとれている事が大きいです！ どうですか？",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "三点セットのバランスを評価する発言。登録依頼の前提。"
+    },
+    {
+      "id": "bedtime-trinity-s02",
+      "speaker": "YusukeJP",
+      "medium": "user_message",
+      "locator": "2026-12-05（Asia/Tokyo）の会話 / 明示の実行承認",
+      "excerpt": "OK！Very Good! 上記（対象は直近に提示された未封の単位。実行前に一言で言い返し、一意に定まらなければ発火せず、差し戻す。）を全て、ゆっくりじっくりと時間をかけて良いので、精密に余す所なく実行して下さい！",
+      "excerpt_kind": "verbatim_contiguous",
+      "note": "推奨方向での登録を実行する明示の承認。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bedtime-trinity-set",
+      "kind": "practice_statement",
+      "label": "就寝前三点セット（オープンループ閉じ・呼吸脱力・逆瞬き）",
+      "description": "ベッドに入る前にタスクを紙に出す（オープンループを閉じる）。入ったあと呼吸＋身体の脱力を行い、最後に逆瞬きを行う流れを思い出したい。順番は推奨だが必須ではない。どれか一つだけでも可。道具・スマホ不要。毎晚必ず全部行う義務にはしない。",
+      "evidence": {
+        "status": "confirmed",
+        "kind": "human_report",
+        "note": "本人がバランスの良さを評価し、推奨方向での登録を明示に承認した。"
+      },
+      "source_refs": ["bedtime-trinity-s01", "bedtime-trinity-s02"]
+    }
+  ],
+  "edges": [],
+  "open_questions": [],
+  "extensions": {
+    "revision_history": [
+      {
+        "revision": 1,
+        "date": "2026-12-05",
+        "reason": "就寝前三点セットを継続的希望として新規登録"
+      }
+    ]
+  }
+}
