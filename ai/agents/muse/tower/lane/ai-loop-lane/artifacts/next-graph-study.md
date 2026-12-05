@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v005
+version: v006
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v005
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v006
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -245,4 +245,32 @@ Loop「照合の輪」（AI-Graph LANE の部屋で封じられ実施）で、�
 - あわせて移った材料 ── 斥候・第3回（§10）の全材料と、G 草案の次の改訂材料。AI-Loop LANE の新規 Web 情報系も、YusukeJP の指示（2026-12-06 01:03）で AI-Graph LANE へ移譲された。
 
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v005
+## 12. 実験 ── 地図を図にする（2026-12-06、AI-Graph LANE）
+
+Loop「地図を図にする」（AI-Graph LANE の部屋で封じられ実施）。実験の原本は Muse 内 `~/workspace/graph-map-experiment/state-signal-design-flow_v001.md`。
+
+### 対象と方法
+
+- 対象の地図 ── 2026-12-05 の状態信号の設計の往復（TOWER が設計 → AI-Loop LANE と Ops LANE が並行に照合 → TOWER が合流して改訂 → 収蔵）。fan-out／fan-in を実物として含む。
+- 方法 ── 文章の地図を agentflow の語彙で Mermaid 図に描き直し、合流宣言を我々自身の約束として持たせ、文章版と照合した。
+
+### Mermaid 側の現在地（この実験の前提として原典で確認）
+
+- agentflow は v12.3.0（2026-11-03）で beta キーワードとして存在し、**v12.4.0（2026-11-27）で `agentflow` キーワードが正式化**された（`agentflow-beta` は別名として継続）。最新版は v12.4.1（2026-12-01、パッチのみで agentflow の変更なし）。意味規則の文書は v12.3.0+ の形で公開されている。Mermaid Flow（実行環境）は 2026-11-18 ローンチ。
+- つまり「図の型が Graph Mode 用に整う」という更新の流れは実在し、直近の到達点は 12.4.0 のキーワード正式化である。それ以降、合流の意味規則の追加は無い（§10 再照合の確認のまま）。
+
+### 合流宣言の約束（設計 ── G2 の実装形）
+
+- 合流は、受け側のノードのメタデータに `join` キーで宣言する。値は `"barrier"`（全ての前任者の到達を待つ）／`"first"`（最初の到達で進む）の2つだけ。
+- 宣言が無い合流は「未宣言」であり、読み手はどちらとも仮定しない。地図を封じる前に、合流点は全て宣言済みでなければならない（提示側の検査項目）。
+- agentflow のメタデータは未知のキーを拒否せず保持する（Syntax ページで確認済み）ため、この拡張は言語を壊さない。
+
+### 照合の所見
+
+- 図が得意なもの ── 並行（fan-out）は形そのもので伝わり、失敗・停止の経路（`--x`）は辺として目に入る。
+- 図が苦手なもの ── 柵・タップ数・終了条件の述語は図の部品にならない。構造は図へ、契約（柵・終了・停止の文面）は文章へ、という住み分けが正確な読みである（FlowBench の「分岐があるなら図、判断があるなら文章、実務は両方」と同じ結論に、我々の実物からも到達した）。
+- 判断事項は decision（1つを選ぶ分岐）ではなく停止である ── 図では `--x` の先の停止ノードで表す。decision で表すと「AI が選ぶ」ように読めてしまうため、この使い分けは約束として要る。
+- `join: "barrier"` の1キーが、文章では1文かかる宣言を担った。G2 が図の世界でも最小の部品として働くことが実物で確かめられた。
+- 結論 ── 図は地図の置き換えではない。地図の提示に図を添える形（契約は文章、構造は図）が、家の次の形の候補である。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v006
