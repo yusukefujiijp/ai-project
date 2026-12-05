@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v007
+version: v008
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v007
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v008
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -291,4 +291,21 @@ Loop「宣言を読む側」（AI-Graph LANE の部屋で封じられ実施）�
 - G2 の実体は「図の文法」ではなく「図＋読み手の約束」の対であることが試作で確定した。宣言は、読んで従う読み手がいて初めて効く。
 - したがって Next Graph の設計対象は、地図の表記だけでなく、家の読み手（提示前検査と実行時の読み手）の規則まで含む。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v007
+## 14. 実験 ── 対の検査（2026-12-06、AI-Graph LANE）
+
+Loop「対の検査」（AI-Graph LANE の部屋で封じられ実施）。実験の原本と証拠は Muse 内 `~/workspace/agentflow-exp/`（results.md 第3実験／paircheck.py／paircheck-results.json／probe5-results.json）。
+
+### 規則（提示前検査 paircheck v0.1 として実装）
+- R1 ── 入辺（sequence）が2本以上のノードは、自身のメタデータに `join: "barrier" | "first"` を宣言しなければならない（欠落＝JOIN_UNDECLARED、値の不正＝JOIN_VALUE）。
+- R2 ── barrier 合流は「任意ノード」を前任者に持てない。任意ノードとは、全ての到達経路が decision の分岐辺を通るノードであり、支配関係（dominator 型の不動点）で機械的に判定する。違反は PAIR_BARRIER_BEHIND_XOR（行き詰まりの事前検出）。
+- R4／R5 ── decision から出る辺は全てラベルを持ち（BRANCH_UNLABELED）、ラベルは decision の辺にだけ許される（LABEL_ON_NON_BRANCH）。これは agentflow の意味規則に実在するが素の Mermaid は検査しない規則であり、家の検査がその層を担う。
+
+### 結果
+8ケース全てが予期どおり ── 家の実物の地図（並行照合＋barrier）は PASS、公式例の形（排他分岐＋barrier）は R2 で検出、宣言の欠落・ラベルの違反もそれぞれ検出した。
+
+### G2 への反映材料（改訂文面の候補 ── 採用は別の判断）
+- G2 の宣言は、受け側ノードのメタデータの `join` キー（barrier／first）に置く。
+- 合流の宣言は分岐の種類と対でなければならない ── 排他分岐（decision）の下流にある合流は first でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける。
+- 未宣言の合流は、提示前検査で落とし（R1）、実行時の読み手でも fail-closed に止める（二重化）。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v008
