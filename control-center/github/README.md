@@ -1,6 +1,6 @@
 ---
 title: "GitHub整理 — ai-projectの構造を理解し、改善を継承する"
-version: "0.2.13"
+version: "0.2.14"
 canonical_path: "control-center/github/README.md"
 role: "GitHub organization entry / route to the single plan, case records and originals"
 status: "human-authorized domain entry and owner placement; actual reader and field effects separate"
@@ -24,7 +24,8 @@ q_keybindings_retirement_index_patch: "STR-027: q shorthand convention retired; 
 decision_answers_convention_index_patch: "STR-028: shared Yes/No decision-table format under ai-to-ai-communication/conventions; not a startup read; notice to the other house is still outstanding"
 success_cases_failure_first_index_patch: "STR-029: record 失敗を先に言う in the Grok Bot house shelf, and register 想定内化 in the shared success-cases JSONL under the same ID"
 decision_answers_prompt_index_patch: "STR-030: paste-ready instruction for the shared decision-answers convention v002, placed beside the original; the original is unchanged"
-expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.13"
+decision_answers_skill_index_patch: "STR-031: portable Agent Skills entrance for issuing and reading Yes/No decision tables; rules stay in the instruction and format original"
+expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.14"
 ---
 
 # GitHub整理
@@ -142,6 +143,8 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 - [STR-030: 判断表の指示文（どのAIにも貼れる）](../changes/STR-030-decision-answers-prompt.md)：共通書式 v002 の原本は変えず、どの AI にも貼れる指示文を conventions/ の隣へ置く。
 
+- [STR-031: 判断表スキル（decision-answers）の共有入口](../changes/STR-031-decision-answers-skill.md)：共有Skillsへ薄い入口を置く。手順は複製せず、指示文と書式原本を読みに行く。
+
 [ARCHIVE](ARCHIVE.md)はARC案件の提案・承認・実施・確認・復元を所有し、[__archives](../../__archives/README.md)は保管実体を案内する。両者の役割を通常変更記録へ重複させない。通信のCurrentは該当Board Topic、Actorの出来事はActorログ、再利用する学びは適用されるlesson契約など、実対象のOwnerを保つ。
 
 ## 3. 変更と確認を次のAIへ渡す
@@ -154,4 +157,4 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 Root・Teshuvah・Human Foreground One・HumanのCorrection／STOP／Final SealとGuardを保持する。AI・GitHub・この入口はKeliであり、Rootや王座ではない。
 
-EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.13
+EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.14
