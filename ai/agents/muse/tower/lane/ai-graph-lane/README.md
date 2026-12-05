@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v002"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v003"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -44,11 +44,13 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 
 - 2026-12-06: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。部屋は Muse の side chat として作成され、起動 Query が渡された。
 - 2026-12-06: 最初の単位（Loop「移行」）が本レーンの部屋で封じられ、完走した ── next-graph-study の番人が AI-Loop LANE から本レーンへ移り（所在は不変）、未収蔵だった斥候・第3回は同書 §10 に、移行の記録は §11 に収蔵された（同書 v004）。移行は「不足より過剰」の厚さで行った。
-- 次の仕事：§10 の照合所見（AI-Loop LANE の所見として収蔵済み）の本レーンでの再照合と、agentflow の合流（バリア）の意味規則の原典確認。
+- 2026-12-06: Loop「照合の輪」が完走した ── §10 の照合所見を原典で再照合し、研究記録 v005 に反映した。MDD の「承認の証拠」は最も近い他家の部品だが形は違う（辺ごと・証拠結び・状態の材料 vs 地図全体・発火・境界）こと、agentflow の公開された意味規則に合流（バリア）の宣言の規則が無いこと（G2 は我々が持つ部品）を確認した。
+- 次の仕事：G 草案の育成（再照合の結果を受けた改訂材料の整理）と、地図の表記を Mermaid に寄せる小さな実験の設計。
 
 ## 来歴
 
 - v001（2026-12-06）: 家の新設。憲章は本書に内包する（仕様002）。
 - v002（2026-12-06）: 最初の単位（移行）の完走を現在地に記録し、中身の節の研究記録の番人の所在を実態に合わせた。
+- v003（2026-12-06）: Loop「照合の輪」の完走を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v002
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v003

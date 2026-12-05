@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v004
+version: v005
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
-status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path
+status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v004
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v005
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -213,10 +213,18 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 - 我々の G5（動的ルーティングは宣言された型と条件の内側まで）は、サーベイの分類では中間の帯。最前線の自己書き換えには踏み込んでいない ── 封の設計と整合する意図的な位置。示唆される形 ──「軌跡からグラフの改訂案を生成し、人間が封じる」なら、我々の改訂条項と封の規律の内側に収まる。
 - 一番実務的な発見 ── 我々の地図は文章の箇条書きである。FlowBench と agentflow は、地図の表記を Mermaid にする改良路を示す ── 分岐と合流は図で、判断の文脈は文章で。我々の地図の文法（輪・合流・停止条件）は図の部品に対応する。小さな実験案 ── 今夜の Loop の地図を1つ、Mermaid 図にしてみる。
 
+### 再照合（2026-12-06、AI-Graph LANE ── 移譲された所見を自分の目で照合した結果）
+
+Loop「照合の輪」（AI-Graph LANE の部屋で封じられ実施）で、上記の AI-Loop LANE の所見のうち原典で確かめられる2点を照合し、1点を設計の含意として記録した。
+
+1. **MDD の「承認の証拠」と我々の封 ── 「最も近い他家の部品」という読みは確認できた。ただし形は違う**。MDD の承認は、(a) 辺ごと（approve-edge）に行われ、(b) 照合済みの証拠と「live bytes」（実バイト列）にハッシュで結ばれ、(c) 承認者の同一性と根拠が記録されてグラフの状態（Draft／Gold）を計算する材料になる ── つまり承認は「成果物の中に残る証拠」であり、何かを発火させる引き金ではない。権威の順序も明文で、人間の承認した Gold が AI の承認した Gold に優越する。我々の封は逆の向きの部品である ── 地図（グラフ）全体を発火前に一度で発火させる境界の行為であり、AI の自己承認の段は存在しない。収斂する点も本物である ── 承認が証拠とバイト列に結ばれる設計は、我々の読み戻し検証と「裏づけは成果物」と同型であり、fail-closed の設計も一致する。結論 ── 違いは封の層に残る、という §10 の読みは維持する。ただし違いの中身は「割り込みか境界か」だけでなく、「証拠としての承認か、発火としての封か」という軸でも言語化できる。
+2. **agentflow の合流（バリア）の意味規則 ── 公開された意味規則には存在しないことを確認した**。矢印の意味は「順序」だけであり（`a --> b` は b が a の後に走る）、Decision はラベルつき分岐から1つを選ぶ。複数の前任者を1つのノードへ束ねる書き方（`b & c --> d`、`fix & answer --> close` の例）はあるが、それが「全ての到達を待つ（バリア／AND合流）」のか「いずれかの到達で進む」のかの宣言の規則は、意味規則のどこにも無い。実際、例の `fix & answer --> close` は相互に排他的な分岐の後段であり、バリアとして読めば永遠に到達しない ── 言語の側は合流の種類を区別していない、というのが正確な読みである。したがって我々の G2（合流点ごとにバリアか先着かを地図に宣言する）は、agentflow の意味規則に無い部品を我々が持っている箇所であり、この点では我々の草案が先行実装より先に進んでいる。なお、実行側（Mermaid Flow のインタプリタ）が内部でどう扱うかは公開された意味規則からは分からない ── その範囲は未確認として残す。
+3. **設計の含意（判断ではなく記録）** ── 地図の表記を Mermaid／agentflow に寄せる改良路（§10 の実務的な発見）を進める場合、我々の地図の要素の多くは agentflow の語彙に対応する（task＝輪、decision＝判断の分岐、failure の矢印 `--x`＝停止・失敗の経路、instruction のメタデータ＝輪の指示）。ただし合流の宣言だけは対応先が無いので、採るなら我々自身の約束（メタデータ等）として持つ必要がある。
+
 ### 未確認（第3回）
 
 - X の話題検索は AI-Loop LANE の道具では直接回せていない（SNS 検索は Instagram／Threads／Facebook が対象）。社会的な証拠は LinkedIn・Product Hunt・Medium・dev.to 経由。〔2026-12-06、AI-Graph LANE での追記 ── X の単一投稿の構造化取得については、read-social-post の統合プロトコル（FxTwitter API v2 を通常経路とする方式）を同レーンで全文確認し、URL があれば末尾まで読めることが確定した。ただし同プロトコルは単一投稿の取得を担うものであり、「話題の検索」そのものは依然として未確認の範囲に残る〕
-- agentflow が合流（バリア）の意味規則を持つかは未確認 ── 我々の G2 に直結する。意味規則の原典（mermaid.js.org/agentflow/ の Semantics 各ページ）を辿る価値がある。
+- agentflow の合流（バリア）の意味規則 ── 公開された意味規則には存在しないことを確認した（2026-12-06、AI-Graph LANE、再照合の第2項）。残る未確認は、Mermaid Flow のインタプリタ内部の扱いだけである。
 
 ### 出典（第3回）
 
@@ -237,4 +245,4 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 - あわせて移った材料 ── 斥候・第3回（§10）の全材料と、G 草案の次の改訂材料。AI-Loop LANE の新規 Web 情報系も、YusukeJP の指示（2026-12-06 01:03）で AI-Graph LANE へ移譲された。
 
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v004
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v005
