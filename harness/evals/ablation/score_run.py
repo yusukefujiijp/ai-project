@@ -22,7 +22,10 @@ def split_sections(text: str) -> dict[str, str]:
             continue
         lines = part.splitlines()
         title = lines[0].strip()
-        out[title] = "\n".join(lines[1:]).strip()
+        body = "\n".join(lines[1:]).strip()
+        # Drop trailing markdown rules used as document separators in the return envelope.
+        body = re.sub(r"(?:\n|^)---\s*$", "", body).strip()
+        out[title] = body
     return out
 
 
