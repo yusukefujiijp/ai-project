@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v002"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v003"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -16,7 +16,7 @@ AI-Loop LANE の入口と憲章。この家は入口であり、成果物の倉�
 
 ## 中身
 
-- [artifacts/](artifacts/README.md) ── 成果物の入口。Next Loop の方法の定義（単一所有）と、2026-12-04 の実験記録（誕生の道筋と最初の3つの Loop）を持つ。
+- [artifacts/](artifacts/README.md) ── 成果物の入口。Next Loop の方法の定義（単一所有）と、2026-12-04 の実験記録（誕生の道筋と最初の3つの Loop）、Next Graph の研究記録を持つ。
 
 ## 憲章
 
@@ -27,6 +27,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 移行の実験場は、YusukeJP の不在の時間である ── 睡眠時と Work Day のあいだに、AI側がどこまで自動実行できるかの探求。これが Ark Project の Next Step の中心（丹田・軸）である（2026-12-04、YusukeJP の命名）。
 
 我々は最先端から少し遅れている。それを好機と捉える ── 先行者は AI-Loop について既に数々の実験と検証結果を出している。車輪を再発明せず、検証済みの Best Practice（豊富な検証と専門家の評価に基づき、明確な目標・具体的手順・再現性の高い成果を体系的に統合した、実行可能で最適なアプローチ）を大いに学び、エレガントに工夫して活用する。目指す形は、自家薬籠中化（受肉化的再現性）── pstack LANE が Lauren Tan の実践で成し遂げた移植の型を、AI-Loop に向ける。
+
+2026-12-05、YusukeJP は次の段階の所有も本レーンに足した ── 最重要課題は Next Loop の先にある Next Graph（3 → 4 への移行）であり、TOWER は重要な任務が数多く未来の課題までカバーできないため、その斥候と研究は AI-Loop LANE の出番である。確定した方向は「TOWER は方向の Chief に専念し、実行は LANE へ、調整は地図と機構へ」。委任と設計対話の記録は artifacts の Next Graph 研究記録が持つ。
 
 ### 憲章2. 仕事の4つ
 
@@ -46,10 +48,12 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-04: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。
 - 最初の仕事は、起動クエリへの応答（中心と仕事と境界の自分の言葉での要約）と、最初の斥候の提案である。
 - 2026-12-04 夜: Next Loop の方法が、TOWER↔pstack LANE の対話を Next Loop として回す中で共同制作され（初の Next Loop）、同夜に外部の家（Codex）の /interrogate による監査Loop（第2の Next Loop）も回った。方法の定義と実験記録は artifacts/ に収蔵した（第3の Next Loop ── 記録の Loop ── による）。いずれも実験記録であり、正典化ではない。未決事項（判断事項4件・未封の鎖の地図）は実験記録が持つ。
+- 2026-12-05: 他家間コミュニケーションの斥候（第1回・第2回）と照合 Loop を完走。判断表の仕様と状態信号の設計の照合を担い、両仕様とも別建てで artifacts/ に収蔵された。同日、Next Graph の斥候と研究の委任を YusukeJP から受け、研究記録（next-graph-study.md）を開いた。最初の単位（斥候・第1回）は提示済み・未封。
 
 ## 来歴
 
 - v001（2026-12-04）: 家の新設。憲章は本書に内包する（仕様002）。
 - v002（2026-12-04）: 中身の節を追加し、artifacts/（方法の定義と実験記録）を登録。現在地に同夜の Next Loop 実験の到達点を記録。
+- v003（2026-12-05）: 憲章1に Next Graph（3 → 4）の斥候と研究の委任を追記。現在地に 2026-12-05 の到達点（斥候と照合の完走、両仕様の収蔵、Next Graph 研究記録の開設）を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v002
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v003

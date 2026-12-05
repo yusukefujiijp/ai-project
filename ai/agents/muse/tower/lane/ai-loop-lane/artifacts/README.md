@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane artifacts — AI-Loop LANE の成果物"
-version: v004
+version: v005
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/README.md
 role: entrance and provenance for the AI-Loop LANE's deliverables
 status: active
 created: 2026-12-04
 updated: 2026-12-05
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v004
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v005
 ---
 
 # ai-loop-lane artifacts ── AI-Loop LANE の成果物
@@ -23,11 +23,12 @@ AI-Loop LANE の成果物（方法の定義・実験記録）の保存場所。L
 | judgment-table-spec.md | 組み合わせ形式（判断表 × Next Loop）の仕様 ── 判断の事前出力（判断表の列定義／一括の封の言い返し／要熟議への分離基準 C1〜C5／他家向け翻訳形）。方法の定義文書とは別建てで、家の提示作法として単一所有（2026-12-05、YusukeJP の決定で採用） |
 | grok-bot-mail-exchange-2026-12-05.md | 実験記録 ── Grok Bot（Chief Bot）との最初のメール交換（2026-12-05）。参加者台帳の最初の行・名づけの方法・検証済みの経緯・両家で一致した不変条件・残る継ぎ目。共有原本（ai/agents/ai-to-ai-communication/）の experiences へ渡す前の自家の原本（保存版、本文は原本と同一） |
 | next-loop-experiments-2026-12-04.md | 実験記録 ── 方法の誕生の道筋（2026-12-04 夜、訂正の履歴を含む）、最初の3つの Loop の実例記録（対話Loop／他家監査Loop／記録の Loop）、未決事項（判断事項4件・未封の地図・未封の命名） |
+| next-graph-study.md | 研究記録 ── Next Graph（3 → 4）の研究の出発点。YusukeJP の委任（2026-12-05）、診断（現状は Graph の胚／継ぎ目は家の中にもある／塔の負荷の正体は辺の駆動）、確定した方向（TOWER は方向の Chief、実行は LANE、調整は地図と機構）、開いている設計の問い（辺の意味論／合流の規則／停止の伝播／LANE の信頼の段階）。付記に「言語化」の訂正と Keyword の言語化を記録 |
 
 ## 保存版についての注記
 
-- 両ファイルとも **実験記録であり、正典化ではない**。睡眠時自動実行の正典化（凍結中）とは別物である。
+- これらの記録は **実験・研究の記録であり、正典化ではない**。睡眠時自動実行の正典化（凍結中）とは別物である。
 - 方法 v001 の文面は、2026-12-04 夜に TOWER↔pstack LANE の対話Loopで共同制作された確定形と一致する。固定された写しは監査 dossier（Muse 内 `~/workspace/codex-experiment/interrogate-method/method-v001.md`）にもあるが、定義の所有は next-loop-method.md である。
 - 実験の素材の本命：監査Loop の dossier・フィクスチャ・各ラウンド記録と v002 草案（rev.3）は Muse 内 `~/workspace/codex-experiment/interrogate-method/` にある（repo への保存は YusukeJP の判断を待って別途提案される）。対話Loop の往復は TOWER（メイン chat）とサイド chat「pstack LANE」の記録が持つ。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v004
+EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v005
