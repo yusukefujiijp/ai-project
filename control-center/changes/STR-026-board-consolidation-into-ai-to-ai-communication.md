@@ -1,12 +1,12 @@
 ---
 title: "STR-026 — board の ai-to-ai-communication への一括化"
 canonical_path: "control-center/changes/STR-026-board-consolidation-into-ai-to-ai-communication.md"
-version: "v001"
+version: "v002"
 created: "2026-12-05"
 updated: "2026-12-05"
 date_basis: "Asia/Tokyo (JST); commit references follow GitHub"
 role: "Board consolidation rationale, evidence, scope and validation record — the ai-to-ai-communication folder as the single window for inter-AI communication"
-expected_eof: "EOF::STR_026_BOARD_CONSOLIDATION::v001"
+expected_eof: "EOF::STR_026_BOARD_CONSOLIDATION::v002"
 ---
 
 # STR-026 — board の ai-to-ai-communication への一括化
@@ -42,6 +42,6 @@ board/ は AI-Agent 間コミュニケーションの先取りとして 2026-10-
 ## 検証
 
 - 公開前: 移設9ファイルの相対リンク再計算を全件表示して確認し、旧住所への生きている参照が残っていないことを検索で確認した。付け替え16件は各ファイルの原本取得→置換→再読の手順で検証する。
-- 公開後の全文再取得と照合結果は、本記録の v002（検証追記）に残す。旧住所の案内と削除、Dots の日次報告が新住所で書かれることの観測は、その追記で扱う（観測までは移行の最後の確認として開いたままにする）。
+- 公開後の検証（v002 追記）: 第1の束（移設9・付け替え16＋1フィールド・マニュアル v003・CURRENT v002・索引・本記録 v001、計30ファイル）は commit `d64f50a4b20d9d8c7300ffefc97cff140fd32ad1` で公開し、固定 commit から全30ファイルを再取得して MD5 が全件一致した。第2の束で旧 `board/README.md` を移転案内に置き換え、旧住所の残り8ファイルを削除した。残る確認は1つ ── Dots の日次報告が新住所（ai/agents/ai-to-ai-communication/board/report/daily-report/）で書かれることの観測であり、観測されるまで移行の最後の確認として開いたままにする。
 
-EOF::STR_026_BOARD_CONSOLIDATION::v001
+EOF::STR_026_BOARD_CONSOLIDATION::v002
