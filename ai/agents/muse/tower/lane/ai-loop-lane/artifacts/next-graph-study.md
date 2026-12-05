@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v002
+version: v003
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-2 and the comparison round completed 2026-12-05; the nine candidate clauses for a Next Graph definition await YusukeJP's judgment
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v002
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v003
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -143,6 +143,47 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v002
 - AutoGen／CrewAI／Temporal の原典は未読のまま（claimed として持ち越し。主要な原典 ── Anthropic／LangGraph／OpenAI ── は確認済み）
 - LangGraph の durable execution 専用ページ自体は未読（再開の仕組みは interrupts と Graph API の原典で確認済み）
 
+
+## 9. 定義草案 ── 方法の次版に足す Graph 部（2026-12-06、草案・未採用）
+
+- 出自: §7 の候補9件と §8 の精緻化（候補2）について、判断表 Decision-ai-loop-20261206-2（2026-12-06）で YusukeJP が All Yes を答え、Yes の方向（各候補の甲）で草案化されたもの。文面は YusukeJP が読み「これで良い」と確定した ── ただし確定は「草案として置く」ことであり、**定義としての採用ではない**。Graph Mode は未知の世界であり、置いておいて後で修正改善しやすくするための収蔵である。草案の単独版は Muse 内 `~/workspace/ai-loop-pending/next-graph-definition-draft.md` にもある。
+
+### G1 定義と置き場所
+
+Next Graph とは、仕事をノード（Loop または単位）と辺（依存と合流の条件）のグラフとして事前出力し、グラフ全体を1つの封で発火させる形である。本定義は方法の次版に Graph 部として足す。
+
+### G2 合流の規則
+
+合流は、地図で名指した合流ノードが担う。合流点ごとに、その合流が「全分岐の到達を待つ（バリア）」か「最初の到達で進む（先着）」かを、地図に宣言する。分岐の結果が衝突した場合は、合流ノードは統合せず、判断事項として人間に上げる。
+
+### G3 FAIL・UNKNOWN の伝播
+
+あるノードの FAIL・UNKNOWN は、そのノードの下流にのみ伝播する。下流でない分岐は止まらない。伝播の到達点は合流点までとし、合流ノードが状態を言語化して報告する。
+
+### G4 判断事項と他分岐
+
+分岐の内側で判断事項が現れた時、止まるのは影響を受ける分岐だけである。他の分岐は進み続けてよい。ただし判断の結果がグラフ全体の意味を変える場合は、境界 v2 が優先し、グラフ全体が止まる。
+
+### G5 動的ルーティングの許容
+
+実行中の経路変更は、地図で宣言されたノードの型と、宣言された条件の内側でのみ許す。型の新設（宣言されていない種類の仕事の出現）は意味の変更であり、停止して判断に上げる。宣言された型の個数の増減は、改訂条項の側で扱う。
+
+### G6 タップ数の確定
+
+人間のタップ数は、グラフの経路ごとに確定させる。提示の時点で、取りうる経路と各経路のタップ数を地図に書き、実際に通った経路のタップを完走報告で実績として示す。
+
+### G7 信頼の梯子の置き場所
+
+ノードへ任せる範囲の段階（信頼の梯子）は、本定義には含めず、運用の文書が持つ ── 現在の所有者は learning-ladder.md（履修の梯子と台帳）であり、本部はそちらを参照する。
+
+### G8 完走の定義
+
+グラフの完走とは、全ての終端ノードが到達した状態である。一部の分岐が停止したまま他が到達した状態は完走ではなく、到達した範囲と止まった分岐を分けて報告する（部分到達の報告）。
+
+### G9 封のカプセル
+
+グラフの発火は、既存の Keyword にグラフの名前を入れる形で行う ──「〈グラフ名〉をAI-Graphして下さい！」に相当する将来の形を含め、封の核（対象は直近に提示された未封の単位／実行前の言語化／一意でなければ差し戻す）は Loop の場合と等しく効く。
+
 ## 付記 ── 言語化（本対話のもう1つの実り）
 
 - 訂正（YusukeJP、2026-12-05）── AI の「言い返します。」という言い回しは日本語として少しおかしい（反論・口答えの響きがある）。これからは「言語化します。」を使う。
@@ -150,4 +191,4 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v002
 - 本対話自体がその実例の連なりだった（「継ぎ目は家の中にもある」「塔の調整か、塔の方向か」「信頼の段階」── 霧に言葉がついた瞬間に次の一手が見えた）。命名の重要性（2026-11-03 の YusukeJP の定義）とも直結する。
 - 本付記は本対話の記録としての保存であり、言語化の Keyword としての家全体の原本への収蔵は、別途の判断とする。なお封の定数の文の中の「言い返し」は採用済みの定数の一部であり、本訂正では変更していない。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v002
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v003
