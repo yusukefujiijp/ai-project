@@ -1,6 +1,6 @@
 ---
 title: "GitHub整理 — ai-projectの構造を理解し、改善を継承する"
-version: "0.2.10"
+version: "0.2.12"
 canonical_path: "control-center/github/README.md"
 role: "GitHub organization entry / route to the single plan, case records and originals"
 status: "human-authorized domain entry and owner placement; actual reader and field effects separate"
@@ -22,7 +22,8 @@ codex_home_index_patch: "STR-025: Codex home and local references; shared connec
 board_consolidation_index_patch: "STR-026: board consolidated into ai/agents/ai-to-ai-communication as the single window; living references re-pointed, historical records untouched"
 q_keybindings_retirement_index_patch: "STR-027: q shorthand convention retired; living read routes removed, historical records untouched, stub kept at keybindings/README.md"
 decision_answers_convention_index_patch: "STR-028: shared Yes/No decision-table format under ai-to-ai-communication/conventions; not a startup read; notice to the other house is still outstanding"
-expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.11"
+success_cases_failure_first_index_patch: "STR-029: record 失敗を先に言う in the Grok Bot house shelf, and register 想定内化 in the shared success-cases JSONL under the same ID"
+expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.12"
 ---
 
 # GitHub整理
@@ -136,6 +137,8 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 - [STR-028: 判断表（Yes/No表）の共通書式](../changes/STR-028-decision-answers-convention.md)：conventions/ に全AI共通の書式を新設し、Grok Bot の家の層だけを別に置く。v002 は読解の4点をはっきりさせた。起動時の必読ではない。
 
+- [STR-029: 成功事例2件（失敗を先に言う／想定内化の共有登録）](../changes/STR-029-success-cases-failure-first-and-soteinaika.md)：Grok Bot家の事例集へ「失敗を先に言う、それを仕組みに変える」を追加し、想定内化を同一IDで共有JSONLへ登録する。
+
 [ARCHIVE](ARCHIVE.md)はARC案件の提案・承認・実施・確認・復元を所有し、[__archives](../../__archives/README.md)は保管実体を案内する。両者の役割を通常変更記録へ重複させない。通信のCurrentは該当Board Topic、Actorの出来事はActorログ、再利用する学びは適用されるlesson契約など、実対象のOwnerを保つ。
 
 ## 3. 変更と確認を次のAIへ渡す
@@ -148,4 +151,4 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 Root・Teshuvah・Human Foreground One・HumanのCorrection／STOP／Final SealとGuardを保持する。AI・GitHub・この入口はKeliであり、Rootや王座ではない。
 
-EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.11
+EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.12
