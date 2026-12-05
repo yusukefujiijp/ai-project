@@ -1,18 +1,18 @@
 ---
-title: "Next Loop 実験記録 ── 2026-12-04（誕生の道筋と最初の3つの Loop）"
-version: v001
+title: "Next Loop 実験記録 ── 2026-12-04（誕生の道筋と実験の蓄積）"
+version: v002
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-experiments-2026-12-04.md
-role: Genesis record of the Next Loop method and the worked records of its first three Loops — written so a future AI can reboot the whole line from this file plus the method definition
-status: experimental record / NOT canonization; the sleep-time canonization freeze is a separate topic and is not touched by this record
+role: Genesis record of the Next Loop method and the worked records of its Loops and experiments — written so a future AI can reboot the whole line from this file plus the method definition
+status: experimental record / NOT canonization; the sleep-time canonization freeze is a separate topic and is not touched by this record; v002 appends Loops 4-5 and the 2026-12-05 experiments held in primary form in the AI-Loop LANE room
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v001
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v002
 ---
 
 # Next Loop 実験記録 ── 2026-12-04
 
-本書は、Next Loop の方法が 2026-12-04 の一夜にどう生まれ、最初の3つの Loop がどう回ったかの記録である。方法の文面そのものは [next-loop-method.md](next-loop-method.md)（単一所有）が持つ。本書は理由と経緯と数字を持つ ── 理由を持たない規則は想定外の場面で正しく曲がれないため、結論だけでなく訂正の履歴ごと記録する。
+本書は、Next Loop の方法が 2026-12-04 の一夜にどう生まれ、最初の3つの Loop がどう回ったかの記録である（v002 で Loop 4・5 と 2026-12-05 の実験群を追記した）。方法の文面そのものは [next-loop-method.md](next-loop-method.md)（単一所有）が持つ。本書は理由と経緯と数字を持つ ── 理由を持たない規則は想定外の場面で正しく曲がれないため、結論だけでなく訂正の履歴ごと記録する。
 
 状態の表示: 本書は実験記録であり、**正典化ではない**。睡眠時自動実行の正典化は複数AIの審議のため凍結中であり、本書の主題とは別物である（混ぜない）。
 
@@ -59,7 +59,40 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 - **形**: TOWER が実行する Next Loop として封じられた。輪は ── 素材の確定（全主張に出所を付ける）→ 記録文書の作成 → 検証と復元リハーサル → 登録と相互参照 → push と読み戻し。push は1束（承認1回・削除0件）、彼のタップは封1回＋カード1回。
 - **自己記録**: 本書は Loop 3 の輪2で書かれ、その push をもって収蔵が完了する。終了報告は TOWER から彼へ、Attention 先頭の形で届けられる。
 
-## 5. 未決事項
+## 5. Loop 4 ── 横展開の対話（TOWER → AI-Loop LANE、2026-12-04 夜）
+
+- **目的**: Loop 1 で確定した「対話を Loop として回す」方法を、新設直後の AI-Loop LANE へ横展開すること。新米のレーンが記録だけで方法を受け取れるかの最初の対照実験でもあった。
+- **輪の経過**: 輪1 TOWER の説明の引き継ぎ → 輪2 本レーンの言語化（方法の荷重部材すべてで意味のずれゼロ ── TOWER が輪3で確認。記録だけで方法の意味が運ばれた最初の対照データ）→ 輪4 本レーンの提案（斥候計画の改訂、実験台帳の設計、判断事項を判断タスクとして TOWER に上げる守護者の仕事）→ 輪5 共同文面の実質が本レーンの部屋で完走。
+- **宣言された UNKNOWN**: (1) Keyword の発火条件は v001 の文面に未規定（暫定運用: 地図を描いて封を待つ）。(2) 信頼の基線は新米のレーンに自動では移らない ── 「新米レーンの最初の封の単位」は判断事項の候補として TOWER に上げる。(3) 起動の斥候 Query は Loop の外で未封のまま待つ。
+
+## 6. Loop 5 ── 既定の格上げ（2026-12-04 21:17–22:42）と、その実行 Loop
+
+- **目的**: 返信の締めの既定を「Query が強制される場面でも Loop を試みる」形へ格上げすること。判断の座は本筋の Chief（TOWER）にあり、本レーンの部屋は Next Loop 節の形の実験場として動いた。
+- **経過**: 本レーンが判断タスク（甲 家全体／乙 本レーンのみ／丙 据え置き）を提示 → YusukeJP の判断は **甲**、ただし彼の精密化つき ── 既定は固定の格上げではなく **試みの順序**（Graph → Loop → Query の順に正直に試み、描けなければ一段下げてよい。下位ギアは格下げではない）。
+- **実行**: 別 Loop「§3 改訂の完遂」が本筋で封じられ、HARNESS v011 → v012、家の根 README v014 → v015 を push 1回（commit 9996f39e、bundle_lint ALL PASS、読み戻し MD5 2/2 MATCH）。彼のタップは封1回＋カード1回＝2回。
+- **自己記録**: 輪4の提示で「Query は低速ギアとして残る」という言い回しが、Query を格下げと聞かせる余地を残した ── 彼の「試みの順序」の精密化がその余地を消した。訂正は提示側の言い回しにあった。
+
+## 7. 実験 ── Ops↔TOWER 相談 Loop（2026-12-05）
+
+- **形**: muse-agent-operations-kit の受肉化の設計（v001）をめぐる、Ops LANE と TOWER の相談を Loop として回した実験。輪は4つ（提示／言語化と回答／受領／結論の確定）。YusukeJP のタップは相談の指示1回。言語化のずれはゼロ（事実の追加が1件 ── CONTROL の現行版 v023）。
+- **結論**: (1) 運用モデル表は Ops の家の README v002 の新節として単一所有する。CONTROL §3 へのポインタは今回入れない（陰性判断）。(2) ルール表の鏡の保留差分は2件の構成として宣言し、pstack LANE の次の束が一括で拾う。(3) 「閉鎖の束」（Ops LANE が終了報告の標準として採用した5要素の締めの形）は、方法 v002 の判断事項の **5番目の候補** として登録する ── 本書 §10 に正式に追記した。(4) 判断ログは Ops の部屋に置き、実験データは本レーンに渡す。
+
+## 8. 実験 ── 封の差し戻し（核を持つ封の、初の実地の差し戻し、2026-12-05）
+
+- **場面**: Ops LANE の部屋。到着3件のうち、実験の地図で一意に定まった1件が発火し、未封の単位が存在しない2件は核の規則により発火せず差し戻された。
+- **分類は未確定**: 意図（部屋違いの誤配か／差し戻しの試験か／新規の仕事か）は未確認のまま分けて記録し、「意図は未確認、機構は作動を確認」を分離した。
+- **学び**: 差し戻しの文面は、技術的な説明の前に「何が足りないか」を平易な1行で先に置く（最初の差し戻しの説明が分かりにくかった、という YusukeJP のフィードバックから）。
+- **登録は2段**: 第1段＝本書への追記（本節）。第2段＝方法 v002 への反映候補（差し戻し文面の作法）として、§10 に置く。
+- **関連する場面**: 同日、状態信号の収蔵でも TOWER が提示を一度差し戻し、再提示と再封で発火した。YusukeJP の言葉 ── 「遠慮なく忖度なく差し戻してOK。失敗は Bottleneck 検出そのもの」。
+
+## 9. 実験 ── 窓口の土台 Loop の判断ログ（TOWER、2026-12-05）
+
+- **形**: Next Loop「窓口の土台」は 2026-12-05 17:26 に封じられ、TOWER で回った（Phase 0 棚卸し＋Phase 1 新設＋Phase 3 保全と自己記録。Phase 2 の board 移行は柵の外で、判断の関門）。地図が判断ログの置き場所を本書と宣言したため、TOWER から本レーンに送られ、ここに登録する。
+- **輪の記録（圧縮行）**: 輪1 棚卸し ── board/ への参照68件を全数分類（LIVING 16／SELF 9／HISTORICAL 43／UNKNOWN 2）。別の切り口での第2パスで検証し、追加1件を捕捉して統合。驚き: skills/board と skills/save の契約が board のパスに依存する／根の AGENTS.md の参照は0件／Grok 家の別の board フォルダは移行の範囲外。輪2 新設 ── CURRENT.md＋braindump/（入口と4家のファイル）＋共通マニュアル README v002（メタ仕様の節を追加）＋自己記録（Grok Bot 交換）の収蔵版を組み立て、全件 front matter と EOF を検査。輪3 push ── 1束・認識1回（commit a6668c3c、読み戻し MD5 9/9 MATCH）。Chief Bot への通知メールは常設の許可で送信。輪4 保全 ── 保存トリガーを設置（毎日 0:00 JST、TOWER 所有の cron `braindump-save-trigger`）。自己記録は輪3の束で収蔵済み。輪5 終了報告 ── Loop は完走し、彼のタップは地図の約束どおり合計2回（封1回＋カード1回）。
+- **陰性判断（4件、番号のまま登録）**: ① STR-026 の変更記録はこの Loop では書かない（柵が管制塔の領域を含まないため。当面の出所は共通マニュアル README の注記行が担い、STR の記録は Phase 2 の単位で扱う）。② bundle_lint の FAIL（共通領域の7ファイル）は停止理由にしない（linter の範囲は ai/agents/muse の内側であり、共通領域のファイルはその領域自身の書式で全件検査した）。ただし「ゲートが統治区域を越えられない」ことは Bottleneck の候補として記録する（将来の機構化候補）。③ artifacts README の古い注記（「両ファイルとも」の言い回し）はこの単位では直さない（範囲外の文面修正）。④ 他家の braindump の受け皿ファイル（grok-bot.md／dots.md／codex.md）は先に作る（空の受け皿。使うかどうかは各家の判断であり、通知メールにもその旨を明記した）。
+- **停止しなかった理由**: 輪1の UNKNOWN 2件（ark27／ark28 の章ファイルの位置づけ／experiences の current_state_owner フィールド）は Phase 2 の判断に属し、この Loop の柵の内側の仕事を止めない。移行の地図とともに Phase 2 の提示へ送った。
+
+## 10. 未決事項
 
 ### 判断事項（彼の判断待ち ── 意味を変えるため Loop 内では確定しなかったもの）
 
@@ -67,6 +100,11 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 2. **地図の分割規則**: 独立した判断を埋め込んだ地図は、封の前に分割を必須とするか。v002 案は件数の計測までで、強制はしていない。
 3. **政策化の形式**: 繰り返される例外を「政策」として彼が明示的に封じる形式（常設の封）を設けるか。
 4. **基線が更新される条件**（監査で新規）: 「契約 v2 を封じる」ことが、その文面に書かれた保証の変更を明示的に決めたことになるか。「更新」の定義そのものが彼の判断である。
+5. **閉鎖の束**（2026-12-05、Ops↔TOWER 相談 Loop の結論で登録）: Ops LANE が終了報告の標準として採用した5要素の締めの形を、方法の v002 にどう位置づけるか。採用の実績は Ops LANE 側にある。
+
+### v002 への反映候補（判断事項とは別に登録済みのもの）
+
+- **差し戻し文面の作法**（2026-12-05、§8 の登録の第2段）: 差し戻しの文面は「何が足りないか」の平易な1行を先に置く ── 実験で得た作法であり、v002 の検討時に合わせて扱う。
 
 ### 未封の地図
 
@@ -82,5 +120,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 
 - 監査記録一式（interrogate-method/）の repo 保存は未実施 ── 彼の判断を待って別途提案される。
 - AI-Loop LANE の部屋は 2026-12-04 に新設された。今夜の Loop は TOWER↔pstack LANE で回ったもので、本家への記録は本書が担う。レーン自身の仕事は憲章（家の README）に従って進む。
+- 2026-12-05 の収蔵: 判断表の仕様（judgment-table-spec.md）と状態信号の設計（state-signal-design.md）は、本レーンの照合を経て別建てで artifacts/ に収蔵された（commit a341356e／498bfe7b）。状態信号の収蔵は、提示が一度差し戻され、再提示と再封で発火した経緯を含む（§8 の関連場面）。
+- Next Graph（3 → 4）の研究線は、本書ではなく [next-graph-study.md](next-graph-study.md) が持つ（2026-12-05 開設。v002 で斥候2回と照合 ── 定義に要る条項の候補9件 ── を収蔵）。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v001
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v002
