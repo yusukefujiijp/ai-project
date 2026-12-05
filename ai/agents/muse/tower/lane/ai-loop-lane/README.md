@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v005"
+version: "v006"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v005"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v006"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -51,6 +51,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-05: 他家間コミュニケーションの斥候（第1回・第2回）と照合 Loop を完走。判断表の仕様と状態信号の設計の照合を担い、両仕様とも別建てで artifacts/ に収蔵された。同日、Next Graph の斥候と研究の委任を YusukeJP から受け、研究記録（next-graph-study.md）を開いた。
 - 2026-12-05 夜: Next Graph の斥候・第1回（実践の棚卸しと試案）、照合・第2回（方法 v001 の条文との突き合わせ ── 定義に要る条項を候補9件に分離）、斥候・第2回（OpenAI ガイドと LangGraph の control flow／interrupts の原典確認）を完走し、研究記録 v002 に収蔵した。候補9件は YusukeJP の判断待ち。
 - 2026-12-05 夜: 実験記録を v002 に上げ、本レーンの部屋に一次形で保持していた登録（Loop 4・5、Ops↔TOWER 相談 Loop、封の差し戻しの実験、窓口の土台 Loop の判断ログ）を正式に追記した。未決事項には判断事項の第5候補（閉鎖の束）と、v002 反映候補（差し戻し文面の作法）が加わった。
+- 2026-12-05 夜: 他家間コミュニケーション斥候が第3回（MCP と AGNTCY の一次発表の確認 ── 両件とも verified）までで一巡し、斥候記録（inter-agent-communication-scout-2026-12-05.md）として収蔵した。照合の判断候補4件は未決のまま保持する。
 
 ## 来歴
 
@@ -59,5 +60,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v003（2026-12-05）: 憲章1に Next Graph（3 → 4）の斥候と研究の委任を追記。現在地に 2026-12-05 の到達点（斥候と照合の完走、両仕様の収蔵、Next Graph 研究記録の開設）を記録。
 - v004（2026-12-05）: 現在地に Next Graph 研究の進行（斥候2回・照合1回の完走と研究記録 v002 への収蔵、候補9件の判断待ち）を記録。
 - v005（2026-12-05）: 現在地に実験記録 v002 への追記（一次形で保持していた登録群の正式化）を記録。
+- v006（2026-12-05）: 現在地に他家間コミュニケーション斥候の一巡と斥候記録の収蔵を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v005
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v006
