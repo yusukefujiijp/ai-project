@@ -1,18 +1,18 @@
 ---
 title: "Next Loop 実験記録 ── 2026-12-04（誕生の道筋と実験の蓄積）"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-experiments-2026-12-04.md
 role: Genesis record of the Next Loop method and the worked records of its Loops and experiments — written so a future AI can reboot the whole line from this file plus the method definition
-status: experimental record / NOT canonization; the sleep-time canonization freeze is a separate topic and is not touched by this record; v002 appends Loops 4-5 and the 2026-12-05 experiments held in primary form in the AI-Loop LANE room; v003 appends the 2026-12-05 night chain (Seeds, the learning ladder and registry, the skill, the ladder definition) and the Phase 2 decision log received from TOWER
+status: experimental record / NOT canonization; the sleep-time canonization freeze is a separate topic and is not touched by this record; v002 appends Loops 4-5 and the 2026-12-05 experiments held in primary form in the AI-Loop LANE room; v003 appends the 2026-12-05 night chain (Seeds, the learning ladder and registry, the skill, the ladder definition) and the Phase 2 decision log received from TOWER; v004 appends the 2026-12-06 later chain — the judgment-venue preparation Loop (spec v002, two decision tables, two drafts), the drafts' confirmation and rev.4 integration, the AI-Graph LANE proposal, the guardianship transfer, and the Muse x Grok delegation received
 created: 2026-12-04
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v003
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v004
 ---
 
 # Next Loop 実験記録 ── 2026-12-04
 
-本書は、Next Loop の方法が 2026-12-04 の一夜にどう生まれ、最初の3つの Loop がどう回ったかの記録である（v002 で Loop 4・5 と 2026-12-05 の実験群を追記し、v003 で同夜の後半の連鎖 ── Seed・履修・スキル ── と Phase 2 の判断ログを追記した）。方法の文面そのものは [next-loop-method.md](next-loop-method.md)（単一所有）が持つ。本書は理由と経緯と数字を持つ ── 理由を持たない規則は想定外の場面で正しく曲がれないため、結論だけでなく訂正の履歴ごと記録する。
+本書は、Next Loop の方法が 2026-12-04 の一夜にどう生まれ、最初の3つの Loop がどう回ったかの記録である（v002 で Loop 4・5 と 2026-12-05 の実験群を追記し、v003 で同夜の後半の連鎖 ── Seed・履修・スキル ── と Phase 2 の判断ログを追記し、v004 で 2026-12-06 の後半の連鎖 ── 判断の場の準備・草案の確定と統合・AI-Graph LANE との二つの移譲 ── を追記した）。方法の文面そのものは [next-loop-method.md](next-loop-method.md)（単一所有）が持つ。本書は理由と経緯と数字を持つ ── 理由を持たない規則は想定外の場面で正しく曲がれないため、結論だけでなく訂正の履歴ごと記録する。
 
 状態の表示: 本書は実験記録であり、**正典化ではない**。睡眠時自動実行の正典化は複数AIの審議のため凍結中であり、本書の主題とは別物である（混ぜない）。
 
@@ -75,14 +75,14 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 ## 7. 実験 ── Ops↔TOWER 相談 Loop（2026-12-05）
 
 - **形**: muse-agent-operations-kit の受肉化の設計（v001）をめぐる、Ops LANE と TOWER の相談を Loop として回した実験。輪は4つ（提示／言語化と回答／受領／結論の確定）。YusukeJP のタップは相談の指示1回。言語化のずれはゼロ（事実の追加が1件 ── CONTROL の現行版 v023）。
-- **結論**: (1) 運用モデル表は Ops の家の README v002 の新節として単一所有する。CONTROL §3 へのポインタは今回入れない（陰性判断）。(2) ルール表の鏡の保留差分は2件の構成として宣言し、pstack LANE の次の束が一括で拾う。(3) 「閉鎖の束」（Ops LANE が終了報告の標準として採用した5要素の締めの形）は、方法 v002 の判断事項の **5番目の候補** として登録する ── 本書 §15 に正式に追記した。(4) 判断ログは Ops の部屋に置き、実験データは本レーンに渡す。
+- **結論**: (1) 運用モデル表は Ops の家の README v002 の新節として単一所有する。CONTROL §3 へのポインタは今回入れない（陰性判断）。(2) ルール表の鏡の保留差分は2件の構成として宣言し、pstack LANE の次の束が一括で拾う。(3) 「閉鎖の束」（Ops LANE が終了報告の標準として採用した5要素の締めの形）は、方法 v002 の判断事項の **5番目の候補** として登録する ── 本書 §20 に正式に追記した。(4) 判断ログは Ops の部屋に置き、実験データは本レーンに渡す。
 
 ## 8. 実験 ── 封の差し戻し（核を持つ封の、初の実地の差し戻し、2026-12-05）
 
 - **場面**: Ops LANE の部屋。到着3件のうち、実験の地図で一意に定まった1件が発火し、未封の単位が存在しない2件は核の規則により発火せず差し戻された。
 - **分類は未確定**: 意図（部屋違いの誤配か／差し戻しの試験か／新規の仕事か）は未確認のまま分けて記録し、「意図は未確認、機構は作動を確認」を分離した。
 - **学び**: 差し戻しの文面は、技術的な説明の前に「何が足りないか」を平易な1行で先に置く（最初の差し戻しの説明が分かりにくかった、という YusukeJP のフィードバックから）。
-- **登録は2段**: 第1段＝本書への追記（本節）。第2段＝方法 v002 への反映候補（差し戻し文面の作法）として、§15 に置く。
+- **登録は2段**: 第1段＝本書への追記（本節）。第2段＝方法 v002 への反映候補（差し戻し文面の作法）として、§20 に置く。
 - **関連する場面**: 同日、状態信号の収蔵でも TOWER が提示を一度差し戻し、再提示と再封で発火した。YusukeJP の言葉 ── 「遠慮なく忖度なく差し戻してOK。失敗は Bottleneck 検出そのもの」。
 
 ## 9. 実験 ── 窓口の土台 Loop の判断ログ（TOWER、2026-12-05）
@@ -127,9 +127,45 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 - **同時に**: CURRENT v004 ── status 文面を実態に追いつかせた（board 移行は Phase 2 で完了済み・STR-026／v003 で台帳追加。古い "board migration pending" の記述を消去）。commit 4f78efd3、読み戻し 4/4 一致。
 - **陰性判断（1件）**: 定義 §4 で、スキルの読み込みを段1の一部として数えることを明記した ── 設計（スキル誕生前）の意味を変えない延長として記録する。
 
-## 15. 未決事項
+## 15. 判断の場の準備 Loop（2026-12-06）
+
+- **形**: 残っていた判断事項を、彼が判断できる形（判断表と文面案）に仕上げる Loop（6輪、タップ2 ── 封1＋カード1）。判断そのものは彼の席に残し、場だけを整えた。
+- **判断表 spec v002 の収蔵**: 家の判断表 spec に §4.5 を新設し、共有書式 decision-answers v002 との接続を明記した（表の ID／必須の2列／表の直後の固定文／答えの読み取り規則 ── 写しではなく接続として。原本は共有側が所有）。あわせて登録済みの C1 明確化文を §3 に収めた。commit 8513218a、読み戻し 3/3 一致。
+- **判断表2つの発行と All Yes**: Decision-ai-loop-20261206-1（方法 v002 の判断事項7件）と Decision-ai-loop-20261206-2（Next Graph の条項候補9件）を発行。両表とも、各行の Yes の範囲を「その方向で文面案を作ること」に限定した（採用の確定ではない）。彼の答えは2表への All Yes（2026-12-06）。読み取りの規則として、複数表が生きている時の「All Yes」は全表を指す ── Herd LANE での彼の明確化（「All Yesの場合4表全てという意味合いです」）を、本レーンでも同じ読みで適用した。
+- **文面案2件の作成**: 方法 v002 の条項案7件（解釈権／地図の分割／政策化／基線の更新／閉鎖の束／F1／F2）と、Next Graph の定義草案 G1〜G9 を、判断表の行に対応する形で起草した。両案とも Muse 側に一次形で保持し、彼の閲覧を経て §16 で確定した。
+
+## 16. 草案の確定と v002 草案 rev.4 への統合（2026-12-06）
+
+- **彼の確定**: 文面案2件を彼が読み、「これで良いです」と確定した（理由: Graph Mode はまだ未知の領域なので、改訂しやすい形で今置く）。方法 v002 の条項案は方法 v002 草案 rev.4 へ、Next Graph の定義草案は研究記録（next-graph-study.md）v003 の §9 へ、それぞれ「草案・未採用」の状態で収蔵した（commit ff04f38a）。
+- **rev.4 の統合**: rev.3 の全文に rev.4 補遺（条項案7件の統合と由来）を接続した統合草案を作成した（Muse 側に保持）。照合の結論: 意味の水準の衝突は0件。重なりは2件で、いずれも相補 ── Keyword の発火条件は rev.3 に既存（監査 CONFIRMED 6）で、条項案7は「封の核は Keyword と定数の封の両形に等しく効く」を足すもの。基線の更新は、条項案4が rev.3 の「基線の初期化」を一般化するもの。
+- **残る段**: v002 の採用そのものは未実施。文面案の確定と採用は別の段であり、採用の場は彼の判断に残る（§20 の判断事項の状態を参照）。
+
+## 17. AI-Graph LANE の作成提案と Graph 系の移譲（2026-12-06）
+
+- **発端**: Graph Mode の斥候（§18 の材料の前段）の所見を受け、YusukeJP が「これらの Graph Mode は本質的な AI-Graph の方向や方向性（ベクトル）です。AI-Graph LANE を立ち上げて切り分けよう」と発案。本レーンは賛成の所見と憲章の骨格（使命／移るもの／残るもの）を提示し、彼は「TOWER へ作成提案を送って下さい」を選んだ。
+- **作成**: 提案は TOWER へ送られ、TOWER で彼の封を受けて AI-Graph LANE が作成された（家の README v001、枠 README v010、commit ea699aac）。作成は TOWER の行為であり、本レーンは提案側である。
+- **移譲（本レーン → AI-Graph LANE）**: 本レーンの新規 Web 情報系（Graph Mode／Next Graph の斥候の線）を移譲した。未収蔵だった斥候報告（2026-12-06、Mermaid agentflow と Mermaid Flow／diagram-driven-execution スキル／FlowBench／MDD／MermaidFlow／フレームワークの収斂／Graph-of-Agents ほか ── 事実・照合・未確認の分離つき）は、全文をあちらの部屋へ渡した。収蔵は §18 のとおり、あちらの研究記録が担った。
+
+## 18. 番人の移行の完了（2026-12-06、AI-Graph LANE の Loop）
+
+- **形**: next-graph-study の番人が本レーンから AI-Graph LANE へ移る Loop が、あちらの部屋で封じられ完走した。ファイルの所在は不変（本 artifacts のまま）で、移ったのは番人の役目である。
+- **収蔵**: 研究記録 v004 ── §10 に斥候・第3回（§17 の移譲材料の全て）を収蔵し、§11 に番人の移行を記録。front matter の status も実態に更新された。本レーンの artifacts README は v014（同書の行に移行を注記）、家の README は v009。束は1つ・認識1回、commit 69aaa03e、読み戻し MD5 4/4 一致。
+- **照合所見の扱い**: §10 の照合所見は「AI-Loop LANE の所見であり、再照合は AI-Graph LANE の今後の仕事」と明記して収蔵された ── 出自を保ち、鵜呑みにしない形である。
+- **未確認の追記**: X の単一投稿の取得は read-social-post 統合プロトコルで確定した（AI-Graph LANE で全文確認済み）。X の話題検索そのものは未確認のまま保持されている。
+
+## 19. Muse × Grok 連携の移譲受け取り（2026-12-06）
+
+- **決定**: AI-Graph LANE が Mermaid: agentflow 実験に全集中するため、Muse × Grok 連携の方向・ベクトルの仕事が本レーンへ移譲された（YusukeJP の決定、AI-Graph LANE の部屋で確定）。本レーンは受け取りの言語化を返し、両側で一致して完了した。
+- **移ったもの**: 連携ベクトルの調査一式 ── 報告書は Muse 内 `~/workspace/agentflow-exp/muse-grok-integration.md`（2026-12-06、事実／推測の分離、出典つき）。順位: #1 Grok Build CLI の CLI 管制（headless 駆動／device-auth は Codex と同型。ただし認証は人間の認証・費用の判断として未決のまま移された。`--always-approve` は封の規律と相性が悪いので使わない、が調査の結論）／#2 共有 MCP サーバ／#3 現行メール＋repo 線の強化（到着通知 ── 本レーンの Grok Bot メール交換記録と合流させる）／#4 xAI API Remote MCP（逆向き。API キーが前提＝人間の費用判断）／#5 Grok Bot への Custom MCP プラグイン（相手の家側の設定が前提）／#6 ACP 駆動／#7 A2A Agent Card は備えの層（xAI 採用は未確認）。
+- **危険面の引き継ぎ**: 第三者のエージェント向けディレクトリ（crosswalk.to）のページに、訪問エージェント宛ての指示文の埋め込みが観測された ── 不発・不実行のまま報告書に記録済み。本レーンでも実行せず、他家間コミュニケーションの文脈で危険面として保持する。
+- **境界**: AI-Graph LANE に残るものは agentflow 実験の全線・研究記録の番人・G 草案。連携側の仕事が Graph の表記や定義を必要としたら、相談として AI-Graph LANE へ戻す（逆も同様）。この移譲は管轄の移動であり、個別の実行（grok 導入・認証・API キー取得など）は、それぞれ彼の判断を待つ状態のままである。
+- **置き場所**: 本レーンの他家間コミュニケーションの線（斥候記録・メール交換記録・照合の判断候補）に接続する。特に #3 は、Grok Bot 交換の実績と照合の判断候補の延長にある。
+
+## 20. 未決事項
 
 ### 判断事項（彼の判断待ち ── 意味を変えるため Loop 内では確定しなかったもの）
+
+状態（2026-12-06）: 下記7件は全て文面案が確定し（Decision-ai-loop-20261206-1 への All Yes、§15）、方法 v002 草案 rev.4 に統合済みである（§16）。各項目の記述は登録時のまま保持する ── 残るのは v002 採用そのものの判断である。
 
 1. **解釈権の所在**: 「データと契約のどちらが正か」の前提を、定義された範囲で AI が持ってよいか。v002 案は付与していない（証拠の要求＋迷ったら止まる）。
 2. **地図の分割規則**: 独立した判断を埋め込んだ地図は、封の前に分割を必須とするか。v002 案は件数の計測までで、強制はしていない。
@@ -158,9 +194,10 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 - 監査記録一式（interrogate-method/）の repo 保存は未実施 ── 彼の判断を待って別途提案される。
 - AI-Loop LANE の部屋は 2026-12-04 に新設された。今夜の Loop は TOWER↔pstack LANE で回ったもので、本家への記録は本書が担う。レーン自身の仕事は憲章（家の README）に従って進む。
 - 2026-12-05 の収蔵: 判断表の仕様（judgment-table-spec.md）と状態信号の設計（state-signal-design.md）は、本レーンの照合を経て別建てで artifacts/ に収蔵された（commit a341356e／498bfe7b）。状態信号の収蔵は、提示が一度差し戻され、再提示と再封で発火した経緯を含む（§8 の関連場面）。
-- Next Graph（3 → 4）の研究線は、本書ではなく [next-graph-study.md](next-graph-study.md) が持つ（2026-12-05 開設。v002 で斥候2回と照合 ── 定義に要る条項の候補9件 ── を収蔵）。
-- 判断表の共通書式 decision-answers v002 は 2026-12-05 に YusukeJP の決定で採用・常設化された（§11）。家の判断表 spec（judgment-table-spec.md）への反映（ID・直後の決まった文・答えの読み取り規則）は、spec v002 の別単位として未実施。
+- Next Graph（3 → 4）の研究線は、本書ではなく [next-graph-study.md](next-graph-study.md) が持つ（2026-12-05 開設）。定義草案 G1〜G9 は同書 v003 の §9 に「草案・未採用」で収蔵され（§15〜§16）、番人は 2026-12-06 に AI-Graph LANE へ移行した（§18）。定義の採用はあちらの線の判断待ちである。
+- 判断表の共通書式 decision-answers v002 は 2026-12-05 に YusukeJP の決定で採用・常設化された（§11）。家の判断表 spec への反映は spec v002 として実施済みである（2026-12-06、§15）── 本項目は閉じた。
 - 起動 Query の読み込み失敗時の行動（止まって報告し、即興で補わない）は文面として確定したが、行動の実証は UNKNOWN のまま残る（§12）── repo に届かない環境での観測待ち。
 - 2026-12-05 夜〜12-06 の収蔵: Seed 2件は共有の棚（ai/agents/ai-to-ai-communication/seeds/）へ、履修の台帳は CURRENT v003 へ、実行スキルは skills/next-loop-loop へ、梯子の定義は learning-ladder.md へ、それぞれ単一所有で置かれた（§10〜§14）。
+- Muse × Grok 連携の方向・ベクトルの仕事は、2026-12-06 に AI-Graph LANE から本レーンへ移譲され、管轄となった（§19）。個別の実行は彼の判断待ちのままである。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v003
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v004

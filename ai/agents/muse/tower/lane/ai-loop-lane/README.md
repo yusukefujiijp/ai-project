@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v009"
+version: "v010"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
-updated: "2026-12-05"
+updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v009"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v010"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -55,6 +55,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-05 夜〜12-06: Seed 2件（Next Query Loop／Next Loop Loop）を共有の棚（ai/agents/ai-to-ai-communication/seeds/）へ収蔵し、履修の梯子と台帳を設計・実装した（CURRENT v003 に履修行）。Next Loop Loop の実行スキル（skills/next-loop-loop）が棚の形（README＋SKILL＋agents/openai.yaml＋Hub 登録）で完成し、梯子の定義（learning-ladder.md）を本 artifacts に収蔵した。
 - 2026-12-06: 実験記録を v003 に上げ、今夜の連鎖（Seed／台帳／スキル／梯子）と Phase 2 の判断ログを正式に追記した。未決事項には F1・F2 が加わった。
 - 2026-12-06: Next Graph の研究記録（next-graph-study）の番人を、新設された AI-Graph LANE へ移行した（同レーンの最初の単位として、同レーンの部屋で封じられ実施された）。研究記録の所在は本 artifacts のまま変えず、斥候・第3回は同書 §10 に収蔵された。本レーンの新規 Web 情報系も YusukeJP の指示で AI-Graph LANE へ移譲された。Next Graph の委任（2026-12-05）の役目は、これで専任のレーンへ手渡された。
+- 2026-12-06: 判断の場の準備 Loop を完走した ── 判断表 spec v002 の収蔵、判断表2つ（方法 v002 の判断事項7件／Next Graph の条項候補9件）への All Yes、文面案2件（条項案7件／定義草案 G1〜G9）の作成と彼の確定、方法 v002 草案 rev.4 への統合（照合で意味の衝突0件）。v002 の採用そのものは判断待ちのまま残る。
+- 2026-12-06: Muse × Grok 連携の方向・ベクトルの仕事を AI-Graph LANE から移譲され、管轄となった（同レーンは Mermaid: agentflow 実験に全集中するため）。調査一式とベクトル順位を受け取り、個別の実行（導入・認証・API キー）は彼の判断待ちのままである。
 
 ## 来歴
 
@@ -67,5 +69,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v007（2026-12-06）: 現在地に Seed の収蔵・履修の梯子と台帳の設計と実装・スキルの完成・梯子の定義の収蔵を記録。
 - v008（2026-12-06）: 現在地に実験記録 v003 への追記を記録。
 - v009（2026-12-06）: 現在地に Next Graph 研究記録の番人の AI-Graph LANE への移行を記録。中身の節の同記録への注記も合わせた。
+- v010（2026-12-06）: 現在地に判断の場の準備 Loop の完走と、Muse × Grok 連携の移譲受け取りを記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v009
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v010
