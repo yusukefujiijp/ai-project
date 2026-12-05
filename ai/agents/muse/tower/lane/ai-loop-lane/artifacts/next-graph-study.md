@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v006
+version: v007
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v006
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v007
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -273,4 +273,22 @@ Loop「地図を図にする」（AI-Graph LANE の部屋で封じられ実施�
 - `join: "barrier"` の1キーが、文章では1文かかる宣言を担った。G2 が図の世界でも最小の部品として働くことが実物で確かめられた。
 - 結論 ── 図は地図の置き換えではない。地図の提示に図を添える形（契約は文章、構造は図）が、家の次の形の候補である。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v006
+## 13. 実験 ── 宣言を読む側（2026-12-06、AI-Graph LANE）
+
+Loop「宣言を読む側」（AI-Graph LANE の部屋で封じられ実施）。実験の原本と証拠は Muse 内 `~/workspace/agentflow-exp/`（results.md 第2実験／reader.py／reader-results.json／probe4-results.json）。
+
+### 試作
+- Mermaid 12.4.1 の解析 DB（vertices＋metadata、edges＋`edgeSemantic`）を入力に、G2 の約束を規則として実装した最小の読み手（reader v0.1）を試作した ── `join: "barrier"` は全到達を待つ、`"first"` は最初の到達で進む、宣言の無い合流（入辺2本以上）は fail-closed で UNKNOWN として止まる。Decision はラベルつき分岐を1つだけ選び、失敗の辺は源の失敗時にだけ発火する。
+- 正直な限界 ── 読み手は逐次シミュレータであり、真の並行タイミングは示さない。示したのは規則の成立と滞留の検出である。
+
+### 結果（7シナリオ）
+- fan-in＋barrier／＋first：いずれも規則どおり完走。
+- fan-in＋宣言なし：UNKNOWN ── 到達が始まった時点で fail-closed に停止し、理由を言語化した。封の規律（定まらなければ発火しない）と同型に動いた。
+- **XOR 分岐＋barrier：DEADLOCK を検出** ── 公式例の形（`fix & answer --> close`）に barrier を置くと、合流は選ばれなかった分岐を永遠に待つ。**Bottleneck の言語化：排他分岐の下流に barrier 合流を置いてはならない ── 合流の宣言は分岐の種類と対でなければならない。** これは提示前検査として機械可読な規則に書ける（decision の下流の合流は first でなければならない）。
+- XOR＋first：完走。失敗の辺：HALTED_BY_FAILURE として行き詰まりと区別され、停止ノードが走った。
+
+### 所見
+- G2 の実体は「図の文法」ではなく「図＋読み手の約束」の対であることが試作で確定した。宣言は、読んで従う読み手がいて初めて効く。
+- したがって Next Graph の設計対象は、地図の表記だけでなく、家の読み手（提示前検査と実行時の読み手）の規則まで含む。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v007
