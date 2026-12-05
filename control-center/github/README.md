@@ -134,7 +134,7 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 - [STR-027: q 短縮入力規約の引退](../changes/STR-027-q-keybindings-retirement.md)：生きている読取経路の削除、旧住所の引退案内、判定例の削除、歴史的参照は凍結。
 
-- [STR-028: 判断表（Yes/No表）の共通書式](../changes/STR-028-decision-answers-convention.md)：conventions/ に全AI共通の書式を新設し、Grok Bot の家の層だけを別に置く。起動時の必読ではない。
+- [STR-028: 判断表（Yes/No表）の共通書式](../changes/STR-028-decision-answers-convention.md)：conventions/ に全AI共通の書式を新設し、Grok Bot の家の層だけを別に置く。v002 は読解の4点をはっきりさせた。起動時の必読ではない。
 
 [ARCHIVE](ARCHIVE.md)はARC案件の提案・承認・実施・確認・復元を所有し、[__archives](../../__archives/README.md)は保管実体を案内する。両者の役割を通常変更記録へ重複させない。通信のCurrentは該当Board Topic、Actorの出来事はActorログ、再利用する学びは適用されるlesson契約など、実対象のOwnerを保つ。
 
