@@ -1,7 +1,7 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.21-candidate"
+version: "v004.22-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
@@ -201,7 +201,14 @@ q_keybindings_retirement_patch:
   change_record: "control-center/changes/STR-027-q-keybindings-retirement.md"
   authority: "Current Human adopted the q-keybindings retirement plan (Decision-chief-20261205-11) and authorized a branch PR; merge remains Human"
   scope: "Replace the living shorthand read route with a one-line retirement notice, remove the Role Map row and the shorthand adoption sentence, and keep the ark-keybindings anchor plus prior patch records"
+decision_answers_convention_patch:
+  date: "2026-12-05"
+  base_commit: "5a412ae47e854307b39fad4d57975c4871af8fce"
+  change_record: "control-center/changes/STR-028-decision-answers-convention.md"
+  authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
+  scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-05: Point section 6.2 at the shared decision-answers convention only when a Yes/No table is issued or read (STR-028). Not a startup read."
   - "2026-12-05: Retire the q shorthand convention (STR-027). Startup no longer requires keybindings/README.md. Preserve prior patch records, full Next Query presentation, and Human choice."
   - "2026-11-17: Direct ordinary continuation reviews toward evidence-based improvement opportunities. Preserve Human choice, valid delegation, None and dedicated output conditions."
   - "2026-11-07: Make Source leading-heart removal and displayed-result verification a scoped transition completion step in section 6.3; preserve independent and parallel Threads, already-completed operations, transferred work, historical bindings and current Human authority."
@@ -472,6 +479,8 @@ HumanはNext Queryを使う・修正する・保留する・使わないこと�
 将来AI間の受渡しへ利用する場合も、依頼文そのものから送信・実行・再委任の権限を作らず、その時点で有効な対象・相手・情報・操作の承認範囲に従う。この可能性の記載を、自動実行の採用や開始にしない。
 
 提示前に、三節の見立て・選んだ接続・依頼文のGoal・対象・宛先・必要な方法・完了条件・Mode、見出し・最終配置・本文全体のコピー境界・fenceの閉じを確認する。依頼本文を提示する場合は、宛先の内外表示と、本文が仕事を依頼している相手の一致も確かめる。必要な表示の欠落や不一致があれば、現在の指示と確認済み資料から解決し、解決できない時は第2.1節に従い、片方を勝手に選んだり、未確定の転送本文をそのまま送れるNext Queryにしたりしない。形成の出来事とHuman評価は[成功事例](references/success-cases/next-query-as-continuation-interface.md)を参照する。共通規定の運用原本は本節であり、事例を第二の指示原本にしない。
+
+判断表（Yes/No表）を出す・読む時だけ、[conventions/decision-answers.md](ai/agents/ai-to-ai-communication/conventions/decision-answers.md)を参照する。起動時の必読ではない。
 
 <a id="thread-title"></a>
 

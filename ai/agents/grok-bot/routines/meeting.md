@@ -34,7 +34,7 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v001"
 - 末尾に「🅿️ 保留」の1行（保留は件数にも催促にも数えない。再開はユーザーの言葉だけ）
 - 「Grok側の動き」は [bridge](../bridge/README.md) の GitHub だけから書く。先に `from-grok/` のコミット一覧だけ見て、新しい `Ark-Actor: grok` があるときだけ差分を読む（なければ「変化なし」）
 - Chief Bot がユーザーに表で届ける（決めること、判断待ち、会議、実行・振り返り）
-- 決めることは、未決を古い順に番号つきで載せ、ユーザーは Yes／No（All Yes も可）で答える
+- 決めることは、未決を古い順に番号つきで載せる。答えの書式は [decision-table.md](../decision-table.md)（Yes／No。All Yes も可）
 - 答えたらすぐ反映し、残りの未決を返す
 - 判断待ちKANBANボードを書き換えるのは Chief Bot（止まったときだけ Egg Bot が予備）
 - 新しいことがなければ「変化なし」の1行で終える
