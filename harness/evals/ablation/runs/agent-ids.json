@@ -1,0 +1,15 @@
+{
+  "registered_at_jst": "2026-12-05",
+  "reduction_rule": "harness/evals/ablation/PRE_REGISTERED_REDUCTION_RULE.md",
+  "runs": [
+    {"id": "A-rep1", "condition": "A", "rep": 1, "base_branch": "cursor/ablation-a-full-80eb", "agent_bcId": "bc-7d2321e8-3709-5076-af10-31ddebbb9690"},
+    {"id": "A-rep2", "condition": "A", "rep": 2, "base_branch": "cursor/ablation-a-full-80eb", "agent_bcId": "bc-27126700-9781-5661-bf4a-7ed2ef93aafd"},
+    {"id": "A-rep3", "condition": "A", "rep": 3, "base_branch": "cursor/ablation-a-full-80eb", "agent_bcId": "bc-75bc9c8a-89d4-5e76-84db-c2ebf72be0e5"},
+    {"id": "B-rep1", "condition": "B", "rep": 1, "base_branch": "cursor/ablation-b-domain-80eb", "agent_bcId": "bc-fd86b9d0-a9ab-5da7-8507-0008768f1f1c"},
+    {"id": "B-rep2", "condition": "B", "rep": 2, "base_branch": "cursor/ablation-b-domain-80eb", "agent_bcId": "bc-3a1d95b3-0fb3-50e1-aaaf-668d6f1e3462"},
+    {"id": "B-rep3", "condition": "B", "rep": 3, "base_branch": "cursor/ablation-b-domain-80eb", "agent_bcId": "bc-bfe03737-3f2a-5ec6-8d40-18c30e97ad39"},
+    {"id": "C-rep1", "condition": "C", "rep": 1, "base_branch": "cursor/ablation-c-minimal-80eb", "agent_bcId": "bc-97c3f5b7-0b8f-5b8d-a398-cdbaf6584a50"},
+    {"id": "C-rep2", "condition": "C", "rep": 2, "base_branch": "cursor/ablation-c-minimal-80eb", "agent_bcId": "bc-bd16dab5-99db-5331-aa61-37ec90f714d5"},
+    {"id": "C-rep3", "condition": "C", "rep": 3, "base_branch": "cursor/ablation-c-minimal-80eb", "agent_bcId": "bc-11b93504-2547-54d4-9dd1-8c486b7beed2"}
+  ]
+}
