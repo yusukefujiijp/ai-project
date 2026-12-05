@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v008"
+version: "v009"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-05"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v008"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v009"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -16,7 +16,7 @@ AI-Loop LANE の入口と憲章。この家は入口であり、成果物の倉�
 
 ## 中身
 
-- [artifacts/](artifacts/README.md) ── 成果物の入口。Next Loop の方法の定義（単一所有）と、2026-12-04 の実験記録（誕生の道筋と最初の3つの Loop）、Next Graph の研究記録を持つ。
+- [artifacts/](artifacts/README.md) ── 成果物の入口。Next Loop の方法の定義（単一所有）と、2026-12-04 の実験記録（誕生の道筋と最初の3つの Loop）、Next Graph の研究記録（番人は 2026-12-06 に AI-Graph LANE へ移行 ── 所在は本 artifacts のまま）を持つ。
 
 ## 憲章
 
@@ -54,6 +54,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-05 夜: 他家間コミュニケーション斥候が第3回（MCP と AGNTCY の一次発表の確認 ── 両件とも verified）までで一巡し、斥候記録（inter-agent-communication-scout-2026-12-05.md）として収蔵した。照合の判断候補4件は未決のまま保持する。
 - 2026-12-05 夜〜12-06: Seed 2件（Next Query Loop／Next Loop Loop）を共有の棚（ai/agents/ai-to-ai-communication/seeds/）へ収蔵し、履修の梯子と台帳を設計・実装した（CURRENT v003 に履修行）。Next Loop Loop の実行スキル（skills/next-loop-loop）が棚の形（README＋SKILL＋agents/openai.yaml＋Hub 登録）で完成し、梯子の定義（learning-ladder.md）を本 artifacts に収蔵した。
 - 2026-12-06: 実験記録を v003 に上げ、今夜の連鎖（Seed／台帳／スキル／梯子）と Phase 2 の判断ログを正式に追記した。未決事項には F1・F2 が加わった。
+- 2026-12-06: Next Graph の研究記録（next-graph-study）の番人を、新設された AI-Graph LANE へ移行した（同レーンの最初の単位として、同レーンの部屋で封じられ実施された）。研究記録の所在は本 artifacts のまま変えず、斥候・第3回は同書 §10 に収蔵された。本レーンの新規 Web 情報系も YusukeJP の指示で AI-Graph LANE へ移譲された。Next Graph の委任（2026-12-05）の役目は、これで専任のレーンへ手渡された。
 
 ## 来歴
 
@@ -65,5 +66,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v006（2026-12-05）: 現在地に他家間コミュニケーション斥候の一巡と斥候記録の収蔵を記録。
 - v007（2026-12-06）: 現在地に Seed の収蔵・履修の梯子と台帳の設計と実装・スキルの完成・梯子の定義の収蔵を記録。
 - v008（2026-12-06）: 現在地に実験記録 v003 への追記を記録。
+- v009（2026-12-06）: 現在地に Next Graph 研究記録の番人の AI-Graph LANE への移行を記録。中身の節の同記録への注記も合わせた。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v008
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v009

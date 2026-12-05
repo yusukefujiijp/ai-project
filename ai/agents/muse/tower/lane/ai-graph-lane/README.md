@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v001"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v002"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -16,7 +16,7 @@ AI-Graph LANE の入口と憲章。この家は入口であり、成果物の倉
 
 ## 中身
 
-- 研究記録（next-graph-study）は、現在は [AI-Loop LANE の artifacts](../ai-loop-lane/artifacts/README.md) が所有する ── 番人の移行は、本レーンの最初の単位として、地図と封をもって行う（下記・憲章4）。
+- 研究記録（next-graph-study）は、番人が本レーンにある ── ファイルの所在は [AI-Loop LANE の artifacts](../ai-loop-lane/artifacts/README.md) のまま変えず、改訂は本レーンが担う。移行の記録は同書 §11、斥候・第3回は同書 §10 に収蔵した。
 
 ## 憲章
 
@@ -30,7 +30,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 
 ### 憲章2. 仕事
 
-1. 定義の育成 ── Next Graph の定義草案（G1〜G9、研究記録 next-graph-study v003 §9 に収蔵済み）を、実践と照合で育てる。未知の世界なので、まず置いて、あとで修正改善しやすくする（YusukeJP の方針）。
+1. 定義の育成 ── Next Graph の定義草案（G1〜G9、研究記録 next-graph-study §9 に収蔵済み）を、実践と照合で育てる。未知の世界なので、まず置いて、あとで修正改善しやすくする（YusukeJP の方針）。
 2. 斥候と照合 ── 外部の最前線（グラフ型エージェントのフレームワーク、diagram-driven execution、Graph-of-Agents 等）を原本で読み、我々の核（地図の事前出力、封の層）と突き合わせる。
 3. 家内 Graph 実践の設計 ── 辺の意味論（ノード間の「完了」をどこまで信じられるか ── 家の答えは裏づけは成果物）、停止の伝播、合流（join）の規律を、実践の中で設計する。
 
@@ -43,10 +43,12 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 ### 憲章4. 現在地
 
 - 2026-12-06: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。部屋は Muse の side chat として作成され、起動 Query が渡された。
-- 最初の単位（未封）：next-graph-study の番人の移行と、未収蔵の斥候報告（2026-12-06、AI-Loop LANE で実施）の収蔵先の設計。移行は「不足より過剰」の厚さで行う。
+- 2026-12-06: 最初の単位（Loop「移行」）が本レーンの部屋で封じられ、完走した ── next-graph-study の番人が AI-Loop LANE から本レーンへ移り（所在は不変）、未収蔵だった斥候・第3回は同書 §10 に、移行の記録は §11 に収蔵された（同書 v004）。移行は「不足より過剰」の厚さで行った。
+- 次の仕事：§10 の照合所見（AI-Loop LANE の所見として収蔵済み）の本レーンでの再照合と、agentflow の合流（バリア）の意味規則の原典確認。
 
 ## 来歴
 
 - v001（2026-12-06）: 家の新設。憲章は本書に内包する（仕様002）。
+- v002（2026-12-06）: 最初の単位（移行）の完走を現在地に記録し、中身の節の研究記録の番人の所在を実態に合わせた。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v001
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v002

@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
-status: study record / NOT canonization; scout rounds 1-2 and the comparison round completed 2026-12-05; the nine candidate clauses for a Next Graph definition await YusukeJP's judgment
+status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v003
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v004
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -55,7 +55,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v003
 ## 5. 最初の単位と、その後の進行
 
 - 最初の単位（斥候・第1回、照準の更新版その3）は 2026-12-05 に本レーンの部屋で封じられ、完走した。続いて照合・第2回、斥候・第2回も同日に完走した（§6〜§8）。
-- 現在の関門は、照合で分離した「定義文書に要る条項」の候補9件（§7）への YusukeJP の判断である。定義文書の起草は、その判断の後である。
+- 候補9件（§7）への判断は 2026-12-06 に出た（判断表 Decision-ai-loop-20261206-2 の All Yes）。定義草案（G1〜G9）は §9 に収蔵済み（草案・未採用）。斥候・第3回は §10 に収蔵し、番人は §11 のとおり AI-Graph LANE へ移行した。現在の関門は、草案の育成と、§10 の照合所見の AI-Graph LANE での再照合である。
 
 ## 6. 斥候・第1回（2026-12-05、本レーンの部屋で実行）
 
@@ -191,4 +191,50 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 - 本対話自体がその実例の連なりだった（「継ぎ目は家の中にもある」「塔の調整か、塔の方向か」「信頼の段階」── 霧に言葉がついた瞬間に次の一手が見えた）。命名の重要性（2026-11-03 の YusukeJP の定義）とも直結する。
 - 本付記は本対話の記録としての保存であり、言語化の Keyword としての家全体の原本への収蔵は、別途の判断とする。なお封の定数の文の中の「言い返し」は採用済みの定数の一部であり、本訂正では変更していない。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v003
+## 10. 斥候・第3回（2026-12-06、Web／SNS の最前線 ── AI-Loop LANE で実施、AI-Graph LANE へ移譲され本節に収蔵）
+
+- 依頼（YusukeJP）──「Graph Mode や Next Graph について、Web 検索や SNS/X 検索も最大限に駆使して調査して下さい。既に多くの知見や方法・方法論が出回っている筈です。もしかすると、マーメイド図により図解指示を AI 側が理解して実行するという方法・方法論に発展している可能性もあります。しかし最先端に近く今も深化・進化中なのでチェックが必要です」
+- 実施は AI-Loop LANE（2026-12-06 00:36〜00:37）。その後 YusukeJP の指示（同日 01:03、AI-Loop LANE の部屋）で、この LANE の新規 Web 情報系は AI-Graph LANE へ移譲され、本斥候の全材料も未収蔵のまま移譲された。本節はその収蔵である。
+
+### 事実 ── 一次情報・原典で確認したもの
+
+1. **Mermaid 公式の agentflow**（Mermaid v12.3.0+、公式ドキュメント mermaid.js.org/agentflow/）── 新しい図の型 `agentflow`「Draw an AI workflow as a diagram, and run it as drawn」。部品は Flows／Tasks（指示を持つステップ）／Decisions（ラベルつき分岐）／Arrows（順序）／Inputs（cron・at のスケジュール起動）／Connectors（MCP への点線リンク）。意味規則（semantics）が別に定められ、壊れた手順は描画されても実行可能な手順とは見なされない ── Mermaid Flow のエディタが編集中に検査する。
+2. **Mermaid Flow**（Mermaid 公式の実行環境、2026-11-18 ローンチ、9月から公開ベータ、mermaid.ai/blog の発表で確認）── 図がそのまま実行される。思想は「手順は固定され、誰が実行しても同じ」「中間が見える」「図と実行に第二の写しが要らない」。実行はステップごとに記録される。
+3. **diagram-driven-execution スキル**（Agent Skills の棚、agentskills.codes）── 渡された Mermaid 図を「プロセス契約」として一歩ずつ辿るスキル。SQL でタスク状態を決定的に追跡し、遷移順序を強制し、ノードの仕事は subagent やツールへ委譲する。単純形（文脈から読む）と決定形（パーサで解析）の2モード。
+4. **FlowBench**（EMNLP 2024）── 同じ手順知識を自然言語／疑似コード／フローチャートで渡す比較で、フローチャートが最良のバランス、形式の併用が単独を上回る。実務家の規則（Medium の CLAUDE.md 実践記）──「分岐があるなら図、判断があるなら文章、実務は両方」。散文の手順は "lost in the middle" で埋もれる、という問題意識つき。
+5. **MDD ── Mermaid Diagram Driven Development**（技術白書、2026-05、改訂 2026-08、mermaidengine.com）── Mermaid を「監査可能な地図」とし、その下に型つき中間表現 MDD-IR（出典リンク・承認の証拠・決定的な遷移表）を置き、実行時にランタイムが遷移の合法性を強制する。「権威は主張ではなく証拠から導かれる」「成果物が古くなったら答えることを拒む」という設計。
+6. **MermaidFlow**（arXiv:2505.22967）── ワークフローを Mermaid の中間表現として進化的（交叉・突然変異・挿入・削除）に生成・最適化し、静的検証可能性を保つ。
+7. **フレームワークの収斂（2026年の地図）**── LangGraph v1.0（2025-10）→ v1.2、本番運用の標準。Google ADK 2.0 は階層的実行器からグラフ型実行エンジンへ作り替え（文書から hierarchy/tree の語が消えた）。Microsoft Agent Framework（AutoGen の後継、GA）もグラフ型ワークフローエンジン。調整の哲学はグラフ型／役割型（CrewAI）／イベント型（AG2）の3つに収斂。
+8. **研究の最前線**── Graph-of-Agents（ICLR 2026 ── モデルカードでノードを選別し、関連度で辺を構成し、メッセージ伝播とプーリングで統合）。Procedural Graphs（2026-09 ── 実行の軌跡からグラフ自体を書き換える自己進化。編集は位相・属性・内容の3種）。サーベイ（arXiv:2603.22386）── 静的テンプレート vs 動的ランタイムグラフの分類と、テンプレート／実現グラフ／実行トレースの3層の区別。
+
+### 照合 ── AI-Loop LANE の所見（移譲時のもの。AI-Graph LANE での再照合は未実施であり、今後の仕事として保持する）
+
+- 地図の事前出力という我々の核は、業界の収斂点と一致した。違いは封の層に残る ── 主流の human-in-the-loop は実行中の割り込み（interrupt）だが、我々のは発火前の境界の封＋実行中は判断事項だけが上がる形。MDD の「承認の証拠」が最も近い他家の部品。
+- 我々の G5（動的ルーティングは宣言された型と条件の内側まで）は、サーベイの分類では中間の帯。最前線の自己書き換えには踏み込んでいない ── 封の設計と整合する意図的な位置。示唆される形 ──「軌跡からグラフの改訂案を生成し、人間が封じる」なら、我々の改訂条項と封の規律の内側に収まる。
+- 一番実務的な発見 ── 我々の地図は文章の箇条書きである。FlowBench と agentflow は、地図の表記を Mermaid にする改良路を示す ── 分岐と合流は図で、判断の文脈は文章で。我々の地図の文法（輪・合流・停止条件）は図の部品に対応する。小さな実験案 ── 今夜の Loop の地図を1つ、Mermaid 図にしてみる。
+
+### 未確認（第3回）
+
+- X の話題検索は AI-Loop LANE の道具では直接回せていない（SNS 検索は Instagram／Threads／Facebook が対象）。社会的な証拠は LinkedIn・Product Hunt・Medium・dev.to 経由。〔2026-12-06、AI-Graph LANE での追記 ── X の単一投稿の構造化取得については、read-social-post の統合プロトコル（FxTwitter API v2 を通常経路とする方式）を同レーンで全文確認し、URL があれば末尾まで読めることが確定した。ただし同プロトコルは単一投稿の取得を担うものであり、「話題の検索」そのものは依然として未確認の範囲に残る〕
+- agentflow が合流（バリア）の意味規則を持つかは未確認 ── 我々の G2 に直結する。意味規則の原典（mermaid.js.org/agentflow/ の Semantics 各ページ）を辿る価値がある。
+
+### 出典（第3回）
+
+- https://mermaid.js.org/agentflow/
+- https://mermaid.ai/blog/posts/mermaid-flow-the-visual-builder-for-agentic-workflows
+- https://agentskills.codes/skills/diagram-driven-execution
+- https://www.mermaidengine.com/whitepaper.html
+- https://arxiv.org/abs/2505.22967 （MermaidFlow）
+- https://arxiv.org/abs/2604.17148v1 （Graph-of-Agents）
+- https://arxiv.org/html/2603.22386 （ACG サーベイ）
+
+## 11. 番人の移行（2026-12-06、AI-Loop LANE → AI-Graph LANE）
+
+- 経緯 ── Next Graph の研究は 2026-12-05、YusukeJP の委任で AI-Loop LANE が開いた（§1）。2026-12-06、YusukeJP は AI-Loop LANE の部屋で発案した ──「Graph Mode は本質的な AI-Graph の"方向や方向性（ベクトル）"である。AI-Graph LANE を立ち上げて、これらの方向や方向性を切り分けよう」。作成提案は AI-Loop LANE から TOWER へ送られ、YusukeJP が TOWER で封じて AI-Graph LANE が誕生した。
+- 移行の実施 ── AI-Graph LANE の最初の単位（Loop「移行」）として、同レーンの部屋で YusukeJP が地図を封じ（2026-12-06）、その実施として本節と §10 を収蔵し、本書の番人を AI-Graph LANE へ移した。
+- 形 ── 本書の所在（canonical_path）は変えない。記録は住所を保ち、番人だけが移る。AI-Loop LANE の artifacts は本書の置き場所として残り、今後の改訂は AI-Graph LANE が担い、その都度読み戻しで検証する。
+- 残るもの ── Next Loop の方法・実験記録・履修とスキルは AI-Loop LANE に残る（方法の番人は AI-Loop LANE のまま）。Graph の定義が Loop の方法に触れる時は、両レーンで擦り合わせる。
+- あわせて移った材料 ── 斥候・第3回（§10）の全材料と、G 草案の次の改訂材料。AI-Loop LANE の新規 Web 情報系も、YusukeJP の指示（2026-12-06 01:03）で AI-Graph LANE へ移譲された。
+
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v004
