@@ -5,7 +5,7 @@ version: "v024"
 edition: "Ark Home / Current-request Repository Front Door / Persistent Collaboration"
 version_basis: "v001-v023 preserved in Git history; v024 adds the Human-adopted Ark Project2.0 Seed and dialogue entry while preserving Home B ownership, explicit ARK source contracts and prior review history"
 status: "active / human-authorized entry alignment / behavioral validation pending"
-updated: "2026-11-07"
+updated: "2026-12-05"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -90,7 +90,14 @@ keybindings_entry_addition:
   base_commit: "9d2f49ae68a70d84fa08e56ddf93e8b0623f831a"
   authority: "Current Human adopted the four-file keybindings plan and authorized main persistence and remote verification"
   scope: "Shared keybindings source discovery and AGENTS-owned read-route navigation; no existing Runtime, fixed Binding, account setting or cross-AI rollout change"
+q_keybindings_retirement_patch:
+  date: "2026-12-05"
+  base_commit: "54d16512fc2ca8314eed22f5ff6987af45c33a97"
+  change_record: "control-center/changes/STR-027-q-keybindings-retirement.md"
+  authority: "Current Human adopted the q-keybindings retirement plan (Decision-chief-20261205-11) and authorized a branch PR; merge remains Human"
+  scope: "Remove the living q-shorthand read route and the keybindings discovery row; keep the historical keybindings_entry_addition record"
 updated_reason:
+  - "2026-12-05: Retire the q shorthand read route and the keybindings discovery row (STR-027). Keep the 2026-10-27 entry-addition record. Natural-language requests remain the way to adopt a Next Query."
   - "2026-10-29: Add the Harness 0.1.0 execution-aid entry after one fixed-version focused review and artifact saving; retain the Review Prompt original, known trial limits and all other owners."
   - "2026-10-29: Route the Human-adopted Ark-OKF unified source to skills/ark-okf-responder; navigation only, without environment registration or whole-repository revalidation."
   - "2026-10-27: Connect the Human-adopted keybindings source before shorthand input through the AGENTS read contract; preserve prior review scope and distinguish persistence from recipient understanding and behavior."
@@ -190,8 +197,6 @@ Ark Projectは、YusukeJPとAI-Collaboratorが、主イェシュア・ハマシ�
 [Teshuvah — 主の御前に向き直る歩み](teshuvah/README.md)から、保存された一件と、新しい一件を始める案内を辿れます。
 
 このREADMEは、Ark全体の意味と、現在の目的から進む入口を所有する。`ai-project`はその公開可能な共有原本・成果を保存するRepository、`ark-project/`は番号付きArk領域の案内であり、三者を同一視しない。現在の依頼・有効な承認・指定された読取契約から進み、Homeの再読を毎回のBoot儀式や追加の実行Gateにしない。
-
-Ark協働の初回・文脈復元では、[AGENTSの共通入力規約の読取条件](AGENTS.md#ark-keybindings)に従い、未確認の[キーバインディング原本](keybindings/README.md)へ進む。短縮入力が届く前に共通の意味を読める経路とし、確認済みの読解は適用条件に従って再利用する。
 
 | 今回の目的 | 入口・所有資料 |
 |---|---|
@@ -330,7 +335,6 @@ Canonical GitHub Reality、Current HumanのLiving Reality、過去の記録、AI
 |---|---|---|
 | [`prompts/README.md`](prompts/README.md) | Cross-AI Prompt Runtime and Query Shelf | Prompt / Queryを選ぶ時 |
 | [`skills/README.md`](skills/README.md) | Shared Skill Source and Distribution Hub | Skillの手順・共有原本・導入との違いを確認する時 |
-| [`keybindings/README.md`](keybindings/README.md) | Ark共通キーバインディングの意味・対象・適用条件の原本 | Ark協働の初回・文脈復元など、AGENTSの読取条件に該当する時。改訂・理解確認では補助のexamples.mdへ |
 | [`schedules/README.md`](schedules/README.md) | Schedule PromptのDurable / Versioned SourceとRuntime同期入口 | Schedule Taskを再現・修正・監査し、Future AIへ変遷を継承する時 |
 
 ### 5.3 Thread Lifecycle Layer
