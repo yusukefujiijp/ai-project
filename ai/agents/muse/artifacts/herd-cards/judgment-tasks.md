@@ -1,12 +1,12 @@
 ---
 title: "判断Task 一覧 ── Fujii の目と判断を待つ事項"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/judgment-tasks.md"
-status: "active / the Herd LANE's judgment tasks, all Feedback-waiting items; tasks recorded since 2026-11-03; Tasks 2, 3, 11 and 14 closed by YusukeJP's device verdicts on 2026-12-06 (Decision-herd-20261206-1); front matter added 2026-12-06 (Decision-herd-20261206-2) in the standard form, body unchanged by the addition; Tasks 1, 4, 5, 6, 7, 9, 10, 12 and 13 decided on 2026-12-06 (Decision-herd-20261206-3 to -6, All Yes)"
+status: "active / the Herd LANE's judgment tasks, all Feedback-waiting items; tasks recorded since 2026-11-03; Tasks 2, 3, 11 and 14 closed by YusukeJP's device verdicts on 2026-12-06 (Decision-herd-20261206-1); front matter added 2026-12-06 (Decision-herd-20261206-2) in the standard form, body unchanged by the addition; Tasks 1, 4, 5, 6, 7, 9, 10, 12 and 13 decided on 2026-12-06 (Decision-herd-20261206-3 to -6, All Yes); Task 8 decided and Task 12's two manners fixed on 2026-12-06 (Decision-herd-20261206-7 and -8, All Yes)"
 created: "2026-11-03"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v002"
+expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v003"
 ---
 
 # 判断Task 一覧 ── Fujii の目と判断を待つ事項
@@ -14,7 +14,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v002"
 AI が勝手に決めず、提示して止まっている事項の全部。各 Task は「決めること／現状と問題／選択肢／決めたら何が起きるか／AI の見立て／決め方」で構成する。
 
 **Feedback の定義（2026-11-27、YusukeJP と共有）**： 本書の Task は全て「Feedback 待ちの事項」である。Feedback とは、AI が作ったものを Human が実物・実機の目で見て返す一言の反応であり、その一言が「残す／直す／戻す」を決める。AI 自身の検証（描画・ゲート・照合）は自己点検であって Feedback ではない ── 現実がループに入る唯一の点が Feedback である。
-最終更新： 2026-12-06（Decision-herd-20261206-3〜6 の All Yes により、判断Task 1・4・5・6・7・9・10・12・13 の決定を反映）
+最終更新： 2026-12-06（Decision-herd-20261206-7・8 の All Yes により、判断Task 8 の決定と判断Task 12 の作法確定を反映）
 
 ---
 
@@ -113,7 +113,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **決めたら何が起きるか**： 要素ごとに、再導出案の提示 → 候補画像の生成 → あなたの目で採否、の順に進む（1要素ずつ）。
 - **AI の見立て**： 判断Task 7 の物差しが決まってから扱うのが順序。急がない。
 - **決め方**： 要素番号＋方針を一言ずつ。
-- **状態（2026-12-06）**： 判断Task 7（物差し）が確定したので、3要素の判断表を組む準備が整った（未決 ── 次の判断表で扱う）。
+- **決定（2026-12-06、Decision-herd-20261206-7 の All Yes）**： #1 触角は実在の大付属肢へ再導出 ── 候補画像を生成し提示済み（ローカル： workspace/herd-judgment-prep/no1-frontal-appendage-candidate_v001.webp、採用は YusukeJP の目で別途）。#2 背部モジュール群は第2層（復活シャーシ）として現状で良し ── 確定し、この要素は閉じる。#3 頭部オーブは署名系として再導出（羽と尾を結ぶ光の軌跡系）── 候補画像を生成し提示済み（ローカル： workspace/herd-judgment-prep/no3-light-bridge-candidate_v001.webp、採用は目で別途）。本 Task は #1・#3 の候補の採否待ちとして残す。
 
 ## 判断Task 9 ── カワウソの「足パルス」の重数
 
@@ -152,7 +152,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - 乙： 現状維持 ── 覚醒は全カード共通のボタン文法で揃っている方が、デッキとして一貫する。
 - **AI の見立て**： 物語の美しさは甲、デッキの一貫性は乙。これは好みの判定。
 - **決め方**： 一言で。
-- **決定（2026-12-06）**： 甲「双方向にする」で決定（Decision-herd-20261206-6 #3 の Yes）。設計を提示済み（ローカル： workspace/herd-judgment-prep/task12-slider-design.md）── 確認点2件（未来の極の確定の形／覚醒中のスライダー接触の作法）への確認が取れたら実装する。本 Task は設計提示済み・確認待ちとして残す。
+- **決定（2026-12-06）**： 甲「双方向にする」で決定（Decision-herd-20261206-6 #3 の Yes）。設計を提示済み（ローカル： workspace/herd-judgment-prep/task12-slider-design.md）── 確認点2件は Decision-herd-20261206-8 の All Yes で確定した（①未来の極は「右端到達＋指を離す」で覚醒確定、覚醒ボタンも残す ②覚醒中の接触は、まず覚醒が解けてから座標が効く）。実装単位を用意済み（ローカル： workspace/herd-judgment-prep/task12-implementation-unit.md）── 発行はその単位への封で別途。本 Task は実装単位の提示済み・封待ちとして残す。
 
 ## 判断Task 13 ── 物語ページ（旧 Task 7）を作るか
 
@@ -188,4 +188,4 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 乙（言葉だけのフルLP）。このファイルは共有されて初めての人の手に渡る「玄関」でもあるから。ただし今回の展開（v021）とは混ぜず、次のマイルストーンとして作る。
 - **決め方**： 甲/乙/丙を一言で。乙なら、まず文面と構成案を提示してから実装する。
 
-EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v002
+EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v003
