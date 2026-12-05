@@ -38,7 +38,7 @@ Harness固有の説明・実装・確認方法は、`harness/`を起点に辿る
 
 `harness/`をRoot直下に置く。複数のActorが使える仕事の実行補助であり、[ai/agents/](../ai/agents/)配下のActorのIdentity・Current・予定を所有しない。ActorはHarnessを利用できるが、Harnessから特定ActorのRuntimeを必須依存にしない。`agents/harness/`はこの関係を逆に読ませるため初版では採用しない。
 
-原本と実行状態を混ぜない。GitHubに置くのは以下の**17ファイル**。実行中のrun、取得キャッシュ、結果、製品設定はこの棚へ書かない。
+原本と実行状態を混ぜない。GitHubに置くのは以下の**実行原本**（unittest・agent-docs lint・ablation 評価資料を含む）。実行中のrun、取得キャッシュ、結果、製品設定はこの棚へ書かない。
 
 | 配置先 | 所有する内容 | 読む相手 | 更新条件 |
 | --- | --- | --- | --- |
@@ -59,6 +59,10 @@ Harness固有の説明・実装・確認方法は、`harness/`を起点に辿る
 | `tests/fixtures/repository-review.json` | 合成Repositoryの最小検体 | テストのみ | 検査に必要な合成条件が変わる。実原本を転記しない |
 | `evals/README.md` | 意味・利用効果の評価手順と観測区分 | レビュー担当、Human | 評価目的・観測方法が変わる |
 | `evals/cases/repository-review.jsonl` | 意味的な取り違えを評価する合成事例 | レビュー担当 | 現実の失敗から評価条件が増える |
+| `src/ark_harness/agent_docs.py` | Agent向け文書の棚卸しと機械lint | Python、CI | skill frontmatter / role-map 等の機械条件が変わる |
+| `src/ark_harness/next_query_format.py` | Living Review→Next Query の形式probe | Python、評価 | コピー境界など機械形式が変わる |
+| `tests/test_agent_docs.py` / `tests/test_next_query_format.py` | 上記の回帰検査 | unittest | 対応する不具合・契約が変わる |
+| `evals/ablation/` | 指示文アブレーションの事前登録・課題・スコアカード | 評価担当 | 削減ルールや課題が変わる |
 
 レビューの依頼文・方法・経験原本を増設しない。`repository-reviews/`は方法とその領域の記録、`control-center/changes/`は導入変更、既存のReferences等は適用される経験契約を所有する。今回の初版からActorログ、lesson、Board、Report／Feedbackの新しい保存義務を作らない。配布された製品内の設定やSkillが存在しても、GitHub原本と同一と推定しない。
 

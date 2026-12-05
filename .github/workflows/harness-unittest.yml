@@ -1,0 +1,30 @@
+name: harness-unittest
+
+on:
+  push:
+    paths:
+      - "harness/**"
+      - "AGENTS.md"
+      - "skills/**/SKILL.md"
+      - "skills/**/README.md"
+      - ".github/workflows/harness-unittest.yml"
+  pull_request:
+    paths:
+      - "harness/**"
+      - "AGENTS.md"
+      - "skills/**/SKILL.md"
+      - "skills/**/README.md"
+      - ".github/workflows/harness-unittest.yml"
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run harness unit tests
+        run: PYTHONPATH=harness/src python3 -m unittest discover -s harness/tests -v
+      - name: Lint agent-facing docs
+        run: PYTHONPATH=harness/src python3 -m ark_harness agent-docs --repo . --mode lint

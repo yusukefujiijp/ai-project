@@ -79,6 +79,11 @@ def parser():
     schema = sub.add_parser("schema")
     schema.add_argument("model", choices=("request", "snapshot", "source", "read", "result"))
     sub.add_parser("digest")
+    docs = sub.add_parser("agent-docs", help="inventory/lint agent-facing instruction files")
+    docs.add_argument("--repo", type=Path, default=Path.cwd())
+    docs.add_argument("--mode", choices=("inventory", "lint"), default="lint")
+    probe = sub.add_parser("probe-next-query", help="mechanical Next Query triad format probe")
+    probe.add_argument("--input", default="-", help="Markdown filename or - for stdin")
     return cli
 
 
@@ -93,6 +98,22 @@ def main(argv=None):
         if args.command == "digest":
             emit({"tool_code_sha256": code_digest()})
             return 0
+        if args.command == "agent-docs":
+            from .agent_docs import failures, inventory, lint_agent_docs, summarize
+            repo = args.repo.resolve()
+            if args.mode == "inventory":
+                emit(summarize(inventory(repo)))
+                return 0
+            findings = lint_agent_docs(repo)
+            emit({"findings": [f.__dict__ for f in findings],
+                  "failed": len(failures(findings))})
+            return 1 if failures(findings) else 0
+        if args.command == "probe-next-query":
+            from .next_query_format import score_continuation
+            text = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
+            result = score_continuation(text)
+            emit(result)
+            return 0 if result["all_passed"] else 1
         if args.command == "start":
             emit(start(args.run, args.profile, incoming(args.request, Request),
                        incoming(args.tree, Snapshot), args.tool_commit))

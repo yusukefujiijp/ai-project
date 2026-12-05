@@ -1,3 +1,8 @@
+---
+name: ark-recall-portal
+description: Compatibility redirect to Recall Hub (recall-hub). Use when an old ark-recall-portal URL or name is requested; read the current recall-hub SKILL.md instead of treating this file as a second skill.
+---
+
 # recall-hubへの互換入口
 
 ark-recall-portalの現在の利用名はRecall Hub（recall-hub）です。
