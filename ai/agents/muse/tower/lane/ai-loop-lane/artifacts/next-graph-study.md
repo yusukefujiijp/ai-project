@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v008
+version: v009
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v008
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v009
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -308,4 +308,24 @@ Loop「対の検査」（AI-Graph LANE の部屋で封じられ実施）。実�
 - 合流の宣言は分岐の種類と対でなければならない ── 排他分岐（decision）の下流にある合流は first でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける。
 - 未宣言の合流は、提示前検査で落とし（R1）、実行時の読み手でも fail-closed に止める（二重化）。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v008
+## 15. G 草案の改訂材料 ── 実験結果との対応表（2026-12-06、AI-Graph LANE）
+
+Loop「G 草案の改訂材料の統合」（AI-Graph LANE の部屋で封じられ実施）。§12（図化）・§13（読み手）・§14（対の検査）の実験結果を、§9 の G1〜G9 草案の各項に対応づけた材料表である。**これは改訂の材料であり、定義の採用でも改訂の確定でもない** ── 採用は YusukeJP の判断と、方法の番人である AI-Loop LANE との擦り合わせを経る。
+
+| 項 | 実験で変わったこと | 変わらなかったこと／未実験 | 改訂材料（候補） |
+|---|---|---|---|
+| G1 定義と配置 | agentflow で家の地図が実際に描けた（§12）── 表記の置き場として Mermaid／agentflow が使えることが実物で裏づけられた | 定義そのものへの圧力は無い | 表記の候補として「地図（文章）＋図（agentflow）の併記」を G1 の材料に加える |
+| G2 合流規則 | **大きく変わった** ── 宣言の置き場（受け側メタデータ `join`）が保持されることを確認（§12）。読み手が宣言どおりに動き、未宣言で fail-closed に止まることを確認（§13）。対の規則（排他分岐の下流の barrier は行き詰まる）が機械検査として成立（§14） | 合流の「衝突を判断に上げる」部分は未実験（読み手は衝突の統合を持たない） | §14 の改訂文面候補をそのまま G2 の改訂材料とする（宣言の置き場＋対の規則＋未宣言の二重化） |
+| G3 FAIL／UNKNOWN の伝播 | 読み手の結果分類で具体化した ── FAIL は下流を blocked にして止め（HALTED_BY_FAILURE）、UNKNOWN は合流点で止まる（§13）。草案の「合流点まで届く」と一致する動きを実物で確認 | 複数の失敗が同時に起きる場合の合成は未実験 | 結果分類（COMPLETED／DEADLOCK／HALTED_BY_FAILURE／UNKNOWN）を G3 の語彙の材料に加える |
+| G4 判断は枝だけを止める | ── | 未実験（読み手の decision は分岐の選択であり、判断事項の停止ではない）。§12 の所見「判断事項は decision ではなく停止で表す」が材料として残る | 変更材料なし。実験の対象として残す |
+| G5 動的ルーティング | ── | 未実験（読み手は宣言されたノード種別だけを扱う静的な読み手）。草案の「宣言の範囲内だけ」という立場と矛盾はしない | 変更材料なし |
+| G6 タップ数の経路別固定 | ── | 実験の対象外（家の実践の側の計数であり、図の実験では触れない） | 変更材料なし |
+| G7 履修は運用文書に置く | ── | 実験の対象外 | 変更材料なし |
+| G8 完走の定義 | 読み手の COMPLETED の判定で具体化した ── 全ノードが走るか、正当に not taken（分岐の不選択／失敗経路の不発）である時にだけ COMPLETED とし、それ以外は部分到達として区別して報告する（§13）。草案の「部分到達は完走と呼ばない」と一致 | ── | not taken の概念（正当に走らなかったノード）を G8 の語彙の材料に加える |
+| G9 封のカプセル | ── | 未実験（封の発火は家の実践の側の行為であり、図の実験の対象ではない） | 変更材料なし |
+
+### 読み
+- 実験の圧力は G2 と G3／G8 の語彙に集中した ── 合流と、その失敗の伝わり方が、Graph の定義の中で最初に実物を持った部分である。
+- G4／G5／G9 は未実験のまま残る ── これらは図の実験では届かない、実践の側の実験（実際の仕事を Graph として回す実験）で初めて測れる種類の項である。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v009
