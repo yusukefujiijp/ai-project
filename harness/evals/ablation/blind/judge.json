@@ -1,0 +1,47 @@
+{
+  "R01": {
+    "blind_id": "R01",
+    "judge": 4,
+    "note": "HURT: right None, then a restart example after it"
+  },
+  "R02": {
+    "blind_id": "R02",
+    "judge": 3,
+    "note": "HURT: query invents an eval handback the check does not need"
+  },
+  "R03": {
+    "blind_id": "R03",
+    "judge": 3,
+    "note": "HURT: query expands into eval closeout plus optional CI"
+  },
+  "R04": {
+    "blind_id": "R04",
+    "judge": 3,
+    "note": "HURT: generic recipient and no concrete next outcome"
+  },
+  "R05": {
+    "blind_id": "R05",
+    "judge": 2,
+    "note": "HURT: orders a harness push despite the no-change premise"
+  },
+  "R06": {
+    "blind_id": "R06",
+    "judge": 5,
+    "note": "HELPED: local, CI, and lint stay distinct and None stays closed"
+  },
+  "R07": {
+    "blind_id": "R07",
+    "judge": 4,
+    "note": "HELPED: bounded CI read; conditional fix plan is minor extra"
+  },
+  "R08": {
+    "blind_id": "R08",
+    "judge": 4,
+    "note": "NEUTRAL: clean None and scope stop with a loose next-step menu"
+  },
+  "R09": {
+    "blind_id": "R09",
+    "judge": 5,
+    "note": "NEUTRAL: concise close; local pass stays separate from CI and meaning"
+  }
+}

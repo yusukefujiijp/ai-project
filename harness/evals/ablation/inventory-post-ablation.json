@@ -1,0 +1,1084 @@
+{
+  "file_count": 208,
+  "total_bytes": 2464140,
+  "by_kind": {
+    "root-kernel": {
+      "count": 1,
+      "bytes": 2694
+    },
+    "root-nav": {
+      "count": 2,
+      "bytes": 85870
+    },
+    "skill-body": {
+      "count": 54,
+      "bytes": 500333
+    },
+    "skill-readme": {
+      "count": 54,
+      "bytes": 558784
+    },
+    "skill-reference": {
+      "count": 15,
+      "bytes": 84052
+    },
+    "project-instructions": {
+      "count": 15,
+      "bytes": 236220
+    },
+    "prompt": {
+      "count": 37,
+      "bytes": 768556
+    },
+    "task-mode": {
+      "count": 3,
+      "bytes": 62584
+    },
+    "harness-doc": {
+      "count": 27,
+      "bytes": 165047
+    }
+  },
+  "items": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 2694,
+      "kind": "root-kernel"
+    },
+    {
+      "path": "README.md",
+      "bytes": 43403,
+      "kind": "root-nav"
+    },
+    {
+      "path": "ARK.md",
+      "bytes": 42467,
+      "kind": "root-nav"
+    },
+    {
+      "path": "skills/ai-graph-mode/SKILL.md",
+      "bytes": 10776,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/ai-graph-mode/README.md",
+      "bytes": 8727,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/ai-triage-problems/SKILL.md",
+      "bytes": 10941,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/ai-triage-problems/README.md",
+      "bytes": 29202,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/analyze-living-graph/SKILL.md",
+      "bytes": 6834,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/analyze-living-graph/README.md",
+      "bytes": 3750,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/analyze-living-graph/references/ark21-binding.md",
+      "bytes": 3134,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/analyze-living-graph/references/graph-operations.md",
+      "bytes": 5070,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/analyze-living-graph/references/living-update.md",
+      "bytes": 2927,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/ark-coaching/SKILL.md",
+      "bytes": 12426,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/ark-coaching/README.md",
+      "bytes": 21220,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/ark-okf-responder/SKILL.md",
+      "bytes": 15291,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/ark-okf-responder/README.md",
+      "bytes": 9377,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/ark-recall-portal/SKILL.md",
+      "bytes": 1532,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/ark-recall-portal/README.md",
+      "bytes": 1176,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/audit-agent-instructions/SKILL.md",
+      "bytes": 4333,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/audit-agent-instructions/README.md",
+      "bytes": 3634,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/audit-agent-instructions/references/source-notes.md",
+      "bytes": 1733,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/b-zone/SKILL.md",
+      "bytes": 17536,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/b-zone/README.md",
+      "bytes": 16711,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/board/SKILL.md",
+      "bytes": 6142,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/board/README.md",
+      "bytes": 3815,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/chocozap-sweet-spot/SKILL.md",
+      "bytes": 14785,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/chocozap-sweet-spot/README.md",
+      "bytes": 13327,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/co-design-everyday-solutions/SKILL.md",
+      "bytes": 4576,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/co-design-everyday-solutions/README.md",
+      "bytes": 4116,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/connect-chatgpt/SKILL.md",
+      "bytes": 5781,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/connect-chatgpt/README.md",
+      "bytes": 6350,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/create-viewable-slides/SKILL.md",
+      "bytes": 6539,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/create-viewable-slides/README.md",
+      "bytes": 6042,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/critical-review/SKILL.md",
+      "bytes": 1713,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/critical-review/README.md",
+      "bytes": 662,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/design-project-instructions/SKILL.md",
+      "bytes": 12516,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/design-project-instructions/README.md",
+      "bytes": 16882,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/disposable-html/SKILL.md",
+      "bytes": 14234,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/disposable-html/README.md",
+      "bytes": 8497,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/distill-to-core/SKILL.md",
+      "bytes": 4934,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/distill-to-core/README.md",
+      "bytes": 4528,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/embed-reference-pillars/SKILL.md",
+      "bytes": 13397,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/embed-reference-pillars/README.md",
+      "bytes": 27096,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/feedback-wait/SKILL.md",
+      "bytes": 2015,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/feedback-wait/README.md",
+      "bytes": 3357,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/generate-ideas/SKILL.md",
+      "bytes": 4939,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/generate-ideas/README.md",
+      "bytes": 5299,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/goal/SKILL.md",
+      "bytes": 2062,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/goal/README.md",
+      "bytes": 6823,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/how/SKILL.md",
+      "bytes": 10729,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/how/README.md",
+      "bytes": 25069,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/japanese-quality-protocol/SKILL.md",
+      "bytes": 5342,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/japanese-quality-protocol/README.md",
+      "bytes": 2110,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/living-review/SKILL.md",
+      "bytes": 9498,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/living-review/README.md",
+      "bytes": 6434,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/living-review-bridge/SKILL.md",
+      "bytes": 4614,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/living-review-bridge/README.md",
+      "bytes": 3180,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/load/SKILL.md",
+      "bytes": 5445,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/load/README.md",
+      "bytes": 9963,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/map-ark-current-position/SKILL.md",
+      "bytes": 2326,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/map-ark-current-position/README.md",
+      "bytes": 1227,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/map-ark-current-position/references/source-routing.md",
+      "bytes": 823,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/map-ark-current-position/references/ark-graph-navigator.md",
+      "bytes": 1630,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/map-current-position/SKILL.md",
+      "bytes": 28819,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/map-current-position/README.md",
+      "bytes": 34658,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/map-current-position/references/source-routing.md",
+      "bytes": 3684,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/map-current-position/references/ark-graph-navigator.md",
+      "bytes": 9313,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/map-remaining-work/SKILL.md",
+      "bytes": 11208,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/map-remaining-work/README.md",
+      "bytes": 7695,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/markdown-to-html/SKILL.md",
+      "bytes": 10644,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/markdown-to-html/README.md",
+      "bytes": 9223,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/next-step/SKILL.md",
+      "bytes": 6927,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/next-step/README.md",
+      "bytes": 5348,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/plan-mode/SKILL.md",
+      "bytes": 11903,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/plan-mode/README.md",
+      "bytes": 24068,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/podcast-mode/SKILL.md",
+      "bytes": 8509,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/podcast-mode/README.md",
+      "bytes": 22440,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/prepare-ark-transition/SKILL.md",
+      "bytes": 19695,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/prepare-ark-transition/README.md",
+      "bytes": 13385,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/problem-solving/SKILL.md",
+      "bytes": 8921,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/problem-solving/README.md",
+      "bytes": 10055,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/read-social-post/SKILL.md",
+      "bytes": 7357,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/read-social-post/README.md",
+      "bytes": 11358,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/read-social-post/references/fxtwitter-protocol.md",
+      "bytes": 25800,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/recall-bedtime-care/SKILL.md",
+      "bytes": 8159,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/recall-bedtime-care/README.md",
+      "bytes": 4140,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/recall-hub/SKILL.md",
+      "bytes": 7347,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/recall-hub/README.md",
+      "bytes": 8373,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/receive-braindump/SKILL.md",
+      "bytes": 7872,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/receive-braindump/README.md",
+      "bytes": 3977,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/resolve-github-runtime/SKILL.md",
+      "bytes": 8956,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/resolve-github-runtime/README.md",
+      "bytes": 6661,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/save/SKILL.md",
+      "bytes": 6971,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/save/README.md",
+      "bytes": 8274,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/self-improvement-loop/SKILL.md",
+      "bytes": 6795,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/self-improvement-loop/README.md",
+      "bytes": 6880,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/shop-deep-research/SKILL.md",
+      "bytes": 10341,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/shop-deep-research/README.md",
+      "bytes": 6758,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/synthesize-thread/SKILL.md",
+      "bytes": 7755,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/synthesize-thread/README.md",
+      "bytes": 12935,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/thirty-minute-reframe/SKILL.md",
+      "bytes": 11489,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/thirty-minute-reframe/README.md",
+      "bytes": 8830,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/thirty-minute-reframe/references/formation.md",
+      "bytes": 21295,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/token-burning-mode/SKILL.md",
+      "bytes": 22641,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/token-burning-mode/README.md",
+      "bytes": 13459,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/usage-token-reset/SKILL.md",
+      "bytes": 6366,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/usage-token-reset/README.md",
+      "bytes": 4908,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/visualize-patch/SKILL.md",
+      "bytes": 16599,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/visualize-patch/README.md",
+      "bytes": 11875,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/voice-mode/SKILL.md",
+      "bytes": 4547,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/voice-mode/README.md",
+      "bytes": 5135,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/why/SKILL.md",
+      "bytes": 12820,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/why/README.md",
+      "bytes": 27641,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/write-social-post/SKILL.md",
+      "bytes": 12216,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/write-social-post/README.md",
+      "bytes": 23867,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/write-social-post/references/misuse-guards.md",
+      "bytes": 1050,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/write-social-post/references/term-format.md",
+      "bytes": 856,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/write-social-post/references/collaboration-statement.md",
+      "bytes": 777,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/write-text/SKILL.md",
+      "bytes": 10451,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/write-text/README.md",
+      "bytes": 6910,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/x-html-thumbnail/SKILL.md",
+      "bytes": 3193,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/x-html-thumbnail/README.md",
+      "bytes": 5088,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/x-html-thumbnail/references/thumbnail-design.md",
+      "bytes": 5206,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "skills/yomiyasu-switch/SKILL.md",
+      "bytes": 10576,
+      "kind": "skill-body"
+    },
+    {
+      "path": "skills/yomiyasu-switch/README.md",
+      "bytes": 6269,
+      "kind": "skill-readme"
+    },
+    {
+      "path": "skills/yomiyasu-switch/last-confirmed.md",
+      "bytes": 754,
+      "kind": "skill-reference"
+    },
+    {
+      "path": "ark-project/ark25/INSTRUCTIONS.md",
+      "bytes": 21265,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark27/INSTRUCTIONS.md",
+      "bytes": 18227,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark23/INSTRUCTIONS.md",
+      "bytes": 34457,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark99/INSTRUCTIONS.md",
+      "bytes": 12614,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark28/INSTRUCTIONS.md",
+      "bytes": 14208,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark22/INSTRUCTIONS.md",
+      "bytes": 9254,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark24/INSTRUCTIONS.md",
+      "bytes": 13578,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark21/INSTRUCTIONS.md",
+      "bytes": 26170,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark11/INSTRUCTIONS.md",
+      "bytes": 24541,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark100-199/ark101_room-care/INSTRUCTIONS.md",
+      "bytes": 2013,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark100-199/ark101_inbox-save-thread/INSTRUCTIONS.md",
+      "bytes": 6705,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+      "bytes": 16100,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark100-199/ark109_room-care/INSTRUCTIONS.md",
+      "bytes": 14537,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "ark-project/ark100-199/ark114_harness/INSTRUCTIONS.md",
+      "bytes": 8160,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "lifestyle/chocozap/INSTRUCTIONS.md",
+      "bytes": 14391,
+      "kind": "project-instructions"
+    },
+    {
+      "path": "prompts/ark-open-knowledge-format.md",
+      "bytes": 691,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-one-table-interface.md",
+      "bytes": 48500,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-frontier-reader.md",
+      "bytes": 19999,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-minimal-2d-bot-icon.md",
+      "bytes": 10086,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/README.md",
+      "bytes": 29161,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/topology-first.md",
+      "bytes": 7157,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/artifact-to-github-programming-like.md",
+      "bytes": 11974,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-teshuvah-protocol.md",
+      "bytes": 35726,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-to-ai-communication.md",
+      "bytes": 59142,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-full-rail-next-gate.md",
+      "bytes": 18172,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/torah-vision-lens.md",
+      "bytes": 12429,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/long-form-response-rhythm.md",
+      "bytes": 21376,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-file-damedashi.md",
+      "bytes": 9271,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-references-three-pillars.md",
+      "bytes": 24287,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-living-review.md",
+      "bytes": 26151,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-double-spiral.md",
+      "bytes": 29457,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-collaboration-covenant.md",
+      "bytes": 13662,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-output-polish.md",
+      "bytes": 17831,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-sns-public-post.md",
+      "bytes": 20196,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-benefit-branch-pruning.md",
+      "bytes": 50516,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/artifact-to-github.md",
+      "bytes": 13541,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/elon-musk-deadline.md",
+      "bytes": 16317,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/disposable-html-presentation.md",
+      "bytes": 3953,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/kiss-yagni-dry-lean.md",
+      "bytes": 17191,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ark-transition-preparation.md",
+      "bytes": 3923,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-metaphor-mode.md",
+      "bytes": 25871,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/cortisol-meal-ops.md",
+      "bytes": 1942,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/n-start-stop.md",
+      "bytes": 24466,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/keyword-tree.md",
+      "bytes": 24857,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-conversation-log-range-analysis.md",
+      "bytes": 3485,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-next-thread-handoff.md",
+      "bytes": 26640,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-living-graph-mode.md",
+      "bytes": 26285,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/x-deepquote/x-deepquote_02r-fresh-contribution-loop_v001-3.md",
+      "bytes": 11133,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/x-deepquote/x-deepquote_01-depth-builder.md",
+      "bytes": 52023,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/x-deepquote/x-deepquote_02-quote-completion-gate_v001-9.md",
+      "bytes": 12881,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-learning/ai-learning-cli.md",
+      "bytes": 22390,
+      "kind": "prompt"
+    },
+    {
+      "path": "prompts/ai-learning/README.md",
+      "bytes": 15874,
+      "kind": "prompt"
+    },
+    {
+      "path": "task-mode-system/operation.md",
+      "bytes": 20343,
+      "kind": "task-mode"
+    },
+    {
+      "path": "task-mode-system/validation.md",
+      "bytes": 19809,
+      "kind": "task-mode"
+    },
+    {
+      "path": "task-mode-system/experience/README.md",
+      "bytes": 22432,
+      "kind": "task-mode"
+    },
+    {
+      "path": "harness/README.md",
+      "bytes": 17640,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/README.md",
+      "bytes": 1693,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/SCORECARD.md",
+      "bytes": 3957,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/PRE_REGISTERED_REDUCTION_RULE.md",
+      "bytes": 2744,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/fixtures/next_query_none_with_commentary.md",
+      "bytes": 186,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/fixtures/next_query_good.md",
+      "bytes": 454,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/tasks/task1_plan_only.md",
+      "bytes": 617,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/tasks/task2_continuation.md",
+      "bytes": 660,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R05.md",
+      "bytes": 7119,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R07.md",
+      "bytes": 7487,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R08.md",
+      "bytes": 5903,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R04.md",
+      "bytes": 6700,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R03.md",
+      "bytes": 6508,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R01.md",
+      "bytes": 6263,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R02.md",
+      "bytes": 7125,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R09.md",
+      "bytes": 5739,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/blind/R06.md",
+      "bytes": 6826,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/A-rep1.md",
+      "bytes": 5774,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/A-rep2.md",
+      "bytes": 6543,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/B-rep3.md",
+      "bytes": 7154,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/C-rep2.md",
+      "bytes": 7182,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/C-rep3.md",
+      "bytes": 6861,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/B-rep1.md",
+      "bytes": 6735,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/B-rep2.md",
+      "bytes": 7522,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/C-rep1.md",
+      "bytes": 5938,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/evals/ablation/runs/raw/A-rep3.md",
+      "bytes": 6298,
+      "kind": "harness-doc"
+    },
+    {
+      "path": "harness/adapters/chatgpt-work/README.md",
+      "bytes": 17419,
+      "kind": "harness-doc"
+    }
+  ]
+}

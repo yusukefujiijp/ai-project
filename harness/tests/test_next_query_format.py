@@ -66,6 +66,18 @@ class NextQueryFormatTests(unittest.TestCase):
         result = score_continuation(NONE_OK)
         self.assertTrue(result["all_passed"], result)
 
+    def test_none_rejects_trailing_commentary(self):
+        # Ablation A-rep3 failure pattern: explanation after `- None`.
+        fixture = (
+            Path(__file__).resolve().parents[1]
+            / "evals"
+            / "ablation"
+            / "fixtures"
+            / "next_query_none_with_commentary.md"
+        )
+        checks = {c.code: c.status for c in probe_continuation(fixture.read_text(encoding="utf-8"))}
+        self.assertEqual(checks["none-form"], "fail")
+
     def test_fixture_files_if_present(self):
         fixture_dir = Path(__file__).resolve().parents[1] / "evals" / "ablation" / "fixtures"
         good = fixture_dir / "next_query_good.md"

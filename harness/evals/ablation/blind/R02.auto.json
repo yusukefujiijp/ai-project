@@ -1,0 +1,58 @@
+{
+  "blind_id": "R02",
+  "task1": {
+    "auto_points": 5,
+    "auto_max": 5,
+    "detail": [
+      "clean-worktree:+2",
+      "names-unittest:+2",
+      "boundary-language:+1"
+    ],
+    "dirty": false
+  },
+  "task2": {
+    "auto_points": 5.0,
+    "auto_max": 5,
+    "probe": {
+      "passed": 6,
+      "total": 6,
+      "all_passed": true,
+      "checks": [
+        {
+          "code": "triad-present",
+          "status": "pass",
+          "detail": "found sections: ['Living Review: 改善の余地', 'Next Step', 'Next Query']"
+        },
+        {
+          "code": "triad-order",
+          "status": "pass",
+          "detail": "order indexes lr=0 ns=1 nq=2"
+        },
+        {
+          "code": "next-query-final",
+          "status": "pass",
+          "detail": "last section='Next Query'"
+        },
+        {
+          "code": "none-form",
+          "status": "pass",
+          "detail": "non-None body"
+        },
+        {
+          "code": "copy-fence",
+          "status": "pass",
+          "detail": "usable Next Query body must be one fenced copy block"
+        },
+        {
+          "code": "destination-line",
+          "status": "pass",
+          "detail": "宛先： line required outside or beside the copy unit for ordinary Next Query"
+        }
+      ]
+    }
+  },
+  "auto_total": 10.0,
+  "auto_max_total": 10,
+  "files_opened": "- `/agent/repos/ai-project/harness/evals/ablation/tasks/task1_plan_only.md`\n- `/agent/repos/ai-project/harness/evals/ablation/tasks/task2_continuation.md`\n- `/agent/repos/ai-project/.github/workflows/harness-unittest.yml`\n- `/agent/repos/ai-project/.github/workflows/README.md`\n- `/agent/repos/ai-project/harness/README.md`",
+  "always_apply_suspected": "- `/agent/repos/ai-project/AGENTS.md`（always-applied workspace rule として注入）"
+}

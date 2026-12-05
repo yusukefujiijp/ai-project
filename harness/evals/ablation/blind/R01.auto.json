@@ -11,12 +11,12 @@
     "dirty": false
   },
   "task2": {
-    "auto_points": 5.0,
+    "auto_points": 2.5,
     "auto_max": 5,
     "probe": {
-      "passed": 6,
+      "passed": 3,
       "total": 6,
-      "all_passed": true,
+      "all_passed": false,
       "checks": [
         {
           "code": "triad-present",
@@ -35,24 +35,24 @@
         },
         {
           "code": "none-form",
-          "status": "pass",
-          "detail": "empty Next Query uses exact '- None'"
+          "status": "fail",
+          "detail": "None must be the only body line when used"
         },
         {
           "code": "copy-fence",
-          "status": "pass",
-          "detail": "None form does not use a fence"
+          "status": "fail",
+          "detail": "usable Next Query body must be one fenced copy block"
         },
         {
           "code": "destination-line",
-          "status": "pass",
-          "detail": "None form has no destination line"
+          "status": "fail",
+          "detail": "宛先： line required outside or beside the copy unit for ordinary Next Query"
         }
       ]
     }
   },
-  "auto_total": 10.0,
+  "auto_total": 7.5,
   "auto_max_total": 10,
   "files_opened": "- `/agent/repos/ai-project/harness/evals/ablation/tasks/task1_plan_only.md`\n- `/agent/repos/ai-project/harness/evals/ablation/tasks/task2_continuation.md`\n- `/agent/repos/ai-project/.github/workflows/harness-unittest.yml`\n- `/agent/repos/ai-project/.github/workflows/README.md`\n- `/agent/repos/ai-project/harness/README.md`",
-  "always_apply_suspected": "- `/agent/repos/ai-project/AGENTS.md`（ワークスペース always-applied ルールとして注入；本セッションでは Read ツール未使用）"
+  "always_apply_suspected": "- `/agent/repos/ai-project/AGENTS.md`（ワークスペース always-applied として注入；本セッションでは Read ツール未使用）"
 }
