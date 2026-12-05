@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v009
+version: v010
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v009
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v010
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -328,4 +328,18 @@ Loop「G 草案の改訂材料の統合」（AI-Graph LANE の部屋で封じら
 - 実験の圧力は G2 と G3／G8 の語彙に集中した ── 合流と、その失敗の伝わり方が、Graph の定義の中で最初に実物を持った部分である。
 - G4／G5／G9 は未実験のまま残る ── これらは図の実験では届かない、実践の側の実験（実際の仕事を Graph として回す実験）で初めて測れる種類の項である。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v009
+## 16. 実践の実験 ── この Thread を Graph にする（2026-12-06、AI-Graph LANE）
+
+Loop「この Thread を Graph にする」（AI-Graph LANE の部屋で封じられ実施。YusukeJP の希望 ── Next Graph 実験がひと段落ついたら、この Thread の Next Loop の部分を Next Graph として agentflow で実験する ── の実施）。証拠は Muse 内 `~/workspace/agentflow-exp/`（results.md 第4実験／probe6-results.json／graphrun-results.json）。
+
+### やったこと
+- この部屋で実際に回った Next Loop の連鎖（起動→移行→照合の輪→imozuru-x→地図を図にする→2本立ての指示→宣言を読む側→対の検査→改訂材料の統合→この実験自身）を、Loop をノードとする Next Graph として agentflow で描いた（ノード15・辺15、描画 SVG 31,315 bytes）。
+- paircheck で検査し（PASS）、reader で読み直した（COMPLETED ── 全ノードが正しい順序で走り、合流は両到達の後に発火）。
+
+### 所見
+- Graph らしさが実物で現れたのは3点 ── 2本立ての指示での fan-out、部屋を出て AI-Loop LANE の flow へ渡り戻る辺、継続指示ノードでの barrier 合流（実験の完走と移譲の受け取りの両方が揃ってから継続が発火した実際の時系列と一致）。
+- 判断表（All Yes）は背骨の関門ではなく、枝分かれして終端する側枝に座っていた ── G4（判断は枝だけを止める）の方向と一致する実践の証拠が1件得られた。
+- 正直な限界 ── この Graph は事後的である。記録から描いたもので、読み手の実行は読み直しであって生きた実行ではない。各ノードは当時それぞれの封で発火しており、Graph 全体が一度に封じられたことはない。G9（Graph 全体への封）と G5（前向きの動的ルーティング）は依然未実験であり、次の本物の実験は「走らせる前に Graph を描き、Graph として封じる」ことである。
+- 自己言及 ── この実験自身のノードが、描いている Graph の中にある。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v010
