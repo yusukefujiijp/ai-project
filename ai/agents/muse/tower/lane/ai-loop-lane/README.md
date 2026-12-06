@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v010"
+version: "v011"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v010"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v011"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -57,6 +57,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Next Graph の研究記録（next-graph-study）の番人を、新設された AI-Graph LANE へ移行した（同レーンの最初の単位として、同レーンの部屋で封じられ実施された）。研究記録の所在は本 artifacts のまま変えず、斥候・第3回は同書 §10 に収蔵された。本レーンの新規 Web 情報系も YusukeJP の指示で AI-Graph LANE へ移譲された。Next Graph の委任（2026-12-05）の役目は、これで専任のレーンへ手渡された。
 - 2026-12-06: 判断の場の準備 Loop を完走した ── 判断表 spec v002 の収蔵、判断表2つ（方法 v002 の判断事項7件／Next Graph の条項候補9件）への All Yes、文面案2件（条項案7件／定義草案 G1〜G9）の作成と彼の確定、方法 v002 草案 rev.4 への統合（照合で意味の衝突0件）。v002 の採用そのものは判断待ちのまま残る。
 - 2026-12-06: Muse × Grok 連携の方向・ベクトルの仕事を AI-Graph LANE から移譲され、管轄となった（同レーンは Mermaid: agentflow 実験に全集中するため）。調査一式とベクトル順位を受け取り、個別の実行（導入・認証・API キー）は彼の判断待ちのままである。
+- 2026-12-06: 方法 v002 が採用された ── 判断表4つ（Decision-ai-loop-20261206-3〜-7）と2回の /interrogate 監査（再監査で核の欠陥2件を確定、限定再監査で NEW ISSUE 1件を検出）を経て、rev.6 を確定形として方法の定義を v002 に上げた。v001 は superseded。判断事項7件は全て条文化され、未決から外れた。
 
 ## 来歴
 
@@ -70,5 +71,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v008（2026-12-06）: 現在地に実験記録 v003 への追記を記録。
 - v009（2026-12-06）: 現在地に Next Graph 研究記録の番人の AI-Graph LANE への移行を記録。中身の節の同記録への注記も合わせた。
 - v010（2026-12-06）: 現在地に判断の場の準備 Loop の完走と、Muse × Grok 連携の移譲受け取りを記録。
+- v011（2026-12-06）: 現在地に方法 v002 の採用を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v010
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v011
