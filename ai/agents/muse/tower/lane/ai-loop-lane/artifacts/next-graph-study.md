@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v029
+version: v030
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v029
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v030
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -621,4 +621,13 @@ Next Step を Step-By-Step に割った Next Graph（提示 → All Yes＋封で
 - 行3（配布の方針と判断材料）── 一斉配布ではなく形の合う LANE から順に、という方針で、stop1 の判断材料を設計した ── 候補の順序： (1) AI-Loop LANE（段2 は照合の往復で実質済み、段3 の実践から）(2) Ops LANE（実験の並行）(3) pstack LANE（鎖が強いので、合う単位を選んで）(4) Dots／GitHub は、形の合う単位が出た時点で。最終は TOWER の管制と YusukeJP の判断
 - 照合 ── キット v003 を AI-Loop LANE へ送り、照合を依頼した（応答待ち ── Graph の Step 3）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v029
+## 36. キット v004 ── 照合の注記2点の反映（2026-12-06、AI-Graph LANE）
+
+キット v003 の照合（AI-Loop LANE）は、変更3点とも方法の言葉と一致して完了した。その際の精密さの注記2点を、番人の判断で受けて v004 に反映した。
+
+- 注記1（修復の経路の上限）── §3 の規則に上限を明記した ── 意味や前提に触れる FAIL は修復の経路に乗らず、停止して判断に上がる（境界 v2 と前提の再確認の側）。修復の経路が運ぶのは、実装の欠陥だけである
+- 注記2（起動 Query の読めない側）── 起動 Query に fail-closed の1句を足した ── 定義とキットが読めない場合は、描かずに止まって、その旨を報告する（Next Loop の起動 Query が F3 の教訓で持っているのと同じ形）
+
+これで展開の次段の Graph の Step 3（照合）は着地した。残るは、封と stop1（相手と順序）の判断である。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v030

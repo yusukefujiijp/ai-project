@@ -1,9 +1,9 @@
 ---
 title: Next Graph 横展開キット
-version: v003
+version: v004
 owner: AI-Graph LANE（番人）
 status: 運用中
-expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v003
+expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v004
 ---
 
 # Next Graph 横展開キット
@@ -49,7 +49,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v003
 - 全ての合流を宣言してから提示する（未宣言の合流は、地図の欠陥である）
 - 提示前検査（§4）を通してから提示する ── とくに、排他分岐の下流に barrier を置かない（行き詰まる）
 - 判断事項は decision のノードにしない ── 判断は停止点であり、地図の外の席にある
-- 検証の FAIL 時の修復の経路（FAIL → 修正 → 再検証）を、地図の内側に宣言しておく ── 最初の試行の実測で、この輪は未宣言のまま実際に回った。宣言の内側にあれば、修復は「想定内の経路」として実績層に残る
+- 検証の FAIL 時の修復の経路（FAIL → 修正 → 再検証）を、地図の内側に宣言しておく ── 最初の試行の実測で、この輪は未宣言のまま実際に回った。宣言の内側にあれば、修復は「想定内の経路」として実績層に残る。ただし上限がある ── 意味や前提に触れる FAIL は修復の経路に乗らず、停止して判断に上がる（境界 v2 と、前提の再確認の側である）。修復の経路が運ぶのは、実装の欠陥だけである
 
 ## 4. 検査の使い方
 
@@ -96,7 +96,7 @@ agentflow TB
 
 各 LANE が Graph の単位を始める入口として、定数形の起動 Query を置く ── Next Loop の入口が起動 Query＋梯子であったのと同じ形である。封のカプセルとは別物であり、起動 Query は「描くこと」の指示、カプセルは「発火」の合図である。
 
-> あなたの部屋の次の仕事の単位を、Next Graph として描いて下さい ── 定義は next-graph-definition.md、入口と使い方は横展開キット（next-graph-deployment-kit.md）です。合流は受け手ノードのメタデータに宣言し、提示前検査（paircheck／layercheck）を通し、三層＋補足の標準形で、封に提示して下さい。判断事項は decision にせず、停止点に置いて下さい。
+> あなたの部屋の次の仕事の単位を、Next Graph として描いて下さい ── 定義は next-graph-definition.md、入口と使い方は横展開キット（next-graph-deployment-kit.md）です。合流は受け手ノードのメタデータに宣言し、提示前検査（paircheck／layercheck）を通し、三層＋補足の標準形で、封に提示して下さい。判断事項は decision にせず、停止点に置いて下さい。定義とキットが読めない場合は、描かずに止まって、その旨を報告して下さい。
 
 使い方 ── TOWER の管制で相手が決まった LANE へ、この1文とキットの入口を渡す。受けた LANE は、まず定義への言語化（段2）から始める。
 
@@ -143,5 +143,6 @@ agentflow TB
 - v001（2026-12-06）: 初版。YusukeJP の指示（横展開・水平展開が最重要の要素、まず AI-Loop LANE への伝達）を受けて作成した。
 - v002（2026-12-06）: AI-Loop LANE の照合への応答で指定された要素を反映した ── 層の最小形（二層）と標準形（三層＋補足）の切り分け、契約の欄（目的／柵／経路ごとのタップ／終了条件／停止条件）、検査の fail-closed の規則、注釈つき実例（§16 の抜粋）、封の1行、履修の接続（段と証拠）、入れないものの明記。
 - v003（2026-12-06）: 最初の試行（Herd LANE）の知見を反映した ── 検証 FAIL 時の修復の経路を宣言の内側に置く規則（§3）、試行の測定を実例2として追加（§6）、Graph 起動 Query の定数形を追加（§7）。
+- v004（2026-12-06）: AI-Loop LANE の照合の注記2点を反映した ── 修復の経路の上限（意味・前提に触れる FAIL は乗らず、停止する）を §3 に明記し、起動 Query に fail-closed の1句（定義とキットが読めない場合は、描かずに止まって報告する）を足した。
 
-EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v003
+EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v004
