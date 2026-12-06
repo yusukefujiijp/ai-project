@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v030
+version: v031
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v030
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v031
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -630,4 +630,35 @@ Next Step を Step-By-Step に割った Next Graph（提示 → All Yes＋封で
 
 これで展開の次段の Graph の Step 3（照合）は着地した。残るは、封と stop1（相手と順序）の判断である。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v030
+## 37. 原典照合 ── Graph Engineering の原典 × 定義 G1〜G9（2026-12-07、AI-Graph LANE）
+
+TOWER への Graph Engineering 移植の計画（Plan Mode、2026-12-07）の第1単位「原典照合」。材料は imozuru 1周目で保存された原典（`~/research/ai-graph/sources/` ── workflow-patterns-control／anthropic-building-effective-agents／openai-practical-guide-agents／qiita-graph-engineering 2件）。保存できた範囲で照合し、届いていない範囲は未照合として明示する。
+
+### 照合の範囲と限界（先に置く）
+- 保存された Workflow Patterns は制御パターンの一覧と族の説明であり、個別パターンの定義文そのもの（各パターン頁）は2周目の手がかりに残っている ── 本照合は、語彙と族の水準では確定、定義文の水準では暫定である
+- Pregel は3経路とも保存に失敗し未着 ── Pregel に関する照合は行っていない（BSP の superstep が barrier 同期そのものであることは、未確認のまま結論に使わない）
+- WF-net の soundness の定義文も未保存 ── 軸2は部分照合である
+
+### 軸1 ── 合流の語彙 × G2
+- 一致 ── Synchronization（WCP3）は家の barrier と同じ概念（全ての入枝の到達を待つ）。Simple Merge（WCP5）は家の first にほぼ対応する（排他分岐の合流は、来た枝で進む）。Parallel Split は fan-out、Exclusive Choice は宣言された decision に対応する
+- 拡張候補1 ── **Synchronizing Merge**（WCP7／37／38）。排他分岐で活性化された枝だけを待つ合流。家の G2 は現在、排他分岐の下流の合流は first でなければならないとしており、§13 の S4（XOR＋barrier の行き詰まり）はこの欠落の現れである ── 第3の合流として `join: "sync"` を追加すれば、行き詰まりを「禁止」ではなく「正しい合流の種類」で解ける
+- 拡張候補2 ── **Partial Join（N-out-of-M）**（WCP30〜32／34〜36）。M 本中 N 本の到着で進む合流。実践側の裏づけもある ── 保存された Qiita 解説（morimatsu）は「5つの情報源のうち3つ取れたら進めるのか」という失敗ポリシーの設計と、どの枝が貢献したかの記録を、合流の設計事項として挙げている。家の実務では、チーム会議の集約（7 LANE の返信を何件で始めるか）が対応する場面である
+- 拡張候補3 ── **Discriminator**（WCP9／28／29）。最初に到着した1つで進み、残りを無視する（Blocking）か取り消す（Cancelling）か。家の first は、遅れて到着した枝の扱いを定めていない ── §27 の実測（選ばれなかった側は not taken として残る）は「無視」の側だが、定義文としては未明示である
+
+### 軸2 ── soundness × paircheck（部分照合）
+- paircheck が担うのは、宣言の完全性（R1）と、分岐と合流の組の不整合の検出（R2）であり、soundness の関心のうち「行き詰まりうる形を提示前に落とす」一断面である
+- soundness の残り（終了への到達可能性、余分な終了の無さ）は、paircheck では検査しておらず、reader のシミュレーションが部分的に担う ── 定義文の水準の照合は、WF-net 原典の保存（2周目）を待つ
+
+### 軸3 ── 他の条への接続
+- Anthropic の Routing は G5 と一致する ── 分類して専門の後続へ振る形。ただし家の G5 は宣言された条件の内側に限る分、原典より厳しい（意図的な厳しさであり、衝突ではない）
+- Anthropic の Parallelization（sectioning）は fan-out＋集約に対応し、voting は「複数の試行＋集約」という barrier の変種として読める。Evaluator-optimizer（生成→評価→修正の輪）は、キット §3 の修復の経路と同じ形である
+- 緊張1件 ── Anthropic の Orchestrator-workers は、中央が subtask を動的に分解する（事前に定義されない）ことを核とする。これは家の G5（宣言されていない型の出現は停止）と正面から逆である ── 欠陥ではなく、家の意図的な立場（封のために事前宣言を取る）として記録する。TOWER／LANE の構造自体は orchestrator-workers の形だが、家では分解の結果が「提示と封」を経る点が違う
+- Qiita（Simon）の定義 ── Graph Engineering を「実行順序・分岐・並列・合流・権限・予算・回復を『契約』として設計する方法論」とする点は、家の「構造は図に、契約は文章に」と強く一致する
+
+### 改訂候補（判断は別 ── 本節は照合の記録であり、定義は変更していない）
+- 候補A ── G2 に第3の合流（Synchronizing Merge、`join: "sync"`）を追加する改訂単位の設計
+- 候補B ── Partial Join（N-out-of-M）は今は採用せず、候補として記録し、実務の要否が出た時点で再判断する
+- 候補C ── G2 の first に、遅れて到着した枝の扱い（無視／取消）の明記を、文面の明確化として改訂単位に含める
+- 候補D ── 個別パターン頁と WF-net 原典の保存を、imozuru 2周目の手がかりとして TOWER に依頼する（軸1の定義文の水準の確定と、軸2の完遂のため）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v031
