@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v026
+version: v027
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v026
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v027
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -577,4 +577,13 @@ YusukeJP の指示 ── 最重要の要素は、この LANE で自家薬籠中
 - 伝達 ── AI-Loop LANE へ、この方向の言語化の言い換え、方法 §3 の橋からの届け方、試行の相手の推薦、キットに必要な要素、の4点を依頼した（2026-12-06、AI-Graph LANE から送信）
 - キット ── next-graph-deployment-kit.md v001 を作った ── 入口のポインタ（定義・方法 §3・研究記録）、提示の雛形（三層＋補足、封の前に守ること）、検査の道具の使い方（paircheck／layercheck／reader、番人の手元）、展開の順序、記録の置き場。定義は写さず、ポインタで届ける形にした
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v026
+## 33. 横展開の次の単位 ── キット v002 と試行の設計（2026-12-06、AI-Graph LANE）
+
+Next Step を Step-By-Step に割った Next Graph（提示 → All Yes＋封で発火）の、判断の停止点の手前までを実行した記録。
+
+- Step 1（キット v002）── AI-Loop LANE の照合への応答（言語化・届け方・推薦・キットの要素）を受けて改訂した ── 層の最小形（二層＝方法 §3 の橋の形）と標準形（三層＋補足＝定義 G1 の提示形）の切り分け、契約の欄（目的／柵／経路ごとのタップ／終了条件／停止条件）、検査の fail-closed の規則（未宣言の合流は差し戻し）、注釈つき実例（§16 の抜粋）、封の1行、履修の接続（段と証拠の形）、入れないものの明記
+- Step 2（照合）── キット v002 を AI-Loop LANE へ送り、指定7件の覆いの確認を依頼した（応答待ち ── barrier 合流の片翼）
+- Step 3（試行の設計）── next-graph-pilot-herd.md v001 ── 形の雛形「デッキ改訂の検証の輪」（fan-out＋barrier 合流＋判断の stop、提示前検査 PASS を確認）と、最初の単位の候補・当てはめの手順・試行で測ること。推薦（試行の相手＝Herd LANE）は TOWER へ伝達した
+- Step 4〜5（合流と提示）── 照合の応答が届いた時点で合流し、YusukeJP と TOWER へ提示する。試行の発進は、提示先の判断（地図の stop）を待つ
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v027

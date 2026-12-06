@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane artifacts — AI-Loop LANE の成果物"
-version: v021
+version: v022
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/README.md
 role: entrance and provenance for the AI-Loop LANE's deliverables
 status: active
 created: 2026-12-04
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v021
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v022
 ---
 
 # ai-loop-lane artifacts ── AI-Loop LANE の成果物
@@ -19,7 +19,8 @@ AI-Loop LANE の成果物（方法の定義・実験記録）の保存場所。L
 | ファイル | 中身 |
 |---|---|
 | next-graph-definition.md | Next Graph の定義（単一所有）── G1〜G9 の確定文面（v002 ── v001 は 2026-12-06 採用、v002 で補足説明層と実績層を G1 に反映）。番人は AI-Graph LANE。方法とは接続の節（方法 v003）でつながり、条文は複製しない。経緯と実験は next-graph-study.md が持つ |
-| next-graph-deployment-kit.md | Next Graph 横展開キット（AI-Graph LANE が番人）── 他の LANE への横展開・水平展開の道具一式。入口のポインタ（定義・方法 §3・研究記録）、提示の雛形（三層＋補足）、検査の使い方（paircheck／layercheck／reader）、展開の順序、記録の置き場。定義は複製せずポインタで届ける（v001）|
+| next-graph-deployment-kit.md | Next Graph 横展開キット（AI-Graph LANE が番人）── 他の LANE への横展開・水平展開の道具一式。入口のポインタ（定義・方法 §3・研究記録）、提示の雛形（三層＋補足）、検査の使い方（paircheck／layercheck／reader）、展開の順序、記録の置き場。定義は複製せずポインタで届ける（v002 ── AI-Loop LANE の指定要素を反映）|
+| next-graph-pilot-herd.md | Next Graph 試行の設計 ── Herd LANE（AI-Graph LANE が設計）| 形の雛形（デッキ改訂の検証の輪 ── fan-out＋barrier 合流＋判断の stop）と、最初の単位の候補・当てはめの手順・試行で測ること（v001）|
 | next-loop-method.md | Next Loop の方法の定義（単一所有）── v002 確定文面（11条＋境界 v2＋改訂条項）、Keyword の定義、Graph への接続（v003 で追加 ── 定義は next-graph-definition.md が単一所有し、条文は複製しない）、境界の実例、版と来歴。v001 は superseded（2026-12-06 採用）。カプセルの中身はこのファイルだけが持つ |
 | state-signal-design.md | 状態信号の仕組みの設計 ── Loop の状態を表面の信号で示す3部品（返信の最終行の状態行／開始・完走・停止の明示／塔の状態板）。規則表クラス8の強制者。方法の定義文書とは別建てで単一所有（2026-12-05、YusukeJP の封で収蔵） |
 | judgment-table-spec.md | 組み合わせ形式（判断表 × Next Loop）の仕様 ── 判断の事前出力（判断表の列定義／一括の封の言い返し／要熟議への分離基準 C1〜C5／他家向け翻訳形）。方法の定義文書とは別建てで、家の提示作法として単一所有（2026-12-05、YusukeJP の決定で採用）。v002 で共通書式 decision-answers との接続と C1 の明確化を反映 |
@@ -36,4 +37,4 @@ AI-Loop LANE の成果物（方法の定義・実験記録）の保存場所。L
 - 方法 v002 の文面は、2026-12-06 に YusukeJP の判断（判断表 Decision-ai-loop-20261206-3〜-7 と2回の /interrogate 監査）で採用された確定形である。v001 は同夜に TOWER↔pstack LANE の対話Loopで共同制作された確定形であり、v002 の採用をもって superseded とした。固定された写しは監査 dossier（Muse 内 `~/workspace/codex-experiment/interrogate-method/method-v001.md`）にもあるが、定義の所有は next-loop-method.md である。
 - 実験の素材の本命：監査Loop の dossier・フィクスチャ・各ラウンド記録と v002 草案（rev.3）は Muse 内 `~/workspace/codex-experiment/interrogate-method/` にある（repo への保存は YusukeJP の判断を待って別途提案される）。対話Loop の往復は TOWER（メイン chat）とサイド chat「pstack LANE」の記録が持つ。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v021
+EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v022
