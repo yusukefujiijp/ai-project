@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v029"
+version: "v030"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v029"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v030"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -72,7 +72,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: 横展開・最初の試行（Herd LANE）が完走した ── 検査2件 PASS、barrier が検証の FAIL を提示の手前で止め（漏れ防止1件）、タップ2回で収蔵まで閉じた。判定は「適合」（研究記録 v028、§34）。宣言と実績の差は1件（検証 FAIL 時の修復の輪が未宣言だった ── 雛形の次版の候補）。
 - 2026-12-06: 展開の次段の準備が進んだ ── キット v003（修復の経路の規則・試行の測定・起動 Query）と、stop の判断材料（相手と順序の候補）を用意した（研究記録 v029、§35）。判断表 Decision-ai-graph-20261206-6 は All Yes、Graph そのものは未封。
 - 2026-12-07: TOWER への Graph Engineering 移植の計画が発火し、第1単位「原典照合」が完走した ── Workflow Patterns の合流の語彙と定義 G1〜G9 を照合し、拡張候補（Synchronizing Merge／Partial Join／Discriminator の明記）と緊張1件（Orchestrator-workers の動的分解 × G5）を記録した（研究記録 v031、§37）。改訂候補は判断表で提示済み ── 定義そのものは変更していない。
-- 次の仕事：改訂候補への判断を受けて、改訂単位（候補A・C）を設計すること。軸2（soundness）の完遂は imozuru 2周目の原典保存を待つ。
+- 2026-12-07: 改訂単位の設計と実測が完了した ── 第3の合流 sync を reader v0.3／paircheck v0.3 に実装し、行き詰まりの形が sync で完走することを実測した（研究記録 v032、§38）。改訂文案の核も用意した。定義そのものはまだ変更していない。
+- 次の仕事：改訂の採用の判断を受けて、定義 v003 への改訂単位を実行すること。
 
 ## 来歴
 
@@ -105,5 +106,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v027（2026-12-06）: 展開の次段の準備（キット v003 と判断材料）を現在地に記録。
 - v028（2026-12-06）: キット v004（照合の注記の反映）を現在地に記録。
 - v029（2026-12-07）: 原典照合の完走を現在地に記録。
+- v030（2026-12-07）: 改訂単位の設計と sync の実測を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v029
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v030

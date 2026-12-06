@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v031
+version: v032
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v031
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v032
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -661,4 +661,23 @@ TOWER への Graph Engineering 移植の計画（Plan Mode、2026-12-07）の第
 - 候補C ── G2 の first に、遅れて到着した枝の扱い（無視／取消）の明記を、文面の明確化として改訂単位に含める
 - 候補D ── 個別パターン頁と WF-net 原典の保存を、imozuru 2周目の手がかりとして TOWER に依頼する（軸1の定義文の水準の確定と、軸2の完遂のため）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v031
+## 38. 改訂単位の設計 ── 第3の合流 sync と first の明確化（2026-12-07、AI-Graph LANE）
+
+§37 の改訂候補への判断（Decision-ai-graph-20261207-1、All Yes）を受けた、改訂単位の設計と実測。定義そのものはまだ変更していない ── 本節は設計と実測の記録であり、改訂の採用は次の判断による。
+
+### 判断の内訳
+- 行1（候補A）── 第3の合流を追加する改訂単位を、reader／paircheck の対応と実測まで含めて設計する
+- 行2（候補B）── Partial Join（N-out-of-M）は今は採用せず、候補として記録に留める（本節に明記）
+- 行3（候補C）── first の明確化を、同じ改訂単位に含める
+- 行4（候補D）── 個別パターン頁と WF-net 原典の保存を、imozuru 2周目の手がかりとして TOWER に依頼済み
+
+### 実装と実測（Muse 内 `~/workspace/agentflow-exp/`、results.md 第12実験）
+- reader v0.3 ── sync の意味規則を実装した（宣言された条件で活性化された前任者だけを待つ合流）。§13 の S4（排他分岐＋barrier で行き詰まった形）に sync を宣言すると COMPLETED になり、選ばれなかった枝は not taken として記録された。同じ形の barrier は今も DEADLOCK ── sync は barrier の置き換えではなく、追加の種類である
+- paircheck v0.3 ── sync を宣言値として受理した。XOR＋sync は PASS、XOR＋barrier は今も FAIL、fan-in＋barrier は PASS
+
+### 改訂単位の設計（G2 の改訂文案の核）
+- 合流の宣言値に `sync` を加える ── sync は、排他分岐の下流で「活性化された前任者だけを待つ」合流である。対の規則は次の形になる ── 排他分岐の下流の合流は first か sync でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける
+- first の明確化 ── first で進んだ後、遅れて到着した枝は合流では統合せず（無視）、実績層に記録する。走っている枝の取消は合流の性質ではなく、別の宣言された行為として扱う（Discriminator の Blocking／Cancelling の切り分けを、家の言葉で置いたもの）
+- 改訂の手順 ── 定義文書の版上げ（G2 の文面＋版の記録）、キットの追随（§3 の宣言値と対の規則）、検査器の正本の差し替え（reader v0.3／paircheck v0.3 を現行とする）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v032
