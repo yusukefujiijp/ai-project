@@ -1,20 +1,22 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v005
+version: v006
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v005"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v006"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
 
-pstack-backup の鏡がローカル原本と一致しているかを確認するチェッカーの鏡。標準ライブラリのみで動く（追加の依存なし）。使い方: `python3 ~/workspace/pstack-port/check_mirrors.py`。状態は MATCH／DRIFT／MISSING／UNKNOWN で名指しし、台帳（backup README）との突合で網羅性も担保する。宣言と射程（本文のみ比較、EOF の値は比較しない、台帳自身は唯一の宣言済み例外、watch-cron の正典ファイル経由の規約と残余）はスクリプト冒頭の docstring が持ち主。
+pstack-backup の鏡がローカル原本と一致しているかを確認するチェッカーの鏡。PyYAML に依存する（front matter の解析のため。読み込めない環境では理由を名指しして停止する）。使い方: `python3 ~/workspace/pstack-port/check_mirrors.py`。状態は MATCH／DRIFT／MISSING／UNKNOWN で名指しし、台帳（backup README）との突合で網羅性も担保する。宣言と射程（本文のみ比較、EOF の値は比較しない、台帳自身は唯一の宣言済み例外、watch-cron の正典ファイル経由の規約と残余）はスクリプト冒頭の docstring が持ち主。
 
 この鏡は 2026-12-03 に新設した（YusukeJP の判断Task A）。それまで新鮮度チェッカーは、自家製の検証器の中で唯一バックアップの控えを持たない存在で、復元可能性の穴だった。チェッカーは自身の鏡もフェンス項目として検査する ── 抽出は行ベースなので、スクリプト自身が含むフェンス文字列で抽出が切れることはない。
+
+2026-12-06 の追加（監査ステップ2の鎖・輪2）: フェンス項目を2件追加した ── skill-lint（38移植の完全性チェッカー）と eval-scan（Eval 汚染スキャナ）、いずれも自家製検証器の新しい鏡。台帳の checked 集合も同じ2件を加えた。変更は検証器自身への変更として /interrogate 第5ラウンドで攻撃済み ── 所見は全て裏づけで棄却（網羅性の突合・RESULT 集計・終了コード・失敗の分離はいずれも不変）、回帰はフィクスチャ世界を33件に拡張して統合ランナー全件 PASS。この鏡は追加後の v006。
 
 ````python
 #!/usr/bin/env python3
@@ -643,10 +645,14 @@ def main():
                 'check-mirrors.md', '````python')
     check_fence('watch-cron', HOME/"workspace/pstack-port/watch-cron-body.txt",
                 'watch-cron.md', '```text')
+    check_fence('skill-lint', HOME/"workspace/tools/skill_lint.py",
+                'skill-lint.md', '````python')
+    check_fence('eval-scan', HOME/"workspace/tools/eval_scan.py",
+                'eval-scan.md', '````python')
     check_rule_table()
     checked = {name for _, _, name in pairs} | {
         'renderer-smoke.md', 'bundle-lint.md', 'check-mirrors.md',
-        'watch-cron.md', 'rule-table.md'}
+        'watch-cron.md', 'rule-table.md', 'skill-lint.md', 'eval-scan.md'}
     check_coverage(checked)
     bad = sum(v for k, v in counts.items() if k != 'MATCH')
     if bad == 0:
@@ -660,4 +666,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v005
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v006
