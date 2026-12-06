@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v015
+version: v016
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v015
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v016
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -443,4 +443,15 @@ Next Graph には、簡単でよいので Mermaid: agentflow の図も加える 
 - 候補：(a) 宣言されたノードの型と条件の内側のみ（現行草案どおり）。(b) 型の新設も記録つきで許し、後から判断に上げる。(c) 当面は静的 Graph のみとし、動的変更は全面停止。
 - 証拠：未実測（§17・§18 は静的 Graph の実測のみ）。この件は実験の設計と対になる。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v015
+## 22. 知見の蓄積の常設指示と、要熟議の場・G4 の開会（2026-12-06、AI-Graph LANE）
+
+### 常設の指示（YusukeJP、2026-12-06、評価 101/100 と共に）
+Graph Mode／Next Graph の積み重ねは重要である ── 知見を必ず集め、上手くエレガントに工夫し活用して、整理整頓しながら save しておくこと。この部屋の研究記録（本書）がその置き場であり、実験のたびに節を重ねて整理する運用を続ける。
+
+### 要熟議の場・第1件 G4 ── 判断の停止と分岐の選択の見分け（開会・材料提示済み、判断待ち）
+- 論点：生きた Graph の中で、止めるべき「判断事項」と、AI が選んでよい「分岐の選択」をどう見分けるか。
+- 候補と帰結：(a) 型で分ける ── 機械的で単純だが、decision の選択肢そのものが全体の意味を変える場合を見られない。(b) 影響範囲で分ける ── 境界 v2 と整合するが、「意味に触れるか」の実行時の自己判定に依存し、止め損ねのリスクがある。(c) 宣言で分ける ── 封の時点で見える最も予測可能な形だが、未宣言の判断の必要は実行中に生じうるので、受け皿が別に要る。
+- AI-Graph LANE の推奨（判断は YusukeJP）：3候補は競合ではなく層である ── 原則は (c) 宣言（判断点は地図に宣言する）、安全網は (b) 境界 v2（宣言の有無にかかわらず、意味に触れるものは止まる）、(a) は宣言された decision 分岐の既定の読み。組み合わせることで、予測可能性と止め損ねへの守りを両立させる。
+- 状態：材料と推奨を提示済み。YusukeJP の言葉を待って G9 の場へ進む。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v016

@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v013"
+version: "v014"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v013"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v014"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -55,7 +55,9 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Loop「G 改訂の場の設計」が完走した ── 改訂の順序（証拠の厚い順：G2 → G3／G8 → G1 → G4 → G5／G9、G6／G7 は触らない）と判断の分離（表／要熟議）を設計し、AI-Loop LANE への擦り合わせ文面を用意して、研究記録 v013（§19）に収蔵した。文面の送信は別の単位。
 - 2026-12-06: 擦り合わせの言語化が AI-Loop LANE から戻り（衝突無し＋注記2つ＋読みの一致）、改訂の場・第1回が Graph の形で完走した ── G2 改訂文面／G3・G8 の語彙／G1 の注記を草案として作り、判断表 Decision-ai-graph-20261206-2 で提示した（研究記録 v014、§20）。あわせて、この部屋の提示形（末尾は Next Graph に限定集中、中身は agentflow＋自然言語＋Next Loop の混合可）が YusukeJP の判断で採用された。
 - 2026-12-06: 判断表 Decision-ai-graph-20261206-2 が All Yes となり、改訂草案を §9 への追補として重ねた。要熟議の3件（G4／G9／G5）の場も設計した（研究記録 v015、§21）。あわせて提示形に追記 ── Next Graph には簡単でよいので agentflow の図も加える（練習兼実験）。
-- 次の仕事：要熟議の場の開催 ── G4 から、1件ずつの短い場で。
+- 常設の指示（YusukeJP、2026-12-06）：Graph Mode／Next Graph の知見は必ず集め、エレガントに工夫し活用して、整理整頓しながら save しておくこと ── 本書（研究記録）がその置き場。
+- 2026-12-06: 要熟議の場が開会した ── 第1件 G4（判断の停止と分岐の選択の見分け）の材料と推奨（宣言を原則＋境界 v2 を安全網とする層の組み合わせ）を提示し、判断待ち（研究記録 v016、§22）。
+- 次の仕事：G4 への YusukeJP の言葉を受けて、G9 の場へ進むこと。
 
 ## 来歴
 
@@ -72,5 +74,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v011（2026-12-06）: Loop「G 改訂の場の設計」の完走を現在地に記録。
 - v012（2026-12-06）: 改訂の場・第1回と、この部屋の提示形の採用を現在地に記録。
 - v013（2026-12-06）: 改訂草案の §9 追補と、要熟議の場の設計を現在地に記録。
+- v014（2026-12-06）: 常設の知見蓄積の指示と、要熟議の場・G4 の開会を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v013
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v014
