@@ -1,12 +1,12 @@
 ---
 title: "判断Task 一覧 ── Fujii の目と判断を待つ事項"
-version: "v004"
+version: "v005"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/judgment-tasks.md"
-status: "active / the Herd LANE's judgment tasks, all Feedback-waiting items; tasks recorded since 2026-11-03; Tasks 2, 3, 11 and 14 closed by YusukeJP's device verdicts on 2026-12-06 (Decision-herd-20261206-1); front matter added 2026-12-06 (Decision-herd-20261206-2) in the standard form, body unchanged by the addition; Tasks 1, 4, 5, 6, 7, 9, 10, 12 and 13 decided on 2026-12-06 (Decision-herd-20261206-3 to -6, All Yes); Task 8 decided and Task 12's two manners fixed on 2026-12-06 (Decision-herd-20261206-7 and -8, All Yes); Task 8 closed on 2026-12-06 by YusukeJP's adoption of both re-derivation candidates, integrated as deck v025"
+status: "active / the Herd LANE's judgment tasks, all Feedback-waiting items; tasks recorded since 2026-11-03; Tasks 2, 3, 11 and 14 closed by YusukeJP's device verdicts on 2026-12-06 (Decision-herd-20261206-1); front matter added 2026-12-06 (Decision-herd-20261206-2) in the standard form, body unchanged by the addition; Tasks 1, 4, 5, 6, 7, 9, 10, 12 and 13 decided on 2026-12-06 (Decision-herd-20261206-3 to -6, All Yes); Task 8 decided and Task 12's two manners fixed on 2026-12-06 (Decision-herd-20261206-7 and -8, All Yes); Task 8 closed on 2026-12-06 by YusukeJP's adoption of both re-derivation candidates, integrated as deck v025; Tasks 10, 12 and 13 completed on 2026-12-06 (Decision-tower-20261206-1, All Yes): DESIGN-LAW v004 canonized, the story page stored, and the Task 12 slider shipped as deck v026"
 created: "2026-11-03"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v004"
+expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v005"
 ---
 
 # 判断Task 一覧 ── Fujii の目と判断を待つ事項
@@ -14,7 +14,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v004"
 AI が勝手に決めず、提示して止まっている事項の全部。各 Task は「決めること／現状と問題／選択肢／決めたら何が起きるか／AI の見立て／決め方」で構成する。
 
 **Feedback の定義（2026-11-27、YusukeJP と共有）**： 本書の Task は全て「Feedback 待ちの事項」である。Feedback とは、AI が作ったものを Human が実物・実機の目で見て返す一言の反応であり、その一言が「残す／直す／戻す」を決める。AI 自身の検証（描画・ゲート・照合）は自己点検であって Feedback ではない ── 現実がループに入る唯一の点が Feedback である。
-最終更新： 2026-12-06（判断Task 8 の候補2点が採用され、デッキ v025 へ統合されたことを反映 ── 本 Task は閉じる）
+最終更新： 2026-12-06（Decision-tower-20261206-1 の All Yes により、判断Task 10・12・13 の完遂を反映）
 
 ---
 
@@ -136,6 +136,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 状態の文法は実証が厚いので甲。重なりの文法は No.5 の証明の実機判定が済んでから編入するのが正直。
 - **決め方**： 一言で（法則ごとに分けて決めてもよい）。
 - **決定（2026-12-06）**： 3法則とも編入を決定（Decision-herd-20261206-5 #1〜3 の Yes）。v004 原案を作成し提示済み（ローカル： workspace/herd-judgment-prep/design-law-v004-draft.md）。正典の確定は原案への封で別途。本 Task は原案提示済み・確定待ちとして残す。
+- **完遂（2026-12-06、Decision-tower-20261206-1 の All Yes）**： DESIGN-LAW v004 が正典として herd-lane の家に収蔵された（commit b44004d4、バイト一致で検証済み）。本 Task は閉じる。
 
 ## 判断Task 11 ── 共有画像の更新 ── 【2026-11-27 実施済み ── 2026-12-06 使用可の判定済み】
 
@@ -154,6 +155,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 物語の美しさは甲、デッキの一貫性は乙。これは好みの判定。
 - **決め方**： 一言で。
 - **決定（2026-12-06）**： 甲「双方向にする」で決定（Decision-herd-20261206-6 #3 の Yes）。設計を提示済み（ローカル： workspace/herd-judgment-prep/task12-slider-design.md）── 確認点2件は Decision-herd-20261206-8 の All Yes で確定した（①未来の極は「右端到達＋指を離す」で覚醒確定、覚醒ボタンも残す ②覚醒中の接触は、まず覚醒が解けてから座標が効く）。実装単位を用意済み（ローカル： workspace/herd-judgment-prep/task12-implementation-unit.md）── 発行はその単位への封で別途。本 Task は実装単位の提示済み・封待ちとして残す。
+- **完遂（2026-12-06、Decision-tower-20261206-1 の All Yes）**： 実装単位が封じられ、双方向スライダーを実装した ── 中央＝現在（生体・ホーム、デテント付き）、左＝過去（骨の兆し→化石）、右＝未来（右端到達＋指を離す で覚醒確定、覚醒ボタンも併存）、覚醒中の接触はまず解けて中央の生体に戻る。デッキ v026 として発行（gate 通過・1,796,689 bytes、v025 との差分は No.0 の結線のみ・画像は全点不変と照合済み、振る舞いの自己点検7項目すべて設計どおり）。本 Task は閉じる ── 実機の感触の判定は YusukeJP の目に残る。
 
 ## 判断Task 13 ── 物語ページ（旧 Task 7）を作るか
 
@@ -165,6 +167,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 判断Task 10（canon 化）と束ねると効率が良い。単独では乙でも困らない。
 - **決め方**： 一言で。
 - **決定（2026-12-06）**： 甲「作る」で決定（Decision-herd-20261206-5 #4 の Yes）。モデルケース原案を作成し提示済み（ローカル： workspace/herd-judgment-prep/story-page-wolf-draft.md）。references への収蔵は原案の確認後。本 Task は原案提示済み・確認待ちとして残す。
+- **完遂（2026-12-06、Decision-tower-20261206-1 の All Yes）**： 置き場所の検証（references は経験の記録専用で実例ページは担えない）に基づき、artifacts/herd-cards/story-page-no4-wolf.md として新設・収蔵された（commit b44004d4、バイト一致で検証済み）。将来のメンバーは story-page-noN として同じ場所に連なる。本 Task は閉じる。
 
 ## 判断Task 14 ── デッキへの「LP 要素」の導入【実験実施済み ── 2026-12-06 実機判定済み ── v022 を正式版とする】
 
@@ -189,4 +192,4 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 乙（言葉だけのフルLP）。このファイルは共有されて初めての人の手に渡る「玄関」でもあるから。ただし今回の展開（v021）とは混ぜず、次のマイルストーンとして作る。
 - **決め方**： 甲/乙/丙を一言で。乙なら、まず文面と構成案を提示してから実装する。
 
-EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v004
+EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v005
