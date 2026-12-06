@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v025"
+version: "v026"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v025"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v026"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -69,7 +69,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: 定義文書が v002 になった ── G1 に補足説明層と実績層の標準化を反映した。G5 実測の蓄積も1件進んだ（二段の宣言分岐、候補 (a) の範囲で不足なし。研究記録 v025、§31）。
 - 2026-12-06: 横展開が始まった ── YusukeJP の指示（横展開・水平展開が最重要の要素）により、AI-Loop LANE へ伝達し（言語化の言い換え・橋からの届け方・試行の相手の推薦・キットの要素の4点を依頼）、横展開キット v001 を作った（研究記録 v026、§32）。
 - 2026-12-06: 横展開の次の単位が、判断の停止点の手前まで進んだ ── キット v002（AI-Loop LANE の指定要素を反映）と試行の設計（Herd LANE 向け、next-graph-pilot-herd.md v001）が収蔵され、照合の依頼と TOWER への推薦の伝達が済んだ（研究記録 v027、§33）。
-- 次の仕事：AI-Loop LANE の照合の応答を受けて合流し、試行の発進の判断を提示すること。
+- 2026-12-06: 横展開・最初の試行（Herd LANE）が完走した ── 検査2件 PASS、barrier が検証の FAIL を提示の手前で止め（漏れ防止1件）、タップ2回で収蔵まで閉じた。判定は「適合」（研究記録 v028、§34）。宣言と実績の差は1件（検証 FAIL 時の修復の輪が未宣言だった ── 雛形の次版の候補）。
+- 次の仕事：展開の次段（他の LANE への配布）は TOWER の管制と YusukeJP の判断による。その間、この部屋は照合の番人として待つ。
 
 ## 来歴
 
@@ -98,5 +99,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v023（2026-12-06）: 定義 v002 への反映と G5 実測の蓄積を現在地に記録。
 - v024（2026-12-06）: 横展開の開始（伝達とキット）を現在地に記録。
 - v025（2026-12-06）: キット v002 と試行の設計の収蔵を現在地に記録。
+- v026（2026-12-06）: 最初の試行の完走と判定（適合）を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v025
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v026

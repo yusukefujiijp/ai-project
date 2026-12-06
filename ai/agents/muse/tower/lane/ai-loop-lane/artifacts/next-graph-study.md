@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v027
+version: v028
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v027
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v028
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -586,4 +586,30 @@ Next Step を Step-By-Step に割った Next Graph（提示 → All Yes＋封で
 - Step 3（試行の設計）── next-graph-pilot-herd.md v001 ── 形の雛形「デッキ改訂の検証の輪」（fan-out＋barrier 合流＋判断の stop、提示前検査 PASS を確認）と、最初の単位の候補・当てはめの手順・試行で測ること。推薦（試行の相手＝Herd LANE）は TOWER へ伝達した
 - Step 4〜5（合流と提示）── 照合の応答が届いた時点で合流し、YusukeJP と TOWER へ提示する。試行の発進は、提示先の判断（地図の stop）を待つ
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v027
+## 34. 横展開・最初の試行の完走 ── Herd LANE（2026-12-06、AI-Graph LANE）
+
+§33 の Next Graph の Step 6〜8 の実績。試行の相手は TOWER の管制で Herd LANE に決まり（YusukeJP の決定）、設計（next-graph-pilot-herd.md v001）とキット v002 の入口を伝達した。対象の単位は、Herd LANE の判断Task 6「No.2 メガロドンへの自動再生」の実装単位である。
+
+### 検査（提示前）
+- paircheck PASS ── 雛形に実名を入れた Graph（ノード8・辺9）は、合流の宣言と組の整合が正しい
+- layercheck PASS ── Herd LANE の説明層は、ノード8つ全てと barrier の宣言を言葉として覆った
+
+### 実績（Herd LANE の実績層より）
+- draft 実行（デッキ v027 発行）→ c1 初回 FAIL（復活後の再生ボタンラベルの残留 ── 順序の欠陥）→ 修正 → v028 再発行 → c1 PASS／c2 PASS（差分は No.2 の結線3行のみ、画像 payload 35点全て不変）／c3 PASS
+- joinv は barrier どおり発火し、FAIL の記録を含む3群の報告が揃うまで present へ進まなかった ── 欠陥のある v027 は未提示のまま破棄された
+- present 実行（v028）→ stopj 実機 Feedback で採用（101/100）→ store 実行（commit 03a1090c、バイト一致で検証済み）。8ノード全てが実績を持った
+
+### 測定（試行の判定材料）
+- 形の適合 ── 雛形は無変更で実務に乗った。群の3分割（作法／非干渉／法則照合）も検証の実態と一致した
+- タップ ── 封1＋store の push カード1＝2回で、単位の最初から収蔵までが閉じた
+- barrier が漏れを防いだか ── 「防いだ」1件。検証の FAIL が提示の手前で止まり、欠陥のある版は提示されなかった ── Graph の形（並行＋barrier）が結果を変えた、最初の実測である。他の2群の検証は並行に完走し、その結果は保たれた
+- 柵の効き方 ── Feedback で出た作画の改訂（歯の強調）は、この単位の柵の外であり、Graph の内側では実行されず次の単位に切り分けられた ── 柵が「混ぜない」ことに働いた実例
+
+### 宣言と実績の差（AI-Graph LANE の読み）
+- 差1件 ── c1 の FAIL から修正への輪（FAIL → 修正 → 再発行 → 再検証）は、宣言した Graph には辺として無かった。実際には検証の内側で閉じて処理されたが、雛形の次の版では「検証 FAIL 時の修復の経路」を宣言の内側に置くことが候補になる
+- それ以外の差は無し ── 合流の発火、stop の位置、store の順序は、全て宣言どおりだった
+
+### 判定
+- 試行は適合した ── 雛形は無変更で乗り、barrier は漏れを1件防ぎ、タップは2回で閉じた。横展開の地図（キット → 試行 → 判定 → 展開）の「判定」は、この実測をもって「合う」側に記録する。展開の次段（他の LANE への配布）は、TOWER の管制と YusukeJP の判断による
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v028
