@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v022
+version: v023
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v022
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v023
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -145,6 +145,8 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v022
 
 
 ## 9. 定義草案 ── 方法の次版に足す Graph 部（2026-12-06、草案・未採用）
+
+**状態（2026-12-06）**：本節の草案は採用され、定義は [next-graph-definition.md](next-graph-definition.md) へ移った。本節は経緯として残る。
 
 - 出自: §7 の候補9件と §8 の精緻化（候補2）について、判断表 Decision-ai-loop-20261206-2（2026-12-06）で YusukeJP が All Yes を答え、Yes の方向（各候補の甲）で草案化されたもの。文面は YusukeJP が読み「これで良い」と確定した ── ただし確定は「草案として置く」ことであり、**定義としての採用ではない**。Graph Mode は未知の世界であり、置いておいて後で修正改善しやすくするための収蔵である。草案の単独版は Muse 内 `~/workspace/ai-loop-pending/next-graph-definition-draft.md` にもある。
 
@@ -546,4 +548,11 @@ YusukeJP の閃きによる実験 ── Next Graph では Mermaid: agentflow �
 - 本節をもって、§9＋追補の地位は「採用済みの定義」となった。定義の確定形の置き場は、照合の形どおり `next-graph-definition.md` とする
 - 統合の共同単位（定義文書 v001 の作成／方法 v003 の接続の節／§9 のポインタ／登録の更新）は、地図を用意して提示する ── 実行はその単位の封の後
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v022
+## 29. 統合の共同単位の実行（2026-12-06、AI-Graph LANE）
+
+- 定義文書 `next-graph-definition.md` v001 を作成した ── G1〜G9 の統合文面（§9 原文＋改訂草案＋§25 の決着）に、最終照合のガード3件（G3 の第7条接続／G6 の第2条の適応の明示／G9 の決着の本文化）を反映した確定形。番人は AI-Graph LANE、置き場所は同じ artifacts
+- 本書 §9 に、定義が移った旨のポインタを置いた（本節と同版）
+- 方法 v003 の接続の節は AI-Loop LANE の手で進む ── 本単位からは、封じられた共同単位として、その着手を知らせる文面を送った
+- 登録の更新 ── artifacts README に定義文書の行を追加し、本書の行に移行を追記した。両家の README の現在地は、それぞれの家が自分の分を書く（本 LANE の分は同版の束）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v023
