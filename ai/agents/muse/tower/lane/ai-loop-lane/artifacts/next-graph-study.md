@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v032
+version: v033
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v032
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v033
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -680,4 +680,29 @@ TOWER への Graph Engineering 移植の計画（Plan Mode、2026-12-07）の第
 - first の明確化 ── first で進んだ後、遅れて到着した枝は合流では統合せず（無視）、実績層に記録する。走っている枝の取消は合流の性質ではなく、別の宣言された行為として扱う（Discriminator の Blocking／Cancelling の切り分けを、家の言葉で置いたもの）
 - 改訂の手順 ── 定義文書の版上げ（G2 の文面＋版の記録）、キットの追随（§3 の宣言値と対の規則）、検査器の正本の差し替え（reader v0.3／paircheck v0.3 を現行とする）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v032
+## 39. 原典照合の続き ── 定義文の水準での確定（2026-12-07、AI-Graph LANE）
+
+imozuru 2周目で個別パターン頁・WF-net 原典・Pregel 原文が保存された（TOWER）ことを受けて、§37 で暫定・部分としていた照合を、定義文の水準で確定させた。材料は `~/research/ai-graph/sources/` の wcp3／wcp5／wcp7／wcp9／wfnet-soundness／pregel-cambridge。
+
+### 軸1の確定 ── 合流の語彙
+- Synchronization（WCP3）／Simple Merge（WCP5）── 定義文でも、家の barrier／first と一致することを確認した
+- Synchronizing Merge（WCP7、Structured）── 定義文は「活性化された入枝の全てが有効になった時に、制御が次へ渡る」であり、reader v0.3 に実装した sync の意味規則と一致する。ただし原典には構造の条件がある ── 対応する1つの分岐（Multi-Choice）が上流に特定でき、その全ての枝を合流すること。家の sync の改訂文案には、この「対応する分岐が特定できること」を、sync を置ける条件として含めるのが精密である（§38 の設計への追記）
+- Discriminator（WCP9、Structured）── 定義文は「最初の入枝で制御が渡り、後続の到着は制御を渡さない。**全ての入枝が有効になった時に、この構造はリセットされる**」。§38 の first の明確化（遅れて到着した枝は統合せず記録する）に、リセットの条件が加わる ── first の合流は、同じ実行の中で全枝の到着が揃うまで再発火しない。輪を描く Graph（例： 展開の地図の s9 → s1）では、この条件が無いと遅れた到着が次の周を発火させうる。改訂文案への追記とする
+
+### 軸2の完遂 ── soundness × 検査器
+原典の soundness は3条件である ── (1) option to complete（どの到達可能な状態からも、終了状態へ到達できる）(2) proper completion（終了状態に到達した時、他の場所は空である）(3) no dead transitions（任意の活動が、適切な経路をたどれば実行できる）。検査器との対応：
+- (1) に対して ── paircheck の R2（行き詰まりの形の検出）と reader の経路シミュレーションが、部分的に担う。証明ではない
+- (2) に対して ── 家は「残りを不可能にする」のではなく「残りを可視化する」側に立つ ── G8 の部分到達の報告と not taken の記録が、proper completion の検査ではなく、その実務的な代替である
+- (3) に対して ── **現在の検査器は担っていない**。どの経路でも到達できないノード（dead node）は、paircheck の全規則を通過する。拡張候補 ── paircheck に R6（到達可能性： 宣言された経路のいずれでも到達できないノードを落とす）を足すこと。reader v0.3 の活性化の計算を、全ての選択の組み合わせに広げれば実装できる
+- なお原典には relaxed soundness（dead transitions を許す緩和）もある ── 家の検査器の位置は、厳密な soundness の証明ではなく、提示前の実務的な検査として、この緩和の系譜に近い
+
+### Pregel の照合
+- Pregel の superstep は、頂点の計算と、その間の全体の barrier 同期で構成される ── barrier が、大規模なグラフ計算の同期の基本形であることの原典の裏づけになった
+- 差1件 ── Pregel の頂点は vote to halt（自ら停止を投票し、メッセージで再活性化される）を持つ。家のノードには自己停止と再活性化の概念が無い ── 違いとして記録し、候補にはしない（家の単位は封で発火する受動的なノードであり、自己停止は方法の停止条件の側が担っている）
+
+### 改訂単位への追記（§38 の設計の精密化）
+- sync を置ける条件に「対応する分岐が特定できること」を加える
+- first の明確化に、リセットの条件（全枝の到着が揃うまで再発火しない）を加える
+- この2点は、採用の判断（Decision-ai-graph-20261207-2）を変えるものではなく、その内容の精密化である
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v033

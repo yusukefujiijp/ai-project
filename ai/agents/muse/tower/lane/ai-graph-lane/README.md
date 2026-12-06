@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v030"
+version: "v031"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v030"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v031"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -73,7 +73,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: 展開の次段の準備が進んだ ── キット v003（修復の経路の規則・試行の測定・起動 Query）と、stop の判断材料（相手と順序の候補）を用意した（研究記録 v029、§35）。判断表 Decision-ai-graph-20261206-6 は All Yes、Graph そのものは未封。
 - 2026-12-07: TOWER への Graph Engineering 移植の計画が発火し、第1単位「原典照合」が完走した ── Workflow Patterns の合流の語彙と定義 G1〜G9 を照合し、拡張候補（Synchronizing Merge／Partial Join／Discriminator の明記）と緊張1件（Orchestrator-workers の動的分解 × G5）を記録した（研究記録 v031、§37）。改訂候補は判断表で提示済み ── 定義そのものは変更していない。
 - 2026-12-07: 改訂単位の設計と実測が完了した ── 第3の合流 sync を reader v0.3／paircheck v0.3 に実装し、行き詰まりの形が sync で完走することを実測した（研究記録 v032、§38）。改訂文案の核も用意した。定義そのものはまだ変更していない。
-- 次の仕事：改訂の採用の判断を受けて、定義 v003 への改訂単位を実行すること。
+- 2026-12-07: 原典照合が定義文の水準で完遂した ── sync の意味規則は WCP7 と一致（構造の条件を文案に追記）、first の明確化にリセットの条件を追加、soundness の3条件と検査器の対応を確定し、未対応の1件（dead node の検出＝paircheck R6 候補）を見つけた（研究記録 v033、§39）。
+- 次の仕事：改訂の採用の判断（Decision-ai-graph-20261207-2）を受けて、定義 v003 への改訂単位を実行すること。R6 は、その次の検査器の単位の候補。
 
 ## 来歴
 
@@ -107,5 +108,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v028（2026-12-06）: キット v004（照合の注記の反映）を現在地に記録。
 - v029（2026-12-07）: 原典照合の完走を現在地に記録。
 - v030（2026-12-07）: 改訂単位の設計と sync の実測を現在地に記録。
+- v031（2026-12-07）: 原典照合の完遂（定義文の水準）を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v030
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v031
