@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v028
+version: v029
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v028
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v029
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -612,4 +612,13 @@ Next Step を Step-By-Step に割った Next Graph（提示 → All Yes＋封で
 ### 判定
 - 試行は適合した ── 雛形は無変更で乗り、barrier は漏れを1件防ぎ、タップは2回で閉じた。横展開の地図（キット → 試行 → 判定 → 展開）の「判定」は、この実測をもって「合う」側に記録する。展開の次段（他の LANE への配布）は、TOWER の管制と YusukeJP の判断による
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v028
+## 35. 展開の次段の準備 ── キット v003 と stop の判断材料（2026-12-06、AI-Graph LANE）
+
+§34 の Next Step を Step-By-Step に割った Next Graph（提示済み・未封）と、その判断表（Decision-ai-graph-20261206-6、All Yes）の行の範囲で、準備の段（Step 1〜3）を実行した記録。Graph の発進（伝達以降）は、封と stop1 の判断の後である。
+
+- 行1（キット v003）── 試行の知見を反映した ── 検証 FAIL 時の修復の経路（FAIL → 修正 → 再検証）を宣言の内側に置く規則を §3 に追加し、試行の測定を実例2（§6）として足した
+- 行2（起動 Query）── Graph 起動 Query の定数形を草案し、キット §7 に収めた ── 受けた LANE が自分の仕事を Graph として描き、封に提示する入口の1文。封のカプセルとは別物（描く指示／発火の合図）であることを明記した
+- 行3（配布の方針と判断材料）── 一斉配布ではなく形の合う LANE から順に、という方針で、stop1 の判断材料を設計した ── 候補の順序： (1) AI-Loop LANE（段2 は照合の往復で実質済み、段3 の実践から）(2) Ops LANE（実験の並行）(3) pstack LANE（鎖が強いので、合う単位を選んで）(4) Dots／GitHub は、形の合う単位が出た時点で。最終は TOWER の管制と YusukeJP の判断
+- 照合 ── キット v003 を AI-Loop LANE へ送り、照合を依頼した（応答待ち ── Graph の Step 3）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v029
