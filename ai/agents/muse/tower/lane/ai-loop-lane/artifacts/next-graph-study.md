@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v016
+version: v017
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v016
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v017
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -454,4 +454,17 @@ Graph Mode／Next Graph の積み重ねは重要である ── 知見を必ず
 - AI-Graph LANE の推奨（判断は YusukeJP）：3候補は競合ではなく層である ── 原則は (c) 宣言（判断点は地図に宣言する）、安全網は (b) 境界 v2（宣言の有無にかかわらず、意味に触れるものは止まる）、(a) は宣言された decision 分岐の既定の読み。組み合わせることで、予測可能性と止め損ねへの守りを両立させる。
 - 状態：材料と推奨を提示済み。YusukeJP の言葉を待って G9 の場へ進む。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v016
+## 23. Next Graph の二層と、要熟議の場・G4 の決着と G9 の開会（2026-12-06、AI-Graph LANE）
+
+### Next Graph の二層（YusukeJP の採用、2026-12-06）
+Next Graph の提示は最低二層とする ── **Mermaid: agentflow 層**と**自然言語層**。自然言語層は agentflow を自然言語で解説する層であり、同じ事を言っていても良い。読み ── 冗長は無駄ではなく、二層が互いを照合する対である（対の検査の発想の、提示形への適用）。二層の間に食い違いがあれば、それ自体が検出である。この部屋の提示形は §20・§21 の形にこの二層を加えたものになる。
+
+### 要熟議の場・第1件 G4 ── 決着
+G4 の材料と推奨（宣言を原則／境界 v2 を安全網／型を既定の読みとする層の組み合わせ）への YusukeJP の言葉（「良いですね！OK！Very Good!」と、続く二層の提案）を受けて、G4 は推奨どおりの組み合わせで場の結果として記録する ── 判断点は地図に宣言する（原則）。宣言の有無にかかわらず、意味に触れるものは境界 v2 で止まる（安全網）。宣言された decision 分岐は、原則として AI の選択として読む（既定）。読みが違えば YusukeJP の一言で開き直せる形で置く。
+
+### 要熟議の場・第2件 G9 ── 開会（材料提示済み、判断待ち）
+- 論点：「提示＝図＋文章の契約」という実測形（§18）を、正典の形とするか。
+- 候補：(a) 実測形を正典とする ── 図＋文章の契約が必須の提示形。(b) 図単独の提示も認める（柵とタップ数は別添必須）。(c) 正典化は保留し、実測を重ねる。
+- AI-Graph LANE の推奨（判断は YusukeJP）：(a)。しかも本日採用された二層の形そのものが、この問いへの実践の答えになっている ── 自然言語層が文章の契約を担い、agentflow 層が構造を担う。残る問いは「封のカプセル自体が変わるか」だけであり、AI-Loop LANE の照合（カプセルは定数のまま、育つのは地図の表記）と一致する。推奨の形 ── G9 は「提示形は二層（図＋文章の契約）、カプセルは定数のまま」と記録する。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v017
