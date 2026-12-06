@@ -1,0 +1,51 @@
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_markdown_links as cml  # noqa: E402
+
+
+def repo(files: dict[str, str]) -> tempfile.TemporaryDirectory:
+    tmp = tempfile.TemporaryDirectory()
+    root = Path(tmp.name)
+    for rel, text in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(text, encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    return tmp
+
+
+class MarkdownLinks(unittest.TestCase):
+    def run_check(self, files, baseline_text=""):
+        with repo(files) as tmp:
+            baseline = Path(tmp) / "baseline.txt"
+            baseline.write_text(baseline_text, encoding="utf-8")
+            return cml.check(Path(tmp), baseline)
+
+    def test_resolving_links_urls_anchors_and_code_pass(self):
+        files = {
+            "a/one.md": "[x](../b/two.md#top) [d](../b/) [u](https://example.com/nope.md) [h](#here)\n`[c](gone.md)`\n```\n[f](gone.md)\n```\n",
+            "b/two.md": "x\n",
+        }
+        self.assertEqual(self.run_check(files), [])
+
+    def test_link_left_behind_by_a_move_is_named(self):
+        (problem,) = self.run_check({"a/one.md": "[x](../old/two.md)\n", "new/two.md": "x\n"})
+        self.assertIn("a/one.md -> ../old/two.md", problem)
+
+    def test_frozen_directories_are_not_scanned(self):
+        self.assertEqual(self.run_check({"__archives/x.md": "[x](gone.md)\n"}), [])
+
+    def test_baseline_tolerates_existing_and_flags_fixed_entries(self):
+        files = {"a.md": "[x](gone.md)\n[y](a.md)\n"}
+        self.assertEqual(self.run_check(files, "a.md -> gone.md\n"), [])
+        (problem,) = self.run_check(files, "a.md -> gone.md\na.md -> a.md\n")
+        self.assertTrue(problem.startswith("stale-baseline"))
+
+
+if __name__ == "__main__":
+    unittest.main()
