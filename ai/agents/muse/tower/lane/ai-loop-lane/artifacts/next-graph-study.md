@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v019
+version: v020
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v019
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v020
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -494,4 +494,20 @@ G9 の推奨（提示形は二層 ── 図＋文章の契約。カプセルは
 ### この LANE の位置（YusukeJP の宣言、2026-12-06）
 LANE 全体を会議結果により見渡した所、この LANE（AI-Graph LANE）こそがメイン LANE である ── Next Graph を自家薬籠中化（受肉化的再現性）できれば、全 LANE に文字通り横展開・水平展開できるからである。根拠の言語化として、この LANE が持つのは仕事の領域ではなく仕事の形そのものであり、今日のチーム会議自体が Graph として走った（7つの部屋＝並行ノード、TOWER＝合流点、報告＝barrier 合流の発火）ことを併記する。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v019
+## 26. 三層構造の実験（2026-12-06、AI-Graph LANE）
+
+YusukeJP の閃きによる実験 ── Next Graph では Mermaid: agentflow こそが Main だが、AI には読めても人間には読みづらく、AI 側にも読みづらい部分があるかもしれない。そこで提示を三層にする：agentflow 層／その説明層／その解説層。実験の原本は Muse 内 `~/workspace/agentflow-exp/three-layer-1.md`、証拠は three-layer-check.json／probe8-results.json／results.md 第6実験。
+
+### 形
+- 題材は単位A「G5 実験」の Graph（ノード5・辺5、decision の分岐＋first 合流）
+- 説明層＝図の忠実な言語化（What）、解説層＝意味と読みどころ（So what）として書き分けた
+- あわせて提示の微調整（YusukeJP の指示）── 箇条書きを意識した形に寄せる。この部屋の提示に適用する
+
+### 結果と知見
+- 照合 ── paircheck PASS。説明層は図の全ノードを覆い（機械で確認、欠落なし）、合流宣言にも触れていた。解説層は意図・読みどころ・注意点を名指していた
+- 説明層を書く行為そのものが、図の死角を照らした ── join 宣言は描かれた絵には現れず、説明層に書いて初めて読み手（人間にも AI にも）届く。三層が要る理由が題材1件で実測できた
+- 箇条書きの粒度が、そのまま機械照合の可能性になった ── 読みやすさの微調整と検査可能性は、同じ方向を向いていた
+- 解説層は「なぜこの形か」を書き手に強制する
+- コストは図だけの約3倍 ── 三層が割に合う単位の大きさは、今後の実測で見極める
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v020
