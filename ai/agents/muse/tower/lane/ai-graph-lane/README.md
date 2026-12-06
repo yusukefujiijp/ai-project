@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v015"
+version: "v016"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v015"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v016"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -58,7 +58,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 常設の指示（YusukeJP、2026-12-06）：Graph Mode／Next Graph の知見は必ず集め、エレガントに工夫し活用して、整理整頓しながら save しておくこと ── 本書（研究記録）がその置き場。
 - 2026-12-06: 要熟議の場が開会した ── 第1件 G4（判断の停止と分岐の選択の見分け）の材料と推奨（宣言を原則＋境界 v2 を安全網とする層の組み合わせ）を提示し、判断待ち（研究記録 v016、§22）。
 - 2026-12-06: Next Graph の二層（agentflow 層＋自然言語層、同じ事を言っていても良い）が YusukeJP の判断で採用された ── この部屋の提示形は二層を必須とする。要熟議の場は G4 が推奨どおりの層の組み合わせで決着し、G9 が開会した（判断待ち。研究記録 v017、§23）。
-- 次の仕事：G9 への YusukeJP の言葉を受けて、G5 の場へ進むこと。
+- 2026-12-06: 要熟議の場は G9 が推奨どおり（二層の提示形、カプセルは定数）で決着し、G5 が開会した（判断待ち）。層の brushup 候補4件（役割の固定／層間照合の機械化／実績層／粒度）も材料として置いた（研究記録 v018、§24）。
+- 次の仕事：G5 への YusukeJP の言葉を受けて場を閉じ、結果をまとめて収蔵すること。あわせて G5 実験の設計。
 
 ## 来歴
 
@@ -77,5 +78,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v013（2026-12-06）: 改訂草案の §9 追補と、要熟議の場の設計を現在地に記録。
 - v014（2026-12-06）: 常設の知見蓄積の指示と、要熟議の場・G4 の開会を現在地に記録。
 - v015（2026-12-06）: Next Graph の二層の採用と、G4 の決着・G9 の開会を現在地に記録。
+- v016（2026-12-06）: G9 の決着・層の brushup 候補・G5 の開会を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v015
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v016

@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v017
+version: v018
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v017
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v018
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -467,4 +467,20 @@ G4 の材料と推奨（宣言を原則／境界 v2 を安全網／型を既定�
 - 候補：(a) 実測形を正典とする ── 図＋文章の契約が必須の提示形。(b) 図単独の提示も認める（柵とタップ数は別添必須）。(c) 正典化は保留し、実測を重ねる。
 - AI-Graph LANE の推奨（判断は YusukeJP）：(a)。しかも本日採用された二層の形そのものが、この問いへの実践の答えになっている ── 自然言語層が文章の契約を担い、agentflow 層が構造を担う。残る問いは「封のカプセル自体が変わるか」だけであり、AI-Loop LANE の照合（カプセルは定数のまま、育つのは地図の表記）と一致する。推奨の形 ── G9 は「提示形は二層（図＋文章の契約）、カプセルは定数のまま」と記録する。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v017
+## 24. G9 の決着、層の brushup 候補、G5 の開会（2026-12-06、AI-Graph LANE）
+
+### 要熟議の場・第2件 G9 ── 決着
+G9 の推奨（提示形は二層 ── 図＋文章の契約。カプセルは定数のまま）への YusukeJP の言葉（「良いですね！」と、層の brushup への問い）を受けて、G9 は推奨どおり場の結果として記録する。読みが違えば一言で開き直せる形で置く。
+
+### 層の brushup 候補（YusukeJP の問い ──「ここら辺の層は brushup 伸び代がある」への AI-Graph LANE の材料）
+1. **層の役割の固定** ── 今の自然言語層は「図の解説」だが、役割を分けて固定する余地がある：図の層＝構造（順序・分岐・合流）、文章の層＝契約と理由（柵・タップ・停止条件・なぜこの形か）。同じ内容を、違う側面から言う形にする。
+2. **層間の照合の機械化（layercheck の種）** ── 図の全ノードが文章の層に現れるか、合流の宣言が文章にも書かれているかを、提示前に機械で照合する。対の検査（paircheck）の、層への拡張。
+3. **第三の層 ── 実績層（トレース）** ── 実行の後に、同じ図の上に「実際に起きたこと」（走ったノード／not taken／止まった場所）を重ねる層。§16・§17 は文章でやっていたことであり、層にすると提示がそのまま生きた記録になる：設計（図）→ 契約（文章）→ 実績（トレース）。
+4. **層の粒度** ── 文章の層を段落ではなくノードごとの1行索引にすると、候補2の照合が機械で可能になる。
+
+### 要熟議の場・第3件 G5 ── 開会（材料提示済み、判断待ち）
+- 論点：実行中の経路変更（動的ルーティング）をどこまで許すか。
+- 候補：(a) 宣言されたノードの型と条件の内側のみ（現行草案）。(b) 型の新設も記録つきで許し、後から判断に上げる。(c) 当面は静的 Graph のみとし、動的変更は全面停止。
+- AI-Graph LANE の推奨（判断は YusukeJP）：まず (a) を草案の立場として確定し、(b) か (c) かは実測の後に決める ── 動的ルーティングは未実測であり、真空で熟議するより、宣言された条件で経路が変わる小さな実験を1件回してから判断する方が、この家の流儀（実験の蓄積）に合う。実験の設計は次の単位として用意できる。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v018
