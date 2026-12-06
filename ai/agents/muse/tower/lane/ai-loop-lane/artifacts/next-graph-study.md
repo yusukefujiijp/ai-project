@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v018
+version: v019
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v018
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v019
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -483,4 +483,15 @@ G9 の推奨（提示形は二層 ── 図＋文章の契約。カプセルは
 - 候補：(a) 宣言されたノードの型と条件の内側のみ（現行草案）。(b) 型の新設も記録つきで許し、後から判断に上げる。(c) 当面は静的 Graph のみとし、動的変更は全面停止。
 - AI-Graph LANE の推奨（判断は YusukeJP）：まず (a) を草案の立場として確定し、(b) か (c) かは実測の後に決める ── 動的ルーティングは未実測であり、真空で熟議するより、宣言された条件で経路が変わる小さな実験を1件回してから判断する方が、この家の流儀（実験の蓄積）に合う。実験の設計は次の単位として用意できる。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v018
+## 25. 要熟議の場の閉会と、この LANE の位置（2026-12-06、AI-Graph LANE）
+
+### 要熟議の場 ── 閉会（Decision-ai-graph-20261206-3、All Yes）
+- **G4 決着** ── 判断点は地図に宣言する（原則）。宣言の有無にかかわらず、意味に触れるものは境界 v2 で止まる（安全網）。宣言された decision 分岐は原則として AI の選択として読む（既定）。
+- **G9 決着** ── 提示形は二層（agentflow 層＋自然言語層）。封のカプセルは定数のまま。
+- **G5 決着（場の結果）** ── 動的ルーティングは、宣言されたノードの型と条件の内側のみ（候補 (a)）。(b)(c) の再判断は、G5 実験の実測の後に開ける。
+- 同じ表で、G5 実験の設計・layercheck の単位化・実績層の試行の用意も Yes となり、それぞれ地図を用意して提示した（実行は別の封）。
+
+### この LANE の位置（YusukeJP の宣言、2026-12-06）
+LANE 全体を会議結果により見渡した所、この LANE（AI-Graph LANE）こそがメイン LANE である ── Next Graph を自家薬籠中化（受肉化的再現性）できれば、全 LANE に文字通り横展開・水平展開できるからである。根拠の言語化として、この LANE が持つのは仕事の領域ではなく仕事の形そのものであり、今日のチーム会議自体が Graph として走った（7つの部屋＝並行ノード、TOWER＝合流点、報告＝barrier 合流の発火）ことを併記する。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v019
