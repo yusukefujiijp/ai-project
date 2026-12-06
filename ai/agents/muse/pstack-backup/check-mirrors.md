@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v006
+version: v007
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v006"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v007"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -17,6 +17,8 @@ pstack-backup の鏡がローカル原本と一致しているかを確認する
 この鏡は 2026-12-03 に新設した（YusukeJP の判断Task A）。それまで新鮮度チェッカーは、自家製の検証器の中で唯一バックアップの控えを持たない存在で、復元可能性の穴だった。チェッカーは自身の鏡もフェンス項目として検査する ── 抽出は行ベースなので、スクリプト自身が含むフェンス文字列で抽出が切れることはない。
 
 2026-12-06 の追加（監査ステップ2の鎖・輪2）: フェンス項目を2件追加した ── skill-lint（38移植の完全性チェッカー）と eval-scan（Eval 汚染スキャナ）、いずれも自家製検証器の新しい鏡。台帳の checked 集合も同じ2件を加えた。変更は検証器自身への変更として /interrogate 第5ラウンドで攻撃済み ── 所見は全て裏づけで棄却（網羅性の突合・RESULT 集計・終了コード・失敗の分離はいずれも不変）、回帰はフィクスチャ世界を33件に拡張して統合ランナー全件 PASS。この鏡は追加後の v006。
+
+2026-12-06 の追加（監査ステップ2の鎖・輪4）: フェンス項目をさらに2件追加した ── reply-lint（返信契約チェッカー）と proc-check（決定ログの完了証拠チェッカー）。/interrogate 第6ラウンドで攻撃済み ── 両スクリプトのフェンス往復はバイト単位で一致し、16通りの状態組合せでも網羅性・RESULT・終了コードに回帰なし。既知の限界を1件宣言する: ローカル読み取りはプラットフォームの既定エンコーディングに依存し、ASCII ロケールでは UnicodeDecodeError → UNKNOWN（loud であり、誤った MATCH にはならない）になる ── 修正は次回の check_mirrors 変更と束ね、その時に監査する。この鏡は追加後の v007。
 
 ````python
 #!/usr/bin/env python3
@@ -649,10 +651,15 @@ def main():
                 'skill-lint.md', '````python')
     check_fence('eval-scan', HOME/"workspace/tools/eval_scan.py",
                 'eval-scan.md', '````python')
+    check_fence('reply-lint', HOME/"workspace/tools/reply_lint.py",
+                'reply-lint.md', '````python')
+    check_fence('proc-check', HOME/"workspace/tools/proc_check.py",
+                'proc-check.md', '````python')
     check_rule_table()
     checked = {name for _, _, name in pairs} | {
         'renderer-smoke.md', 'bundle-lint.md', 'check-mirrors.md',
-        'watch-cron.md', 'rule-table.md', 'skill-lint.md', 'eval-scan.md'}
+        'watch-cron.md', 'rule-table.md', 'skill-lint.md', 'eval-scan.md',
+        'reply-lint.md', 'proc-check.md'}
     check_coverage(checked)
     bad = sum(v for k, v in counts.items() if k != 'MATCH')
     if bad == 0:
@@ -666,4 +673,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v006
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v007

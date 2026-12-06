@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v031
+version: v032
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v031
+expected_eof: EOF::PSTACK_BACKUP_README::v032
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -39,7 +39,9 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | bundle-lint.md | v011 | 2026-12-04 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査4点、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
-| check-mirrors.md | v006 | 2026-12-06 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| check-mirrors.md | v007 | 2026-12-06 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
+| proc-check.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
 | skill-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/skill_lint.py（38移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
@@ -141,6 +143,8 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-06・監査ステップ2の鎖 輪1〜2）: 検証器を2本新設し鏡を追加した ── skill_lint.py（F7、38移植の完全性。実データ ALL PASS、skill.yaml の厳密 YAML 不正7件は NOTE として記録）と eval_scan.py（F5、Eval 汚染スキャナ）。check_mirrors に両者のフェンス項目を追加し、鏡を v006 に同期。変更は /interrogate 第5ラウンドで攻撃済み（所見は全て裏づけで棄却）、回帰はフィクスチャ世界を33件に拡張して全件 PASS。
 
+更新記録（2026-12-06・監査ステップ2の鎖 輪3〜4）: 検証器をさらに2本新設し鏡を追加した ── reply_lint.py（F6＋F12、返信契約チェッカー）と proc_check.py（F8、決定ログの完了証拠チェッカー ── F8 は決定ログへの着地として縮小を宣言済み）。check_mirrors に両者のフェンス項目を追加し、鏡を v007 に同期。変更は /interrogate 第6ラウンドで攻撃済み（回帰なし。既存の限界1件 ── ローカル読み取りのエンコーディング依存 ── を宣言し、修正は次回変更と束ねる）。回帰はフィクスチャ世界を35件に拡張して全件 PASS。
+
 更新記録（2026-12-04・リハーサル gap G4 の閉鎖）：移植レジストリの箇条書き列挙を38本全てに揃えた（従来は最初の22本までで、全体像は保存物表との突合せが必要だった）。
 
 更新記録（2026-12-04・リハーサル gap G1 の閉鎖）：鏡のない原文移植12本の出典URLを移植レジストリへ集約した。復元時に同型の鏡からの類推なしで原本へ辿れる。
@@ -165,4 +169,4 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v031
+EOF::PSTACK_BACKUP_README::v032
