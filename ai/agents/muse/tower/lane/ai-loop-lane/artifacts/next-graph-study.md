@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v023
+version: v024
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v023
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v024
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -555,4 +555,13 @@ YusukeJP の閃きによる実験 ── Next Graph では Mermaid: agentflow �
 - 方法 v003 の接続の節は AI-Loop LANE の手で進む ── 本単位からは、封じられた共同単位として、その着手を知らせる文面を送った
 - 登録の更新 ── artifacts README に定義文書の行を追加し、本書の行に移行を追記した。両家の README の現在地は、それぞれの家が自分の分を書く（本 LANE の分は同版の束）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v023
+## 30. 補足説明層の試行（2026-12-06、AI-Graph LANE）
+
+YusukeJP の閃き ── 説明層を補足説明層として、AI 側が自由に補足を付け足して良い柔軟性を持たせる。形は AI-Graph LANE の提案が 101/100 で確定した ── **補足は自由、ただし補足と分かる印つきで**。忠実な核は照合の対象のまま残り、補足は自由に育つ（自由＋印）。実験の原本と証拠は Muse 内 `~/workspace/agentflow-exp/`（three-layer-2.md／layercheck2.py／layercheck2-results.json／results.md 第10実験）。
+
+### 結果
+- three-layer-1.md の説明層に印つきの補足3件を足し、three-layer-2.md を作った ── 補足は「図に無いこと」を書く唯一の合法な場所として機能した（条件の実例／first 合流の記録の意味／alt が走ることの意味）
+- layercheck v0.2 ── 補足（印のある行）を覆いの規則 LC1〜LC3 の対象外とし、核だけで照合する。実文書は PASS（補足3件を数えた）。ノードが補足の中にだけ現れる fixture は LC1 で正しく FAIL した ── 補足は覆いをごまかせない
+- 定義への接続 ── 補足説明層は、定義文書 G1 の提示形（三層）の説明層の性質として、定義の次版への反映候補である（反映は改訂の手続きによる）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v024

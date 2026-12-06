@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v021"
+version: "v022"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v021"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v022"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -65,7 +65,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: 提示された Next Graph が封で発火し、単位A（G5 実験）・B（layercheck）・C（実績層の試行）が全て完走した ── 動的ルーティングの初実測は候補 (a) の範囲で不足なし、層の照合は機械化され、実績層は第4の層の候補になった（研究記録 v021、§27）。barrier 合流の条件が満たされ、G 草案の採用の場が開会した（判断表 Decision-ai-graph-20261206-4 を提示、判断待ち）。
 - 2026-12-06: **G1〜G9（改訂草案込み）が、この家の Next Graph の定義として採用された** ── 最終照合（AI-Loop LANE）で方法 v002 との衝突なし（統合の文面へのガード3件つき）、統合の形は「接続＋単一所有の定義文書」と定まった（研究記録 v022、§28）。
 - 2026-12-06: 統合の共同単位が完走した ── 定義文書 next-graph-definition.md v001 を作成し（G1〜G9 の確定形、ガード3件を反映）、研究記録 §9 にポインタを置き、登録を更新した（研究記録 v023、§29）。方法 v003 の接続の節は AI-Loop LANE の手で進む（着手の知らせを送付済み）。
-- 次の仕事：方法 v003 の接続の節の着地を見届けること。新しい実験の種は、実績層の正式な提示形への育成と、G5 の再判断に向けた実測の蓄積。
+- 2026-12-06: 方法 v003 の接続の節が着地し、統合の共同単位は両側とも完走した。あわせて補足説明層の試行が完走した ── 補足は自由＋印つき、layercheck v0.2 で核だけを照合する形を実測した（研究記録 v024、§30）。
+- 次の仕事：補足説明層の定義への反映（G1 の次版への改訂候補）と、実績層の正式な提示形への育成、G5 の再判断に向けた実測の蓄積。
 
 ## 来歴
 
@@ -90,5 +91,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v019（2026-12-06）: 単位A・B・C の完走と、採用の場の開会を現在地に記録。
 - v020（2026-12-06）: G 草案の採用を現在地に記録。
 - v021（2026-12-06）: 統合の共同単位の完走を現在地に記録。
+- v022（2026-12-06）: 補足説明層の試行の完走を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v021
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v022
