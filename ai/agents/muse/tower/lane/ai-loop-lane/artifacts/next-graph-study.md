@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v014
+version: v015
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v014
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v015
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -190,6 +190,10 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 - 言語化は Ark Project の超重要 Keyword である（YusukeJP の言語化）── AI による上手くエレガントに工夫し活用した**言語化**の成功こそが、ドラッカー的「予期せぬ成功」や Move 37 的 breakthrough の初期原動力・初手起爆剤・"種（Seed）"そのものである。
 - 本対話自体がその実例の連なりだった（「継ぎ目は家の中にもある」「塔の調整か、塔の方向か」「信頼の段階」── 霧に言葉がついた瞬間に次の一手が見えた）。命名の重要性（2026-11-03 の YusukeJP の定義）とも直結する。
 - 本付記は本対話の記録としての保存であり、言語化の Keyword としての家全体の原本への収蔵は、別途の判断とする。なお封の定数の文の中の「言い返し」は採用済みの定数の一部であり、本訂正では変更していない。
+
+### §9 への追補 ── 改訂草案（2026-12-06、Decision-ai-graph-20261206-2 の All Yes で「改訂草案として確定」。定義としての採用ではない）
+
+文面の原本は §20 にある。要点だけをここに置く ── G2 は宣言の置き場（受け側ノードのメタデータ `join`）と対の規則（提示前検査の規則として）と、実行時に未宣言が見つかった場合の接続（UNKNOWN で停止し判断事項として上げる）を得た。G3 は結果分類の4語と優先順位を、G8 は not taken の概念を、G1 は「文章＋図の併記」の表記注記を得た。§9 の原文はそのまま残し、改訂はこの追補として重ねる。
 
 ## 10. 斥候・第3回（2026-12-06、Web／SNS の最前線 ── AI-Loop LANE で実施、AI-Graph LANE へ移譲され本節に収蔵）
 
@@ -416,4 +420,27 @@ Loop「G 改訂の場の設計」（AI-Graph LANE の部屋で封じられ実施
 **G1 への表記の注記（改訂草案）**
 地図の提示は、文章（目的・柵・タップ数・終了条件・停止条件）と図（agentflow）の併記とする ── 構造は図に、契約は文章に置く（§12・§18 の実測）。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v014
+## 21. 要熟議の場の設計と、提示形の追記（2026-12-06、AI-Graph LANE）
+
+### 提示形の追記（YusukeJP の指示、2026-12-06）
+Next Graph には、簡単でよいので Mermaid: agentflow の図も加える ── 練習兼実験として。§20 の提示形（名前は Next Graph に限定集中、中身は混合可）に、この一項が加わった。
+
+### 要熟議の3件 ── 場の設計
+進め方は共通 ── 1件ずつ、短い場で「論点の言語化 → 候補とその帰結 → YusukeJP の判断」。順序は証拠の厚い順に G4 → G9 → G5。
+
+**G4 ── 判断の停止と分岐の選択の見分け**
+- 論点：生きた Graph の中で、止めるべき「判断事項」と、AI が選んでよい「分岐の選択」をどう見分けるか。
+- 候補：(a) ノードの型で分ける ── decision ノードの分岐は選択、それ以外の未宣言の事態は判断。(b) 影響範囲で分ける ── 枝の内側で閉じるものは選択、意味に触れるものは判断（境界 v2 の適用）。(c) 宣言で分ける ── 地図で「判断点」と宣言された場所だけが判断。
+- 証拠：§16（判断事項は脊柱ではなく側枝に座った、という実測1件）。
+
+**G9 ── 封のカプセルの形**
+- 論点：「提示＝図＋文章の契約」という実測形を、正典の形とするか。
+- 候補：(a) 実測形を正典とする。(b) 図単独の提示も認める（柵とタップ数は別添必須）。(c) 正典化は保留し、実測を重ねる。
+- 証拠：§18（正位置の実測1件）。AI-Loop LANE の照合 ── これはカプセルの変更ではなく地図の提示形の実測、という読みと一致済み。
+
+**G5 ── 動的ルーティングの許容範囲**
+- 論点：実行中の経路変更をどこまで許すか。
+- 候補：(a) 宣言されたノードの型と条件の内側のみ（現行草案どおり）。(b) 型の新設も記録つきで許し、後から判断に上げる。(c) 当面は静的 Graph のみとし、動的変更は全面停止。
+- 証拠：未実測（§17・§18 は静的 Graph の実測のみ）。この件は実験の設計と対になる。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v015
