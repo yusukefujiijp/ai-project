@@ -2,8 +2,3 @@
 frontmatter	ark-recall-portal	compatibility stub that points to recall-hub; no front matter by design (unverified, owner to confirm)
 unindexed	ark-recall-portal	old name of recall-hub; named in the Hub §2 prose, not a table row
 unindexed	map-ark-current-position	old name kept for compatibility; named in the Hub §2 prose, not a table row
-unindexed	critical-review	added 2026-11-22 without a Hub §2 row; owner to index or declare it unlisted
-unindexed	feedback-wait	added 2026-11-22 without a Hub §2 row; owner to index or declare it unlisted
-unindexed	japanese-quality-protocol	added 2026-11-22 without a Hub §2 row; owner to index or declare it unlisted
-unindexed	x-html-thumbnail	added 2026-12-02 without a Hub §2 row; owner to index or declare it unlisted
-readme	critical-review	added 2026-11-22 without README.md; owner to add

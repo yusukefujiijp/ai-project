@@ -1,3 +1,1 @@
 # file<TAB>what<TAB>stated number. Fix the number in the document, then delete the line.
-ai/agents/muse/CONTROL.md	success-cases	22
-skills/README.md	skills	49

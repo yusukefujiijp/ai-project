@@ -67,7 +67,7 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 
 ## 2. Available skills
 
-掲載する共有Skillは49件。用途・Queryと、共有保存・個人登録・有効化・実利用の確認範囲は各README、実際の手順はSKILL.mdが担当する。旧名 `map-ark-current-position`・`write-ark-markdown`・`ark-recall-portal` は[MAP](map-ark-current-position/README.md)・[Writer](write-ark-markdown/README.md)・[Recall Hub](ark-recall-portal/README.md)の現行名への案内であり、別の現行Skillとして数えない。
+掲載する共有Skillは54件。用途・Queryと、共有保存・個人登録・有効化・実利用の確認範囲は各README、実際の手順はSKILL.mdが担当する。旧名 `map-ark-current-position`・`write-ark-markdown`・`ark-recall-portal` は[MAP](map-ark-current-position/README.md)・[Writer](write-ark-markdown/README.md)・[Recall Hub](ark-recall-portal/README.md)の現行名への案内であり、別の現行Skillとして数えない。
 
 | Skill | 使用場面 | 入口・手順 |
 |---|---|---|
@@ -121,6 +121,10 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 | アイデア出し / generate-ideas | 分野を横断して案・着想・別の切り口を生み出し、選んだ案やFeedbackから発展させる | [README・Query](generate-ideas/README.md) / [SKILL.md](generate-ideas/SKILL.md) |
 | 一言言語化 / distill-to-core | 対象ごとの核を文脈に合う短語で選び、対象と本質の二列表へ揃える | [README・Query](distill-to-core/README.md) / [SKILL.md](distill-to-core/SKILL.md) |
 | chocoZAP First Move / chocozap-sweet-spot | 現在のFirst Move（旧称Sweet Spot）・FRS・Triangle・コースを読み、自然な報告・訂正・Feedbackを次の実践へつなぐ | [README・Query](chocozap-sweet-spot/README.md) / [SKILL.md](chocozap-sweet-spot/SKILL.md) |
+| Critical Review / critical-review | アイデア・仮説・計画の前提、論理、不足、出典、見落としを、実装や保存をせずに指摘する | [README・Query](critical-review/README.md) / [SKILL.md](critical-review/SKILL.md) |
+| Feedback待機 / feedback-wait | 一件の実践・観察へ移る待機を受け、戻った報告・気づき・訂正から同じ一件を再開する | [README・Query](feedback-wait/README.md) / [SKILL.md](feedback-wait/SKILL.md) |
+| Japanese Quality Protocol / japanese-quality-protocol | まとまった日本語を、下書き、自己検査、全文の書き直しの順で整える | [README・Query](japanese-quality-protocol/README.md) / [SKILL.md](japanese-quality-protocol/SKILL.md) |
+| X向けHTMLサムネイル / x-html-thumbnail | 完成HTMLから、Xポスト用のサムネイル画像を作り比べる | [README・Query](x-html-thumbnail/README.md) / [SKILL.md](x-html-thumbnail/SKILL.md) |
 
 ## 3. Mobile / explicit entry
 

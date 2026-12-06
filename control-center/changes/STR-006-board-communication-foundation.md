@@ -19,7 +19,7 @@ expected_eof: "EOF::AI_PROJECT_STRUCTURAL_CHANGE_STR_006::v002"
 
 # STR-006 — Board協働通信の初版
 
-**通信の最新観測は[TopicのCurrent](../../board/topics/20261001-dots-work-reconnection/README.md#current)が所有する。** 本記録の§1–5は2026-10-01の初版形成・実装と後続通信の保存に関する時点付きの経緯であり、通信状態を追随更新する場所ではない。後続の構造改訂は§6へ。冒頭のrecord_date・base_commit・Actorは初版の情報で、後続改訂の担当とは区別する。
+**通信の最新観測は[TopicのCurrent](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)が所有する。** 本記録の§1–5は2026-10-01の初版形成・実装と後続通信の保存に関する時点付きの経緯であり、通信状態を追随更新する場所ではない。後続の構造改訂は§6へ。冒頭のrecord_date・base_commit・Actorは初版の情報で、後続改訂の担当とは区別する。
 
 ## 1. Humanの目的と承認
 
@@ -89,7 +89,7 @@ Dotsは誰とどう協働するかのCurrent方向・身元・形成経験、con
 
 ### 後続の実通信観測 — 2026-10-01
 
-初穂がHumanの明示承認に基づき既存Ark27:07へ一度送信し、13:43 UTCに送信表示、13:53:24 UTCに完了返信を直接確認・読解した。[実返信記録](../../board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md)は編集要約と短い逐語引用で観測・受け手の報告・未回答の質問を分けて保持する。Topicは通知v001の本文を残し、受信観測revision 1を追記する。Ark28:02の受信は未観測。新しい送信・Triad改訂・実験はこの追記で行わない。
+初穂がHumanの明示承認に基づき既存Ark27:07へ一度送信し、13:43 UTCに送信表示、13:53:24 UTCに完了返信を直接確認・読解した。[実返信記録](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md)は編集要約と短い逐語引用で観測・受け手の報告・未回答の質問を分けて保持する。Topicは通知v001の本文を残し、受信観測revision 1を追記する。Ark28:02の受信は未観測。新しい送信・Triad改訂・実験はこの追記で行わない。
 
 読取基点は `254d76a7f13a3e773e510b4817330b1b26be6399`。公開直前に他のgrok配下6パスの更新を検出したためref更新前に止め、対象3パス不変を確認し、公開基点を `412d7162312e98550434ed35a2d8d2b99d216ca0` へ進めてその更新を保持した。対象はTopic、実返信一件、本記録の3パスのみ。現在の他の変更を保持して保存した。
 
@@ -116,7 +116,7 @@ Humanは本週次レビューで指摘されたTopicとSTRの状態重複を重�
 ### 三パスの変更と互換境界
 
 - [Board入口](../../board/README.md)をv002へ改訂し、各Topic内の一つのCurrent欄、時点付きの根拠、STRの構造変更記録という更新責務を明記する。保存担当AIが根拠とCurrentを統合し、保存後に再取得する判断を既存入口に置く。
-- [本Topic](../../board/topics/20261001-dots-work-reconnection/README.md)は§6 Currentを最新観測の更新先とし、冒頭statusを案内へ変更する。通知・受信・対話・保存の記録はHistoryとして保持する。通知v001、receipt revision 2とその観測時刻、依頼の意味、既存の返信二原本を維持する。
+- [本Topic](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md)は§6 Currentを最新観測の更新先とし、冒頭statusを案内へ変更する。通知・受信・対話・保存の記録はHistoryとして保持する。通知v001、receipt revision 2とその観測時刻、依頼の意味、既存の返信二原本を維持する。
 - 本記録はv002として、冒頭statusを初版の構造実装・検証へ限定し、通信のCurrentをTopicへ案内する。§1–5の当時の経緯を残し、今回の理由・変更・検証を本節へ置く。
 
 通常の返信でSTRの通信状態を書き換える運用を解消する。Topicにも構造改訂の可変進捗を複写せず、本節へ案内する。日付が新しいだけで全項目の根拠を上書きしない。既存のRoot、AGENTS、各Arkの契約・仕事原本、Dotsの学びやログ、Skillは今回の変更対象ではない。
