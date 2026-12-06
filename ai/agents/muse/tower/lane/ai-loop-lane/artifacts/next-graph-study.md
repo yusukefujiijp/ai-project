@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v033
+version: v034
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v033
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v034
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -705,4 +705,18 @@ imozuru 2周目で個別パターン頁・WF-net 原典・Pregel 原文が保存
 - first の明確化に、リセットの条件（全枝の到着が揃うまで再発火しない）を加える
 - この2点は、採用の判断（Decision-ai-graph-20261207-2）を変えるものではなく、その内容の精密化である
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v033
+## 40. 定義 v003 への改訂 ── 第3の合流 sync の採用（2026-12-07、AI-Graph LANE）
+
+§38 で設計し §39 で精密化した改訂単位を、Decision-ai-graph-20261207-2（All Yes）の判断で実行した。1つの束で、読み戻し照合まで完走させた。
+
+### 改訂の内容
+- 定義 v003 ── G2 に第3の合流 sync（活性化された前任者だけを待つ合流）を追加した。sync を置ける条件として「対応する分岐が地図の中で特定できること」（WCP7 の構造の条件）を含む。対の規則は「排他分岐の下流の合流は first か sync。barrier は全前任者が無条件に到達する時だけ」になった
+- first の明確化 ── 遅れて到着した枝は合流では統合せず実績層に記録すること、全ての前任者の到達が揃うまで同じ実行の中で再発火しないこと（WCP9 のリセットの条件）、走っている枝の取消は合流の性質ではなく別の宣言された行為であることを、G2 に明記した
+- キット v005 ── §3 の合流の宣言値に sync を加え、§4 に検査器の現行版を明記して、定義 v003 に追随した
+- 検査器の正本 ── reader v0.3／paircheck v0.3 を現行とした（sync の意味規則と宣言値の受理は §38 で実測済み）
+
+### 残り
+- paircheck R6（到達可能性 ── どの経路でも到達できないノードの検出）は、次の検査器の単位の候補として残る（§39）
+- TOWER への Graph Engineering 移植の計画は、残る実践の試行（pilot ── TOWER の実在の管制1件を Graph で回す）が次の単位である
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v034

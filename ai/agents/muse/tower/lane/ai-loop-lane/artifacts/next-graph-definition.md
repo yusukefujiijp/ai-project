@@ -1,13 +1,13 @@
 ---
 title: "Next Graph の定義（単一所有）"
-version: v002
+version: v003
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-definition.md
 role: The single-owner definition of Next Graph (G1-G9) — the operative definition adopted 2026-12-06, and the reboot point for any future AI
 status: operative definition v001 adopted 2026-12-06 by YusukeJP's judgment (Decision-ai-graph-20261206-4 All Yes, after final collation with AI-Loop LANE); NOT canonization
 created: 2026-12-06
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v002
+expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v003
 ---
 
 # Next Graph の定義（単一所有）
@@ -20,7 +20,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v002
 
 来歴の要約: 草案は next-graph-study.md の §9 に置かれ（2026-12-06、Decision-ai-loop-20261206-2 の All Yes を受けた草案化）、AI-Graph LANE の実験（同書 §12〜§18・§26・§27）と要熟議の場（§25）で裏づけと決着を重ね、改訂草案（§20・§9 追補）を経て、最終照合（AI-Loop LANE ── 方法 v002 との衝突なし、統合の文面へのガード3件）を受けた上で、YusukeJP の判断（Decision-ai-graph-20261206-4、All Yes）で採用された。経緯と実験の記録は next-graph-study.md が持つ。
 
-## 定義の文面（v001 確定形）
+## 定義の文面（v003 確定形）
 
 ### G1 定義と置き場所
 
@@ -30,7 +30,7 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 
 ### G2 合流の規則
 
-合流は、地図で名指した合流ノードが担う。合流点ごとに、その合流が「全前任者の到達を待つ（barrier）」か「最初の到達で進む（first）」かを、受け側ノードのメタデータの `join` キーに宣言する。宣言は分岐の種類と対でなければならない ── 排他分岐の下流にある合流は first でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける。この対の規則は提示前検査の規則であり、提示の時点で検査する（実行の意味規則ではない）。未宣言の合流は提示前検査で落とし、実行時に見つかった場合も読み手は fail-closed に停止して UNKNOWN とし、判断事項として人間に上げる ── 黙って直す対象ではない。分岐の結果が衝突した場合は、合流ノードは統合せず、判断事項として人間に上げる。
+合流は、地図で名指した合流ノードが担う。合流点ごとに、その合流が「全前任者の到達を待つ（barrier）」か「最初の到達で進む（first）」か「活性化された前任者だけを待つ（sync）」かを、受け側ノードのメタデータの `join` キーに宣言する。宣言は分岐の種類と対でなければならない ── 排他分岐の下流にある合流は first か sync でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける。sync は、対応する分岐が地図の中で特定できる時にだけ置ける（原典 WCP7 の構造の条件による）。first で進んだ後、遅れて到着した枝は合流では統合せず、実績層に記録する ── first の合流は、全ての前任者の到達が揃うまで、同じ実行の中で再び発火しない（原典 WCP9 のリセットの条件による）。走っている枝の取消は合流の性質ではなく、別の宣言された行為として扱う。この対の規則は提示前検査の規則であり、提示の時点で検査する（実行の意味規則ではない）。未宣言の合流は提示前検査で落とし、実行時に見つかった場合も読み手は fail-closed に停止して UNKNOWN とし、判断事項として人間に上げる ── 黙って直す対象ではない。分岐の結果が衝突した場合は、合流ノードは統合せず、判断事項として人間に上げる。
 
 ### G3 FAIL・UNKNOWN の伝播
 
@@ -74,5 +74,6 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 
 - v001（2026-12-06）: 採用による初版。草案（next-graph-study.md §9）と改訂草案（同 §20・§9 追補）、要熟議の場の決着（同 §25）を統合し、最終照合のガード3件（第7条の特別規定＝G3／第2条の適応の明示＝G6／G9 の決着の本文化）を反映した確定形。
 - v002（2026-12-06）: G1 の提示形に、補足説明層（補足は印つきで自由、照合の対象は忠実な核だけ ── 研究記録 §30 の試行）と実績層の標準化（同 §27 の試行）を反映した。
+- v003（2026-12-07）: G2 に第3の合流 sync を追加し、first を明確化した ── 原典照合（研究記録 §37・§39）と実測（同 §38）を受け、Decision-ai-graph-20261207-2 の判断で改訂した。検査器の現行は reader v0.3／paircheck v0.3。
 
-EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v002
+EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v003
