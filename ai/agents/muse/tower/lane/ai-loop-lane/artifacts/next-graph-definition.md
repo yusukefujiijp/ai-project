@@ -1,13 +1,13 @@
 ---
 title: "Next Graph の定義（単一所有）"
-version: v001
+version: v002
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-definition.md
 role: The single-owner definition of Next Graph (G1-G9) — the operative definition adopted 2026-12-06, and the reboot point for any future AI
 status: operative definition v001 adopted 2026-12-06 by YusukeJP's judgment (Decision-ai-graph-20261206-4 All Yes, after final collation with AI-Loop LANE); NOT canonization
 created: 2026-12-06
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v001
+expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v002
 ---
 
 # Next Graph の定義（単一所有）
@@ -26,7 +26,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v001
 
 Next Graph とは、仕事をノード（Loop または単位）と辺（依存と合流の条件）のグラフとして事前出力し、グラフ全体を1つの封で発火させる形である。本定義は、方法への接続を持つ独立した定義文書として置く。
 
-地図の提示は、文章（目的・柵・タップ数・終了条件・停止条件）と図（agentflow）の併記を土台とし、現在の標準形は三層（agentflow 層／説明層／解説層）である。実行後には、実績層（実際に起きたことの記録）が重なりうる。構造は図に、契約は文章に置く。
+地図の提示は、文章（目的・柵・タップ数・終了条件・停止条件）と図（agentflow）の併記を土台とし、現在の標準形は三層（agentflow 層／説明層／解説層）である。説明層は補足説明層とする ── 補足は、補足と分かる印つきで自由に足してよい。ただし照合（層同士の覆いの検査）の対象は印のない忠実な核だけであり、補足は覆いを担わない。実行後には、実績層（実行順序・結果分類・not taken の記録）を重ねることを標準とする。構造は図に、契約は文章に置く。
 
 ### G2 合流の規則
 
@@ -73,5 +73,6 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 ## 版の記録
 
 - v001（2026-12-06）: 採用による初版。草案（next-graph-study.md §9）と改訂草案（同 §20・§9 追補）、要熟議の場の決着（同 §25）を統合し、最終照合のガード3件（第7条の特別規定＝G3／第2条の適応の明示＝G6／G9 の決着の本文化）を反映した確定形。
+- v002（2026-12-06）: G1 の提示形に、補足説明層（補足は印つきで自由、照合の対象は忠実な核だけ ── 研究記録 §30 の試行）と実績層の標準化（同 §27 の試行）を反映した。
 
-EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v001
+EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v002

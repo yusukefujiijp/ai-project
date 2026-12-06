@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v024
+version: v025
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v024
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v025
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -564,4 +564,9 @@ YusukeJP の閃き ── 説明層を補足説明層として、AI 側が自由
 - layercheck v0.2 ── 補足（印のある行）を覆いの規則 LC1〜LC3 の対象外とし、核だけで照合する。実文書は PASS（補足3件を数えた）。ノードが補足の中にだけ現れる fixture は LC1 で正しく FAIL した ── 補足は覆いをごまかせない
 - 定義への接続 ── 補足説明層は、定義文書 G1 の提示形（三層）の説明層の性質として、定義の次版への反映候補である（反映は改訂の手続きによる）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v024
+## 31. 定義 v002 への反映と、G5 実測の蓄積（2026-12-06、AI-Graph LANE）
+
+- 定義文書を v002 に上げた ── G1 の提示形に、補足説明層（§30 の試行 ── 補足は印つきで自由、照合の対象は忠実な核だけ）と、実績層の標準化（§27 の試行 ── 実行後に実績層を重ねることを標準とする）を反映した
+- G5 実測の蓄積 ── 二段の宣言分岐を持つ Graph（ノード9・辺10、first 合流2つ）を回した（Muse 内 `~/workspace/agentflow-exp/`、results.md 第11実験）。paircheck PASS、経路の組み合わせ2通りとも COMPLETED で、not taken が正しく記録された。候補 (a) の範囲で不足なし ── 宣言された条件による経路変更は、二段になっても宣言の内側で閉じている
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v025
