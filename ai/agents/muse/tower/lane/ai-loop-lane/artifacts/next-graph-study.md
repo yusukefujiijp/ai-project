@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v020
+version: v021
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v020
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v021
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -510,4 +510,27 @@ YusukeJP の閃きによる実験 ── Next Graph では Mermaid: agentflow �
 - 解説層は「なぜこの形か」を書き手に強制する
 - コストは図だけの約3倍 ── 三層が割に合う単位の大きさは、今後の実測で見極める
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v020
+## 27. 単位A・B・C の実行と、採用の場の開会（2026-12-06、AI-Graph LANE）
+
+提示された Next Graph（A → B／C → adopt、barrier 合流）が YusukeJP の封で発火し、A・B・C が完走した。証拠は Muse 内 `~/workspace/agentflow-exp/`（results.md 第7〜9実験）。
+
+### 単位A ── G5 実験（動的ルーティングの初実測）
+- 題材 Graph を reader v0.2 で2回実行 ── 条件が発火しない場合（standard 経路）と発火する場合（alt 経路）。両方とも COMPLETED で、通らなかった側は not taken として記録された
+- 経路の変更は、宣言された decision の選択としてだけ起きた ── グラフの辺は宣言された5本だけで、未宣言の経路は存在しないことをデータで確認した
+- 小さな発見 ── 読み手の選択のキーは辺のラベルである。宣言された条件は、ラベルを名指す形で書く必要がある
+- 候補 (a) の立場との照合 ── 実測の範囲では (a) で不足は無かった
+
+### 単位B ── layercheck v0.1
+- 規則 ── LC1 全ノードが説明層に現れる／LC2 合流宣言の値が説明層に現れる／LC3 分岐ラベルが説明層に現れる
+- 結果 ── 実文書（three-layer-1.md）は PASS、欠落を作った fixture は LC1・LC3 で正しく FAIL
+- 実装中の発見 ── agentflow の解析 DB では decision は shape "diamond" として現れる（検査の初版は取りこぼし、試行の中で直した）
+
+### 単位C ── 実績層の試行
+- §16 の Thread Graph に実績層（実際の実行順序と結果）を重ねた（trace-layer-1.md）
+- 知見 ── 図は依存だけを持ち、時間と実績は実績層が担う。宣言と実績の差が1枚で読めるようになり、「差が無かった」ことが確認された事実になる。実績層は、提示の三層とは時間軸の違う第4の層の候補である
+
+### 採用の場 ── 開会
+- A・B・C の知見が揃い、barrier 合流の条件が満たされたので、G 草案の採用の場を開いた
+- 判断表 Decision-ai-graph-20261206-4 を YusukeJP に提示した（判断待ち）
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v021

@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v018"
+version: "v019"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v018"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v019"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -62,7 +62,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - この LANE の位置（YusukeJP の宣言、2026-12-06）：LANE 全体を見渡した所、AI-Graph LANE こそがメイン LANE ── Next Graph を自家薬籠中化できれば、全 LANE へ横展開・水平展開できるから。
 - 2026-12-06: 要熟議の場が閉会した ── G4・G9・G5 の3件が全て場の結果として決着し（Decision-ai-graph-20261206-3、All Yes）、研究記録 v019（§25）に閉会の収蔵をした。あわせて次の3単位の地図を用意して提示した：G5 実験／layercheck／実績層の試行（いずれも実行は別の封）。
 - 2026-12-06: 三層構造の実験が完走した ── agentflow 層／説明層／解説層で題材 Graph を提示し、層同士の照合（paircheck PASS、説明層の覆いは機械で確認）まで通した（研究記録 v020、§26）。提示の微調整（箇条書きを意識する）もこの部屋の形に取り込んだ。
-- 次の仕事：提示した3単位（G5 実験／layercheck／実績層の試行）のうち、封じられたものから実行すること。三層は提示形の候補として、単位A の提示で実地に使う。残る大きな場は、G 草案そのものの採用の場。
+- 2026-12-06: 提示された Next Graph が封で発火し、単位A（G5 実験）・B（layercheck）・C（実績層の試行）が全て完走した ── 動的ルーティングの初実測は候補 (a) の範囲で不足なし、層の照合は機械化され、実績層は第4の層の候補になった（研究記録 v021、§27）。barrier 合流の条件が満たされ、G 草案の採用の場が開会した（判断表 Decision-ai-graph-20261206-4 を提示、判断待ち）。
+- 次の仕事：採用の場への YusukeJP の答えを受けること。
 
 ## 来歴
 
@@ -84,5 +85,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v016（2026-12-06）: G9 の決着・層の brushup 候補・G5 の開会を現在地に記録。
 - v017（2026-12-06）: 要熟議の場の閉会と、この LANE の位置（メイン LANE の宣言）を現在地に記録。
 - v018（2026-12-06）: 三層構造の実験の完走を現在地に記録。
+- v019（2026-12-06）: 単位A・B・C の完走と、採用の場の開会を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v018
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v019
