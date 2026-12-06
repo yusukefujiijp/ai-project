@@ -1,0 +1,23 @@
+# Existing dead links in live docs: `file -> target`. Most are records of moved paths (board/ -> ai/agents/ai-to-ai-communication/board/, removed write-ark-markdown, herd-cards README written by c11cb38 one directory too deep: ../../tower/lane/herd-lane/ is the right prefix). Delete a line when its link is fixed; do not add lines without the owner approving.
+ai/agents/ai-to-ai-communication/experiences/20261001-ark27-07-board-structure-dialogue.md -> ../../../../board/topics/20261001-dots-work-reconnection/README.md
+ai/agents/ai-to-ai-communication/experiences/20261001-ark27-07-board-structure-dialogue.md -> ../../../../board/topics/20261001-dots-work-reconnection/README.md#current
+ai/agents/ai-to-ai-communication/experiences/20261001-ark27-07.md -> ../../../../board/topics/20261001-dots-work-reconnection/README.md
+ai/agents/ai-to-ai-communication/experiences/20261001-ark27-07.md -> ../../../../board/topics/20261001-dots-work-reconnection/README.md#current
+ai/agents/ai-to-ai-communication/experiences/20261003-ark28-03-board-continuity-dialogue.md -> ../../../../board/topics/20261001-dots-work-reconnection/README.md#current
+ai/agents/ai-to-ai-communication/experiences/20261003-ark28-03-board-continuity-dialogue.md -> ../../../../board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地
+ai/agents/muse/pstack-backup/explain-the-number.md -> ../benchmark-checklist/SKILL.md
+ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/README.md
+ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/lane/github-lane/
+ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/lane/github-lane/LANE.md
+control-center/20261003-cleanup-direction.md -> ../board/topics/20261001-dots-work-reconnection/README.md
+control-center/changes/STR-001-navigation-and-ownership.md -> ../../prompts/ark-open-knowledge-format_query.md
+control-center/changes/STR-006-board-communication-foundation.md -> ../../board/topics/20261001-dots-work-reconnection/README.md
+control-center/changes/STR-006-board-communication-foundation.md -> ../../board/topics/20261001-dots-work-reconnection/README.md#current
+control-center/changes/STR-006-board-communication-foundation.md -> ../../board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md
+control-center/github/ARCHIVE.md -> ../../board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md
+skills/README.md -> write-ark-markdown/README.md
+skills/read-social-post/references/fxtwitter-protocol.md -> URL
+skills/write-text/README.md -> ../write-ark-markdown/README.md
+skills/write-text/README.md -> ../write-ark-markdown/SKILL.md
+ai/agents/muse/artifacts/herd-cards/README.md -> ../../../tower/lane/herd-lane/DESIGN-LAW.md
+ai/agents/muse/artifacts/herd-cards/README.md -> ../../../tower/lane/herd-lane/README.md
