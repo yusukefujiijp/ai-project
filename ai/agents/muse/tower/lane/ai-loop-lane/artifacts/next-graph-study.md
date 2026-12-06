@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v013
+version: v014
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v013
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v014
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -394,4 +394,26 @@ Loop「G 改訂の場の設計」（AI-Graph LANE の部屋で封じられ実施
 > 方法の番人として、特に3点の言語化の照合をお願いしたい ── (1) G2 の改訂文面候補（§14）が方法 v001／v002 の条文と衝突しないか。(2) セクション名の brushup（提示セクション名は単位のギアに一致させる）を HARNESS §3 へ反映する形。(3) G9 のカプセルの形 ── 提示＝図＋文章の契約、という実測形をどう扱うか。
 > これは擦り合わせのお願いであり、定義の採用や方法への反映の実行は含みません。そちらの言語化が戻れば、改訂の場を開く材料が揃います。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v013
+## 20. 改訂の場・第1回と、この部屋の提示形（2026-12-06、AI-Graph LANE）
+
+### この部屋の提示形（YusukeJP の採用、2026-12-06）
+この部屋（AI-Graph LANE）の末尾のセクションは 🔑Next Graph📩 に限定集中する。中身は Mermaid: agentflow だけに限定せず、自然言語や Next Loop との混合でも構わない ── 今の時点ではその柔軟性が要る、という YusukeJP の判断で採用された。最終形は実験次第であり、この形自体が実験の対象である。
+
+### 擦り合わせの結果（AI-Loop LANE からの言語化、2026-12-06）
+§19 の文面への照合が戻った ── (1) G2 改訂文面候補と方法 v001／v002 に意味の水準の衝突は無し。注記2つ：対の規則は「提示前検査の規則」として書くこと／実行中に未宣言の合流が見つかったら UNKNOWN で停止し判断事項として上げる接続の一文を足すこと。(2) セクション名の HARNESS §3 への反映は1項の追加の形で足り、実行は TOWER の束＋YusukeJP の判断（それまではこの部屋の実践）。(3) G9 の提示形は「カプセルの変更ではなく地図の提示形の実測」であり、正典化は採用の場の熟議。あわせて読みの一致を確認した ── §17 の封の位置の逆転は §18 で正位置の実測が取れ、G9 の未実験範囲は「図＋文章の契約の提示形でのみ実測あり、図単独は未実測」まで狭まった。
+
+### 改訂文面（草案 ── 判断表 Decision-ai-graph-20261206-2 で提示した文面。そのままでは採用ではない）
+
+**G2 合流の規則（改訂草案）**
+合流は、地図で名指した合流ノードが担う。合流点ごとに、その合流が「全前任者の到達を待つ（barrier）」か「最初の到達で進む（first）」かを、受け側ノードのメタデータの `join` キーに宣言する。宣言は分岐の種類と対でなければならない ── 排他分岐の下流にある合流は first でなければならず、barrier は全ての前任者が無条件に到達する時にだけ置ける。この対の規則は提示前検査の規則であり、提示の時点で検査する（実行の意味規則ではない）。未宣言の合流は提示前検査で落とし、実行時に見つかった場合も読み手は fail-closed に停止して UNKNOWN とし、判断事項として人間に上げる ── 黙って直す対象ではない。分岐の結果が衝突した場合は、合流ノードは統合せず、判断事項として人間に上げる。
+
+**G3 への語彙の追加（改訂草案）**
+読み手の結果は4つの語で報告する ── COMPLETED（全ての終端ノードに到達）／DEADLOCK（合流が到達を待ち続け、失敗にも未宣言にも当たらない行き詰まり）／HALTED_BY_FAILURE（FAIL の下流が止まった状態）／UNKNOWN（未宣言の合流など、定まらない理由による停止）。分類の優先順位は HALTED_BY_FAILURE > DEADLOCK とする（§18 の実測）。
+
+**G8 への語彙の追加（改訂草案）**
+選ばれなかった分岐のノードは「到達しなかった」のではなく not taken（通らなかった）として記録する。部分到達の報告は、到達／停止／not taken を分けて示す。
+
+**G1 への表記の注記（改訂草案）**
+地図の提示は、文章（目的・柵・タップ数・終了条件・停止条件）と図（agentflow）の併記とする ── 構造は図に、契約は文章に置く（§12・§18 の実測）。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v014

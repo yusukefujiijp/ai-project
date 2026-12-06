@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v011"
+version: "v012"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v011"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v012"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -53,7 +53,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Loop「前向きの Graph 第1号」が完走した ── Graph を事前に描き、予測を書いてから実際に回し、予測と実経過の一致を確認した（研究記録 v011、§17）。照合で残った差は、封の位置の逆転（今回の封は Graph への封ではなく、Graph は封の下で描かれた ── G9 の完全な形は未達）と、reader の結果分類の粗さ。
 - 2026-12-06: セクション名の brushup（提示セクション名は単位のギアに一致させる ── Next Graph／Next Loop／Next Query）が行われ、その形で封じられた reader v0.2 の Graph が完走した ── 結果分類の優先順位を実装し、8シナリオ全て予測どおり。G9 の完全な形の最初の実測として研究記録 v012（§18）に収蔵した。正典（HARNESS §3）への反映は擦り合わせ事項として置く。
 - 2026-12-06: Loop「G 改訂の場の設計」が完走した ── 改訂の順序（証拠の厚い順：G2 → G3／G8 → G1 → G4 → G5／G9、G6／G7 は触らない）と判断の分離（表／要熟議）を設計し、AI-Loop LANE への擦り合わせ文面を用意して、研究記録 v013（§19）に収蔵した。文面の送信は別の単位。
-- 次の仕事：擦り合わせ文面の送信（YusukeJP の判断の後）と、戻ってきた言語化を受けた改訂の場の開催。
+- 2026-12-06: 擦り合わせの言語化が AI-Loop LANE から戻り（衝突無し＋注記2つ＋読みの一致）、改訂の場・第1回が Graph の形で完走した ── G2 改訂文面／G3・G8 の語彙／G1 の注記を草案として作り、判断表 Decision-ai-graph-20261206-2 で提示した（研究記録 v014、§20）。あわせて、この部屋の提示形（末尾は Next Graph に限定集中、中身は agentflow＋自然言語＋Next Loop の混合可）が YusukeJP の判断で採用された。
+- 次の仕事：判断表への答えを受けた改訂草案の確定と、要熟議の3件（G4／G5／G9）の場の設計。
 
 ## 来歴
 
@@ -68,5 +69,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v009（2026-12-06）: Loop「前向きの Graph 第1号」の完走を現在地に記録。
 - v010（2026-12-06）: セクション名の brushup と reader v0.2 の完走を現在地に記録。
 - v011（2026-12-06）: Loop「G 改訂の場の設計」の完走を現在地に記録。
+- v012（2026-12-06）: 改訂の場・第1回と、この部屋の提示形の採用を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v011
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v012
