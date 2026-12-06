@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v023"
+version: "v024"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v023"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v024"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -67,7 +67,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: 統合の共同単位が完走した ── 定義文書 next-graph-definition.md v001 を作成し（G1〜G9 の確定形、ガード3件を反映）、研究記録 §9 にポインタを置き、登録を更新した（研究記録 v023、§29）。方法 v003 の接続の節は AI-Loop LANE の手で進む（着手の知らせを送付済み）。
 - 2026-12-06: 方法 v003 の接続の節が着地し、統合の共同単位は両側とも完走した。あわせて補足説明層の試行が完走した ── 補足は自由＋印つき、layercheck v0.2 で核だけを照合する形を実測した（研究記録 v024、§30）。
 - 2026-12-06: 定義文書が v002 になった ── G1 に補足説明層と実績層の標準化を反映した。G5 実測の蓄積も1件進んだ（二段の宣言分岐、候補 (a) の範囲で不足なし。研究記録 v025、§31）。
-- 次の仕事：実務の Graph 化を続けながら、G5 の再判断の材料を積むこと。定義は v002 で運用中。
+- 2026-12-06: 横展開が始まった ── YusukeJP の指示（横展開・水平展開が最重要の要素）により、AI-Loop LANE へ伝達し（言語化の言い換え・橋からの届け方・試行の相手の推薦・キットの要素の4点を依頼）、横展開キット v001 を作った（研究記録 v026、§32）。
+- 次の仕事：AI-Loop LANE の応答を受けて、試行の単位を TOWER の管制と合わせて設計すること。
 
 ## 来歴
 
@@ -94,5 +95,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v021（2026-12-06）: 統合の共同単位の完走を現在地に記録。
 - v022（2026-12-06）: 補足説明層の試行の完走を現在地に記録。
 - v023（2026-12-06）: 定義 v002 への反映と G5 実測の蓄積を現在地に記録。
+- v024（2026-12-06）: 横展開の開始（伝達とキット）を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v023
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v024

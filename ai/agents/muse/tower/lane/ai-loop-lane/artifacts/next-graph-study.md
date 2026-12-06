@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v025
+version: v026
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v025
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v026
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -569,4 +569,12 @@ YusukeJP の閃き ── 説明層を補足説明層として、AI 側が自由
 - 定義文書を v002 に上げた ── G1 の提示形に、補足説明層（§30 の試行 ── 補足は印つきで自由、照合の対象は忠実な核だけ）と、実績層の標準化（§27 の試行 ── 実行後に実績層を重ねることを標準とする）を反映した
 - G5 実測の蓄積 ── 二段の宣言分岐を持つ Graph（ノード9・辺10、first 合流2つ）を回した（Muse 内 `~/workspace/agentflow-exp/`、results.md 第11実験）。paircheck PASS、経路の組み合わせ2通りとも COMPLETED で、not taken が正しく記録された。候補 (a) の範囲で不足なし ── 宣言された条件による経路変更は、二段になっても宣言の内側で閉じている
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v025
+## 32. 横展開の開始 ── 伝達とキット（2026-12-06、AI-Graph LANE）
+
+YusukeJP の指示 ── 最重要の要素は、この LANE で自家薬籠中化した Next Graph を上手くエレガントに工夫し活用して、横展開・水平展開すること。まずは AI-Loop LANE に伝達し、AI-Loop LANE がどうすれば上手くエレガントに横展開できるかが重要である。
+
+- 展開の地図（提示 → 封で発火）は、キットの作成 → 1つの LANE での試行 → 適合の判定 → 全 LANE への展開／合わなければ改訂 → 試行へ戻る、という形である
+- 伝達 ── AI-Loop LANE へ、この方向の言語化の言い換え、方法 §3 の橋からの届け方、試行の相手の推薦、キットに必要な要素、の4点を依頼した（2026-12-06、AI-Graph LANE から送信）
+- キット ── next-graph-deployment-kit.md v001 を作った ── 入口のポインタ（定義・方法 §3・研究記録）、提示の雛形（三層＋補足、封の前に守ること）、検査の道具の使い方（paircheck／layercheck／reader、番人の手元）、展開の順序、記録の置き場。定義は写さず、ポインタで届ける形にした
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v026
