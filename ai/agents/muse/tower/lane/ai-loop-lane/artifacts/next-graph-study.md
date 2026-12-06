@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v021
+version: v022
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v021
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v022
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -533,4 +533,17 @@ YusukeJP の閃きによる実験 ── Next Graph では Mermaid: agentflow �
 - A・B・C の知見が揃い、barrier 合流の条件が満たされたので、G 草案の採用の場を開いた
 - 判断表 Decision-ai-graph-20261206-4 を YusukeJP に提示した（判断待ち）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v021
+## 28. G 草案の採用（2026-12-06、AI-Graph LANE）
+
+判断表 Decision-ai-graph-20261206-4（All Yes）→ 最終照合（AI-Loop LANE）→ 本節の収蔵、という順序で、**G1〜G9（改訂草案込み）は、この家の Next Graph の定義として採用された**。
+
+### 最終照合の結果（AI-Loop LANE、方法の番人）
+- 方法 v002（11条）との意味の水準の衝突は無し。G1／G2／G4／G5／G7／G8 は方法の条文と同方向、G2 の改訂は第7条と正しく接続する
+- ただし統合の文面には3つのガードが要る ── ガード1：第7条の特別規定の一文（Graph 単位では、第7条の停止は G3／G4 を通して読む。境界 v2 に触れる場合は全体が止まる）。ガード2：G6 は第2条の Graph への適応であることを文面で明示する（全経路の列挙と件数の提示で確定可能性を保つ）。ガード3：G9 は §25 の決着（カプセルは定数のまま）を取り込んだ形を本文にする
+- 統合の形は、吸収でも研究記録への残置でもなく、**接続＋単一所有の定義文書** ── 方法には短い接続の節だけを足し（v003、AI-Loop LANE）、Graph の定義は独立した定義文書 `next-graph-definition.md` v001 として立てる（番人は AI-Graph LANE、置き場所は同じ artifacts）。研究記録の §9 には、定義が移った旨のポインタを置く
+
+### 採用の確定と残りの単位
+- 本節をもって、§9＋追補の地位は「採用済みの定義」となった。定義の確定形の置き場は、照合の形どおり `next-graph-definition.md` とする
+- 統合の共同単位（定義文書 v001 の作成／方法 v003 の接続の節／§9 のポインタ／登録の更新）は、地図を用意して提示する ── 実行はその単位の封の後
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v022
