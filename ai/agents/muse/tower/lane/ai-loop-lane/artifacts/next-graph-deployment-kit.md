@@ -1,9 +1,9 @@
 ---
 title: Next Graph 横展開キット
-version: v005
+version: v006
 owner: AI-Graph LANE（番人）
 status: 運用中
-expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v005
+expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v006
 ---
 
 # Next Graph 横展開キット
@@ -53,7 +53,7 @@ expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v005
 
 ## 4. 検査の使い方
 
-道具は Muse 内 `~/workspace/agentflow-exp/` にあり、AI-Graph LANE が番人である。検査器の現行版は reader v0.3 と paircheck v0.3 である（第3の合流 sync に対応）。他の LANE が Graph を提示するときは、AI-Graph LANE へ照合を依頼できる。fail-closed の規則 ── **未宣言の合流が1つでもあれば、地図は差し戻し**である（黙って直さない）。
+道具は Muse 内 `~/workspace/agentflow-exp/` にあり、AI-Graph LANE が番人である。検査器の現行版は reader v0.4 と paircheck v0.3 である（reader v0.4 は sync の活性化を辺単位で計算する ── 研究記録 §43）。他の LANE が Graph を提示するときは、AI-Graph LANE へ照合を依頼できる。fail-closed の規則 ── **未宣言の合流が1つでもあれば、地図は差し戻し**である（黙って直さない）。
 
 - paircheck（提示前検査）── 合流の宣言の有無（R1）、分岐と合流の組の整合（R2 ── 排他分岐の下流の barrier は違反）、分岐ラベルの有無（R4・R5）を見る。PASS でなければ提示しない
 - layercheck（層の照合）── 説明層の忠実な核が、ノード・合流の宣言・分岐ラベルを覆っているかを見る（LC1〜LC3）。補足（印つき）は照合の対象外であり、覆いを担わない
@@ -145,5 +145,6 @@ agentflow TB
 - v003（2026-12-06）: 最初の試行（Herd LANE）の知見を反映した ── 検証 FAIL 時の修復の経路を宣言の内側に置く規則（§3）、試行の測定を実例2として追加（§6）、Graph 起動 Query の定数形を追加（§7）。
 - v004（2026-12-06）: AI-Loop LANE の照合の注記2点を反映した ── 修復の経路の上限（意味・前提に触れる FAIL は乗らず、停止する）を §3 に明記し、起動 Query に fail-closed の1句（定義とキットが読めない場合は、描かずに止まって報告する）を足した。
 - v005（2026-12-07）: 定義 v003 に追随した ── §3 の合流の宣言値に sync を加え、§4 に検査器の現行版（reader v0.3／paircheck v0.3）を明記した。
+- v006（2026-12-07）: 検査器の現行を reader v0.4 に進めた（sync の活性化を辺単位で計算する版。Ops LANE の地図の照合から生まれた）。
 
-EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v005
+EOF::AI_MAMMOTH_AI_GRAPH_DEPLOYMENT_KIT::v006

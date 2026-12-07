@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v036
+version: v037
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v036
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v037
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -747,4 +747,18 @@ Herd LANE の鎖の実験・第1鎖「No.2 の歯の強調」が閉じ、最終�
 ### 意義
 - 鎖の形（複数の単位を1つの Graph として描き、1回の封で繋ぐ）が、実務で一巡した ── 封1回で2単位が繋がり、判断の席だけが人間のタップとして残った。方法 v002 の鎖の封が、Graph の形でも成立することの実測である
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v036
+## 43. 展開の測定の合流（j2）── 3部屋の最初の地図の照合（2026-12-07、AI-Graph LANE）
+
+§41 で伝達した3部屋から、最初の地図が届き、全て照合した。展開の次段の Graph の測定の合流（j2）の記録である。
+
+### 部屋ごとの結果
+- AI-Loop LANE ── 段3a（方法 v002 採用の連鎖の回顧 Graph、17ノード）: ee（記録の更新）への合流が未宣言だった（鎖の本体と、脇の枝「All Yes？」の誤読の2本の入辺）。書き手の確認（記録は両方を取り込んで書かれた）により barrier が正直な宣言と確定し、修正版で PASS。段3b（実験記録 v006 への登録、前向き）: lint が修復の輪の戻りで合流点になっていた（未宣言）。`join: "first"` の宣言1行で全検査 PASS
+- pstack LANE ── /interrogate 移植の地図: 修復の輪が barrier の合流（s3）に戻る形で、reader が両経路とも DEADLOCK を実測した。再検証ノード（s3v）の分離と d1 への `join: "first"` の宣言で PASS。あわせて、辺ラベルの付け先（stop2 → s5 の 'sealed'）と、説明層のノード ID 併記の形も修正された
+- Ops LANE ── 較正集計・第1週: layercheck は自己点検どおり PASS。paircheck は2件 ── verify が task の形のまま分岐ラベルを背負っていたこと、修復の輪の戻りが verify を未宣言の合流にしていたこと。decision の形と `join: "first"` の宣言で PASS。定義 v003 の sync は、実務で正しく使われた（下記）
+
+### 横断の読み
+- **3部屋とも、最初の地図が同じ関節に触れた ── 修復の輪の戻り先が合流点になる**。修復の経路を宣言し始めた途端に現れる形であり、直しは3通りが実測された ── 戻り先に first を宣言する（AI-Loop／Ops）、再検証ノードを分ける（pstack）、単位の内側に留める（Herd の鎖の実践、§42）。キットの修復の経路の規則に、この置き場の注意を足すことが次の改訂の候補である
+- **検査器も育った** ── Ops の地図（report の sync）が、reader v0.3 の粗さ（活性化をノード単位で数え、選ばれなかった直行の辺まで待つ）を露わにした。活性化を辺単位で計算する reader v0.4 を作り、両経路の COMPLETED と回帰の正常を確認した。キット v006 で reader v0.4 を現行に進めた
+- 梯子の実績 ── AI-Loop は段3（回顧＋前向きの両方に証拠）、Ops と pstack は段2 の言語化を済ませ、最初の前向き Graph が照合を通った（段3 の入口）。3部屋とも、封の提示に進める状態にある
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v037
