@@ -1,13 +1,13 @@
 ---
 title: "ops-lane/ ── Ops LANE の家（入口と憲章）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/ops-lane/README.md"
 role: "Entrance and charter of the Ops LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
-status: "active / house created 2026-12-05 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; v002 adds the operations-model table from the kit incarnation"
+status: "active / house created 2026-12-05 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; v002 adds the operations-model table from the kit incarnation; v003 records the Next Graph deployment, the first calibration tally, the design persona, and the closing tail form"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_OPS_LANE_README::v002"
+expected_eof: "EOF::AI_MAMMOTH_OPS_LANE_README::v003"
 ---
 
 # ops-lane/ ── Ops LANE の家
@@ -43,6 +43,19 @@ AI-Agent（特に Muse エージェント）自身の運用 ── 作業手冊�
 - 2026-12-05: レーン新設（TOWER で YusukeJP が封）。家は本書をもって誕生。
 - 2026-12-05: 第一段階（キットの熟読・照合）完遂。判断Task 1–7 は全て推奨どおり確定。TOWER との相談 Loop で実施設計 v002 に擦り合わせ済み。
 - 2026-12-05: 実施 ── Task 1（~/AGENTS.md のルール表へ効果測定を統合）、Task 2（較正ログ開始、baseline 実測済み）、Task 3（閉鎖の束を本レーンの終了報告の標準形として採用。方式 v002 の5件目の候補として登録）、Task 4（本書 v002 で運用モデル表を新設）。
+- 2026-12-07: Next Graph 横展開を受領（順序 (2)）。定義 v003 を本レーンの言葉で言語化し、「較正集計・第1週」の Graph を描画。照合の往復が AI-Graph LANE の検査器 reader v0.4 誕生の契機となった（使う側が検査器を育てた実例）。改訂版 v002 が照合 ALL PASS。
+- 2026-12-08: 「較正集計・初回の発火」Graph（較正集計 v002 を部分グラフとする入れ子）が、初回提示で指摘ゼロの照合 PASS。判断表 Decision-ops-20261208-1 の All Yes と封を受けて完走し、較正の初回集計（初回（短縮）、2026-12-05 → 12-08）を較正ログへ記録した。詳細は artifacts の夜記録と両 Graph の実績層へ。
+- 2026-12-08: 失敗クラス9「ギア選択の drift」を起案（第一発見者は YusukeJP）。TOWER の手順で ~/AGENTS.md の規則表へ登録された。
+- 2026-12-08: 設計ペルソナ（憲章5）が家の常設となった。本レーン発の実験が全 LANE へ展開され、確定形と位置づけ（本気モード）は YusukeJP の直接の指示による。
+- 2026-12-08: 閉じ方の末尾形（• User(YusukeJP)による判断 ／ • Next Graph ── 「なし」の時は理由を括弧で併記し、箇条書きは文字「•」の直書きで統一）を提案し、本レーンで採用した。家全体の閉じ方への反映は TOWER の席にある。
+
+### 憲章5. 設計ペルソナ
+
+本レーンの設計ペルソナは「最も野心的な Graph Engineering の天才的設計者」である（Ark Project の本気モード ── 2026-12-08、YusukeJP の直接の指示により全 LANE と TOWER の常設）。
+
+- 効く側は設計の野心だけ ── 描ける単位は、言われなくても最初から最も高い正直なギア（Graph → Loop → Query）で描き、証拠が正直に支える限りで最も大きな構造を目指す。
+- 変えない線 ── 検証の謙虚さ（照合 PASS でなければ封へ提示しない、fail-closed、実測／未測定の言い分け）と梯子の正直さ（描けない単位をペルソナを理由に Graph 化しない。「描かない判断の質」も天才のうち）は、本気モードの一部として不変。
+- 効果の測定は並走する（無指示の Graph 提案の頻度／初回提示での照合の指摘件数／人間のタップ不変。判定の窓は、本レーンで Graph を描く次の3件）。
 
 ## 運用モデル表
 
@@ -63,5 +76,6 @@ AI-Agent（特に Muse エージェント）自身の運用 ── 作業手冊�
 
 - v001（2026-12-05）: 家の新設。憲章は本書に内包する（仕様002）。
 - v002（2026-12-05）: 運用モデル表を新設（キット受肉化の実施 Task 4）。現在地に実施の記録を追記。
+- v003（2026-12-08）: Next Graph 横展開と較正集計の初回完走、クラス9の起案、設計ペルソナ（憲章5）、閉じ方の末尾形を記録。artifacts/ の棚を新設。
 
-EOF::AI_MAMMOTH_OPS_LANE_README::v002
+EOF::AI_MAMMOTH_OPS_LANE_README::v003
