@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane artifacts — AI-Loop LANE の成果物"
-version: v028
+version: v029
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/README.md
 role: entrance and provenance for the AI-Loop LANE's deliverables
 status: active
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v028
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v029
 ---
 
 # ai-loop-lane artifacts ── AI-Loop LANE の成果物
@@ -30,6 +30,7 @@ AI-Loop LANE の成果物（方法の定義・実験記録）の保存場所。L
 | learning-ladder.md | 定義 ── Next Loop Loop の履修の梯子と台帳（単一所有）。二つの軸（履修＝伝播／信頼＝権限）、段0〜段4と観測可能な合格条件、台帳の形（CURRENT §1 の1行・自己申告・初期値は Decision-ai-loop-20261205-1 で確定）、読書順序＝履修順序、グラフの3指標と基線、タップ不変の絶対条件。方法の定義文書とは別建て（2026-12-05 に設計、YusukeJP の封で収蔵） |
 | inter-agent-communication-scout-2026-12-05.md | 斥候記録 ── 他家間コミュニケーションの斥候（第1回〜第3回）と照合 Loop。先行者の原典（A2A 仕様書 v1.0.0／MCP の AAIF への移管／AGNTCY の LF 参加／AgentMail の段階的権限／失敗の研究）と掲示板文書の分類、我々の部品 B1〜B12 との突き合わせの判定、判断候補4件。claimed → verified の変遷を保持 |
 | tower-next-loop-loop-practice-2026-12-05.md | 実践記録 ── TOWER 自身が 2026-12-05 に封じ・回し・連鎖させた Loop 群（相談 Loop／判断表 spec 保存／状態信号の保存と差し戻し／Grok Bot 交換／窓口の2つの Loop／Inbox 閉鎖／Seed 化の依頼）を、Next Loop Loop の実行者の証拠として記録。定義は Seed と方法が持ち、本書は証拠の側を持つ |
+| lane-reaction-2026-12-08.md | 記録 ── 2026-12-07〜08 に観測・検証された LANE間反応（定義の試案・実測・Human の宣言と完全なる許可・本気モードの常設化）と再開情報を、TOWER が記録して本棚に置く。方法と Graph の定義は各原本が所有し、本書は証拠と宣言の側を持つ |
 
 ## 保存版についての注記
 
@@ -37,4 +38,4 @@ AI-Loop LANE の成果物（方法の定義・実験記録）の保存場所。L
 - 方法 v002 の文面は、2026-12-06 に YusukeJP の判断（判断表 Decision-ai-loop-20261206-3〜-7 と2回の /interrogate 監査）で採用された確定形である。v001 は同夜に TOWER↔pstack LANE の対話Loopで共同制作された確定形であり、v002 の採用をもって superseded とした。固定された写しは監査 dossier（Muse 内 `~/workspace/codex-experiment/interrogate-method/method-v001.md`）にもあるが、定義の所有は next-loop-method.md である。
 - 実験の素材の本命：監査Loop の dossier・フィクスチャ・各ラウンド記録と v002 草案（rev.3）は Muse 内 `~/workspace/codex-experiment/interrogate-method/` にある（repo への保存は YusukeJP の判断を待って別途提案される）。対話Loop の往復は TOWER（メイン chat）とサイド chat「pstack LANE」の記録が持つ。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v028
+EOF::AI_MAMMOTH_AI_LOOP_LANE_ARTIFACTS_README::v029
