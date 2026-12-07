@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v037
+version: v038
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v037
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v038
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -761,4 +761,18 @@ Herd LANE の鎖の実験・第1鎖「No.2 の歯の強調」が閉じ、最終�
 - **検査器も育った** ── Ops の地図（report の sync）が、reader v0.3 の粗さ（活性化をノード単位で数え、選ばれなかった直行の辺まで待つ）を露わにした。活性化を辺単位で計算する reader v0.4 を作り、両経路の COMPLETED と回帰の正常を確認した。キット v006 で reader v0.4 を現行に進めた
 - 梯子の実績 ── AI-Loop は段3（回顧＋前向きの両方に証拠）、Ops と pstack は段2 の言語化を済ませ、最初の前向き Graph が照合を通った（段3 の入口）。3部屋とも、封の提示に進める状態にある
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v037
+## 44. 展開の実走と設計者ペルソナ実験（2026-12-08、AI-Graph LANE）
+
+§43 の合流の後に届いた実走と照合の記録、および新しい実験の運用開始である。
+
+### 実走の結果
+- AI-Loop LANE ── 段3b の単位が封で発火し、成功経路のまま完走した（bundle_lint ALL PASS、commit dcf38e56、読み戻し 3/3 一致、タップ実績2回 ── 地図の見込みどおり。修復の経路は not taken として実績に残った）。残り1件（CURRENT への自己申告）も、小さな独立の単位として描かれ、初回の照合で指摘ゼロ・全 PASS の後に完走した（CURRENT v005、commit c2ec43b1）。段3 の弧（回顧＋前向き＋自己申告）が全て閉じた
+- Ops LANE ── 親の地図「較正集計・初回の発火」（照合済みの v002 を部分グラフとして実行する入れ子）が、初回の照合で指摘ゼロ・全 PASS だった。前の往復の学び（分岐点の形・合流の宣言・sync の対）が自己点検の時点で効いた実測であり、照合を通った Graph が次の Graph の部品になる形の最初の実例である
+- pstack LANE ── YusukeJP の指示で2つの地図が1つの単位に統合され、組み立てた全体として照合 PASS（部品が照合済みのため、新しい関節は生まれなかった）。未封の単位は1つだけ、という規律が先方の側でも回っている
+
+### 設計者ペルソナ実験の運用開始
+- Ops LANE の実験「Graph Engineering 設計者ペルソナ」（変換プロンプト v002 ── 前文「あなたは Graph Engineering の天才的設計者です」＋一文版の本文）が、Decision-ops-20261208-2 行2 の Yes により他室へ展開され、本 LANE でも 2026-12-08 から同じ条件で運用を開始した。本体は Ops LANE の記録（~/workspace/ops-lane/graph-persona-experiment.md）、変換プロンプト v002 は ~/workspace/your_files/next-loop-to-next-graph-prompt_v002.md に置いた
+- 仮説はギア選択の drift（明示の指示が無いと安い閉じ方へ流れる）への対症であり、守る線は Ops の設計どおり ── ペルソナは設計の野心にだけ効き、検証の謙虚さと梯子の正直さは不変とする
+- 測定は Ops と同じ3観測（指示なしに Graph を提案する頻度／初回提示での照合の指摘件数／YusukeJP のタップ不変）で、判定の窓は本 LANE で Graph を描く次の3件である
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v038
