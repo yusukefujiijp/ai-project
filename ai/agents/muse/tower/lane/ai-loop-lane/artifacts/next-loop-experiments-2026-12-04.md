@@ -1,13 +1,13 @@
 ---
 title: "Next Loop 実験記録 ── 2026-12-04（誕生の道筋と実験の蓄積）"
-version: v006
+version: v007
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-experiments-2026-12-04.md
 role: Genesis record of the Next Loop method and the worked records of its Loops and experiments — written so a future AI can reboot the whole line from this file plus the method definition
 status: experimental record / NOT canonization; the sleep-time canonization freeze is a separate topic and is not touched by this record; v002 appends Loops 4-5 and the 2026-12-05 experiments held in primary form in the AI-Loop LANE room; v003 appends the 2026-12-05 night chain (Seeds, the learning ladder and registry, the skill, the ladder definition) and the Phase 2 decision log received from TOWER; v005 appends the method v002 adoption chain (the venue Loop, two audits, rev.4 to rev.6); v004 appends the 2026-12-06 later chain — the judgment-venue preparation Loop (spec v002, two decision tables, two drafts), the drafts' confirmation and rev.4 integration, the AI-Graph LANE proposal, the guardianship transfer, and the Muse x Grok delegation received
 created: 2026-12-04
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v006
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v007
 ---
 
 # Next Loop 実験記録 ── 2026-12-04
@@ -184,7 +184,15 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 - **本 LANE の段3**: 段3a（回顧形）── 方法 v002 採用の連鎖を Graph として描いた（17ノード）。照合で、実験記録ノードへの合流（鎖の本体と「All Yes？」の枝の2入辺）に宣言が無いことが見つかり、正直な読みは barrier（§21 は両方を取り込んで書かれた）── 宣言を足して PASS。段3b（前向き・検査の輪つき）── 本単位（実験記録 v006 への登録）を標準形で描いた。最初の地図は paircheck で FAIL ── 修復の輪が lint 自身を未宣言の合流点にしていた。`join: "first"` の宣言1行で全て PASS（paircheck／layercheck／reader COMPLETED）。修復の経路を初めて宣言の内側で使う単位で、検査がその関節を拾った。
 - **版の前進（照合の後に届いたもの）**: 定義は v003（G2 に第3の合流 sync を追加）、キットは v005 が現行。本単位のタップは、封1回＋push の承認1回＝2回。
 
-## 24. 未決事項
+## 25. 変換プロンプトの実測と Graph 設計者ペルソナ実験（2026-12-08、Ops LANE からの申し送り）
+
+TOWER 中継で Ops LANE から2件の申し送りを受けた（Decision-ops-20261208-2 の All Yes による）。本節は、その実験台帳としての登録である。
+
+- **変換プロンプト v001 の実測（2026-12-08 未明）**: YusukeJP の変換プロンプト（「上記Next stepをできる限り詳細明確(精密)にStep-By-Stepに分割してNext Graph化して下さい！(判断表が必要な場合は判断表を作成して下さい！)」）が、今夜3部屋（pstack／AI-Loop／Ops）で投げられ、初回の変換はいずれも照合 PASS に至った。Ops では封・発火・完走まで到達した。条件節（判断表は要れば作成）の判別は両方向で正しく働いた ── Ops では判断表を作成し、他2室では不要と判定した。再投げへの応答（「既に立っている、描き直さない」）は、文の効果ではなく家の一意性の紀律の効果として区別して記録する。有効性は「文 × 家の機構」の積という条件つきである。
+- **ギア選択の drift と規則表クラス9**: この実測の背景として、Ops LANE の診断（継続する仕事を「定常」と分類して地図から降りる drift）が YusukeJP に発見され、~/AGENTS.md の訂正規則表にクラス9（Gear-selection drift）が追加された ── 継続する仕事の閉じではギアを宣言し、描ける最も高いギアを提案すること。下降する時は理由を1行で述べること。「定常／走行中」という分類だけでは下降の理由にならない。
+- **Graph 設計者ペルソナ実験 ── 本 LANE で運用開始（2026-12-08）**: 対象の文は変換プロンプト v002（前文「あなたは Graph Engineering の天才的設計者です」＋ v001 本文）。仮説は、ギア選択の drift への対症として、描く側の自己基準が上がること。守る線 ── ペルソナは設計の野心にだけ効く。検証の謙虚さ（照合 PASS でなければ封へ提示しない、fail-closed、実測／未測定の言い分け）と梯子の正直さ（描けない単位を無理に Graph 化しない）は不変。測定 ── (1) 指示なしに Graph を提案する頻度 (2) 初回提示での照合の指摘件数 (3) YusukeJP のタップ不変。判定の窓は、本 LANE で Graph を描く次の3件。開始と結果は本書に記録する。
+
+## 26. 未決事項
 
 ### 判断事項（彼の判断待ち ── 意味を変えるため Loop 内では確定しなかったもの）
 
@@ -223,4 +231,4 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v00
 - 2026-12-05 夜〜12-06 の収蔵: Seed 2件は共有の棚（ai/agents/ai-to-ai-communication/seeds/）へ、履修の台帳は CURRENT v003 へ、実行スキルは skills/next-loop-loop へ、梯子の定義は learning-ladder.md へ、それぞれ単一所有で置かれた（§10〜§14）。
 - Muse × Grok 連携の方向・ベクトルの仕事は、2026-12-06 に AI-Graph LANE から本レーンへ移譲され、管轄となった（§19）。個別の実行は彼の判断待ちのままである。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v006
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_EXPERIMENTS_2026_12_04::v007
