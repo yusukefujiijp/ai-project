@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK100_18_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:18",
     "created": "2026-12-08",
     "updated": "2026-12-08",
     "timezone": "Asia/Tokyo",
-    "update_reason": "17→18の準備。保存照合・送達・受入れ・実表示は観測後に記録。"
+    "update_reason": "18の本文送達・自身の受入れ・確定Title・活動先切替を確認。"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -72,7 +72,7 @@
   },
   "now": {
     "priority": "17のArk-Coachingを、起動本文の再開点と本人の優先順位に沿って継ぐ。",
-    "next": "指定読解、確定Titleと意味の再構成。起動本文のみならHuman Review。",
+    "next": "Human Review。次の本人入力を受け取り、起動本文の再開点から対話を続ける。",
     "deferred": [
       "JMF・賛美集の追加調査",
       "GitHub全体の整理",
@@ -111,16 +111,23 @@
       "scene": "bedtime-care",
       "item_id": "bedtime-recall-conversation",
       "scope": "会話内点検。実生活の効果は未確認。"
+    },
+    "preparation_commit": "fbc53ce47a607284af8059ab20e5947ccfb6292c",
+    "preparation_blobs": {
+      "README.md": "8e6e0153051772a9b5f2618d38a3e3c84c95e0ad",
+      "handoff.md": "d05adcc14b886d1dbf7494e871843b14a304e8ca",
+      "state.json": "93f715ca3361fb112e5166669df403e8a5f29860"
     }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "未記録",
-    "delivery": "未記録",
-    "target_reconstruction": "未記録",
-    "target_title_display": "未記録",
-    "activity_destination": "準備時点では17",
-    "source_heart_removal": "未記録"
+    "remote_verified": "準備コミットとmainから三原本を全文再取得し、作成本文、Identity、末尾・Bindingを照合。準備コミットの差分は指定三原本のみ。",
+    "delivery": "同一Projectの既存一覧で一致先を確認し、一件作成。起動本文を一度送信し、UIからコピーした送達済み全文3603 UTF-16コード単位が原稿と一致。",
+    "target_reconstruction": "18が七資料の読解順・全文範囲・Identity・実末尾・固定blob・Bindingを示し、再開点、最新の本人指定、本人報告と解釈、未確認・保留を再構成してHuman Reviewへ戻った。初回冒頭のTitle一行コード面はコピーした文字列が確定値と完全一致。",
+    "target_title_display": "先頭❤️一つを含む確定Titleを会話とProject一覧で再読込後に照合。",
+    "activity_destination": "本人の承認に従い、18の受入れと確定Title実表示を確認後、同一Projectの活動先を17から18へ切替。",
+    "source_heart_removal": "17の先頭❤️だけを解除し、再読込後に17の残りのTitleと18の❤️付きTitleを同一Project一覧で照合。",
+    "human_access": "準備元AIが送達・18自身の受入れ・活動先の表示を直接確認。本人端末の到達・実利用・実生活効果は未観測。"
   },
   "eof_sentinel": "EOF::ARK100_18_CURRENT_STATE::v001"
 }
