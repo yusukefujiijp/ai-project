@@ -1,12 +1,12 @@
 ---
 title: "判断Task 一覧 ── Fujii の目と判断を待つ事項"
-version: "v006"
+version: "v007"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/judgment-tasks.md"
 status: "active / the Herd LANE's judgment tasks, all Feedback-waiting items; tasks recorded since 2026-11-03; Tasks 2, 3, 11 and 14 closed by YusukeJP's device verdicts on 2026-12-06 (Decision-herd-20261206-1); front matter added 2026-12-06 (Decision-herd-20261206-2) in the standard form, body unchanged by the addition; Tasks 1, 4, 5, 6, 7, 9, 10, 12 and 13 decided on 2026-12-06 (Decision-herd-20261206-3 to -6, All Yes); Task 8 decided and Task 12's two manners fixed on 2026-12-06 (Decision-herd-20261206-7 and -8, All Yes); Task 8 closed on 2026-12-06 by YusukeJP's adoption of both re-derivation candidates, integrated as deck v025; Tasks 10, 12 and 13 completed on 2026-12-06 (Decision-tower-20261206-1, All Yes): DESIGN-LAW v004 canonized, the story page stored, and the Task 12 slider shipped as deck v026"
 created: "2026-11-03"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v006"
+expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v007"
 ---
 
 # 判断Task 一覧 ── Fujii の目と判断を待つ事項
@@ -14,7 +14,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v006"
 AI が勝手に決めず、提示して止まっている事項の全部。各 Task は「決めること／現状と問題／選択肢／決めたら何が起きるか／AI の見立て／決め方」で構成する。
 
 **Feedback の定義（2026-11-27、YusukeJP と共有）**： 本書の Task は全て「Feedback 待ちの事項」である。Feedback とは、AI が作ったものを Human が実物・実機の目で見て返す一言の反応であり、その一言が「残す／直す／戻す」を決める。AI 自身の検証（描画・ゲート・照合）は自己点検であって Feedback ではない ── 現実がループに入る唯一の点が Feedback である。
-最終更新： 2026-12-06（判断Task 6 の完遂 ── Next Graph 試行の最初の単位として実行され、実機で採用された ── を反映）
+最終更新： 2026-12-07（歯の強調の完遂 ── 鎖の実験・第1鎖として実行され、実機で採用された ── を反映）
 
 ---
 
@@ -91,6 +91,7 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **決め方**： 判断Task 4・5 と束ねて。
 - **決定（2026-12-06）**： 乙「付ける」で確定（Decision-herd-20261206-3 #2 の Yes）。実装は次の単位で、設計の提示から始める。本 Task は決定済み・実装待ちとして残す。
 - **完遂（2026-12-06、Next Graph 試行の最初の単位として実行）**： Next Graph の雛形「デッキ改訂の検証の輪」に当てはめて実行した ── 設計・実装（再生ボタンで開始し約3秒で3段階の消失、歯で停止、復活で帰還、手タップ・覚醒との合成）→ 検証3群（群1 作法： 初回で復活後のラベル残留の FAIL を検出・修正して PASS／群2 非干渉： 差分は No.2 の結線のみ・画像全点不変／群3 法則照合： 提示文に例外の根拠「消失は受動的な出来事です。絶滅の進行は、誰の操作も待ってはくれません」を明示）→ barrier 合流 → 提示 → 実機 Feedback。デッキ v028 として発行（gate 通過・1,798,516 bytes）。実機 Feedback（2026-12-06）： 再生中の実機スクリーンショットとともに「最高です（101/100）」── 大きな歯の生えた姿が「最後の歯のアップを考えるとストーリー的に必須」と評され、採用。本 Task は閉じる。なお同 Feedback で「歯はもっと強調しても良い」との所見があった ── これは本単位の柵（結線と提示文）の外の作画の改訂であり、次の単位として別途提示する。
+- **歯の強調の完遂（2026-12-07、鎖の実験・第1鎖として実行）**： Task 6 の Feedback から切り分けられた作画の単位を、Next Graph の鎖（単位1 候補づくり → 判断 d1 → 単位2 統合と検証の輪 → 単位3 提示と収蔵）として実行した。候補は元の歯の画素そのものの拡大で作り（弱 +20%／中 +40%／強 +60%、歯以外の画素は不変）、d1 で YusukeJP が「強（+60%）」を選択。統合後の検証3群はすべて PASS（作法／非干渉 ── 変わった画像は消失フレーム2点のみ／法則照合 ── 歯だけが育ち、根拠は既存の提示文が担う）。デッキ v029 として発行（gate 通過・1,797,404 bytes）。実機 Feedback は Decision-tower-20261207-3 行1 の All Yes（2026-12-07）で採用が確定し、収蔵された。鎖の実測： 封1回＋d1 の選択1回＋収蔵 push のカード1回で、候補づくりから収蔵までが閉じた。
 
 ## 判断Task 7 ── 群れ監査の「二層フレーム」を採用するか
 
@@ -193,4 +194,4 @@ AI が勝手に決めず、提示して止まっている事項の全部。各 T
 - **AI の見立て**： 乙（言葉だけのフルLP）。このファイルは共有されて初めての人の手に渡る「玄関」でもあるから。ただし今回の展開（v021）とは混ぜず、次のマイルストーンとして作る。
 - **決め方**： 甲/乙/丙を一言で。乙なら、まず文面と構成案を提示してから実装する。
 
-EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v006
+EOF::AI_MAMMOTH_HERD_JUDGMENT_TASKS::v007
