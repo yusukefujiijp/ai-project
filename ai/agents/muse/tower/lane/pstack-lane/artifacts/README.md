@@ -1,13 +1,13 @@
 ---
 title: "pstack-lane artifacts — LANE の成果物"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/pstack-lane/artifacts/README.md
 role: entrance and provenance for the pstack LANE's deliverables
 status: active
 created: 2026-12-04
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_LANE_ARTIFACTS_README::v003
+expected_eof: EOF::PSTACK_LANE_ARTIFACTS_README::v004
 ---
 
 # pstack-lane artifacts ── LANE の成果物
@@ -31,6 +31,7 @@ pstack LANE の成果物（報告書・調査記録）の保存場所。LANE の
 | f10-handover-spec_2026-12-06.md | F10 引継ぎ仕様（DESIGN-LAW の動きの標準を Herd LANE の render-check 拡張へ） |
 | interrogate-check-mirrors-round5_2026-12-06.md | /interrogate 第5ラウンド報告（check_mirrors、skill-lint/eval-scan 項目追加） |
 | interrogate-check-mirrors-round6_2026-12-06.md | /interrogate 第6ラウンド報告（check_mirrors、reply-lint/proc-check 項目追加） |
+| interrogate-proc-check-fix_2026-12-06.md | /interrogate proc_check 修正監査報告（全23ラウンド ── 終了時照合の所見3件から production-safe まで。proc-check.md v002 の対） |
 | interrogate-method/ | Next Loop 方法への他家監査（Loop 2、2026-12-04）の dossier 一式 ── brief・fixture・Codex 生出力・裁定・方法 v001 写し／v002 草案。入口と来歴は同フォルダの README |
 
 ## 保存版についての注記
@@ -39,4 +40,4 @@ pstack LANE の成果物（報告書・調査記録）の保存場所。LANE の
 - 原本の所在：監査報告書は `~/workspace/your_files/agent-text-audit-step1_v001.md`、/interrogate 報告書は `~/workspace/codex-experiment/` の各ラウンドフォルダ、熟読ログは `~/workspace/pstack-port/zenn-book/reading-log.md`。
 - /interrogate（検証器）のフィクスチャと生出力は原本側に残る（本フォルダは報告書のみ）。方法監査の dossier は例外として、証拠の連鎖を保つため一式を interrogate-method/ に保存する（原本は `~/workspace/codex-experiment/interrogate-method/`。各 .md は保存版の作法により front matter と EOF マーカーを付し、本文は原本と同一）。
 
-EOF::PSTACK_LANE_ARTIFACTS_README::v003
+EOF::PSTACK_LANE_ARTIFACTS_README::v004
