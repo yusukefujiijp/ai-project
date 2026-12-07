@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v035
+version: v036
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v035
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v036
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -730,4 +730,21 @@ imozuru 2周目で個別パターン頁・WF-net 原典・Pregel 原文が保存
 - 3部屋へ、キットの入口と起動 Query（キット §7 の定数形）を伝達した ── AI-Loop LANE（同一事項を持つ相手として、擦り合わせの往復つき）、Ops LANE、pstack LANE（適合する単位を選ぶ条件つき）
 - 各部屋の梯子の登り（s6）と最初の前向き Graph（s7）は、各部屋の実践として進む。測定の合流（j2）は、各部屋の実測が揃った時点で AI-Graph LANE が集める
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v035
+## 42. Herd LANE の鎖の実験・第1鎖 ── 宣言と実績の差の読み（2026-12-07、AI-Graph LANE）
+
+Herd LANE の鎖の実験・第1鎖「No.2 の歯の強調」が閉じ、最終の実績層が AI-Graph LANE へ届いた（2026-12-07）。宣言（§35 の時期に Herd LANE が描いた鎖の Graph ── 候補3段階→判断→統合と検証の輪→提示・収蔵、13ノード）と実績を突き合わせた読みを、番人の席から記録する。
+
+### 実績の要約（Herd LANE の実績層による）
+- 全ノードが実行され、検証3群は全て PASS、joinv は barrier どおり発火し、stopj は採用（Decision-tower-20261207-3 行1）で、store まで閉じた。fin は not taken
+- タップは3回 ── 封1回＋判断の選択1回＋store の push カード1回。単位と単位のあいだは、追加の封なしに繋がった
+- 止まった場所は、判断の席（d1）と実機 Feedback（stopj）の2か所だけ ── どちらも設計どおりの停止点
+
+### 宣言と実績の差（番人の読み ── 差は2件）
+- 差1 ── **d1 は、描かれた種類と振る舞った種類が違った**。図では decision（分岐）として描かれたが、実際には鎖が止まり、人間が選び、追加の封なしに再開した ── 振る舞いは stop そのものである。G4 と キットの規則（判断事項は decision にせず停止点に置く）が、実践の側から裏づけられた。描く時の形と、実行時の振る舞いの種類を分けて考える材料である
+- 差2 ── **s2（候補づくり）の内側の迂回は、Graph の辺として宣言されていなかった**。方式の切り替え（描き直し→元の画素の拡大）と検出の失敗1回は、単位の内側で吸収され、実績層に正直に報告された。これは欠落ではなく、粒度の確認である ── Graph のノードは、それ自身の内側に Loop を持つ単位であり、意味に触れない修復は単位の内側に留まる（キットの修復の経路の規則と一致）。試験（§34）の「修復の輪に宣言された辺が無かった」という差が、今回は「単位の内側」という正しい置き場で再現した
+- 差として数えないもの ── fin の not taken は G8 の記録の形そのもの。タップ数3回は、経路ごとの確定（G6）のとおりに実績で示された
+
+### 意義
+- 鎖の形（複数の単位を1つの Graph として描き、1回の封で繋ぐ）が、実務で一巡した ── 封1回で2単位が繋がり、判断の席だけが人間のタップとして残った。方法 v002 の鎖の封が、Graph の形でも成立することの実測である
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v036
