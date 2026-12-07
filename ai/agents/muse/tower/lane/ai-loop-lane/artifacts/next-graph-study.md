@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v034
+version: v035
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v034
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v035
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -719,4 +719,15 @@ imozuru 2周目で個別パターン頁・WF-net 原典・Pregel 原文が保存
 - paircheck R6（到達可能性 ── どの経路でも到達できないノードの検出）は、次の検査器の単位の候補として残る（§39）
 - TOWER への Graph Engineering 移植の計画は、残る実践の試行（pilot ── TOWER の実在の管制1件を Graph で回す）が次の単位である
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v034
+## 41. 展開の次段の発火 ── stop1 の確定と3部屋への伝達（2026-12-07、AI-Graph LANE）
+
+§35 で設計し、未封のまま置かれていた展開の次段の Graph は、YusukeJP の判断（Decision-tower-20261207-3 行4、2026-12-07 のチーム会議の判断表）で stop1 が確定し、発火した。
+
+### stop1 の確定
+- 展開先と順序は §35 の候補のとおりに確定した ── (1) AI-Loop LANE (2) Ops LANE (3) pstack LANE (4) Dots／GitHub は適合する単位が現れた時点で
+
+### 伝達（s5 の実行）
+- 3部屋へ、キットの入口と起動 Query（キット §7 の定数形）を伝達した ── AI-Loop LANE（同一事項を持つ相手として、擦り合わせの往復つき）、Ops LANE、pstack LANE（適合する単位を選ぶ条件つき）
+- 各部屋の梯子の登り（s6）と最初の前向き Graph（s7）は、各部屋の実践として進む。測定の合流（j2）は、各部屋の実測が揃った時点で AI-Graph LANE が集める
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v035

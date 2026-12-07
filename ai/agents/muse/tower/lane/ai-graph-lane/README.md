@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v032"
+version: "v033"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v032"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v033"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -75,7 +75,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-07: 改訂単位の設計と実測が完了した ── 第3の合流 sync を reader v0.3／paircheck v0.3 に実装し、行き詰まりの形が sync で完走することを実測した（研究記録 v032、§38）。改訂文案の核も用意した。定義そのものはまだ変更していない。
 - 2026-12-07: 原典照合が定義文の水準で完遂した ── sync の意味規則は WCP7 と一致（構造の条件を文案に追記）、first の明確化にリセットの条件を追加、soundness の3条件と検査器の対応を確定し、未対応の1件（dead node の検出＝paircheck R6 候補）を見つけた（研究記録 v033、§39）。
 - 2026-12-07: 定義 v003 への改訂が完走した ── G2 に第3の合流 sync と first の明確化を反映し、キット v005 と検査器の正本（reader v0.3／paircheck v0.3）が追随した（研究記録 v034、§40）。原典照合から改訂までの一連が閉じた。
-- 次の仕事： TOWER への移植の計画の残り ── 実践の試行（TOWER の実在の管制1件を Graph で回す）。検査器の側では paircheck R6（到達可能性）が候補。imozuru 実験（LangGraph の合流）は1周目が次の手がかり。
+- 2026-12-07: 展開の次段が発火した ── stop1（展開先と順序）が確定し、AI-Loop／Ops／pstack の3部屋へ起動 Query を伝達した（研究記録 v035、§41）。同じ日に imozuru 実験の1周目も完走した（原文5件＋追跡4件を保存）。
+- 次の仕事： 各部屋の梯子の登りと最初の前向き Graph の測定を集めること（j2）。TOWER への移植の計画は、実践の試行が残る。検査器の側では paircheck R6（到達可能性）が候補。
 
 ## 来歴
 
@@ -111,5 +112,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v030（2026-12-07）: 改訂単位の設計と sync の実測を現在地に記録。
 - v031（2026-12-07）: 原典照合の完遂（定義文の水準）を現在地に記録。
 - v032（2026-12-07）: 定義 v003 への改訂の完走を現在地に記録。
+- v033（2026-12-07）: 展開の次段の発火（stop1 の確定と伝達）を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v032
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v033
