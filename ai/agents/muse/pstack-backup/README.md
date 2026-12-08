@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v034
+version: v035
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v034
+expected_eof: EOF::PSTACK_BACKUP_README::v035
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -127,6 +127,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 | スキル | 状態 |
 |---|---|
+| /no-prose | 棚卸し・評価済み（2026-12-08、Decision-pstack-20261208-3 行1）。上流 v0.15.51 で追加されたスキル。発動条件は家に実在する ── 2026-12-04 に本人の監査プロンプトで家の文書へ step 1（棚卸し・分類）と step 2（機構化）を実行済みで、文書監査は継続する実務。依存は principle-encode-lessons-in-structure と Eval プレイブックで、いずれも移植済み ── 未移植の依存を持たない。disable-model-invocation: true（明示の発動のみ）で封の文化と両立する。評価: 移植を推奨 ── 移植そのものは別の単位として封を仰ぐ。原本スナップショットは ~/workspace/pstack-port/upstream/skill-no-prose.md |
 | /interrogate | 発動済み（2026-12-02）。初仕事: bundle_lint への攻撃的検査、裏づけ済み欠陥7件。当初はスキル未移植、方法のみで実行。同夜、変更後ゲートへの遡及実施も完了（回帰10/10、新規6群は 2026-12-03 に修正）。検証器への /interrogate は「検証器自身への変更」を発動条件とする定期監査となった。**2026-12-08、移植済み** ── Next Graph の単位として封で実行し、適応の判断（arena／in-your-own-words の読み）は Decision-pstack-20261208-1（All Yes）で確定。本文は原文のまま（skill_lint で VERBATIM として機械照合）、鏡は interrogate.md |
 
 ## 再建手順（原文移植が失われた場合）
@@ -174,5 +175,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-08・/interrogate 移植）: スキル /interrogate を移植した（39本目、上流 v0.15.51）。Next Graph の単位として封で実行し、stop1 の判断（arena／in-your-own-words の読み ── Decision-pstack-20261208-1、All Yes）を経て頭注に読みを確定。本文は原文のまま、鏡 interrogate.md v001 を新設。登録は2面 ── skill_lint の REGISTRY へ追加（分類は VERBATIM ── 頭注の読みは correct の先例どおり分類を変えない。監査で ADAPTED の本文検査素通りと docstring の化石化を検出し、分類の訂正・文言の精密化と併せて修正、/interrogate 2ラウンドで確認）と、check_mirrors の pairs へ追加（鏡 check-mirrors.md を v008 に同期。監査でフィクスチャ世界の未拡張を検出して修正、回帰 37 PASS）。あわせて pstack LANE の家の憲章へ設計ペルソナ（最も野心的な Graph Engineering の天才的設計者）の常設を反映した（house README v009）。
 
-EOF::PSTACK_BACKUP_README::v034
+更新記録（2026-12-08・判断表 Decision-pstack-20261208-3 の実行）: (行1) /no-prose を棚卸しに登録し評価した（上記の表）。(行2) rule-table の鏡を v004 へ同期 ── 第9類「ギア選択の漂移」を含む現行10行相当（データ9類＋見出し）に一致し、check_mirrors の残存 DRIFT は解消する。(行3) 日次ウォッチ cron の基線を39本へ更新し（step 4 に pstack_interrogate を追加）、step 5 の報告語彙をチェッカーの実出力（DRIFT／MISSING／UNCOVERED／UNREGISTERED／UNKNOWN）に整合させた。反映は file → live cron → 鏡（watch-cron.md v010）の順。あわせて、live cron だけに在った種別札の段落（2026-12-07 追加）を正本ファイルへ取り込んだ。(行4) skill.yaml 7本（bug_fix／multi_phase_plan／pause_safely／prototype／experience_first／test_behavior_not_implementation／type_system_discipline）の description を引用符で括り strict YAML 化した ── ローカルのみの修正（鏡は SKILL.md のみを持つ）で、skill_lint の NOTE は 7 → 0 になった。
+
+EOF::PSTACK_BACKUP_README::v035
 
