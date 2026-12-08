@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v036
+version: v037
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v036
+expected_eof: EOF::PSTACK_BACKUP_README::v037
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -41,10 +41,10 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | bundle-lint.md | v011 | 2026-12-04 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査4点、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
-| check-mirrors.md | v009 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| check-mirrors.md | v010 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
-| skill-lint.md | v003 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
+| skill-lint.md | v004 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
 | bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
@@ -181,5 +181,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-08・判断表 Decision-pstack-20261208-4 の実行）: /no-prose を移植した（40本目、pstack_no_prose、上流 v0.15.51、本文は原文のまま VERBATIM）。skill_lint と check_mirrors へ登録し、変更した検証器には /interrogate を実施した ── skill_lint は27ラウンドの攻撃と修正を経て収束（name 照合の parser 化、重複キー拒否、ヘッダ照合の blockquote 絞り込みと fence／コメントの意味論、RESULT／NOTE の正直化。残差は docstring に宣言）。鏡は no-prose.md v001、check-mirrors.md v009、skill-lint.md v003。監査の記録は家の外（Codex 実行ディレクトリ）に残る。なお日次ウォッチ cron の基線表記（39本）は次の更新で40本へ揃える。
 
-EOF::PSTACK_BACKUP_README::v036
+訂正（2026-12-08、同日）: 上記の束（v036）で check-mirrors.md v009 と skill-lint.md v003 のスクリプト fence の閉じが3連バッククォートになっており、check_mirrors が両鏡を UNKNOWN（unterminated）と判定した。読み戻し照合で発見し、4連バッククォートの正しい形で v010／v004 として再送する。台帳は v037。
+
+EOF::PSTACK_BACKUP_README::v037
 

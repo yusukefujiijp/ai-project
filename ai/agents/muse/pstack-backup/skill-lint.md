@@ -1,13 +1,13 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v003
+version: v004
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v003"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v004"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
@@ -530,6 +530,6 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
-```
+````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v003
+EOF::PSTACK_BACKUP_SKILL_LINT::v004
