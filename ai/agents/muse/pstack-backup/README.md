@@ -33,7 +33,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | figure-it-out.md | 適応ヘッダつきスキル（未移植スキルへの参照注記あり） | custom-skills/pstack_figure_it_out/ |
 | correct.md | 適応ヘッダつきスキル | custom-skills/pstack_correct/ |
 | interrogate.md | 適応ヘッダつきスキル（arena／in-your-own-words の読みの注記あり） | custom-skills/pstack_interrogate/ |
-| no-prose.md | 適応ヘッダつきスキル（参照先の読みと Eval プレイブックへの相対リンクの注記あり） | custom-skills/pstack_no_prose/ |
+| no-prose.md | 適応ヘッダつきスキル（Eval プレイブックのリンクは鏡 eval.md） | custom-skills/pstack_no_prose/ |
 | eval.md | 適応ヘッダつきプレイブック（arena 未移植・判定者の制約の注記あり） | custom-skills/pstack_playbook_eval/ |
 | session-pickup.md | 適応ヘッダつきプレイブック（Muse の足跡への置換あり） | custom-skills/pstack_playbook_session_pickup/ |
 | investigation.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_investigation/ |
@@ -72,7 +72,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - アダプタ: pstack_muse_adapter（Muse 原作）
 - 原則12: prove_it_works / encode_lessons_in_structure / attack_the_premise / laziness_protocol / sequence_verifiable_units / guard_the_context_window / build_the_lever / fix_root_causes / explain_the_number / separate_before_serializing_shared_state / minimize_reader_load / never_block_on_the_human（適応注記つき）
 - スキル5: reframe / sharpen / figure_it_out / correct / interrogate（適応ヘッダつき、2026-12-08）
-- スキル1（2026-12-08、第12弾）: no_prose（適応ヘッダつき ── 参照先は移植済みの2点に読み、Eval プレイブックへの相対リンクはこの配置では解決しないことを注記）── スキルは計6本、移植は計40本
+- スキル1（2026-12-08、第12弾）: no_prose（適応ヘッダつき ── 参照先は移植済みの2点に読み、Eval プレイブックのリンクは鏡 eval.md を指す）── スキルは計6本、移植は計40本
 - プレイブック4: authoring_a_skill / investigation / session_pickup / eval
 - 追加の原則12（2026-12-01、第5〜10弾）: subtract_before_you_add / make_operations_idempotent / foundational_thinking / model_the_domain / redesign_from_first_principles / outcome_oriented_execution / boundary_discipline / experience_first / exhaust_the_design_space / test_behavior_not_implementation / type_system_discipline / migrate_callers_then_delete_legacy_apis ── これで上流の原則は全24本が揃った
 - 追加のプレイブック4（2026-12-01、第5〜10弾）: bug_fix / multi_phase_plan / prototype / pause_safely ── 移植済みプレイブックは計8本
@@ -140,6 +140,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 4. skill.yaml を添える: name（フォルダ名と一致）、title、description（一文）、category「Work and knowledge」、include_in_prompt: false。
 5. 機械照合する: 上流の本文行が移植側に全て存在すること（見出し記号の差は許容し、報告する）。
 6. ルーターの Playbooks 節と原則インデックスが、新しい構成と一致するよう直す。
+7. 本文の相対リンクは、このバックアップ内の鏡のパスか上流の絶対URLへ書き換えてから置く。pstack-backup に残った死んだ相対リンクは `python3 tools/check_markdown_links.py` が失敗させ、基準ファイルへは足さない。
 
 更新記録（2026-12-04）：Eval プレイブックの移植を上流 v0.15.51 の改訂に合わせて更新した（eval.md 鏡 v002）。他の移植37件は従来のベースラインのまま。
 
