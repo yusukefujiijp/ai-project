@@ -1,13 +1,13 @@
 ---
 title: "cases/ ── Skill LANE の事例集"
-version: "v007"
+version: "v008"
 canonical_path: "ai/agents/muse/tower/lane/skill-lane/cases/README.md"
 role: "Entrance to the Skill LANE's case shelf"
-status: "active / created 2026-11-15 under Standard 001 (every folder has a README); Case 002 added on 2026-11-15 (v002); Case 003 added on 2026-11-15 (v003); Case 004 added on 2026-11-27 (v004); Case 005 added on 2026-11-27 (v005); Case 006 added on 2026-12-08 (v006); Case 007 added on 2026-12-08 (v007)"
+status: "active / created 2026-11-15 under Standard 001 (every folder has a README); Case 002 added on 2026-11-15 (v002); Case 003 added on 2026-11-15 (v003); Case 004 added on 2026-11-27 (v004); Case 005 added on 2026-11-27 (v005); Case 006 added on 2026-12-08 (v006); Case 007 added on 2026-12-08 (v007); Case 008 added on 2026-12-08 (v008)"
 created: "2026-11-15"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_CASES::v007"
+expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_CASES::v008"
 ---
 
 # cases/ ── 事例集
@@ -23,5 +23,6 @@ expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_CASES::v007"
 - [005_case004-count-correction.md](005_case004-count-correction.md) ── Case 005：Case 004 の記録の件数の訂正（数の照合による検出、注記つき訂正、生きている要約の無数化）。
 - [006_save-agent-era-revision.md](006_save-agent-era-revision.md) ── Case 006：$save スキルの AI-Agent／AI-Graph 時代への改訂（保存の二相、起動Query の二形化、完了基準の接続）。
 - [007_save-query-form-names.md](007_save-query-form-names.md) ── Case 007：$save の起動Query 二形の改名（文脈を持たない読み手に意味が伝わる名前へ）。
+- [008_lint-skills-zone-and-hub-reflection.md](008_lint-skills-zone-and-hub-reflection.md) ── Case 008：bundle_lint の skills 圏拡張と、Skills Hub への $save 改訂の反映。
 
-EOF::AI_MAMMOTH_SKILL_LANE_CASES::v007
+EOF::AI_MAMMOTH_SKILL_LANE_CASES::v008
