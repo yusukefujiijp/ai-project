@@ -1,20 +1,20 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v033
+version: v034
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-01
+updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v033
+expected_eof: EOF::PSTACK_BACKUP_README::v034
 ---
 
 # pstack-backup — 差分だけを保存する
 
 ## これは何か
 
-Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ移植した38本のうち、**我々のカスタムが入っているものだけ**のバックアップ。原文のままの移植はここに置かない。本体は上流にあり、毎朝のウォッチが上流を向いている。丸ごとの複製は版の化石化を招く（原則: 参照は原本へ）。
+Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ移植した39本のうち、**我々のカスタムが入っているものだけ**のバックアップ。原文のままの移植はここに置かない。本体は上流にあり、毎朝のウォッチが上流を向いている。丸ごとの複製は版の化石化を招く（原則: 参照は原本へ）。
 
 ## 編集の方向（厳守）
 
@@ -32,6 +32,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | rule-table.md | /correct 対応表（規則↔執行者）の鏡 | ~/AGENTS.md の Correction rule table 節 |
 | figure-it-out.md | 適応ヘッダつきスキル（未移植スキルへの参照注記あり） | custom-skills/pstack_figure_it_out/ |
 | correct.md | 適応ヘッダつきスキル | custom-skills/pstack_correct/ |
+| interrogate.md | 適応ヘッダつきスキル（arena／in-your-own-words の読みの注記あり） | custom-skills/pstack_interrogate/ |
 | eval.md | 適応ヘッダつきプレイブック（arena 未移植・判定者の制約の注記あり） | custom-skills/pstack_playbook_eval/ |
 | session-pickup.md | 適応ヘッダつきプレイブック（Muse の足跡への置換あり） | custom-skills/pstack_playbook_session_pickup/ |
 | investigation.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_investigation/ |
@@ -39,10 +40,10 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | bundle-lint.md | v011 | 2026-12-04 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査4点、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
-| check-mirrors.md | v007 | 2026-12-06 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| check-mirrors.md | v008 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
-| skill-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/skill_lint.py（38移植の完全性チェッカー。監査ステップ2・F7） |
+| skill-lint.md | v002 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
 | bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
@@ -64,12 +65,12 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 （2026-12-01 の backup 束で、適応の入った移植は全て鏡を持つようになった。残りの原文移植は、上流＋下記の固定点＋再建手順から再建する。）
 
-## 移植レジストリ（22本は上流 v0.15.48 から 2026-11-27、16本は v0.15.49 から 2026-12-01、計38本。原則は全24本が揃った）
+## 移植レジストリ（22本は上流 v0.15.48 から 2026-11-27、16本は v0.15.49 から 2026-12-01、1本は v0.15.51 から 2026-12-08、計39本。原則は全24本が揃った）
 
 - ルーター: pstack_poteto_mode（適応版）
 - アダプタ: pstack_muse_adapter（Muse 原作）
 - 原則12: prove_it_works / encode_lessons_in_structure / attack_the_premise / laziness_protocol / sequence_verifiable_units / guard_the_context_window / build_the_lever / fix_root_causes / explain_the_number / separate_before_serializing_shared_state / minimize_reader_load / never_block_on_the_human（適応注記つき）
-- スキル4: reframe / sharpen / figure_it_out / correct
+- スキル5: reframe / sharpen / figure_it_out / correct / interrogate（適応ヘッダつき、2026-12-08）
 - プレイブック4: authoring_a_skill / investigation / session_pickup / eval
 - 追加の原則12（2026-12-01、第5〜10弾）: subtract_before_you_add / make_operations_idempotent / foundational_thinking / model_the_domain / redesign_from_first_principles / outcome_oriented_execution / boundary_discipline / experience_first / exhaust_the_design_space / test_behavior_not_implementation / type_system_discipline / migrate_callers_then_delete_legacy_apis ── これで上流の原則は全24本が揃った
 - 追加のプレイブック4（2026-12-01、第5〜10弾）: bug_fix / multi_phase_plan / prototype / pause_safely ── 移植済みプレイブックは計8本
@@ -126,7 +127,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 | スキル | 状態 |
 |---|---|
-| /interrogate | 発動済み（2026-12-02）。初仕事: bundle_lint への攻撃的検査、裏づけ済み欠陥7件。スキル未移植、方法のみで実行。移植候補の筆頭 ── 移植は本 LANE の束として YusukeJP の封で実行する。同夜、変更後ゲートへの遡及実施も完了（回帰10/10、新規6群は 2026-12-03 に修正）。検証器への /interrogate は「検証器自身への変更」を発動条件とする定期監査となった |
+| /interrogate | 発動済み（2026-12-02）。初仕事: bundle_lint への攻撃的検査、裏づけ済み欠陥7件。当初はスキル未移植、方法のみで実行。同夜、変更後ゲートへの遡及実施も完了（回帰10/10、新規6群は 2026-12-03 に修正）。検証器への /interrogate は「検証器自身への変更」を発動条件とする定期監査となった。**2026-12-08、移植済み** ── Next Graph の単位として封で実行し、適応の判断（arena／in-your-own-words の読み）は Decision-pstack-20261208-1（All Yes）で確定。本文は原文のまま（skill_lint で VERBATIM として機械照合）、鏡は interrogate.md |
 
 ## 再建手順（原文移植が失われた場合）
 
@@ -171,4 +172,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - 住所: Muse 原本は `ai/agents/muse/`（2026-11-30 移行）。旧住所 agents/muse/ はスタブで、削除予定。参照は新住所で書く。
 
 
-EOF::PSTACK_BACKUP_README::v033
+更新記録（2026-12-08・/interrogate 移植）: スキル /interrogate を移植した（39本目、上流 v0.15.51）。Next Graph の単位として封で実行し、stop1 の判断（arena／in-your-own-words の読み ── Decision-pstack-20261208-1、All Yes）を経て頭注に読みを確定。本文は原文のまま、鏡 interrogate.md v001 を新設。登録は2面 ── skill_lint の REGISTRY へ追加（分類は VERBATIM ── 頭注の読みは correct の先例どおり分類を変えない。監査で ADAPTED の本文検査素通りと docstring の化石化を検出し、分類の訂正・文言の精密化と併せて修正、/interrogate 2ラウンドで確認）と、check_mirrors の pairs へ追加（鏡 check-mirrors.md を v008 に同期。監査でフィクスチャ世界の未拡張を検出して修正、回帰 37 PASS）。あわせて pstack LANE の家の憲章へ設計ペルソナ（最も野心的な Graph Engineering の天才的設計者）の常設を反映した（house README v009）。
+
+EOF::PSTACK_BACKUP_README::v034
+

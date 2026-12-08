@@ -1,16 +1,16 @@
 ---
-title: "skill-lint ── 38移植の完全性チェッカーの鏡"
-version: v001
+title: "skill-lint ── 移植の完全性チェッカーの鏡"
+version: v002
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v001"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v002"
 ---
 
-# skill-lint ── 38移植の完全性チェッカー
+# skill-lint ── 移植の完全性チェッカー
 
 pstack の38移植（原則24・プレイブック8・スキル4・ルーター1・アダプタ1）の機械的な完全性を検査するチェッカーの鏡。検査は ── フォルダ集合と台帳（スクリプト内の REGISTRY）の一致／頭注ブロッククォートの上流版・出典 URL・帰属行／skill.yaml の name とフォルダ名の一致／VERBATIM 項目については上流ベースライン・スナップショットの本文行が全て移植側に在ること。本文の定義は docstring が持ち主（ベースラインの front matter と各側の見出し行は形として除外）。分類は VERBATIM 36／ADAPTED 1（ルーター ── 本文の完全性はその鏡と check_mirrors が担う）／ORIGINAL 1（アダプタ）。使い方: `python3 ~/workspace/tools/skill_lint.py`。
 
@@ -18,21 +18,24 @@ pstack の38移植（原則24・プレイブック8・スキル4・ルーター1
 
 ````python
 #!/usr/bin/env python3
-"""skill_lint.py — mechanical integrity check for the 38 pstack ports.
+"""skill_lint.py — mechanical integrity check for the pstack ports.
 
 Usage: python3 ~/workspace/tools/skill_lint.py [--skills-dir DIR] [--upstream-dir DIR]
 
 For every registered port folder under the skills dir it checks:
   (1) the folder set equals the registry set (missing / unregistered are named);
-  (2) the SKILL.md header blockquote carries the expected upstream version,
-      a Source: line, and the attribution line (skipped for the ORIGINAL item);
+  (2) the SKILL.md carries the expected upstream version, a Source: line,
+      and the attribution line (searched in the full text; by convention
+      they live in the header blockquote. Skipped for the ORIGINAL item);
   (3) skill.yaml parses and its name equals the folder name;
   (4) for VERBATIM items, every body line of the upstream baseline snapshot
       is present in the port. "Body" excludes the baseline's YAML front
       matter (the port carries it in skill.yaml) and each side's first
       heading line (titles are form: each side names the item in its own
       convention). All other lines are compared exactly.
-Classes: VERBATIM (full body check), ADAPTED (the router — its body is a
+Classes: VERBATIM (full body line-presence check — every upstream body
+line present in the port; added lines are not detected, so equality with
+the upstream body is proven at port time, not by this check), ADAPTED (the router — its body is a
 Muse adaptation by design; its integrity layer is its pstack-backup
 mirror, checked by check_mirrors.py), ORIGINAL (the Muse adapter — no
 upstream body exists; existence and yaml only).
@@ -54,6 +57,7 @@ except ImportError:
 REGISTRY = {
     'pstack_correct': ('skill-correct.md', 'v0.15.48', 'VERBATIM'),
     'pstack_figure_it_out': ('skill-figure-it-out.md', 'v0.15.48', 'VERBATIM'),
+    'pstack_interrogate': ('skill-interrogate.md', 'v0.15.51', 'VERBATIM'),
     'pstack_muse_adapter': (None, None, 'ORIGINAL'),
     'pstack_playbook_authoring_a_skill': ('playbook-authoring-a-skill.md', 'v0.15.48', 'VERBATIM'),
     'pstack_playbook_bug_fix': ('playbook_bug-fix.md', 'v0.15.49', 'VERBATIM'),
@@ -185,7 +189,7 @@ def main(argv):
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problem(s) over {n} registered ports, {len(notes)} note(s))")
         return 1
-    print(f"RESULT: ALL PASS ({n} ports: header, yaml, and body integrity verified; {len(notes)} note(s))")
+    print(f"RESULT: ALL PASS ({n} ports: header and yaml verified; body line-presence verified for VERBATIM ports; {len(notes)} note(s))")
     return 0
 
 
@@ -193,4 +197,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v001
+EOF::PSTACK_BACKUP_SKILL_LINT::v002
