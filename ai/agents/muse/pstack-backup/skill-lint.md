@@ -1,13 +1,13 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v002
+version: v003
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v002"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v003"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
@@ -24,15 +24,33 @@ Usage: python3 ~/workspace/tools/skill_lint.py [--skills-dir DIR] [--upstream-di
 
 For every registered port folder under the skills dir it checks:
   (1) the folder set equals the registry set (missing / unregistered are named);
-  (2) the SKILL.md carries the expected upstream version, a Source: line,
-      and the attribution line (searched in the full text; by convention
-      they live in the header blockquote. Skipped for the ORIGINAL item);
-  (3) skill.yaml parses and its name equals the folder name;
+  (2) the SKILL.md header blockquote (the leading `>` block, starting
+      within the first three lines, outside any code fence) carries the
+      expected upstream version (every upstream-prefixed mention and
+      every bare full-semver token in the block must equal the registry
+      version), a Source: URL, and the attribution
+      line (Skipped for the ORIGINAL item). Fence tracking inside the
+      block covers fences opened on list-item lines, with dedent
+      closing; a fence opened on a list continuation line may lose its
+      list context;
+  (3) skill.yaml parses (duplicate mapping keys rejected) and its parsed
+      name equals the folder name (an unparseable file falls back to a
+      line check — a single unfolded name line as the first line — and is
+      noted; the note means the top-level name is unverified, and the
+      fallback does not detect name keys written with escapes or tags
+      beyond the counted forms; a mapping anchor that itself contains a
+      merge may be misreported as a duplicate when it is merged into
+      even one other mapping, because flattening mutates the anchor
+      before its own construction — a loud false failure, never a
+      silent pass);
   (4) for VERBATIM items, every body line of the upstream baseline snapshot
       is present in the port. "Body" excludes the baseline's YAML front
-      matter (the port carries it in skill.yaml) and each side's first
-      heading line (titles are form: each side names the item in its own
-      convention). All other lines are compared exactly.
+      matter (the port carries it in skill.yaml), each side's first
+      heading line outside code fences (the title, at whatever level
+      that side uses — titles are form: each side names the item in its
+      own convention; setext (underlined) titles are not excluded and
+      are compared as body), and blank lines. All other lines are
+      compared exactly.
 Classes: VERBATIM (full body line-presence check — every upstream body
 line present in the port; added lines are not detected, so equality with
 the upstream body is proven at port time, not by this check), ADAPTED (the router — its body is a
@@ -47,6 +65,7 @@ the same bundle as the port change.
 import os
 import re
 import sys
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -58,6 +77,7 @@ REGISTRY = {
     'pstack_correct': ('skill-correct.md', 'v0.15.48', 'VERBATIM'),
     'pstack_figure_it_out': ('skill-figure-it-out.md', 'v0.15.48', 'VERBATIM'),
     'pstack_interrogate': ('skill-interrogate.md', 'v0.15.51', 'VERBATIM'),
+    'pstack_no_prose': ('skill-no-prose.md', 'v0.15.51', 'VERBATIM'),
     'pstack_muse_adapter': (None, None, 'ORIGINAL'),
     'pstack_playbook_authoring_a_skill': ('playbook-authoring-a-skill.md', 'v0.15.48', 'VERBATIM'),
     'pstack_playbook_bug_fix': ('playbook_bug-fix.md', 'v0.15.49', 'VERBATIM'),
@@ -100,24 +120,269 @@ DEFAULT_SKILLS = os.path.expanduser("~/workspace/custom-skills")
 DEFAULT_UPSTREAM = os.path.expanduser("~/workspace/pstack-port/upstream")
 
 
+_VALUE_KEY = object()
+
+
+class NoDupLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate mapping keys (PyYAML otherwise
+    silently keeps the last value, which lets a second `name:` line smuggle
+    a wrong name past a first-match check)."""
+
+    def construct_mapping(self, node, deep=False):
+        self._scan_pairs(node)
+        self.flatten_mapping(node)
+        return super().construct_mapping(node, deep=deep)
+
+    def _scan_pairs(self, node):
+        """Reject duplicate explicit keys in this mapping and, recursively,
+        inside inline merge operands (flattening would otherwise dissolve
+        an operand's own duplicates before they are constructed). Merge
+        vs explicit overrides stay legal per YAML spec; aliased operands
+        are scanned at their anchor definition site."""
+        keys = []
+        merges = 0
+        for key_node, value_node in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                merges += 1
+                if merges > 1:
+                    raise ValueError("duplicate key '<<' in mapping")
+                operands = value_node.value if isinstance(value_node, yaml.SequenceNode) else [value_node]
+                for operand in operands:
+                    if isinstance(operand, yaml.MappingNode):
+                        self._scan_pairs(operand)
+                continue
+            if key_node.value == "=" and key_node.tag in ("tag:yaml.org,2002:value", "tag:yaml.org,2002:str"):
+                key = _VALUE_KEY
+            else:
+                key = self.construct_object(key_node, deep=True)
+            if key in keys:
+                raise ValueError(f"duplicate key {key!r} in mapping")
+            keys.append(key)
+
+
+def _strip_comments(text):
+    """Remove HTML comments outside code fences, preserving line
+    positions (a removed span leaves its newlines behind), so the
+    header anchor still measures physical lines and a literal `<!--`
+    inside a fence is left alone."""
+    out = []
+    fence = None
+    fence_run_col = None
+    in_comment = False
+    for line in text.split("\n"):
+        track = line
+        qm = re.match(r"^ {0,3}>[ \t]?(.*)$", line)
+        if qm:
+            track = qm.group(1)
+        if fence is not None and fence_run_col is not None and track.strip():
+            lead = track[:len(track) - len(track.lstrip())]
+            if len(lead.expandtabs(4)) < fence_run_col:
+                fence, fence_run_col = None, None
+        if not in_comment:
+            new_fence, is_fence_line = _fence_transition(fence, track)
+            if is_fence_line:
+                if fence is None:
+                    lm = re.match(r"^(\s*)(?:[-*+]|\d{1,9}[.)])\s+", track)
+                    fence_run_col = len(track[:lm.end()].expandtabs(4)) if lm else None
+                fence = new_fence
+                out.append(line)
+                continue
+            if fence is not None:
+                out.append(line)
+                continue
+        if in_comment:
+            end = line.find("-->")
+            if end < 0:
+                out.append("")
+                continue
+            line = line[end + 3:]
+            in_comment = False
+        if fence is None:
+            parts = []
+            rest = line
+            while True:
+                start = rest.find("<!--")
+                if start < 0:
+                    parts.append(rest)
+                    break
+                end = rest.find("-->", start)
+                parts.append(rest[:start])
+                if end < 0:
+                    in_comment = True
+                    break
+                rest = rest[end + 3:]
+            line = "".join(parts)
+        out.append(line)
+        prev = fence
+        fence, is_fence_line = _fence_transition(fence, line)
+        if is_fence_line and prev is None and fence is not None:
+            lm = re.match(r"^(\s*)(?:[-*+]|\d{1,9}[.)])\s+", line)
+            fence_run_col = len(line[:lm.end()].expandtabs(4)) if lm else None
+    return "\n".join(out)
+
+
+def header_block(text):
+    """The leading blockquote block (the port header). Header claims are
+    searched here, not in the full text, so a version mentioned in prose
+    or in the body cannot mask a wrong or absent header version."""
+    lines = text.split("\n")
+    start = next((i for i, l in enumerate(lines) if re.match(r"^ {0,3}>", l)), None)
+    if start is None or start > 2:
+        return ""
+    state = None
+    state_run_col = None
+    for l in lines[:start]:
+        if state is not None and state_run_col is not None and l.strip():
+            lead = l[:len(l) - len(l.lstrip())]
+            if len(lead.expandtabs(4)) < state_run_col:
+                state, state_run_col = None, None
+        prev = state
+        state, is_fence_line = _fence_transition(state, l)
+        if is_fence_line and prev is None and state is not None:
+            lm = re.match(r"^(\s*)(?:[-*+]|\d{1,9}[.)])\s+", l)
+            state_run_col = len(l[:lm.end()].expandtabs(4)) if lm else None
+    if state is not None and state_run_col is not None:
+        qlead = lines[start][:len(lines[start]) - len(lines[start].lstrip())]
+        if len(qlead.expandtabs(4)) < state_run_col:
+            state = None
+    if state is not None:
+        return ""
+    out = []
+    for l in lines[start:]:
+        m = re.match(r"^ {0,3}>[ \t]?(.*)$", l)
+        if not m:
+            break
+        out.append(m.group(1))
+    return "\n".join(out)
+
+
+def _fence_transition(fence, text):
+    """CommonMark fence tracking: `fence` is (char, length, run column,
+    opened-in-list) or None. Returns the new state after a line whose
+    content (after any quote prefix) is `text`. A fence opens on a run
+    of >= 3 backticks/tildes (after an optional list marker) and closes
+    only on a run of the same char, at least as long, with nothing after
+    it; a fence opened inside a list item may close at the item's
+    content indentation."""
+    lead = text[:len(text) - len(text.lstrip())]
+    lead_cols = len(lead.expandtabs(4))
+    stripped = text.lstrip()
+    lm = None
+    if fence is None:
+        lm = re.match(r"^(?:[-*+]|\d{1,9}[.)])\s+", stripped)
+    body = stripped[lm.end():] if lm else stripped
+    m = re.match(r"^(`{3,}|~{3,})(.*)$", body)
+    if fence is None:
+        if lead_cols > 3:
+            return fence, False
+        if not m:
+            return fence, False
+        run, rest = m.group(1), m.group(2)
+        if run[0] == "`" and "`" in rest:
+            return fence, False
+        run_col = lead_cols + (len(stripped) - len(body))
+        return (run[0], len(run), run_col, bool(lm)), True
+    char, length, run_col, in_list = fence
+    if not m:
+        return fence, False
+    run, rest = m.group(1), m.group(2)
+    indent_ok = lead_cols <= 3 or (in_list and lead_cols <= run_col + 3)
+    if indent_ok and run[0] == char and len(run) >= length and not rest.strip():
+        return None, True
+    return fence, True
+
+
+def unfenced(block):
+    """Drop lines inside a quoted code fence (``` or ~~~) within the
+    header block — claims quoted as code examples are not the header."""
+    out, fence = [], None
+    fence_list_indent = None
+    for content in block.split("\n"):
+        if content.lstrip().startswith(">"):
+            continue
+        if fence is not None and fence_list_indent is not None and content.strip():
+            lead = content[:len(content) - len(content.lstrip())]
+            if len(lead.expandtabs(4)) < fence_list_indent:
+                fence, fence_list_indent = None, None
+        prev_fence = fence
+        fence, is_fence_line = _fence_transition(fence, content)
+        if is_fence_line:
+            if prev_fence is None and fence is not None:
+                lm = re.match(r"^(\s*)(?:[-*+]|\d{1,9}[.)])\s+", content)
+                fence_list_indent = len(content[:lm.end()].expandtabs(4)) if lm else None
+            continue
+        if fence is None:
+            lead = content[:len(content) - len(content.lstrip())]
+            if len(lead.expandtabs(4)) >= 4:
+                continue
+            out.append(content)
+    return "\n".join(out)
+
+
 def body_lines(text):
     lines = text.split("\n")
-    if lines and lines[0].strip() == "---":
+    if lines and lines[0].rstrip() == "---":
         for i in range(1, len(lines)):
-            if lines[i].strip() == "---":
+            if lines[i].rstrip() == "---" and not lines[i][:1].isspace():
                 lines = lines[i + 1:]
                 break
+    # Setext title: up to three consecutive text lines at the very start,
+    # immediately followed (no blank line) by an underline of = or -.
+    setext = False
+    start = next((i for i, l in enumerate(lines) if l.strip()), None)
+    if start is not None:
+        j = start
+        texts = 0
+        fence_state = None
+        while j < len(lines) and lines[j].strip() and not re.match(r"^ {0,3}#{1,6}(\s|$)", lines[j]) and not re.match(r"^ {0,3}>", lines[j]):
+            if re.match(r"^ {0,3}(=+|-+)\s*$", lines[j]):
+                break
+            fence_state, is_fence_line = _fence_transition(fence_state, lines[j])
+            if is_fence_line or fence_state is not None:
+                texts = 0
+                break
+            texts += 1
+            j += 1
+        if texts and j < len(lines) and re.match(r"^ {0,3}(=+|-+)\s*$", lines[j]):
+            setext = True
     out = [l for l in lines if l.strip()]
-    if out and out[0].lstrip().startswith("#"):
-        out = out[1:]
+    if setext:
+        return out
+    fence = None
+    fence_list_indent = None
+    in_comment = False
+    for i, l in enumerate(out):
+        if fence is not None and fence_list_indent is not None:
+            lead = l[:len(l) - len(l.lstrip())]
+            if len(lead.expandtabs(4)) < fence_list_indent:
+                fence, fence_list_indent = None, None
+        prev_fence = fence
+        fence, is_fence_line = _fence_transition(fence, l)
+        if is_fence_line:
+            if prev_fence is None and fence is not None:
+                lm = re.match(r"^(\s*)(?:[-*+]|\d{1,9}[.)])\s+", l)
+                fence_list_indent = len(l[:lm.end()].expandtabs(4)) if lm else None
+            continue
+        was_in_comment = in_comment
+        if "<!--" in l and "-->" not in l.split("<!--", 1)[1]:
+            in_comment = True
+        elif "-->" in l:
+            in_comment = False
+        if fence is None and not was_in_comment and re.match(r"^ {0,3}#{1,6}(?:\s|$)", l):
+            del out[i]
+            break
     return out
 
 
 def check(skills_dir, upstream_dir):
     failures = []
     notes = []
-    present = {d for d in os.listdir(skills_dir)
-               if d.startswith("pstack_") and os.path.isdir(os.path.join(skills_dir, d))}
+    fallbacks = 0
+    try:
+        present = {d for d in os.listdir(skills_dir)
+                   if d.startswith("pstack_") and os.path.isdir(os.path.join(skills_dir, d))}
+    except OSError as e:
+        return [f"skills dir unreadable ({type(e).__name__})"], [], 0
     for name in sorted(set(REGISTRY) - present):
         failures.append(f"{name}: MISSING (registered port folder not found)")
     for name in sorted(present - set(REGISTRY)):
@@ -125,47 +390,110 @@ def check(skills_dir, upstream_dir):
     for folder, (base_file, version, cls) in sorted(REGISTRY.items()):
         path = os.path.join(skills_dir, folder)
         if not os.path.isdir(path):
+            if folder in present:
+                failures.append(f"{folder}: registered folder vanished before validation")
             continue
         skill_path = os.path.join(path, "SKILL.md")
         yaml_path = os.path.join(path, "skill.yaml")
         if not os.path.isfile(skill_path):
             failures.append(f"{folder}: SKILL.md missing")
             continue
-        text = open(skill_path, encoding="utf-8").read()
+        try:
+            text = open(skill_path, encoding="utf-8").read()
+        except (UnicodeDecodeError, OSError) as e:
+            failures.append(f"{folder}: SKILL.md unreadable ({type(e).__name__})")
+            continue
         if cls != "ORIGINAL":
-            m = re.search(r"upstream (v[\d.]+)", text)
-            if not m:
+            header = unfenced(header_block(_strip_comments(text)))
+            versions = [v.rstrip("._") for v in re.findall(r"upstream[\s:]+[*_`]*?(v[0-9][\w.+-]*)", header)]
+            versions += [v.rstrip("._") for v in re.findall(r"\b(v[0-9]+\.[0-9]+\.[0-9]+[\w.+-]*)", header)]
+            if not versions:
                 failures.append(f"{folder}: header carries no upstream version")
-            elif m.group(1) != version:
-                failures.append(f"{folder}: header version {m.group(1)} != registry {version}")
-            if "Source: https://" not in text:
+            elif any(v != version for v in versions):
+                failures.append(f"{folder}: header version(s) {sorted(set(versions))} != registry {version}")
+            src = re.search(r"Source: (https://\S+)", header)
+            host = None
+            if src:
+                try:
+                    parts = urlsplit(src.group(1))
+                    host = parts.hostname
+                    _ = parts.port
+                except ValueError:
+                    host = None
+            if not host:
                 failures.append(f"{folder}: header carries no Source URL")
-            if "Original by Lauren Tan (@poteto), MIT License" not in text:
+            attr = "Original by Lauren Tan (@poteto), MIT License"
+            attr_ok = any(attr in l and "`" not in l.split(attr)[0] for l in header.split("\n"))
+            if not attr_ok or "Not Original by" in header:
                 failures.append(f"{folder}: header carries no attribution line")
         if not os.path.isfile(yaml_path):
             failures.append(f"{folder}: skill.yaml missing")
         else:
-            ytext = open(yaml_path, encoding="utf-8").read()
-            m = re.search(r"(?m)^name:\s*(\S+)\s*$", ytext)
-            if not m:
-                failures.append(f"{folder}: skill.yaml carries no name field")
-            elif m.group(1) != folder:
-                failures.append(f"{folder}: skill.yaml name {m.group(1)} != folder name")
             try:
-                yaml.safe_load(ytext)
-            except Exception:
-                notes.append(f"{folder}: skill.yaml is not strict YAML (unquoted colon in a scalar) — tolerated by the Muse loader, noted as a portability wart")
+                ytext = open(yaml_path, encoding="utf-8").read()
+            except (UnicodeDecodeError, OSError) as e:
+                failures.append(f"{folder}: skill.yaml unreadable ({type(e).__name__})")
+                ytext = None
+            if ytext is not None:
+                parsed = _UNSET = object()
+                try:
+                    docs = list(yaml.load_all(ytext, Loader=NoDupLoader))
+                except ValueError as e:
+                    failures.append(f"{folder}: skill.yaml {e}")
+                except yaml.YAMLError:
+                    ylines = re.split(r"\r\n|\r|\n|\x85|\u2028|\u2029", ytext)
+                    strict = re.match(r"^(?:(?:&\S+|!\S+)\s+){0,2}(?:\"name\"|'name'|name)\s*:\s*(\S+?)\s*$", ylines[0]) if ylines else None
+                    name_key = r"(?:(?:&\S+|!\S+)\s+){0,2}(?:\"name\"|'name'|name)"
+                    loose = sum(1 for l in ylines
+                                if re.match(r"^\s*(?:\?\s*)?" + name_key + r"\s*:", l)
+                                or re.match(r"^\?\s+" + name_key + r"\s*(?:#.*)?$", l)
+                                or re.match(r"^\s*\*\S+\s*:", l)
+                                or re.match(r"^\?\s+\*\S+\s*(?:#.*)?$", l))
+                    for i, l in enumerate(ylines):
+                        if re.match(r"^\?\s*(?:(?:&\S+|!\S+)\s*){0,2}(?:[|>](?:[+-][1-9]?|[1-9][+-]?)?\s*)?(?:#.*)?$", l):
+                            j = i + 1
+                            while j < len(ylines) and (not ylines[j].strip() or ylines[j].lstrip().startswith("#")
+                                                       or re.match(r"^\s*(?:(?:&\S+|!\S+)\s*){1,2}(?:#.*)?$", ylines[j])):
+                                j += 1
+                            if j < len(ylines) and re.match(r"^\s*\*\S+\s*(?:#.*)?$", ylines[j]):
+                                loose += 1
+                            elif j < len(ylines) and re.match(r"^\s*" + name_key + r"\s*(?:#.*)?$", ylines[j]):
+                                loose += 1
+                    folded = len(ylines) > 1 and ylines[1][:1] in (" ", "\t")
+                    if strict is None or loose != 1 or folded:
+                        failures.append(f"{folder}: skill.yaml name line is not a single unfolded first line (line check, unparseable file)")
+                    elif strict.group(1) != folder:
+                        failures.append(f"{folder}: skill.yaml name {strict.group(1)} != folder name")
+                    else:
+                        fallbacks += 1
+                        notes.append(f"{folder}: skill.yaml is not strict YAML — name matched by line check only (top-level name unverified)")
+                except Exception as e:
+                    failures.append(f"{folder}: skill.yaml could not be parsed ({type(e).__name__})")
+                else:
+                    if len(docs) != 1:
+                        failures.append(f"{folder}: skill.yaml holds {len(docs)} YAML documents")
+                    else:
+                        parsed = docs[0]
+                if parsed is not _UNSET:
+                    if not isinstance(parsed, dict) or "name" not in parsed:
+                        failures.append(f"{folder}: skill.yaml carries no name field")
+                    elif parsed["name"] != folder:
+                        failures.append(f"{folder}: skill.yaml name {parsed['name']} != folder name")
         if cls == "VERBATIM":
             base_path = os.path.join(upstream_dir, base_file)
             if not os.path.isfile(base_path):
                 failures.append(f"{folder}: baseline snapshot {base_file} missing")
                 continue
-            base = body_lines(open(base_path, encoding="utf-8").read())
+            try:
+                base = body_lines(open(base_path, encoding="utf-8").read())
+            except (UnicodeDecodeError, OSError) as e:
+                failures.append(f"{folder}: baseline snapshot {base_file} unreadable ({type(e).__name__})")
+                continue
             port_set = set(body_lines(text))
             missing = [l for l in base if l not in port_set]
             if missing:
                 failures.append(f"{folder}: {len(missing)} baseline body line(s) absent from the port, first: {missing[0][:80]!r}")
-    return failures, notes
+    return failures, notes, fallbacks
 
 
 def main(argv):
@@ -173,28 +501,35 @@ def main(argv):
     upstream_dir = DEFAULT_UPSTREAM
     args = argv[1:]
     while args:
-        if args[0] == "--skills-dir":
-            skills_dir = args[1]; args = args[2:]
-        elif args[0] == "--upstream-dir":
-            upstream_dir = args[1]; args = args[2:]
+        if args[0] in ("--skills-dir", "--upstream-dir"):
+            if len(args) < 2 or args[1].startswith("--"):
+                print(f"RESULT: FAIL ({args[0]} needs a value)")
+                return 1
+            if args[0] == "--skills-dir":
+                skills_dir = args[1]
+            else:
+                upstream_dir = args[1]
+            args = args[2:]
         else:
             print(f"unknown argument: {args[0]}")
             return 1
-    failures, notes = check(skills_dir, upstream_dir)
+    failures, notes, fallbacks = check(skills_dir, upstream_dir)
     for f in failures:
         print("FAIL", f)
     for note in notes:
         print("NOTE", note)
     n = len(REGISTRY)
     if failures:
-        print(f"RESULT: FAIL ({len(failures)} problem(s) over {n} registered ports, {len(notes)} note(s))")
+        fb = f", {fallbacks} by line-check fallback" if fallbacks else ""
+        print(f"RESULT: FAIL ({len(failures)} problem(s) over {n} registered ports, {len(notes)} note(s){fb})")
         return 1
-    print(f"RESULT: ALL PASS ({n} ports: header and yaml verified; body line-presence verified for VERBATIM ports; {len(notes)} note(s))")
+    yaml_part = f"yaml: {n - fallbacks} parsed, {fallbacks} by line-check fallback" if fallbacks else "header and yaml verified"
+    print(f"RESULT: ALL PASS ({n} ports: {yaml_part}; body line-presence verified for VERBATIM ports; {len(notes)} note(s))")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
-````
+```
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v002
+EOF::PSTACK_BACKUP_SKILL_LINT::v003
