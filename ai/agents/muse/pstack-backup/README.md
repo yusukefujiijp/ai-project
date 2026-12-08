@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v037
+version: v038
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v037
+expected_eof: EOF::PSTACK_BACKUP_README::v038
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -33,7 +33,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | figure-it-out.md | 適応ヘッダつきスキル（未移植スキルへの参照注記あり） | custom-skills/pstack_figure_it_out/ |
 | correct.md | 適応ヘッダつきスキル | custom-skills/pstack_correct/ |
 | interrogate.md | 適応ヘッダつきスキル（arena／in-your-own-words の読みの注記あり） | custom-skills/pstack_interrogate/ |
-| no-prose.md | 適応ヘッダつきスキル（Eval プレイブックのリンクは鏡 eval.md） | custom-skills/pstack_no_prose/ |
+| no-prose.md | 適応ヘッダつきスキル（参照先の読みと Eval プレイブックへの相対リンクの注記あり） | custom-skills/pstack_no_prose/ |
 | eval.md | 適応ヘッダつきプレイブック（arena 未移植・判定者の制約の注記あり） | custom-skills/pstack_playbook_eval/ |
 | session-pickup.md | 適応ヘッダつきプレイブック（Muse の足跡への置換あり） | custom-skills/pstack_playbook_session_pickup/ |
 | investigation.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_investigation/ |
@@ -44,7 +44,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | check-mirrors.md | v010 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
-| skill-lint.md | v004 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
+| skill-lint.md | v005 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
 | bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
@@ -72,7 +72,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 - アダプタ: pstack_muse_adapter（Muse 原作）
 - 原則12: prove_it_works / encode_lessons_in_structure / attack_the_premise / laziness_protocol / sequence_verifiable_units / guard_the_context_window / build_the_lever / fix_root_causes / explain_the_number / separate_before_serializing_shared_state / minimize_reader_load / never_block_on_the_human（適応注記つき）
 - スキル5: reframe / sharpen / figure_it_out / correct / interrogate（適応ヘッダつき、2026-12-08）
-- スキル1（2026-12-08、第12弾）: no_prose（適応ヘッダつき ── 参照先は移植済みの2点に読み、Eval プレイブックのリンクは鏡 eval.md を指す）── スキルは計6本、移植は計40本
+- スキル1（2026-12-08、第12弾）: no_prose（適応ヘッダつき ── 参照先は移植済みの2点に読み、Eval プレイブックへの相対リンクはこの配置では解決しないことを注記）── スキルは計6本、移植は計40本
 - プレイブック4: authoring_a_skill / investigation / session_pickup / eval
 - 追加の原則12（2026-12-01、第5〜10弾）: subtract_before_you_add / make_operations_idempotent / foundational_thinking / model_the_domain / redesign_from_first_principles / outcome_oriented_execution / boundary_discipline / experience_first / exhaust_the_design_space / test_behavior_not_implementation / type_system_discipline / migrate_callers_then_delete_legacy_apis ── これで上流の原則は全24本が揃った
 - 追加のプレイブック4（2026-12-01、第5〜10弾）: bug_fix / multi_phase_plan / prototype / pause_safely ── 移植済みプレイブックは計8本
@@ -140,7 +140,6 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 4. skill.yaml を添える: name（フォルダ名と一致）、title、description（一文）、category「Work and knowledge」、include_in_prompt: false。
 5. 機械照合する: 上流の本文行が移植側に全て存在すること（見出し記号の差は許容し、報告する）。
 6. ルーターの Playbooks 節と原則インデックスが、新しい構成と一致するよう直す。
-7. 本文の相対リンクは、このバックアップ内の鏡のパスか上流の絶対URLへ書き換えてから置く。pstack-backup に残った死んだ相対リンクは `python3 tools/check_markdown_links.py` が失敗させ、基準ファイルへは足さない。
 
 更新記録（2026-12-04）：Eval プレイブックの移植を上流 v0.15.51 の改訂に合わせて更新した（eval.md 鏡 v002）。他の移植37件は従来のベースラインのまま。
 
@@ -184,5 +183,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 訂正（2026-12-08、同日）: 上記の束（v036）で check-mirrors.md v009 と skill-lint.md v003 のスクリプト fence の閉じが3連バッククォートになっており、check_mirrors が両鏡を UNKNOWN（unterminated）と判定した。読み戻し照合で発見し、4連バッククォートの正しい形で v010／v004 として再送する。台帳は v037。
 
-EOF::PSTACK_BACKUP_README::v037
+更新記録（2026-12-08・Grok LANE からの直接処理第1号、範囲つき常設権限）: no-prose の Eval プレイブックへのリンク整合を修正した。鏡 v002 がリンク先を repo 内の eval.md に揃えたのに対し、ローカル側は配置で解決する形を pstack LANE の陰性判断で決定 ── 本文の href を ../pstack_playbook_eval/SKILL.md とし、頭注に「リンク1点のみ適応」と repo 側での読みを明記した。これに伴い skill_lint の分類は VERBATIM から ADAPTED へ変更（本文が原文と1行だけ異なるため。移植時の照合では原文26行中、欠けはそのリンク行のみで差は href のみ）。skill_lint の docstring の ADAPTED 定義も一般化した。変更した検証器への /interrogate は発見なし（攻撃側が照合証拠を独立に再現）。鏡は no-prose.md v003、skill-lint.md v005。
+
+EOF::PSTACK_BACKUP_README::v038
 

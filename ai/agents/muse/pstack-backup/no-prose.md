@@ -1,20 +1,20 @@
 ---
 title: pstack_no_prose スキル（/no-prose 移植）のバックアップ鏡
-version: v002
+version: v003
 canonical_path: ai/agents/muse/pstack-backup/no-prose.md
 role: 移植スキル pstack_no_prose の SKILL.md の鏡。復旧時はこの内容でローカルへ戻す。本命はローカルの custom-skills。
 status: backup-mirror
 created: 2026-12-08
 updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_NO_PROSE::v002
+expected_eof: EOF::PSTACK_BACKUP_NO_PROSE::v003
 ---
 
 # No prose
 
 > Muse port of pstack `no-prose` (upstream v0.15.51, ported 2026-12-08).
 > Source: https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md
-> Original by Lauren Tan (@poteto), MIT License. Body below is the upstream text, unmodified, except one link: the Eval playbook points at the in-repo mirror `eval.md` (pstack_playbook_eval). Upstream the href was `../poteto-mode/playbooks/eval.md`.
+> Original by Lauren Tan (@poteto), MIT License. Body below is the upstream text, unmodified, except one link: the Eval playbook points at the local port `pstack_playbook_eval` (`../pstack_playbook_eval/SKILL.md`). Upstream the href was `../poteto-mode/playbooks/eval.md`. (In the pstack-backup mirror of this file, that href does not resolve as a relative path; the sibling mirror `eval.md` there is the same playbook.)
 > Muse reading of its references: the **principle-encode-lessons-in-structure** skill is ported as pstack_principle_encode_lessons_in_structure, and the Eval playbook of **poteto-mode** is ported as pstack_playbook_eval (updated to upstream v0.15.51) — this port has no unported dependency. In this house the audit it formalizes is already standing practice: on 2026-12-04 the author's own audit prompt ran over the house's documents (inventory and classification, then mechanization of the enforceable claims); this skill is that practice's named, invocable form.
 > Apply when the operator asks for a prose audit — "no-prose", "audit the docs", "prune the instructions". Hand-run only — upstream marks it disable-model-invocation.
 
@@ -41,7 +41,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 ## 3. Run a blinded ablation eval on surviving prose
 
-Follow the [Eval playbook](eval.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
+Follow the [Eval playbook](../pstack_playbook_eval/SKILL.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
@@ -59,4 +59,4 @@ Follow the [Eval playbook](eval.md) of the **poteto-mode** skill for blinding an
 3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
 4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.
 
-EOF::PSTACK_BACKUP_NO_PROSE::v002
+EOF::PSTACK_BACKUP_NO_PROSE::v003
