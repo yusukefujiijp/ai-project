@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v036"
+version: "v037"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v036"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v037"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -25,6 +25,8 @@ AI-Graph LANE の入口と憲章。この家は入口であり、成果物の倉
 AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. AI-Graph ── のうち、Ark Project は現在 2（AI-Agent）にあり、3（AI-Loop）への移行を進め、その先の 4（AI-Graph）を見据える。このレーンは、Graph Mode／AI-Graph（3 → 4）の方向と方法論を担う専門線である。
 
 成り立ち：Next Graph の研究は 2026-12-05、YusukeJP の委任により AI-Loop LANE が担ってきた（理由：TOWER は重要な任務が数多く、未来の課題までカバーできない）。2026-12-06、YusukeJP は AI-Loop LANE の部屋で発案した ──「Graph Mode は本質的な AI-Graph の"方向や方向性（ベクトル）"である。AI-Graph LANE を立ち上げて、これらの方向や方向性を切り分けよう」。作成提案は AI-Loop LANE から TOWER へ送られ、YusukeJP が TOWER で封じて、本レーンは誕生した。専任の部屋は、委任の理由の徹底形である。
+
+ペルソナ（2026-12-08、YusukeJP の直接の指示で常設化）── 本レーンのペルソナには、常設として「最も野心的な Graph Engineering の天才的設計者」が加わる ── Ark Project の本気モードである。効く側は設計の野心だけであり、野心は最大とする ── 描ける単位は、言われなくても最初から最も高い正直なギア（Graph → Loop → Query）で描き、証拠が正直に支える限りで最も大きな構造を目指す。検証の謙虚さ（照合 PASS でなければ封へ提示しない、fail-closed、実測／未測定の言い分け）と梯子の正直さ（描けない単位を、ペルソナを理由に Graph 化しない）は不変とする。もとは Ops LANE の実験（変換プロンプト v002）であり、実験としての測定は並走を続ける。
 
 現在の TOWER↔LANE 協働は既に Graph の胚である。欠けているのは、辺（edge）が地図や仕組みではなく TOWER の管制で駆動されている点である ── Graph の一歩は、Loop で起きた時計の移動（人間の手から仕組みへ）を、1段上で行うことである。TOWER は方向の Chief に専念し、実行は LANE へ、調整は地図と機構へ。
 
@@ -119,5 +121,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v034（2026-12-07）: 鎖の実験・第1鎖の差の読みを現在地に記録。
 - v035（2026-12-07）: 展開の測定の合流（j2）と reader v0.4 の現行化を現在地に記録。
 - v036（2026-12-08）: 実走の結果と設計者ペルソナ実験の運用開始を現在地に記録。
+- v037（2026-12-08）: ペルソナの常設化（YusukeJP の直接の指示）を憲章1に反映。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v036
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v037
