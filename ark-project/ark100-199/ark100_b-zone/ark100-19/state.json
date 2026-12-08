@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK100_19_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:19",
     "created": "2026-12-09",
     "updated": "2026-12-09",
     "timezone": "Asia/Tokyo",
-    "update_reason": "18→19の起動準備。受入れ・表示・切替は観測後に更新する。"
+    "update_reason": "同じProjectの19への送達、19自身の受入れ、両Titleの再読込と活動先切替を準備元が確認した。"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -112,17 +112,38 @@
       "ref": "149dd4973708b25819072814f3d373bede121fec",
       "version": "v002-candidate",
       "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    },
+    "preparation": {
+      "ref": "3b0340644e3fdd2aa613a7a5c816b04878f1780f",
+      "blobs": {
+        "README.md": "260c20d43f6e1a7a4fa946e71ff6c13750f255e6",
+        "handoff.md": "af26e0681eb1ff18e6170f0b12440bbd4b85610e",
+        "state.json": "77484971f9414b40be45c54aa8373ed4423a6b95"
+      },
+      "verification": "準備コミットと公開mainから三原本を再取得し全文・blobを照合。"
+    },
+    "receipt": {
+      "date_jst": "2026-12-09",
+      "observer": "Ark100:18 preparation agent",
+      "sent_message_matches_draft": true,
+      "private_record_lines": 48,
+      "initial_response_title_matches": true,
+      "required_source_count": 7,
+      "observed_target_state_revision": 1,
+      "observed_target_response": "19は各資料のIdentity・末尾、固定レコードのID・schema・blobの照合を報告。経験・本人の訂正・解釈・未確認、信仰と生活の本流、権限と保留を自身の言葉で再構成しHuman Reviewへ戻った。",
+      "titles_reloaded": true
     }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "公開後に確認",
-    "delivery": "未確認",
-    "target_reconstruction": "未確認",
-    "target_title_display": "未確認",
-    "activity_destination": "18。19への切替は未確認",
-    "source_heart_removal": "未確認",
-    "human_access": "未確認"
+    "remote_verified": "準備コミットおよび公開mainで三原本の本文・blobが一致。",
+    "delivery": "同一Projectに19を一件作成し、準備元として起動本文を一度送達。送達後および再読込後に原稿との全文一致を確認。",
+    "target_reconstruction": "19自身の正式受入れとHuman Reviewへの帰着を準備元が実応答で確認。",
+    "target_title_display": "再読込後の19の実表示がidentity.confirmed_titleと一致。",
+    "activity_destination": "Ark100:19",
+    "source_heart_removal": "19の受入れ・確定Title表示を確認して18の先頭❤️のみを解除。両Titleを再読込して照合。",
+    "source_display_title": "Ark100:18_2026/12/08; \"Ark-Coaching: 賛美の喜びと丁度良い所で必ずSTOPする信仰\"",
+    "human_access": "19の実在URLを準備元が開いて確認。本人による閲覧・利用は未確認。"
   },
   "eof_sentinel": "EOF::ARK100_19_CURRENT_STATE::v001"
 }
