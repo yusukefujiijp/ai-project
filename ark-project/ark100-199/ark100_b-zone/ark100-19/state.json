@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "state_id": "ARK100_19_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 1,
+    "owner": "Ark100:19",
+    "created": "2026-12-09",
+    "updated": "2026-12-09",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "18→19の起動準備。受入れ・表示・切替は観測後に更新する。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:18",
+    "source_confirmed_title": "❤️Ark100:18_2026/12/08; \"Ark-Coaching: 賛美の喜びと丁度良い所で必ずSTOPする信仰\"",
+    "target": "Ark100:19",
+    "confirmed_title": "❤️Ark100:19_2026/12/09; \"Ark-Coaching: 身体の真奥への乳化作用\""
+  },
+  "bindings": {
+    "type": "Current owner identity and compatible meaning, with pinned success-case evidence",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-19/README.md",
+        "identity": "ARK100_19_RUNTIME",
+        "end": "EOF::ARK100_19_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-19/handoff.md",
+        "identity": "ARK100_18_TO_19_HANDOFF",
+        "end": "EOF::ARK100_18_TO_19_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-19/state.json",
+        "identity": "ARK100_19_CURRENT_STATE",
+        "end": "EOF::ARK100_19_CURRENT_STATE::v001"
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "2026-12-09 JST Humanによる18→19限定計画の実行承認",
+    "scope": [
+      "19三原本の公開・再取得・19 Stateの観測結果追記",
+      "同じProjectへの19一件の起動・受入れ・名称設定と照合",
+      "受入れ・表示確認後に活動先を切り替え、並行利用しない18の先頭❤️のみ解除・照合"
+    ],
+    "private_handoff": "対話記録v001全文、本人固有の経験・祈り・生活の詳しい文脈は同じProjectの19への起動本文が担う。"
+  },
+  "now": {
+    "priority": "身体の真奥への乳化作用。起動本文にある本人の意味と訂正、信仰の本流を継ぐ。",
+    "next": "起動だけならHuman Review。新しい本人入力があればそこから続ける。",
+    "deferred": [
+      "JMF・賛美集の追加調査",
+      "GitHub全体の整理",
+      "teshuvah/の配置判断",
+      "公開済み読解ガイドの追加検証"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-18/state.json",
+      "ref": "c89fd1affd866c6026353aba7c5b99d4411c6cc2",
+      "state_id": "ARK100_18_CURRENT_STATE",
+      "observed_revision": 2,
+      "observed_blob": "1d8288e5881bde225f0c577ff968ba6f556a7b1f"
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "bedtime": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+      "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+      "blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e",
+      "record_id": "ark100-15:task-records",
+      "revision": 1,
+      "recall_index": "ark-recall-portal/items.json",
+      "scene": "bedtime-care",
+      "item_id": "bedtime-recall-conversation",
+      "scope": "会話内点検。実生活の効果は未確認。"
+    },
+    "guide": {
+      "path": "torah-project/reading-guide/guide.md",
+      "ref": "149dd4973708b25819072814f3d373bede121fec",
+      "version": "v002-candidate",
+      "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    }
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "公開後に確認",
+    "delivery": "未確認",
+    "target_reconstruction": "未確認",
+    "target_title_display": "未確認",
+    "activity_destination": "18。19への切替は未確認",
+    "source_heart_removal": "未確認",
+    "human_access": "未確認"
+  },
+  "eof_sentinel": "EOF::ARK100_19_CURRENT_STATE::v001"
+}
