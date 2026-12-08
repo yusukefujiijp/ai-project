@@ -1,13 +1,13 @@
 ---
 title: /correct 対応表（規則↔執行者）の鏡
-version: v003
+version: v004
 canonical_path: ai/agents/muse/pstack-backup/rule-table.md
 role: ~/AGENTS.md の Correction rule table 節の鏡。編集の本命は ~/AGENTS.md。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_RULE_TABLE::v003
+expected_eof: EOF::PSTACK_BACKUP_RULE_TABLE::v004
 ---
 
 # Correction rule table — 鏡
@@ -28,5 +28,6 @@ Effect measurement (adopted 2026-12-05 via the muse-agent-operations-kit incarna
 | 6 | Proposing a new file before proving an existing one can't carry it (LANE.md separation and the common LANE.md — both overruled 2026-11-15) | Before proposing any new file, prove no existing file can carry it; run the exception-generalisation test | Standard 001 v002 (exception-generalisation test) and Standard 002 in the GitHub LANE standards | 新規ファイルの提案に、既存で担えないことの証明と例外一般化テストの結果が先行していること。再発の観測点 = 既存で担えた新規提案の却下件数 | 未測定 |
 | 7 | Single scattered GitHub writes; approval cards expiring untapped (2026-11-06 timeout; Standard 002 bundle interruption) | Batch repo writes into one push while he is present; state the recognition count (= 1 + deletions) up front | Standard 003 (one bundle, one recognition); verify_repo_writes skill | repo 書き込みの提示に認識回数（1＋削除数）の先行表示と bundle_lint ALL PASS の記録があること。再発の観測点 = 単発の分散書き込み・承認カード期限切れの発生件数 | 未測定 |
 | 8 | Loop-state invisibility — whether a Loop is running is not visible on the surface and can only be inferred (seal re-arrivals in the Ops LANE room and YusukeJP having to ask whether a state meant "no Next Loop needed", 2026-12-05; TOWER status reports likewise listed lane activity, not Loop state) | A Loop's state is shown as a surface signal, never left to inference: a room with a live Loop carries a state line, Loop start/finish is announced explicitly, and the TOWER keeps one state board | The state-signal mechanism (state line + explicit start/finish announcement + TOWER state board) — design v001 (2026-12-05, under audit with the AI-Loop LANE and the Ops LANE) | Loop の状態に触れる報告・返信に、状態行または状態板の記載が実在し、両者が一致すること。再発の観測点 = 状態を推論で確認する質問の件数と、封の再到着の件数（帰属は「状態不明に起因／意図的／未分類」の3区分で記録し、推測で寄せない）。効果の判定窓は、仕組みの下で完走した Loop の次の3件 | 未測定 |
+| 9 | Gear-selection drift — closing with Next Step alone when a Next Graph could honestly be drawn (2026-12-08: three rooms needed YusukeJP's conversion prompt before the gear rose; Ops had classified continuing calibration work as "steady-state" and stepped down from the map. First discoverer: YusukeJP) | In closings for continuing work, declare the gear and propose the highest honestly drawable gear (Graph → Loop → Query); when stepping down, state the reason in one line. "Steady-state / running" as a classification is not by itself a reason to step down | The gear declaration in the closing form (declaration line + one-line step-down reason); the Graph-designer persona experiment (conversion prompt v002, Ops LANE design) runs alongside as the symptomatic countermeasure, its effect measured separately | 継続する仕事への返信に、ギア宣言が実在すること。Graph 未満のギアでは下降理由の一行が併記されていること。再発の観測点 = 描けたはずの単位に YusukeJP が変換プロンプトを投げるか、Graph の不在を指摘した件数 | 未測定 |
 
-EOF::PSTACK_BACKUP_RULE_TABLE::v003
+EOF::PSTACK_BACKUP_RULE_TABLE::v004

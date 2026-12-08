@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v008
+version: v010
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v008"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v010"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -402,6 +402,7 @@ pairs = [
     ("figure-it-out", CS/"pstack_figure_it_out/SKILL.md", "figure-it-out.md"),
     ("correct", CS/"pstack_correct/SKILL.md", "correct.md"),
     ("interrogate", CS/"pstack_interrogate/SKILL.md", "interrogate.md"),
+    ("no-prose", CS/"pstack_no_prose/SKILL.md", "no-prose.md"),
     ("eval", CS/"pstack_playbook_eval/SKILL.md", "eval.md"),
     ("session-pickup", CS/"pstack_playbook_session_pickup/SKILL.md", "session-pickup.md"),
     ("investigation", CS/"pstack_playbook_investigation/SKILL.md", "investigation.md"),
@@ -674,4 +675,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v008
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v010
