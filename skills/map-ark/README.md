@@ -2,7 +2,7 @@
 
 `map-ark` は、Ark Project全体の目的、当面の重点、主要な枝の役割・到達点と枝をまたぐ関係を整理します。根拠に届いた項目は地図に残し、不足は該当項目と確認範囲に示します。
 
-判断・手順の共有原本は [SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/9d5c43f14329a0b0260a3a1da3a33b0b07fc8563/skills/map-ark/SKILL.md) です。資料の担当を探すときは [資料の辿り方](references/source-routing.md)、表示を切り替えるときは [Ark Graph Navigator](references/ark-graph-navigator.md) を使います。このREADMEのQueryは、登録済みの環境と共有原本を読んで使う環境の両方で使えます。参照先は先行確認用の固定コミットです。
+判断・手順の共有原本は [SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/23491ed57c3c638e7aa2c2c3f2c51c3c443d6adb/skills/map-ark/SKILL.md) です。資料の担当を探すときは [資料の辿り方](references/source-routing.md)、表示を切り替えるときは [Ark Graph Navigator](references/ark-graph-navigator.md) を使います。このREADMEのQueryは、登録済みの環境と共有原本を読んで使う環境の両方で使えます。参照先は先行確認用の固定コミットです。
 
 ## コピー用Query
 
@@ -15,7 +15,7 @@ Mode：許可された資料の読み取りと会話内報告まで。保存、�
 $map-ark を使い、Ark Project全体の目的と当面の重点、主要な枝の役割・到達点・関係、残作業とGoal、次の判断に必要な条件を整理してください。
 
 共有原本
-https://github.com/yusukefujiijp/ai-project/blob/9d5c43f14329a0b0260a3a1da3a33b0b07fc8563/skills/map-ark/SKILL.md
+https://github.com/yusukefujiijp/ai-project/blob/23491ed57c3c638e7aa2c2c3f2c51c3c443d6adb/skills/map-ark/SKILL.md
 
 この版と一致するスキルを直接利用できる場合はそれを使い、利用できない場合は共有SKILL.mdを全文読んで適用してください。取得・表示が途中で切れたら未読箇所を回収し、宣言された必須Source・順序・Identity・Binding・Exact EOFを守ってください。必須資料が足りなければ、未確認範囲、判断への影響、再開に必要な資料を示してください。
 
