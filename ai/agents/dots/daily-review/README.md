@@ -35,7 +35,7 @@ relocation_patch:
 
 総括の本文、日別の活動記録、成果を所有する原本は役割が違う。同じ本文を全保存先へ複製しない。総括は今日までの意味をHumanへ返し、成果原本は再利用する内容を所有し、recordsは活動の時点と原本への接続を残す。
 
-共通の権限・品質は[AGENTS](../../../../AGENTS.md)、RootとIdentityは[ARK](../../../../ARK.md)。保存判断と競合・結果不明の扱いは[$saveスキル](../../../../skills/save/SKILL.md)、全体の現在地や次の接続が必要なら既存の[Map](../../../../skills/map-current-position/SKILL.md)・[next-step](../../../../skills/next-step/SKILL.md)を使う。共通本文をここへ再定義しない。
+共通の権限・品質は[AGENTS](../../../../AGENTS.md)、RootとIdentityは[ARK](../../../../ARK.md)。保存判断と競合・結果不明の扱いは[$saveスキル](../../../../skills/save/SKILL.md)、全体の現在地や次の接続が必要なら既存の[Map](../../../../skills/map-ark/SKILL.md)・[next-step](../../../../skills/next-step/SKILL.md)を使う。共通本文をここへ再定義しない。
 
 ## 2. 対象日と、遅れて分かったこと
 

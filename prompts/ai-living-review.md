@@ -120,7 +120,7 @@ Reviewから次の接続へは、今扱う焦点、重要な選択条件、必�
 
 現在の依頼が満たされたら、追加作業を発明せず完了できる。接続先の提示は新しい実行承認ではない。既に承認され実行可能な仕事は、その範囲の完了まで進め、単にNext stepへ書いて戻さない。
 
-出力形式は適用中の契約へ合わせる。一般のLiving Reviewに、固定の末尾構成や全項目の一覧は要求しない。MAP固有の末尾構成は[現行Skill](../skills/map-current-position/SKILL.md)、Next Queryの共通形式・コピー境界は[AGENTS](../AGENTS.md#next-query)が所有する。継続依頼を作る場合も、見立てから選んだGoal・根拠・対象・完了条件・Modeを保持し、本書に別の形式原本を作らない。
+出力形式は適用中の契約へ合わせる。一般のLiving Reviewに、固定の末尾構成や全項目の一覧は要求しない。MAP固有の末尾構成は[Thread MAP](../skills/map-thread/SKILL.md)・[Ark全体MAP](../skills/map-ark/SKILL.md)と適用中の会話の指示、Next Queryの共通形式・コピー境界は[AGENTS](../AGENTS.md#next-query)が所有する。継続依頼を作る場合も、見立てから選んだGoal・根拠・対象・完了条件・Modeを保持し、本書に別の形式原本を作らない。
 
 ## 6. CorrectionとFeedbackから更新する
 
@@ -185,7 +185,7 @@ Humanの開始・待ち時間・推定認知負担・Token節約を理由に、�
 |---|---|
 | 本書 | Living Reviewの根本の意味、判断原理、適用条件と具体例を説明する。 |
 | [AI Living Review / living-review](../skills/living-review/SKILL.md) | 「xxをLiving Reviewして」という日常の入口から、対象・目的・権限を解決し、根拠を伴う見立てと今有効な接続を返す。基本運用はSkill単体で使い、意味や具体例を深める必要時に本書へ進む。 |
-| [map-current-position](../skills/map-current-position/SKILL.md) | 非地理的な現在地を復元し、Tree・Node & Edge、必要時のNavigatorと、現行Skillが所有する末尾構成へ適用する。 |
+| [map-thread](../skills/map-thread/SKILL.md) / [map-ark](../skills/map-ark/SKILL.md) | 非地理的な現在地を復元し、Tree・Node & Edge、必要時のNavigatorと、現行Skillが所有する末尾構成へ適用する。 |
 | [AI Living Graph Mode](ai-living-graph-mode.md) | 関係からの発見や、Actual Traceによる関係評価の更新を深める。表の生成だけをLiving updateとしない。 |
 | [Ark-OKF](../skills/ark-okf-responder/SKILL.md) | 判断・根拠・意味をHumanとFuture AIが再読・再利用できる回答の形へ整える。 |
 | [Plan Mode](../skills/plan-mode/SKILL.md) | 調査・理解・比較・計画を、変更を行わない範囲で組み立てる。 |
