@@ -1,13 +1,13 @@
 ---
 title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v011
+version: v012
 canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
 role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
 status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
 created: "2026-12-03"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v011"
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v012"
 ---
 
 # check-mirrors ── 鏡の新鮮度チェッカー
@@ -133,6 +133,34 @@ removal compares the raw line to the declared value, exactly as
 declared. Note for the fixture models: the registry section heading
 is part of the format this checker reads — a fixture README must
 carry the '## 保存物' heading over its registry table.
+Runtime mirrors (added 2026-12-08, Decision-tower-20261208-4 row 3):
+three mirrors live outside this folder, under ai/agents/muse/
+runtime-mirror/, and mirror SECTIONS of runtime-side originals
+(~/AGENTS.md, ~/PROACTIVE_PREFERENCES.md, ~/SOUL.md). Their fetch
+base is separate (PSTACK_RUNTIME_RAW_BASE). A section check compares
+the mirror's copy — the content lines under the mirror body's first
+unfenced level-2 heading (the mirror format carries exactly one
+copy section, below its preamble; a level-1 heading ends the copy,
+as it ends a local section) — against the original section's
+content lines (blank lines dropped on both sides, fenced lines not
+interpreted, headings recognized only at up to three leading
+spaces, so indented code cannot impersonate a heading). Two modes,
+per the registry's own declaration of each mirror's scope: 'block'
+— the copy must equal the section's leading bullet block (its
+bullets — -, *, + markers — and their indented continuation lines,
+up to the first column-0 non-bullet content line; later material in
+the section is outside the declared scope); 'extract' — the copy
+must equal a
+PREFIX of the section's content lines (the registry declares this
+mirror an extraction, not the full text: additions after the copied
+block are outside its scope by design, and any change to a line the
+mirror currently copies, or to the section's first content line, is
+DRIFT — while the extraction's completeness is NOT checked: a
+mirror-side shortening redefines what is copied, and is a reviewed
+registry act, not a divergence this checker can see). An empty
+extraction on either side is UNKNOWN, never agreement. Coverage for
+the runtime mirrors reconciles against the runtime-mirror README's
+'## 鏡の一覧' table, separately from the backup registry above.
 On 2026-12-04, the six groups of the third round were fixed:
 separator recognition is positional (only a run's first
 separator-shaped row is the delimiter; later ones are data); masked
@@ -156,6 +184,9 @@ HOME = pathlib.Path.home()
 RAW = os.environ.get(
     'PSTACK_MIRROR_RAW_BASE',
     'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/muse/pstack-backup/')
+RAW_RUNTIME = os.environ.get(
+    'PSTACK_RUNTIME_RAW_BASE',
+    'https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/muse/runtime-mirror/')
 CS = HOME / "workspace/custom-skills"
 
 counts = {'MATCH': 0, 'DRIFT': 0, 'MISSING': 0, 'UNKNOWN': 0, 'UNCOVERED': 0, 'UNREGISTERED': 0}
@@ -164,14 +195,16 @@ def report(kind, label, detail=''):
     counts[kind] += 1
     print(f"{kind} {label}" + (f" ({detail})" if detail else ""))
 
-def fetch(name):
+def fetch(name, base=None):
     """Return (status, text): 'ok', 'missing' (404), or 'unknown'.
 
     A curl that cannot even be started (missing binary, broken PATH)
     is 'unknown', never a traceback: the RESULT line always prints.
     """
+    if base is None:
+        base = RAW
     try:
-        r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}', RAW + name],
+        r = subprocess.run(['curl', '-sL', '-w', '\n%{http_code}', base + name],
                            capture_output=True)
     except OSError:
         return 'unknown', None
@@ -576,11 +609,13 @@ def _first_cell_raw(line):
     return ''.join(out).strip()
 
 
-def registered_names(text):
+def registered_names(text, section='## 保存物'):
     """Registered mirror names, extracted by structure.
 
-    Scope: the registry's own section of the backup README — the
-    lines under its '## 保存物' heading, matched EXACTLY, up to the
+    Scope: the registry's own section of the registry README — the
+    lines under its section heading ('## 保存物' for the backup
+    registry, '## 鏡の一覧' for the runtime registry), matched
+    EXACTLY, up to the
     next '## ' heading. Other tables in the document (inventories,
     retirement lists — including a '## 保存物（廃止済み）' section)
     are not registrations, whatever their first cells say; if the
@@ -607,13 +642,22 @@ def registered_names(text):
             # not switch the section scope.
             continue
         s = line.strip()
-        if s.startswith('## '):
-            # The section heading matches EXACTLY: a prefixed test
-            # would let a retired section ('## 保存物（廃止済み）')
-            # pose as the registry.
-            in_section = (s == '## 保存物')
+        hm = HEADING.match(line)
+        if hm:
+            # Headings are recognized on the raw line at up to three
+            # leading spaces (four or more is indented code, never a
+            # heading — it must not end the section early and hide
+            # the rows below it). The section heading matches
+            # EXACTLY: a prefixed test would let a retired section
+            # ('## 保存物（廃止済み）') pose as the registry. A
+            # level-1 heading also ends the section (it outranks
+            # it), it never starts it.
+            in_section = ('#' * len(hm.group(1)) + ' '
+                          + heading_text(hm) == section)
             continue
-        if not in_section or not s.startswith('|'):
+        if not in_section or not re.match(r'^ {0,3}\|', line):
+            # Rows are read on the raw line too: a row indented four
+            # or more spaces is indented code, not a registration.
             continue
         name = _first_cell_raw(line)
         if len(name) >= 2 and name.startswith('`') and name.endswith('`'):
@@ -621,6 +665,152 @@ def registered_names(text):
         if name.lower().endswith('.md'):
             names.add(name)
     return names
+
+
+HEADING = re.compile(r'^ {0,3}(#{1,2})(?:[ \t]+(.*))?$')
+
+
+def heading_text(m):
+    """A heading match's text: stripped, with any closing hash
+    sequence removed ('## Rules ##' and '## Rules' are the same
+    heading text; the closing sequence needs a space before the
+    hashes, so a text like 'C#' keeps its hash)."""
+    return re.sub(r'[ \t]+#+$', '', (m.group(2) or '').strip())
+
+
+def section_content(text, heading, prefix=False):
+    """Content lines of a section: non-blank, unfenced lines under
+    the '## <heading>' line, up to the next heading of level 1 or 2.
+    Headings are recognized at up to three leading spaces (four or
+    more is indented code, never a heading). With prefix=True the
+    heading text need only START the heading (for a heading whose
+    tail is a date stamp).
+    """
+    lines = normalize(text).split('\n')
+    _, masked = fence_regions(text)
+    out, in_section = [], False
+    for idx, line in enumerate(lines):
+        if idx in masked:
+            continue
+        m = HEADING.match(line)
+        if m:
+            if in_section:
+                break
+            if len(m.group(1)) == 2:
+                htext = heading_text(m)
+                in_section = (htext == heading) or (
+                    prefix and htext.startswith(heading))
+            continue
+        if in_section and line.strip():
+            out.append(line)
+    return out
+
+
+def mirror_copy(text):
+    """The mirror's copy: content lines under the mirror body's FIRST
+    unfenced '## ' heading (the mirror format carries exactly one
+    copy section, below its preamble). Raises ValueError on an
+    unparseable front matter (via mirror_body) — the caller reports
+    UNKNOWN.
+    """
+    body = mirror_body(text)
+    lines = body.split('\n')
+    _, masked = fence_regions(body)
+    start = -1
+    for i, line in enumerate(lines):
+        if i in masked:
+            continue
+        m = HEADING.match(line)
+        if m and len(m.group(1)) == 2:
+            start = i
+            break
+    if start < 0:
+        return []
+    # Masked (fenced) lines are not copy content either — the same
+    # doctrine as the local side, so an identical fenced block in
+    # both compares equal instead of drifting on the fence lines. A
+    # level-1 heading ends the copy, as it ends a local section.
+    out = []
+    for i in range(start + 1, len(lines)):
+        if i in masked:
+            continue
+        m = HEADING.match(lines[i])
+        if m and len(m.group(1)) == 1:
+            break
+        if lines[i].strip():
+            out.append(lines[i])
+    return out
+
+
+def check_section(label, local_path, heading, mirror_name, mode,
+                  heading_prefix=False):
+    try:
+        local_text = pathlib.Path(local_path).read_text()
+    except Exception as e:
+        report('UNKNOWN', label, f'local unreadable ({e})'); return
+    status, text = fetch(mirror_name, RAW_RUNTIME)
+    if status == 'missing':
+        report('MISSING', label); return
+    if status != 'ok':
+        report('UNKNOWN', label, 'fetch failed'); return
+    try:
+        copy = mirror_copy(text)
+    except ValueError:
+        report('UNKNOWN', label, 'mirror front matter unparseable'); return
+    content = section_content(local_text, heading, heading_prefix)
+    if not content or not copy:
+        report('UNKNOWN', label,
+               'section extraction empty on one side — empty is not agreement')
+        return
+    if mode == 'block':
+        local_cmp = []
+        for l in content:
+            if re.match(r'^[-*+]([ \t]|$)', l.lstrip()):
+                local_cmp.append(l)
+            elif local_cmp and l[0] in ' \t':
+                # An indented continuation belongs to the bullet
+                # above it; it does not end the block.
+                local_cmp.append(l)
+            else:
+                break
+        if not local_cmp:
+            report('UNKNOWN', label,
+                   'section opens with no bullet block — extraction failed')
+            return
+    else:  # extract: the copy is a declared prefix of the section
+        local_cmp = content[:len(copy)]
+    if local_cmp == copy:
+        report('MATCH', label); return
+    detail = f'{len(copy)} copy lines vs {len(local_cmp)} local lines'
+    for i, (a, b) in enumerate(zip(local_cmp, copy)):
+        if a != b:
+            detail = f'line {i + 1} differs: {b!r} vs {a!r}'
+            break
+    detail += '; ' + direction_hint('\n'.join(local_cmp), '\n'.join(copy))
+    report('DRIFT', label, detail)
+
+
+RUNTIME_CHECKED = {'agents-conventions.md', 'proactive-practices.md',
+                   'soul-persona.md'}
+
+
+def check_runtime_coverage():
+    status, text = fetch('README.md', RAW_RUNTIME)
+    if status != 'ok':
+        report('UNKNOWN', 'runtime registry coverage',
+               'runtime registry fetch failed'); return
+    registered = registered_names(text, '## 鏡の一覧')
+    uncovered = sorted(registered - RUNTIME_CHECKED - {'README.md'})
+    unregistered = sorted(RUNTIME_CHECKED - registered)
+    for name in uncovered:
+        report('UNCOVERED', name, 'registered runtime mirror with no check')
+    for name in unregistered:
+        report('UNREGISTERED', name,
+               'checked runtime mirror not in the runtime registry')
+    if not uncovered and not unregistered:
+        print(f"MATCH runtime registry coverage ({len(RUNTIME_CHECKED)} "
+              f"mirrors checked, {len(registered)} registered)")
+        counts['MATCH'] += 1
 
 
 def check_coverage(checked_names):
@@ -659,6 +849,14 @@ def main():
     check_fence('proc-check', HOME/"workspace/tools/proc_check.py",
                 'proc-check.md', '````python')
     check_rule_table()
+    check_section('agents-conventions', HOME/"AGENTS.md", 'Conventions',
+                  'agents-conventions.md', 'block')
+    check_section('proactive-practices', HOME/"PROACTIVE_PREFERENCES.md",
+                  'How', 'proactive-practices.md', 'extract')
+    check_section('soul-persona', HOME/"SOUL.md",
+                  'Ark Project — design persona', 'soul-persona.md', 'block',
+                  heading_prefix=True)
+    check_runtime_coverage()
     checked = {name for _, _, name in pairs} | {
         'renderer-smoke.md', 'bundle-lint.md', 'check-mirrors.md',
         'watch-cron.md', 'rule-table.md', 'skill-lint.md', 'eval-scan.md',
@@ -676,4 +874,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v011
+EOF::PSTACK_BACKUP_CHECK_MIRRORS::v012

@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v039
+version: v040
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
 updated: 2026-12-08
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v039
+expected_eof: EOF::PSTACK_BACKUP_README::v040
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -42,7 +42,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | bundle-lint.md | v011 | 2026-12-04 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査4点、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
-| check-mirrors.md | v011 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| check-mirrors.md | v012 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
 | skill-lint.md | v006 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
@@ -189,5 +189,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-08・/in-your-own-words 移植、Decision-tower-20261208-1 行3）: スキル /in-your-own-words を移植した（41本目、上流 v0.15.51、本文は原文の一文のまま VERBATIM、頭注に家の「言語化」との接続を Decision-pstack-20261208-1 行2 の確定済みの読みで記した）。Next Loop の単位として封で実行。登録に伴う /interrogate は2ラウンド ── Source のホスト照合（github.com／cursor/plugins 配下であること）と、帰属行の前段にある否定語の guard を skill_lint に追加し、cmtest に当該項目の MISSING／DRIFT の対象ケース（G1／G2）を追加した。残差として宣言: 本文の line-presence（追加行は検出しない）、帰属の否定文法のうち帰属より後方・別行・言い換えの否定は guard の外（帰属行全体の走査は、正当な後続文に not を含む既存ヘッダ13件を誤って落とすため採用しない）。鏡は in-your-own-words.md v001、check-mirrors.md v011、skill-lint.md v006。
 
-EOF::PSTACK_BACKUP_README::v039
+更新記録（2026-12-08・runtime 鏡の check_mirrors 登録、Decision-tower-20261208-4 行3）: TOWER が新設した runtime-mirror の鏡3点（agents-conventions.md／proactive-practices.md／soul-persona.md）を check_mirrors の照合対象に登録した。節単位の照合（block／extract の2モード ── 台帳が宣言する範囲どおり）、runtime 側の取得ベースと、runtime-mirror README の「鏡の一覧」への網羅性突合を新設。登録に伴う /interrogate は4ラウンド ── 見出し・箇条書き・表行の Markdown 文法の端々（インデントしたコードの見出し擬態、タブ区切り、閉じハッシュ、フェンスの左右対称ほか）を修正し、extract の完全性は台帳の行為として宣言に残した。鏡は check-mirrors.md v012。
+
+EOF::PSTACK_BACKUP_README::v040
 
