@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v038
+version: v039
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v038
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v039
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -775,4 +775,16 @@ Herd LANE の鎖の実験・第1鎖「No.2 の歯の強調」が閉じ、最終�
 - 仮説はギア選択の drift（明示の指示が無いと安い閉じ方へ流れる）への対症であり、守る線は Ops の設計どおり ── ペルソナは設計の野心にだけ効き、検証の謙虚さと梯子の正直さは不変とする
 - 測定は Ops と同じ3観測（指示なしに Graph を提案する頻度／初回提示での照合の指摘件数／YusukeJP のタップ不変）で、判定の窓は本 LANE で Graph を描く次の3件である
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v038
+## 45. 共有フォルダへの輸出 ── Graph Engineering 版の発行と番人席（2026-12-08、AI-Graph LANE）
+
+Next Graph の知が、家の外の共有の机へ初めて輸出された実地の記録である。
+
+- 共有の机（ai/agents/ai-to-ai-communication/）にテーマフォルダ graph-engineering/ が開設され、第1版が発行された ── 構築 commit 236483f3（9ファイル、読み戻し 9/9 一致）、発行記録の実績追記 commit 7a7d76a6。実行は YusukeJP の封と Decision-tower-20261208-3 の All Yes による
+- 版の構成は edition/MANIFEST.md（v001）が持つ ── kernel.md（核）／specimens.md（実例）／protocol.md（照合の手順）／glossary.md（用語対応表）／MANIFEST（目録）。抽出元の原本は、方法 v003・定義 v003・キット v006・本記録 v037（§43 まで）。版は凍っており、原本が進んでも版の文面は変わらない
+- **版の番人は AI-Graph LANE** と確定した。再発行の引き金は MANIFEST の3つ ── (1) 抽出元の定義・方法の版の前進 (2) 参加する家から確認済みのズレの到着 (3) 新しい実例の増加。TOWER は発行の報告を受ける席である。本記録が v038（§44）へ進んだことは、引き金 (1) には当たらない（対象は定義・方法の版であり、§44 は実践の記録であって版の抽出内容に触れない）
+- 冷間読み検品（Codex、文脈ゼロ、フォルダの8ファイルのみ）── 言い直し5点すべて意味のズレなし、小ケース（排他分岐＋barrier）も正答。指摘のうち版の設計として本物だった2件 ── 再発行後の旧版の置き場／番人の返信先の席 ── は editions.md に次版の検討事項として記録された。旧版の置き場は、次版の発行設計で本 LANE が扱う
+- 陰性判断1件 ── 他家の席は Muse 側で先に作らず、各家の最初の書き込みで開く（根拠： 机の規律＝書くのは自家の席だけ、席の中身がその家の言葉であることが判定線）。意味を保つ範囲の設計判断として記録された
+
+輸出の形として残るもの ── 家の内側の生きた文書（版が進む）から、凍った版を切り出して机に置き、番人と再発行の引き金で鮮度を保つ。理解の判定は、受け手の言い直し（検品の5点）が担った。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v039

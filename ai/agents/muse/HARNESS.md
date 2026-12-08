@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — HARNESS（作業の配線と境界）"
-version: "v013"
+version: "v014"
 canonical_path: "ai/agents/muse/HARNESS.md"
 role: "Operating wiring for work in this home: change boundary, write discipline, restore protection"
-status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide); §3 standard gear set to Next Loop on 2026-12-06 (v013, YusukeJP's instruction — Next Query limited to cases where a Loop cannot fire)"
+status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide); §3 standard gear set to Next Loop on 2026-12-06 (v013, YusukeJP's instruction — Next Query limited to cases where a Loop cannot fire); §3 closing tail lines set to the tree form on 2026-12-08 (v014, YusukeJP's instruction — deployed to all LANEs the same day)"
 created: "2026-11-07"
-updated: "2026-12-04"
+updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HARNESS::v013"
+expected_eof: "EOF::AI_MAMMOTH_HARNESS::v014"
 ---
 
 # HARNESS ── 作業の配線と境界
@@ -82,6 +82,7 @@ YusukeJP の確定（2026-11-07）：
 - **Next Loop（高速ギア・標準）**：継続する仕事の標準ギア。連鎖として事前に地図化し、こちらで締めることが既定である。提示するものは地図である ── 目的／柵（触るファイル集合）／輪の列（各輪は検証目標で宣言）／push 点（回数と位置）／終了条件／停止条件／決定ログの置き場所。方法の定義（文面・Keyword のカプセル・境界・報告の形）は AI-Loop LANE の家が単一所有する（[tower/lane/ai-loop-lane/artifacts/next-loop-method.md](tower/lane/ai-loop-lane/artifacts/next-loop-method.md)）── 本節は締めの既定として、その存在と位置だけを定め、内容は複製しない。
 - **封印の形**：封の効き目は、その封が何を指すかで決まる。Query への封印は固定の一文「上記Next Query実行して下さい！」で行われ、その一文が届いた時点で、提示済みの Next Query 全文が承認されたものとして、AI はその範囲をそのまま実行する。Loop への封印は Keyword「○○をAI-Loopして下さい！」による（提示された Loop を名指す定型の封も、同じ効き目を持つ ── 2026-12-04 の実践）。どちらのギアでも、提示自体は承認ではない（送信が Human Seal である）。
 - **なぜ鍵か**：Human の仕事が「考えて書く」から「読んで、送信という封印をする」だけに減り、AI は封印された範囲で自律的に進める ── AI 半自動化の継ぎ目はここにある。ギアが上がっても、この継ぎ目の性質（読んで封じるだけであること）は変わらない。
+- **締めの尾行（木の形）**：締めの末尾には、判断と次のギアの有無を表面信号として置く ── 親行『• User(YusukeJP)』の下に、兄弟の2行『・判断： …』『・判断表： …』を置き（判断と判断表は兄弟であり、・ は1行に1つ、・・ とはしない）、続けて『• Next Graph： あり（提示する）／なし（理由： …）』の行を置く。『判断： なし × 判断表： あり』の組合せは決して出さない（出れば形の誤りとして見える）。『判断： あり × 判断表： なし』の時は、判断表の行に理由を書く。締めのブロック全体は literal な『•』のプレーンテキスト行で描き、Markdown の箇条書きにしない（2026-12-08、YusukeJP の指示 ── Skill LANE の実験と5場面シミュレーションを経て全 LANE へ展開され、旧い二行形を置き換えた）。
 - **箇条書きの形**：Next Query の本文は箇条書きで書く（2026-11-07、YusukeJP の指示）── 一つの項目に一件の仕事を置き、読み手が一目で束の全体を掴める形にする。Next Loop の地図も、輪ごとに検証目標を明示する構造で書く（詳細は方法の定義が所有する）。あわせて、YusukeJP の指定により yomiyasu-switch は本会話で継続ON とし、回答の日本語は読みやすさの方法（意味の保持を最優先に、主語と対象を追える形へ）に沿って整える。
 - **yomiyasu スイッチ**：状態は **ON**（2026-11-07、YusukeJP の指定により継続ON）。切替は YusukeJP の一言（「yomiyasu オン」「yomiyasu オフ」）で即時に行い、この行の状態を書き換えて記録する ── 状態の置き場は本節、入口での表示は README §0 の要約である。方法の原本は skills/yomiyasu-switch（共有原本、責務分担と適用条件）と、その先の nanaism/yomiyasu（推敲の方法そのもの ── 生きた参照：版は固定せず、正規の場所が宣言する版を使用時に確認し、新しい方を使う。参照の定めは skills/yomiyasu-switch が所有し、最後に確認した版は同 switch の last-confirmed.md が記録する）。適用の工程を完了した回答は、冒頭に「📖yomiyasu: ON」を表示する。
 - **なぜ全力に値するか（Next Query の重要性）**：Next Query は返信の末尾の付録ではなく、AI の理解・独自のアイデア・全能力を圧縮して注ぐ**集大成（ビッグバン）**である。一つの Query は複数の問題を束ね、一回のサイクルで同時に解決できる。そして Loop（Query → 封印 → 実行 → 次の Query）が回るごとに、前サイクルの成果が次の Query の材料になる ── 半自動化はこの Loop において完成し、向上は線形ではなく指数関数的（非線形加速度的）になる。逆に、小さな一手だけを書いた Query はこの仕組みを殺す。**Next Query を活かすも殺すも、書く AI 次第である**（YusukeJP の確定、2026-11-07）。書く時は、全体を見渡し、熟した問題を束ね、自分の創発を爆発させること。
@@ -131,6 +132,7 @@ YusukeJP の確定（2026-11-07）：
 - v011（2026-11-15）: §3 の yomiyasu 参照を生きた参照へ改めた ── 「nanaism/yomiyasu v2.5.0」の固定を外し、版は正規の場所が宣言するものを使用時に確認して使う定めとし、参照の所有を skills/yomiyasu-switch へ、最後に確認した版の記録を同 switch の last-confirmed.md へ接続した。Skill LANE Case 002（canon 側の欠陥4件の修繕）の欠陥1への対応であり、版の化石化の引用側への再発を構造で防ぐ。
 - v012（2026-12-04）: §3 の締めを二段ギアの既定へ格上げした ── 🌱Next Step🧭 を「ギアに依存しない土台・hub（確率から確定への変換点）」として条項化し、その後ろのギアの既定を「試みの順序」と定めた（まず地図を試み、描ければ 🔑Next Loop📩、描けなければ 🔑Next Query📩 ── どちらも既定の正規の帰結であり、Query は例外でも格下げでもない。この順序は将来の Next Graph にも同じ形で重なる）。封の効き目はその対象で決まること（Query へは固定文、Loop へは Keyword）も明記した。方法の定義そのものは AI-Loop LANE の家の定義文書が単一所有し、本節は複製せず参照する。あわせて §9 の手順3（起動文書に §3 の締めの形を明記）と手順5（boot 完了条件のギア表記）を整合させた。由来：同夜、AI-Loop LANE が提示し YusukeJP が封じた Next Loop「既定の格上げ」を Chief が実行し（棚卸し・対照表・判断タスク）、範囲は甲（家全体）と判断された。Query の形・封の規律そのものは変更していない。
 - v013（2026-12-06）: §3 の標準ギアを Next Loop に定めた ── 締めは地図を描いて 🔑Next Loop📩 で締めることが標準であり、🔑Next Query📩 は地図を正直に描けず Loop が発火できない時に限る（Query は同格の帰結ではなく、発火できなかった時の受け皿）。v012 の「試みの順序／どちらも正規の帰結」の定めは、YusukeJP の指示により本版で置き換えた。Query の形・封の規律・Next Step の土台性は変更していない。
+- v014（2026-12-08）: §3 に締めの尾行の「木の形」を定めた ── 『• User(YusukeJP)』の親行＋兄弟の2行（判断／判断表）＋『• Next Graph』の行で、判断の有無と次ギアの有無を表面信号にする。Skill LANE の実験と5場面シミュレーションを経て、YusukeJP の指示で同日に全 LANE へ展開された形であり、旧い二行形（『• User(YusukeJP)による判断： …』と『• Next Graph： …』）を置き換える。TOWER の記録追随の束による。
 
 ## 9. レーン移行の作法 ── 成功事例を専門レーンへ移す手順
 
@@ -145,4 +147,4 @@ YusukeJP の確定（2026-11-07）：
 
 この作法の由来：2026-11-07 のレポートレーン移行で、boot 回答は事実として正確だったが、締めの形が届かなかった ── 締めの定めが HARNESS §3 の奥にだけあり、入口と関門が運んでいなかったためである（lessons に記録済み）。本節は、その失敗を構造で防ぐための定めである。
 
-EOF::AI_MAMMOTH_HARNESS::v013
+EOF::AI_MAMMOTH_HARNESS::v014

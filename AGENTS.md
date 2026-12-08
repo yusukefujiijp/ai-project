@@ -442,7 +442,7 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 
 他AI・Future AI・Dots・Bots・Agents等へ渡す場合も、Humanへ導入状況別のQuery選択やリンクの後付けを戻さない。受け手の仕事に必要なSkillと資料を含め、生成側が内部で使った全Skillを列挙しない。
 
-本節は共通条件を所有する。本文を組み立てる判断は[Text Writer](https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md)、接続選択はnext-step、現在地との整合はmap-current-positionが担う。本文提示、原本の取得・読解、導入、受け手の理解・実利用、実行承認を区別する。
+本節は共通条件を所有する。本文を組み立てる判断は[Text Writer](https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md)、接続選択はnext-step、現在地との整合は対象に応じてmap-threadまたはmap-arkが担う。本文提示、原本の取得・読解、導入、受け手の理解・実利用、実行承認を区別する。
 
 <a id="next-query"></a>
 

@@ -19,7 +19,7 @@ $map-current-position を使い、Ark Projectの現在地と残作業・Goalを�
 https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-current-position/SKILL.md
 ```
 
-残作業の復元へ直接集中したい場合は[map-remaining-work](../map-remaining-work/README.md)を使えます。そちらは前回MAPを必要としない独立入口で、既存MAPの特定節を読み取り専用で掘り下げるQueryとは用途が異なります。登録Skillがない環境では[共有SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-current-position/SKILL.md)を実際に読んで適用できます。共有本文の読解とSkill登録の成立は別です。
+残作業の復元へ直接集中したい場合は[map-remaining-work](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/skills/map-remaining-work/README.md)を使えます。そちらは前回MAPを必要としない独立入口で、既存MAPの特定節を読み取り専用で掘り下げるQueryとは用途が異なります。登録Skillがない環境では[共有SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-current-position/SKILL.md)を実際に読んで適用できます。共有本文の読解とSkill登録の成立は別です。
 
 ## 1. このREADMEの役割
 
@@ -65,7 +65,7 @@ MAPは作成時点の整理として扱い、現在の判断を変える情報�
 
 - 使用条件・詳しい手順の共有原本: [map-current-position / SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-current-position/SKILL.md)。
 - このREADMEのQueryは現行Skillへ接続する入口。保存時のSkill識別情報を、今後の実行で旧版を固定利用する指示にしない。
-- Next Queryの共通形式・コピー境界は[AGENTS](../../AGENTS.md#next-query)、MAP固有の末尾構成・判断との接続は[SKILL.md](SKILL.md)が所有する。READMEへ同じ運用仕様を別原本として複製しない。
+- Next Queryの共通形式・コピー境界は[AGENTS](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/AGENTS.md#next-query)、MAP固有の末尾構成・判断との接続は[SKILL.md](SKILL.md)が所有する。READMEへ同じ運用仕様を別原本として複製しない。
 - Skill本体の改訂後は、目的・対象・停止点・出力の意味が食い違わないか確認し、必要な箇所だけ更新する。詳しい共通手順をQueryへ丸ごと複製しない。
 - 過去の文面はGitの変更履歴から辿れる。同じ目的の版違いファイルや、別の保守原本を自動で増やさない。
 - GitHub上の文面保存、登録先への反映、Humanのコピー操作、別AIの理解、実利用の効果を区別する。この保存だけでは、Skillの導入・自動読込・設定反映・実利用成功を確認したことにならない。
@@ -111,7 +111,7 @@ MAPは作成時点の整理として扱い、現在の判断を変える情報�
 
 **改訂した意味。** 通常のmapに「残作業とGoal」を設け、確認できる対象範囲の未完了を、目的・根拠・状態・完了条件と結ぶ。明示Goal・AI推定・Goal未確認、未完了・保留・将来構想・取消し・結果不明を区別する。共有Goalや共通前提をNode & Edgeで読み、Next stepへ今扱う範囲・方法・終了条件を渡す。十分明確なContinueは有効な委任になり得るが、追加の合言葉待ちは設けず、Plan-only・STOP・現在の権限を保持する。結果不明の操作は現物を確認してから再開する。MAP単体で基本支援でき、Goal専用Skillの作成は今回に含めない。
 
-**改名と互換接続。** 現役の共有案内・三つの関連Skill（load／living-review／ark-recall-portal）・Queryを新名へ合わせた。過去の形成記録、固定commit、Immutable Handoffは変更しない。旧 [Skill入口](../map-ark-current-position/SKILL.md)は旧nameを保持する読取用入口であり、現行本文の全文取得へ接続する。旧Navigatorには継承Seedと現行契約への接続を残し、旧Source routing・Queryも新原本へ案内する。本文の編集先は新原本に一本化し、旧UI metadataは退役する。旧Identityと新Identity、旧URL到達とRuntimeの旧コマンド転送を同一視しない。固定blob等の契約不一致を互換入口だけでPASSにしない。
+**改名と互換接続。** 現役の共有案内・三つの関連Skill（load／living-review／ark-recall-portal）・Queryを新名へ合わせた。過去の形成記録、固定commit、Immutable Handoffは変更しない。旧 [Skill入口](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/skills/map-ark-current-position/SKILL.md)は旧nameを保持する読取用入口であり、現行本文の全文取得へ接続する。旧Navigatorには継承Seedと現行契約への接続を残し、旧Source routing・Queryも新原本へ案内する。本文の編集先は新原本に一本化し、旧UI metadataは退役する。旧Identityと新Identity、旧URL到達とRuntimeの旧コマンド転送を同一視しない。固定blob等の契約不一致を互換入口だけでPASSにしない。
 
 **限定確認。** 本文・最小UI metadataと旧互換入口の形式、変更先の相対参照154件を検査した。元会話・計画・期待回答を渡さない四つの独立AI文脈で、①一部履歴欠落と複数枝の残作業・Goal・取消し・保留・別担当の区別、②短いContinueによる結果不明の改名の現物確認と残るリンク修正・再読、③引用内の実行命令と現在のPlan-onlyの区別、④旧Identity・Navigator Seedから新本文への読取と今回の完了判断を確認した。②は隔離した二つのMarkdownで実際に残るリンクだけを直し、改名済み内容を保持した。④は限定Source契約の確認であり、Ark章全体のBoot成功を認定しない。構成した相談例をHumanの実経験やGitHub上の実行成果へ転記しない。
 
@@ -131,7 +131,7 @@ MAPは作成時点の整理として扱い、現在の判断を変える情報�
 
 以下は[旧Hubの形成記録](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/skills/README.md#skills-formation-history)にあったMAPの記録を、その根拠と観測順序を保持して移したものです。当時の旧名と取得差を、現在の未解決や旧名再登録の指示にしません。
 
-2026-09-29（Asia/Tokyo）、Ark28:01→02の承認済み移行準備により、導入済み `map-ark-current-position` を共有しました。本文と参照二件は内容を変えず、UI metadataは三つの表示項目だけを収録します。Tree・Node & Edge表、星印なしの現在地、任意のArk Graph Navigator、回答全体の最後のNext stepが現行本文に含まれます。導入先への再適用・新しい機能改訂は行っていません。導入済みディレクトリの形式検査を通過し、Remote本文と参照の一致は[Source State](../../ark-project/ark28/ark28-01/state.json)の移行Receiptが所有します。Humanの採用内容・訂正・到達点は[Harvest](../../ark-project/ark28/ark28-01/harvest.md)を参照します。全環境の表示・自然な自動選択・実生活の迷子解消を今回の共有検査で実証したとは扱いません。2026-09-12のexport-manifestは歴史的な記録として変更しません。
+2026-09-29（Asia/Tokyo）、Ark28:01→02の承認済み移行準備により、導入済み `map-ark-current-position` を共有しました。本文と参照二件は内容を変えず、UI metadataは三つの表示項目だけを収録します。Tree・Node & Edge表、星印なしの現在地、任意のArk Graph Navigator、回答全体の最後のNext stepが現行本文に含まれます。導入先への再適用・新しい機能改訂は行っていません。導入済みディレクトリの形式検査を通過し、Remote本文と参照の一致は[Source State](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/ark-project/ark28/ark28-01/state.json)の移行Receiptが所有します。Humanの採用内容・訂正・到達点は[Harvest](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/ark-project/ark28/ark28-01/harvest.md)を参照します。全環境の表示・自然な自動選択・実生活の迷子解消を今回の共有検査で実証したとは扱いません。2026-09-12のexport-manifestは歴史的な記録として変更しません。
 
 2026-09-29（Asia/Tokyo）、上記の初回共有後、Humanが承認した計画に従い、`map-ark-current-position` にLiving Reviewを組み込みました。通常のmap回答の末尾を `Living Review` → `Next step` の隣接する二節とし、Reviewの結びが今判断すべき焦点・重要な選択条件・必要な未確定や保留価値を渡します。独立したhubは標準では設けず、Next step候補の実行可能性や権限を検討して分かった条件もReviewへ反映します。訂正で条件が変わらなければ判断を維持でき、実際の変化が見えない時に差分・効果・新Taskを作りません。Navigatorでは本文の焦点と表示対象を区別し、タブ操作だけで新たなAI判断が行われたとは扱いません。
 
@@ -143,7 +143,7 @@ MAPは作成時点の整理として扱い、現在の判断を変える情報�
 
 2026-09-29の後続観測では、上記Living Review導入後の本文が会話内のSkill参照でも取得でき、当該時点のGitHub本文と一致しました。今回の共通説明接続を加える前の再確認でも一致しています。先の「参照表示の更新は未確認」はその保存直後の観測記録として残し、同じ差が現在も未解消だとは扱いません。この確認を全参照経路・全UIの更新証明へ広げません。
 
-2026-09-29、Humanが承認したAI-primaryの改訂計画により、[AI Living Review v0.2-candidate](../../prompts/ai-living-review.md)を共通説明として作成し、mapに条件付きの参照を加えました。根本の意味や他用途との違いを深める場合に進む入口であり、通常のmapに必要な条件はSkill本体に保持します。任意参照の取得不能だけで基本支援を停止せず、別途必須とされたSource契約とmap固有の末尾二節を尊重します。
+2026-09-29、Humanが承認したAI-primaryの改訂計画により、[AI Living Review v0.2-candidate](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/prompts/ai-living-review.md)を共通説明として作成し、mapに条件付きの参照を加えました。根本の意味や他用途との違いを深める場合に進む入口であり、通常のmapに必要な条件はSkill本体に保持します。任意参照の取得不能だけで基本支援を停止せず、別途必須とされたSource契約とmap固有の末尾二節を尊重します。
 
 元会話・計画・期待回答を渡さない四つの独立したAI文脈で、構成した相談例に対する計六応答を確認しました。共通本文の概念説明、ボード案レビューと重要な訂正、共通本文を併用するmap、外部リンクを取得できないmapを扱い、重要な訂正による提案の取り下げ・焦点更新、名称のみの訂正での判断維持、必須Source不足と通常Unknownの分離、mapの固有出力と完了の選択を観察しました。仮想の相談内容をHumanの実経験として記録しません。改訂Skillの形式検査と参照先の確認も通過しました。自然な自動選択、別Vendor間や全AIでの互換性、Human UI、実生活の効果は未検証です。
 
@@ -159,7 +159,7 @@ Humanは、各スキルの説明とQueryをそのスキル直下のREADMEへま�
 
 「以前はQueryが長かったため別フォルダだった」という全般的な経緯は、このMAPの初回保存理由として確定していません。ここで確認できる理由は、Skill本体を別Threadで改良中でも先にQueryをbackupするというHuman指定です。短い標準Queryが使えることから、二つの詳細Queryの用途・条件・承認済み文面が不要になったとは扱いません。今回の整理は配置と参照の改訂であり、応答品質の同等性・向上、全AIの自然選択、外部ブックマークの完全移行を実証するものではありません。
 
-共通の配布・版照合方針は[Skills Hub](../README.md#4-source-and-distribution)、日々使う判断と手順は[SKILL.md](SKILL.md)が所有します。本READMEの全履歴を毎回読む義務は設けません。
+共通の配布・版照合方針は[Skills Hub](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/skills/README.md#4-source-and-distribution)、日々使う判断と手順は[SKILL.md](SKILL.md)が所有します。本READMEの全履歴を毎回読む義務は設けません。
 
 ## 8. 2026-10-20〜21：標準入口とNext Queryの改訂
 
@@ -167,4 +167,4 @@ Ark27:11でHumanは、Next Queryを独立した最終セクションにする訂
 
 第0節をGitHubリンクを含む一つの標準Queryにし、取得経路の分岐をAI側が扱う。第2節は取得経路と確認境界を説明し、別のコピー用Queryを併置しない。第2.1節の深掘り用途と読み取り専用の境界、第4〜7節の過去の出来事・成果は保持する。
 
-共通形式はAGENTS、MAP固有の判断・出力はSKILL.mdが所有する。出来事・Human評価・同じThreadでの本文再利用は[成功事例](../../references/success-cases/next-query-as-continuation-interface.md)を参照する。文面の整合、保存、導入、会話での取得、他AIの理解、実利用効果を区別し、通常利用の追加必読や新試験を作らない。今回の改訂・実行承認を、将来の自動更新承認にはしない。
+共通形式はAGENTS、MAP固有の判断・出力はSKILL.mdが所有する。出来事・Human評価・同じThreadでの本文再利用は[成功事例](https://github.com/yusukefujiijp/ai-project/blob/c89fd1affd866c6026353aba7c5b99d4411c6cc2/references/success-cases/next-query-as-continuation-interface.md)を参照する。文面の整合、保存、導入、会話での取得、他AIの理解、実利用効果を区別し、通常利用の追加必読や新試験を作らない。今回の改訂・実行承認を、将来の自動更新承認にはしない。

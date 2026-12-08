@@ -1,13 +1,13 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v004
+version: v006
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v004"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v006"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
@@ -53,9 +53,10 @@ For every registered port folder under the skills dir it checks:
       compared exactly.
 Classes: VERBATIM (full body line-presence check — every upstream body
 line present in the port; added lines are not detected, so equality with
-the upstream body is proven at port time, not by this check), ADAPTED (the router — its body is a
-Muse adaptation by design; its integrity layer is its pstack-backup
-mirror, checked by check_mirrors.py), ORIGINAL (the Muse adapter — no
+the upstream body is proven at port time, not by this check), ADAPTED (the body is a
+Muse adaptation by design — the router, and pstack_no_prose, whose single
+adapted link points at the local Eval playbook port; their integrity layer
+is their pstack-backup mirror, checked by check_mirrors.py), ORIGINAL (the Muse adapter — no
 upstream body exists; existence and yaml only).
 Exit 0 = ALL PASS, 1 = any failure. The registry below was derived from
 the verified state of the ports on 2026-12-06 (audit step 2, family F7);
@@ -77,7 +78,8 @@ REGISTRY = {
     'pstack_correct': ('skill-correct.md', 'v0.15.48', 'VERBATIM'),
     'pstack_figure_it_out': ('skill-figure-it-out.md', 'v0.15.48', 'VERBATIM'),
     'pstack_interrogate': ('skill-interrogate.md', 'v0.15.51', 'VERBATIM'),
-    'pstack_no_prose': ('skill-no-prose.md', 'v0.15.51', 'VERBATIM'),
+    'pstack_no_prose': ('skill-no-prose.md', 'v0.15.51', 'ADAPTED'),
+    'pstack_in_your_own_words': ('skill-in-your-own-words.md', 'v0.15.51', 'VERBATIM'),
     'pstack_muse_adapter': (None, None, 'ORIGINAL'),
     'pstack_playbook_authoring_a_skill': ('playbook-authoring-a-skill.md', 'v0.15.48', 'VERBATIM'),
     'pstack_playbook_bug_fix': ('playbook_bug-fix.md', 'v0.15.49', 'VERBATIM'),
@@ -418,12 +420,19 @@ def check(skills_dir, upstream_dir):
                     parts = urlsplit(src.group(1))
                     host = parts.hostname
                     _ = parts.port
+                    if host != "github.com" or not parts.path.startswith("/cursor/plugins/"):
+                        host = None
                 except ValueError:
                     host = None
             if not host:
                 failures.append(f"{folder}: header carries no Source URL")
             attr = "Original by Lauren Tan (@poteto), MIT License"
-            attr_ok = any(attr in l and "`" not in l.split(attr)[0] for l in header.split("\n"))
+            attr_ok = False
+            for l in header.split("\n"):
+                if attr in l:
+                    pre = l.split(attr)[0]
+                    if "`" not in pre and not re.search(r"\b(not|never|false|denied|denies|deny)\b|n['’]t\b", pre, re.I):
+                        attr_ok = True
             if not attr_ok or "Not Original by" in header:
                 failures.append(f"{folder}: header carries no attribution line")
         if not os.path.isfile(yaml_path):
@@ -532,4 +541,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v004
+EOF::PSTACK_BACKUP_SKILL_LINT::v006

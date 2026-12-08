@@ -4943,6 +4943,32 @@
           "context": "本人メッセージ全文。Leg Press片脚First Moveを80kgから85kgへ更新。片脚は既存データの片足と同じ条件。来館判断はその日にできる範囲を基準とする本人の訂正を保持。FRS重量・実施日・来館・完了は未報告。"
         }
       }
+    },
+    {
+      "id": "cz-record-0090",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-08",
+      "created_at": "2026-12-08T13:45:34Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-08（Asia/Tokyo、client time context）に本人指定を受領。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [
+        {
+          "id": "O001",
+          "machine": "レッグプレス",
+          "mode": "両脚",
+          "kg": 105,
+          "source": "S01",
+          "report_kind": "observation"
+        }
+      ],
+      "sources": {
+        "S01": {
+          "text": "Leg pressの両脚\nFirst Moveをmax 105kgにして下さい！",
+          "reported_date": "2026-12-08",
+          "context": "本人メッセージ全文。Leg Pressの両脚First Moveを105kgに設定する指定。maxは本人が利用するマシンの表示上限として扱う。片脚85kg（cz-record-0089/O001）は別条件の継続基準。実施日・来館・FRS重量・回数・完了は未報告。"
+        }
+      }
     }
   ]
 }

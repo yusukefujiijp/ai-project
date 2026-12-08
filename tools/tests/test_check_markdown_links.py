@@ -40,6 +40,23 @@ class MarkdownLinks(unittest.TestCase):
     def test_frozen_directories_are_not_scanned(self):
         self.assertEqual(self.run_check({"__archives/x.md": "[x](gone.md)\n"}), [])
 
+    def test_verbatim_port_relative_link_tells_the_porter_to_rewrite(self):
+        files = {
+            "ai/agents/muse/pstack-backup/ported.md": (
+                "> Body below is the upstream text, unmodified.\n"
+                "Follow the [Eval playbook](../poteto-mode/playbooks/eval.md).\n"
+            ),
+            "docs/note.md": "[x](../missing.md)\n",
+        }
+        problems = self.run_check(files)
+        port = next(p for p in problems if "pstack-backup/ported.md" in p)
+        other = next(p for p in problems if "docs/note.md" in p)
+        self.assertIn("ported.md -> ../poteto-mode/playbooks/eval.md", port)
+        self.assertIn("in-repo mirror path", port)
+        self.assertIn("absolute upstream URL", port)
+        self.assertIn("point it at the file's current path", other)
+        self.assertNotIn("VERBATIM", other)
+
     def test_baseline_tolerates_existing_and_flags_fixed_entries(self):
         files = {"a.md": "[x](gone.md)\n[y](a.md)\n"}
         self.assertEqual(self.run_check(files, "a.md -> gone.md\n"), [])

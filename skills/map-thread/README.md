@@ -2,7 +2,7 @@
 
 `map-thread` は、一つの会話で何を目指し、どこまで進み、何を再開できるかを整理します。現在の会話で使うか、別のAIに対象の会話記録を渡して使います。記録に外部の報告やリンクがあれば、その会話で受け取った情報として追跡できる形で残します。
 
-判断・手順の共有原本は [SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/9d5c43f14329a0b0260a3a1da3a33b0b07fc8563/skills/map-thread/SKILL.md) です。このREADMEのQueryは、登録済みの環境と共有原本を読んで使う環境の両方で使えます。参照先は先行確認用の固定コミットです。
+判断・手順の共有原本は [SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/9d5c43f14329a0b0260a3a1da3a33b0b07fc8563/skills/map-thread/SKILL.md) です。このREADMEのQueryは、登録済みの環境と共有原本を読んで使う環境の両方で使えます。コピー用Queryの参照先は独立試行で照合した固定版です。現行版は[このフォルダの本文](SKILL.md)で確認できます。
 
 ## コピー用Query
 

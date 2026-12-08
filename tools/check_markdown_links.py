@@ -8,6 +8,9 @@ frozen records and are not scanned.
 
 Existing breaks live in tools/markdown-links-baseline.txt as `file -> target`. A new
 break fails. A baseline line that now resolves also fails, so the file only shrinks.
+A dead relative link under ai/agents/muse/pstack-backup/ is a VERBATIM port whose
+upstream path does not exist here: rewrite it to the in-repo mirror or an absolute
+upstream URL, and do not add it to the baseline.
 
 Usage: python3 tools/check_markdown_links.py [--root DIR] [--baseline FILE]
 """
@@ -22,6 +25,7 @@ import urllib.parse
 from pathlib import Path
 
 FROZEN = ("__archives/", "ark-project/")
+PORT_DIR = "ai/agents/muse/pstack-backup/"
 LINK = re.compile(r"(?<!!)\[[^\]\n]*\]\(([^)\s]+)\)")
 
 
@@ -57,10 +61,20 @@ def broken_links(root: Path) -> set[str]:
     return broken
 
 
+def dead_link_message(item: str) -> str:
+    path = item.split(" -> ", 1)[0]
+    if path.startswith(PORT_DIR):
+        return (
+            f"dead-link: {item}; VERBATIM port: rewrite this relative link to the "
+            "in-repo mirror path or an absolute upstream URL. Do not add it to the baseline"
+        )
+    return f"dead-link: {item}; point it at the file's current path"
+
+
 def check(root: Path, baseline: Path) -> list[str]:
     allowed = {l for l in baseline.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")} if baseline.exists() else set()
     found = broken_links(root)
-    problems = [f"dead-link: {b}; point it at the file's current path" for b in sorted(found - allowed)]
+    problems = [dead_link_message(b) for b in sorted(found - allowed)]
     problems += [f"stale-baseline: '{b}' now resolves or is gone; delete it from {baseline.name}" for b in sorted(allowed - found)]
     return problems
 

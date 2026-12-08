@@ -15,7 +15,7 @@ https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-remaining-work/
 
 [共有本文](SKILL.md)は、現在の協働から有効な残作業とGoalを根拠に沿って復元する独立入口。[表示設定](agents/openai.yaml)は表示名・短い説明・この呼出し文を所有する。Dotsを主用途とする明示的な経路、Workを補助用途とする経路、他AI・Future AIへの適応経路を一つの本文に置く。環境、役割、実際の能力・権限を分け、すべてのDotをChiefとみなさない。前回Mapや他Skillの全件登録を条件にせず、読めない範囲を黙って縮めて全体確認済みとしない。
 
-現在地全体を扱うmap-current-positionと、[既存のMAP後深掘りQuery](../map-current-position/README.md#remaining-work-goal-deep-dive)は保持する。後者はMAPの特定節を起点に深める入口であり、新Skillは現在の依頼・会話・成果・訂正・原本から残件を直接引き出す。第二のTask台帳や環境別のSkill複製は追加しない。
+現在地は[Thread内の現在地](../map-thread/README.md)と[Ark全体の現在地](../map-ark/README.md)に分かれた。[既存のMAP後深掘りQuery](../__archives/map-current-position/README.md#remaining-work-goal-deep-dive)は保持する。後者はMAPの特定節を起点に深める入口であり、新Skillは現在の依頼・会話・成果・訂正・原本から残件を直接引き出す。第二のTask台帳や環境別のSkill複製は追加しない。
 
 整理の依頼だけでは保存・実装・送信・他AIの仕事の引取りを始めません。同じ依頼や後続依頼に明確な実行承認がある場合は、その範囲を適用します。登録Skillのない環境では[共有本文](https://github.com/yusukefujiijp/ai-project/blob/main/skills/map-remaining-work/SKILL.md)を実際に読み、指示資料として利用できます。読めない範囲や未報告を、完了・未実行・失敗へ推定で置き換えません。
 
