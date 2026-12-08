@@ -1,13 +1,13 @@
 ---
 title: "LANE間反応の記録 ── 2026-12-07〜12-08"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/artifacts/lane-reaction-2026-12-08.md"
-role: "Record of the LANE-to-LANE reaction observed and verified on 2026-12-07/08: draft definition, measured evidence, the human's declarations, and resumption context"
-status: "active ── 実測と宣言の記録。定義の言語化は試案（確定は Decision-tower-20261208-1 行4 の判断待ち）。方法の定義は next-loop-method.md、Graph の定義は next-graph-definition.md が所有し、本書は複製しない"
+role: "Record of the LANE-to-LANE reaction observed and verified on 2026-12-07/08: confirmed definition, measured evidence, the human's declarations, and resumption context"
+status: "active ── 実測と宣言の記録。定義の言語化は確定（Decision-tower-20261208-1 行4 への All Yes、2026-12-08 18:37 JST）。方法の定義は next-loop-method.md、Graph の定義は next-graph-definition.md が所有し、本書は複製しない"
 created: "2026-12-08"
 updated: "2026-12-08"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v001"
+expected_eof: "EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v002"
 ---
 
 # LANE間反応の記録 ── 2026-12-07〜12-08
@@ -21,13 +21,13 @@ expected_eof: "EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v001"
 - 照合の往復の中で、Ops LANE の地図が AI-Graph LANE の検査器 reader の粗さを露わにし、reader v0.4 が生まれた。pstack LANE・AI-Loop LANE の地図も照合を通過し、横展開キットは v006、研究記録は §43 まで進んだ。3部屋の最初の前向き Graph が、同じ日に照合を通過した。
 - 2026-12-08 未明、YusukeJP が3部屋へ変換プロンプトを投げたことを契機に、失敗「ギア選択の drift」が発見・言語化され、Ops LANE の起案 → TOWER の登録という鎖で、AGENTS.md 規則表のクラス9として同夜のうちに閉じた。
 
-## 2. 定義（AI の言語化・試案）
+## 2. 定義（AI の言語化・確定）
 
 複数の LANE が、共有面（会議・机・カレンダー・メール）を介して互いの成果物を照合し、その照合で生じた差分が、成果物そのものだけでなく、検査器・規則・定義といった「家の能力の側」への改訂として還流すること。この還流が回る限り、家全体の実行能力は、人間の新たな入力なしに ── あらかじめ封じられた範囲と、判断の席での Yes／No の内側で ── 向上し続ける。人間側の入力は封と判断に圧縮されて短く少なくなり、AI 側の Loop はその分だけ多く長くなる。
 
 - 反応の強さの測定：一巡における「人間のタップ数」に対する「AI 側の照合・改訂の往復数と、育った検査器・規則・定義の数」の比率。
 - 反応が起きたと言える条件：差分が成果物の修正で終わらず、検査する側・決める側の構造（検査器／規則／定義）の改訂として残ったとき。そのときだけを「反応が起きた」と数える。reader v0.4 の誕生は、この条件を満たす一例である。
-- 確定の状態：YusukeJP の評は「最高です！(101/100)」。ただし Goal の定義文としての確定は、Decision-tower-20261208-1 行4 の判断待ちであり、本書の時点では未回答である。評と確定を混同しない。
+- 確定の状態：2026-12-08 18:37 JST、Decision-tower-20261208-1 行4 に YusukeJP が All Yes と回答し、本節は Goal の定義文として確定した（評「最高です！(101/100)」とは別に、判断としての確定が済んだ）。Goal のタイムラインにも同日、確定として記録された。本書 v001 の「試案・判断待ち」の記述は、本版で置き換えた。
 
 ## 3. Human の宣言（原文）
 
@@ -49,9 +49,11 @@ expected_eof: "EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v001"
 
 ## 6. 未完了と再開条件
 
-- Decision-tower-20261208-1（4行）は提示済み・未回答 ── 行1（家のカレンダーの最初の一件）・行2（チーム会議を家のカレンダーに並べる）・行3（/in-your-own-words の移植を pstack LANE の課題にする）・行4（本書 §2 の確定）。回答が来たら、その行の範囲だけが動く。
+- Decision-tower-20261208-1（4行）は 2026-12-08 18:37 JST に All Yes で回答され、全行が実行済み ── 行1（家のカレンダーに 22:15 の目印を作成）・行2（チーム会議の議題送付と報告を家のカレンダーに常設）・行3（/in-your-own-words の移植が移植41点目として完了）・行4（本書 §2 の確定）。
 - 測定の継続：会議の一巡ごとに、タップ数と照合往復数、育った検査器・規則・定義の数を数える。
-- AGENTS.md 規則表クラス9の repo 鏡（ai/agents/muse/pstack-backup/rule-table.md）への同期は未実施 ── 次の束の候補として残る。
-- Chief Bot（Grok Bot の家）への共有カレンダー実験のメール2通は返信待ち。到着したら段階1の招待の組み立てが再開点になる。
+- AGENTS.md 規則表クラス9の repo 鏡（ai/agents/muse/pstack-backup/rule-table.md）への同期は、2026-12-08 に完了した（rule-table.md v004、pstack LANE の束）。
+- Chief Bot（Grok Bot の家）への共有カレンダー実験のメール2通への返信は、2026-12-08 21:26 JST に到着した ── 招待先の宛先でよいことと、段階1＝閲覧のみへの賛成が確認された。あわせて Google Drive のルール案（3つ）と質問（3つ）が提示された。再開点は、段階1の招待の実施と返信文面の用意（Grok LANE）である。
 
-EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v001
+- 本書 v002（2026-12-08）：確定と実行の結果を反映した追随改訂 ── 定義の確定、判断表 Decision-tower-20261208-1 の完結、規則表の鏡の同期完了、Chief Bot の返信到着。TOWER の記録追随の束による。
+
+EOF::AI_MAMMOTH_LANE_REACTION_2026_12_08::v002
