@@ -1,13 +1,13 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v006
+version: v007
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
-updated: "2026-12-08"
+updated: "2026-12-09"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v006"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v007"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
@@ -55,7 +55,8 @@ Classes: VERBATIM (full body line-presence check — every upstream body
 line present in the port; added lines are not detected, so equality with
 the upstream body is proven at port time, not by this check), ADAPTED (the body is a
 Muse adaptation by design — the router, and pstack_no_prose, whose single
-adapted link points at the local Eval playbook port; their integrity layer
+adapted link points at the sibling mirror eval.md (read locally as the
+Eval playbook port pstack_playbook_eval); their integrity layer
 is their pstack-backup mirror, checked by check_mirrors.py), ORIGINAL (the Muse adapter — no
 upstream body exists; existence and yaml only).
 Exit 0 = ALL PASS, 1 = any failure. The registry below was derived from
@@ -541,4 +542,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v006
+EOF::PSTACK_BACKUP_SKILL_LINT::v007

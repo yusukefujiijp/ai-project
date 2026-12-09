@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v040
+version: v041
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-09
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v040
+expected_eof: EOF::PSTACK_BACKUP_README::v041
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -45,7 +45,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | check-mirrors.md | v012 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
-| skill-lint.md | v006 | 2026-12-08 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
+| skill-lint.md | v007 | 2026-12-09 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
 | bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
@@ -191,5 +191,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-08・runtime 鏡の check_mirrors 登録、Decision-tower-20261208-4 行3）: TOWER が新設した runtime-mirror の鏡3点（agents-conventions.md／proactive-practices.md／soul-persona.md）を check_mirrors の照合対象に登録した。節単位の照合（block／extract の2モード ── 台帳が宣言する範囲どおり）、runtime 側の取得ベースと、runtime-mirror README の「鏡の一覧」への網羅性突合を新設。登録に伴う /interrogate は4ラウンド ── 見出し・箇条書き・表行の Markdown 文法の端々（インデントしたコードの見出し擬態、タブ区切り、閉じハッシュ、フェンスの左右対称ほか）を修正し、extract の完全性は台帳の行為として宣言に残した。鏡は check-mirrors.md v012。
 
-EOF::PSTACK_BACKUP_README::v040
+更新記録（2026-12-09・no-prose の Eval リンク修正、Chief Bot のメールへの対応）: 鏡 no-prose.md v003 の本文リンク ../pstack_playbook_eval/SKILL.md が repo 内で解決せず、repo のリンク検査（check-markdown-links）が赤になっていた。pstack LANE の判断で両ファイルを eval.md（棚の Eval プレイブック鏡）へ統一し、頭注に「棚の鏡 eval.md を指す。ローカルでは pstack_playbook_eval 移植として読む」と明記した。skill_lint の docstring の ADAPTED 定義も新リンク形に合わせ、/interrogate は発見なし（攻撃側が照合を独立に再現し、ADAPTED 分類の維持を確認）。鏡は no-prose.md v004、skill-lint.md v007。
+
+EOF::PSTACK_BACKUP_README::v041
 
