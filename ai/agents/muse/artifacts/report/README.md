@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth Reports — Ark Project理解の提出記録"
-version: "v018"
+version: "v019"
 canonical_path: "ai/agents/muse/artifacts/report/README.md"
 role: "Index and contract for AI-Mammoth's reports to YusukeJP"
 status: "active / opened 2026-10-25; Reports 002–011 added 2026-11-07; Reports 001–004 received HTML companions by backfill on 2026-11-07; from Report 005, reports are produced as md+html pairs (same basename); lane charter absorbed from LANE.md on 2026-11-15 (Standard 002); charter room name updated to Report LANE on 2026-11-15 (v016, Skill LANE Case 002); charter reading order question count made a pointer on 2026-11-15 (v017, Skill LANE Case 003); lane room temporarily closed on 2026-12-04 (v018, LANE inventory)"
 created: "2026-10-25"
-updated: "2026-12-04"
+updated: "2026-12-10"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_REPORTS::v018"
+expected_eof: "EOF::AI_MAMMOTH_REPORTS::v019"
 ---
 
 # AI-Mammoth Reports
@@ -50,6 +50,7 @@ YYYY-MM-DD-HHmm_report-NNN_<slug>.md   （日時はJST）
 - 事実（Sourceで確認したこと）、Humanの報告、AIの見立て、未確認を区別する。
 - 理解が浅かった点は、訂正として正直に書く。それも成長の記録である。
 - 新しいReportは、前のReportを黙って書き換えない。理解が進んだら、次の番号で提出する。
+- **receipts（2026-12-10、pstack LANE の分析提案の実行・Decision-tower-20261209-1 行1で追加）：** Report の全ての数値には、検証可能な成果物への参照（対象 commit、fixture の実行結果、読み戻し照合の記録）を添える。参照を添えられない数値は、未確認と明記する。主張は言葉ではなく成果物への参照で支える ── 今日の完走報告の形（MD5 の一致を数値で示す）を例外ではなく標準にする。
 - **二本立て（2026-11-07、Fujii の提案と命名）：** Report 005 以降、各 Report は同名の .md（原本）と .html（上演）の対で作る。Markdown が永続・差分・復元の担い手であり、HTML はその土台の上に、文章では運べない理解（図・時間軸など）を運ぶ。
 
 ## 現在の状態 ── 部屋は一旦閉鎖中（2026-12-04）
@@ -92,4 +93,4 @@ Report 012 の束が封待ちのまま滞留したため、LANE 棚卸し（2026
 - 書込み ── push は一括で、YusukeJP の面前で行い、読戻し SHA の検証までを完了とする（HARNESS §4）
 - HTML 対 ── 単一ファイル、2,097,152 bytes 以内、mobile-first。検証の範囲を偽らない（コード検査は端末の真実ではない）
 
-EOF::AI_MAMMOTH_REPORTS::v018
+EOF::AI_MAMMOTH_REPORTS::v019
