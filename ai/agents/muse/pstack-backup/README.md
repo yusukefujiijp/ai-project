@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v041
+version: v042
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-11
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v041
+expected_eof: EOF::PSTACK_BACKUP_README::v042
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -41,7 +41,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | authoring-a-skill.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_authoring_a_skill/ |
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
-| bundle-lint.md | v011 | 2026-12-04 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査4点、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
+| bundle-lint.md | v012 | 2026-12-11 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査5点＋skills ゾーン、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
 | check-mirrors.md | v012 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
@@ -193,5 +193,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-09・no-prose の Eval リンク修正、Chief Bot のメールへの対応）: 鏡 no-prose.md v003 の本文リンク ../pstack_playbook_eval/SKILL.md が repo 内で解決せず、repo のリンク検査（check-markdown-links）が赤になっていた。pstack LANE の判断で両ファイルを eval.md（棚の Eval プレイブック鏡）へ統一し、頭注に「棚の鏡 eval.md を指す。ローカルでは pstack_playbook_eval 移植として読む」と明記した。skill_lint の docstring の ADAPTED 定義も新リンク形に合わせ、/interrogate は発見なし（攻撃側が照合を独立に再現し、ADAPTED 分類の維持を確認）。鏡は no-prose.md v004、skill-lint.md v007。
 
-EOF::PSTACK_BACKUP_README::v041
+更新記録（2026-12-11・鏡の同期2件、Decision-pstack-20261211-1 行1・行2）: (行2) bundle-lint.md を v012 へ同期 ── Skill LANE の Case 008（2026-12-08）で local の bundle_lint.py に skills ゾーンが加わり先行していた DRIFT を解消した。あわせて、この台帳の当該行に残っていた「検査4点」の化石化を「検査5点＋skills ゾーン」へ訂正した。(行1) 同じ束で runtime-mirror の agents-conventions.md も v003 へ同期した（原本 Conventions への長文作法＋境界4,000文字の追加を反映。あちらの台帳は runtime-mirror README）。両件とも本来の席（Skill LANE／TOWER）を越えた実行で、YusukeJP の判断表による。
+
+EOF::PSTACK_BACKUP_README::v042
 
