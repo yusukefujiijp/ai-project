@@ -1,13 +1,13 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v037"
+version: "v038"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v037"
+expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v038"
 ---
 
 # ai-graph-lane/ ── AI-Graph LANE の家
@@ -80,6 +80,7 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-07: 展開の次段が発火した ── stop1（展開先と順序）が確定し、AI-Loop／Ops／pstack の3部屋へ起動 Query を伝達した（研究記録 v035、§41）。同じ日に imozuru 実験の1周目も完走した（原文5件＋追跡4件を保存）。
 - 2026-12-07: Herd LANE の鎖の実験・第1鎖が閉じ、宣言と実績の差を読んだ ── 差は2件（d1 は描かれた decision の形でなく stop として振る舞った／s2 の内側の迂回は単位の内側に正しく留まった）。鎖の形が実務で一巡した（研究記録 v036、§42）。
 - 2026-12-07: 展開の測定が合流した（j2）── 3部屋の最初の地図を全て照合した。共通の関節は「修復の輪の戻り先が合流点になる」ことで、直しは3通りが実測された。Ops の地図から reader v0.4 が生まれ、キット v006 で現行に進めた（研究記録 v037、§43）。
+- 2026-12-11: 鎖形（loop-mode への三層構造の横展開）が採用された ── 共同単位で記法照合を完走し（paircheck PASS／reader COMPLETED／layercheck は測定対象の違いとして切り分け）、判断表 Decision-ai-graph-20261210-1 の All Yes による（研究記録 v040、§46）。方法 §3 へのポインタ追加と様式の改訂は AI-Loop LANE の席で進行中。
 - 2026-12-08: 実走が進んだ ── AI-Loop の段3 の弧が全て閉じ（段3b 完走＋自己申告の収蔵）、Ops の入れ子の親の地図は初回で指摘ゼロ、pstack は統合版が照合 PASS（研究記録 v038、§44）。Ops 発の設計者ペルソナ実験（変換プロンプト v002）を、本 LANE でも同じ条件で運用開始した ── 判定の窓は、本 LANE で Graph を描く次の3件。
 - 次の仕事： Ops と pstack の実走の結果を見守ること。キットの修復の経路の規則に「戻り先の合流の注意」を足す改訂が候補。TOWER への移植の計画は、実践の試行が残る。検査器の側では paircheck R6（到達可能性）が候補。
 
@@ -122,5 +123,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v035（2026-12-07）: 展開の測定の合流（j2）と reader v0.4 の現行化を現在地に記録。
 - v036（2026-12-08）: 実走の結果と設計者ペルソナ実験の運用開始を現在地に記録。
 - v037（2026-12-08）: ペルソナの常設化（YusukeJP の直接の指示）を憲章1に反映。
+- v038（2026-12-11）: 鎖形の採用を現在地に記録。
 
-EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v037
+EOF::AI_MAMMOTH_AI_GRAPH_LANE_README::v038

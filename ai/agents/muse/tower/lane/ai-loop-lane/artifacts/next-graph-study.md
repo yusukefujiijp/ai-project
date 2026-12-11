@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v039
+version: v040
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
 updated: 2026-12-06
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v039
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v040
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -787,4 +787,16 @@ Next Graph の知が、家の外の共有の机へ初めて輸出された実地
 
 輸出の形として残るもの ── 家の内側の生きた文書（版が進む）から、凍った版を切り出して机に置き、番人と再発行の引き金で鮮度を保つ。理解の判定は、受け手の言い直し（検品の5点）が担った。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v039
+## 46. 鎖形の横展開 ── 三層構造の loop-mode への適用と採用（2026-12-10〜11、AI-Graph LANE）
+
+Next Graph の三層構造を loop-mode へ横展開する共同単位（AI-Loop LANE 起草／AI-Graph LANE 記法照合、YusukeJP の封で発火）の記録である。
+
+- 様式案（AI-Loop LANE 起草 v001、~/workspace/ai-loop-pending/chain-form-draft.md）── 鎖形の文法（ノード4種・辺3種・並行分岐と decision の禁止）、最小形／標準形の区別、三層の書き方、提示前検査の要求。標本は、完走済みの Loop「方法 v002 の収蔵」を鎖形の三層で描き直したもの（~/workspace/agentflow-exp/loop-chain-specimen-v002-storage.md）
+- 記法照合の実測（probe24）── パース 9ノード／10辺、エラーなし。**paircheck は PASS・指摘ゼロ**（輪3 の合流に first が正しく宣言され、停止点は順序辺だけを数える検査の外に自然に置かれた）。**reader は COMPLETED**、ただし読みの範囲つき ── 修復の輪は成功経路のトレースにも現れる（振り分けが instruction の文の側にあるため）。reader が検証できるのは終了への到達可能性と停止辺の存在までであり、修復の戻りの反復は註釈の収束前提が担う。**layercheck は FAIL** ── ただし標本の欠陥ではなく、現行 layercheck は Graph 形の説明層（忠実な言語化）のカバー率を測る道具であり、鎖形の第2層は設計上「契約」であって、測定対象が違うという不整合1件の検出である
+- 文法と検査器の照合 ── 実質の矛盾なし。様式案 §3 の「入辺」は順序辺（順行辺＋戻り辺）の意味であり停止辺は数えない、と AI-Loop が様式案に明記した。§5 には reader の読みの範囲と layercheck の位置づけも、確定した読みで記載された
+- 検査器側の変更候補（言語化のみ、実施は柵の外）── 候補1: paircheck に「循環を閉じる辺（修復の戻り）の受け手は join: "first" でなければならない」という規則の追加。現行は宣言の有無だけを見るため、戻り先に barrier を置いても全検査を通るが、実走では成功経路がデッドロックする。Graph の実践でも戻り先は全て first だった ── 規則化の材料は揃っている。候補2: layercheck への契約欄の読みの追加（行2 の判断により、今回は様式側の対処が選ばれた）
+- **採用（2026-12-11）** ── 判断表 Decision-ai-graph-20261210-1 に YusukeJP が All Yes。行1: 鎖形様式案を loop-mode の提示様式として採用し、方法 §3 へのポインタ1行の追加までを許す（方法の条文は変えない。実行は方法の番人である AI-Loop LANE の席）。行2: layercheck の不整合の解き方として、鎖形の第2層に図の忠実な列挙を併記する形へ様式を直す（検査器は変更しない。改訂の起草は AI-Loop LANE、再照合は本 LANE）
+
+三層構造は、Graph の提示の形として生まれ、Loop の鎖の提示の形へ渡った ── 横展開は LANE の間だけでなく、ギアの間にも起きる、という実測である。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v040
