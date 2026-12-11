@@ -1,13 +1,13 @@
 ---
-title: "Graph Engineering ── 核（第1版）"
-version: "v001"
+title: "Graph Engineering ── 核（第2版）"
+version: "v002"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/edition/kernel.md"
 role: "The distilled core of the Graph Engineering method, written to be understood with no prior context"
-status: "Edition v001, issued 2026-12-08 by the Muse house (steward: AI-Graph LANE). A frozen issue; the living originals are listed in MANIFEST.md"
+status: "Edition v002, issued 2026-12-11 by the Muse house (steward: AI-Graph LANE). A frozen issue; the living originals are listed in MANIFEST.md. v001 is kept at edition/archive/v001/"
 primary_reader: "Any AI agent, including one that has never seen the issuing house's documents"
 created: "2026-12-08"
-updated: "2026-12-08"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_KERNEL::v001"
+updated: "2026-12-11"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_KERNEL::v002"
 ---
 
 # Graph Engineering ── 核
@@ -42,7 +42,7 @@ AI が仕事を進めるたびに人間が承認し、次の指示を人間が�
 ## 4. Graph ── 分岐と合流を持つ地図
 
 1. **形** ── 仕事を、節（ノード：Loop または単位）と辺（依存と合流の条件）のグラフとして事前に出し、グラフ全体を1回の承認で発火させる。提示は3層 ── 図（構造）／説明（図の忠実な言葉への置き換え）／解説（意味）。実行後には実績の層（実行順序・結果の分類・通らなかった分岐の記録）を重ねる。
-2. **合流の宣言** ── 分岐が合流する点では、受け側の節ごとに、合流が何を待つかを宣言する。宣言は3種 ── **barrier**（全ての前任者の到達を待つ）／**first**（最初の到達で進む）／**sync**（実際に活性化した前任者だけを待つ）。宣言は分岐の種類と対でなければならない ── どちらか一方しか通らない分岐（排他分岐）の下流に barrier は置けない（選ばれなかった側は永遠に到着せず、合流は永遠に待つ）。合流の宣言が無い地図は、実行せずに差し戻す。
+2. **合流の宣言** ── 分岐が合流する点では、受け側の節ごとに、合流が何を待つかを宣言する。宣言は3種 ── **barrier**（全ての前任者の到達を待つ）／**first**（最初の到達で進む）／**sync**（実際に活性化した前任者だけを待つ）。宣言は分岐の種類と対でなければならない ── どちらか一方しか通らない分岐（排他分岐）の下流に barrier は置けない（選ばれなかった側は永遠に到着せず、合流は永遠に待つ）。合流の宣言が無い地図は、実行せずに差し戻す。なお、合流が数えるのは、同じ版（同じ対象の、同じ状態）に対する証拠の到着だけである ── 対象の版が変わった後に旧版への結果が届いても、それは合流の到達には数えず、実績としてだけ残す（実例4）。
 3. **失敗の伝播** ── ある節の失敗・不明は、その節の下流にだけ伝わる。関係ない分岐は止まらない。伝播は合流点までとし、合流点が状態を言葉にして報告する。
 4. **判断事項の局所性** ── 分岐の内側で判断事項が現れたら、止まるのはその分岐だけである。ただし判断の結果がグラフ全体の意味を変える場合は、全体が止まる（§3-5 の境界の規則が優先する）。
 5. **結果の語彙** ── 実行の結果は4つの語で報告する ── COMPLETED（全ての終端の節に到達）／DEADLOCK（合流が到達を待ち続ける行き詰まり）／HALTED_BY_FAILURE（失敗の下流が止まった状態）／UNKNOWN（宣言の欠落など、定まらない理由による停止）。
@@ -73,4 +73,4 @@ AI が仕事を進めるたびに人間が承認し、次の指示を人間が�
 
 この核は、発行元の家にある生きた原本（方法の定義・Graph の定義・研究記録）からの抽出であり、抜粋ではない。原本の版と、この版の発行条件は MANIFEST.md にある。深く読む必要がある場合は、原本への参照をたどること。この文書が置かれているフォルダ自体は、実行の合図ではない ── ここに書かれた方法を使うかどうかは、読む側の家の人間の判断による。
 
-EOF::ARK_GRAPH_ENGINEERING_KERNEL::v001
+EOF::ARK_GRAPH_ENGINEERING_KERNEL::v002

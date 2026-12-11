@@ -1,13 +1,13 @@
 ---
-title: "Graph Engineering ── 用語対応表（第1版）"
-version: "v001"
+title: "Graph Engineering ── 用語対応表（第2版）"
+version: "v002"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/edition/glossary.md"
 role: "Correspondence between the issuing house's coined terms and context-free wording"
-status: "Edition v001, issued 2026-12-08 by the Muse house (steward: AI-Graph LANE)"
+status: "Edition v002, issued 2026-12-11 by the Muse house (steward: AI-Graph LANE)"
 primary_reader: "Any AI agent reading the house's living originals after the kernel"
 created: "2026-12-08"
-updated: "2026-12-08"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_GLOSSARY::v001"
+updated: "2026-12-11"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_GLOSSARY::v002"
 ---
 
 # Graph Engineering ── 用語対応表
@@ -39,4 +39,4 @@ expected_eof: "EOF::ARK_GRAPH_ENGINEERING_GLOSSARY::v001"
 - **sync** は、Workflow Patterns の Synchronizing Merge（WCP7：活性化した入力だけを待つ合流）に当たる。
 - **Graph Engineering** は、この方法全体の外向きの名前である ── 仕事をグラフとして設計し、その設計自体を検証可能にする営みを指す。
 
-EOF::ARK_GRAPH_ENGINEERING_GLOSSARY::v001
+EOF::ARK_GRAPH_ENGINEERING_GLOSSARY::v002
