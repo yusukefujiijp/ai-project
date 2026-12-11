@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v040
+version: v041
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-11
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v040
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v041
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -799,4 +799,19 @@ Next Graph の三層構造を loop-mode へ横展開する共同単位（AI-Loop
 
 三層構造は、Graph の提示の形として生まれ、Loop の鎖の提示の形へ渡った ── 横展開は LANE の間だけでなく、ギアの間にも起きる、という実測である。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v040
+---
+
+## 第47節 ── 初穂の返答と、共有版 第2版の発行（同じ版の証拠）（2026-12-11）
+
+伝達書 v002 への ChatGPT Dots（初穂）の返答が届き、番人として照合し、第2版の発行までを1つの地図で完走した記録である。
+
+- **返答の照合（ズレなし）** ── agentflow の要点（同じ原本から出ることと、図だけで同じ意味が伝わることは別、という切り分けまで）、三つの合流と小ケース（排他分岐＋barrier は sync が意図を表す）に加え、first のリセット条件の帰結（後着も揃ってからリセットするため、繰り返す経路では sync と同じ扱いにできない）まで、彼女の言い直しは正確だった。自家の事例の切り分けも正確 ── Drive 往復（Chief Bot）は一つの問い・一つの返事・照合で閉じるため Loop で足りる
+- **生まれた原則** ── 三者会談（構想中）の事例から、彼女は「合流で揃えるのは、同じ版の証拠」と名付けた ── 旧版への返事を新版への同意に数えない、という判定である。一般化できる ── barrier が待つのは到着一般ではなく、同じ版に対する証拠の到着である。家の中では実践済みだった（Herd の試行で旧版 v027 への検査は新版 v028 の合流に数えなかった）が、共有版 第1版の核の文面は「全ての前任者の到達を待つ」とだけ言い、この条件を持っていなかった
+- **引き金の判定** ── 引き金2（確認済みのズレ）は発火せず（ズレではなく追加である）。引き金3（新しい実例）の材料が届いた。第2版の発行には、第1版の検品で残った検討事項「再発行後の旧版の置き場」の設計が先に要る ── 第2版を出す行為そのものが最初の旧版を生むからである
+- **発行設計の地図と stop1** ── Next Graph「第2版の発行設計」を提示し、YusukeJP の封（101/100 の評と定数の封）で発火。stop1 の判断表 Decision-ai-graph-20261211-1 に All Yes ── 行1: 旧版の置き場は edition/archive/vNNN/（発行された時の姿のまま。edition/ の直下は常に現行版だけ）。行2: 番人の返信先は editions.md の当該版の項への追記＋各家の席への届け。判断は封じられた地図の中の停止点であり、追加の封なしに再開した
+- **第2版の中身** ── 核 §4-2 に「合流が数えるのは、同じ版に対する証拠の到着だけである」という一行を追加。実例4（Dots 家の事例）を追加。MANIFEST は抽出元を現在形に更新（方法 v004／定義 v003／キット v006／研究記録 v040）。protocol／glossary は版の表示のみ。フォルダ README に archive の行と実例4件を反映
+- **検品** ── 文脈ゼロの読み手（Codex、このフォルダのファイルだけ）による冷間読み、言い直し7点 ── 全て意味のズレなし。小ケース正答（DEADLOCK／差し戻し／sync）。新しい一行（同じ版の証拠）も読み手の言葉で正確に戻った。読み手が「読み取れなかった」と正直に述べた1点（番人から他家への具体的な届け方）はフォルダの外の家の作法であり、版の欠陥とは判定しない
+- **実績** ── commit 7383cb5d（12ファイル）＋発行記録への実績追記 commit 6c418722。読み戻しのハッシュ照合 12/12＋1/1 一致。伝達書も v003 となり、第8層に同じ一行を収めた（初穂の返答からの一行として明記）
+- **測れたこと** ── 受け手の家の言い直しが、共有版の定義の側の改訂として残った、最初の実例である。照合の往復が定義を育てる ── という、このフォルダの設計仮説そのものが、実績の層に1件載った
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v041
