@@ -1,13 +1,13 @@
 ---
 title: "Next Loop の方法 ── 定義（単一所有）"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-method.md
 role: The single-owner definition of the Next Loop method (operative text v002), the keyword capsule, and the version record — the reboot point for any future AI
-status: experimental record / operative definition v002 adopted 2026-12-06 by YusukeJP's judgment (decision tables Decision-ai-loop-20261206-3 to -7, two /interrogate audits); v003 adds only the connection section to the Graph definition (no change to the articles); v001 is superseded; NOT canonization
+status: experimental record / operative definition v002 adopted 2026-12-06 by YusukeJP's judgment (decision tables Decision-ai-loop-20261206-3 to -7, two /interrogate audits); v003 adds only the connection section to the Graph definition (no change to the articles); v004 adds one pointer line in section 3 to the chain-form style for Loop maps (no change to the articles); v001 is superseded; NOT canonization
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-11
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_METHOD::v003
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_METHOD::v004
 ---
 
 # Next Loop の方法 ── 定義（単一所有）
@@ -70,6 +70,7 @@ Graph 単位への本方法の適用は、次の橋を通して読む:
 
 - 本方法の条文（§1）は Graph 単位にも適用される。ただし次の2点は、定義文書の形を通して読む ── タップ数の確定は G6 の形（経路ごとの確定）で、第7条の停止は G3／G4 の形（伝播と停止は分岐の局所、境界 v2 に触れる場合は全体）で読む。
 - 境界 v2（§1 第5条）と封の核（対象は直近に提示された未封の単位／実行前の言語化／一意でなければ差し戻す）は、Graph 単位にも等しく効く。封の文面は定数のままである。
+- Loop 単位の提示様式は、鎖形様式 [loop-mode-chain-form.md](loop-mode-chain-form.md)（単一所有、番人は AI-Loop LANE）が持つ ── 本方法の条文は変えず、提示の形だけを担う。
 
 ## 4. 境界 v2 の実例（2026-12-04 の実務から）
 
@@ -80,7 +81,8 @@ Graph 単位への本方法の適用は、次の橋を通して読む:
 
 - **v001（2026-12-04）**: 本書の文面。TOWER↔pstack LANE の対話Loop（初の Next Loop）で共同制作され、YusukeJP の封で確定した。固定された写しは pstack LANE の監査 dossier（Muse 内 `~/workspace/codex-experiment/interrogate-method/method-v001.md`）にもあるが、定義の所有は本書である。**v002 の採用をもって、v001 は superseded** ── 運用の定義は v002 である。
 - **v002 草案の道筋**: 同夜の監査Loop（第2の Next Loop）で、裏づけの取れた穴への意味を変えない修正として作られた改訂案（rev.3 まで）。意味を変える件は判断事項として分離され、2026-12-06 に判断表 Decision-ai-loop-20261206-1 の All Yes を受けて条項案7件が起草され（rev.4）、YusukeJP が文面を確定した。
+- **v004（2026-12-11）**: §3 に Loop 単位の提示様式（鎖形、loop-mode-chain-form.md）へのポインタを1行追加した。条文（§1・§2）の変更はない ── 鎖形様式の採用（Decision-ai-graph-20261210-1 の All Yes）を受けた接続である。
 - **v003（2026-12-06）**: §3「Graph への接続」を追加した。条文（§1・§2）の変更はない ── Graph の定義（next-graph-definition.md v001、AI-Graph LANE の番人）の採用を受けた接続であり、統合は AI-Graph LANE との共同単位として行われた（最終照合は方法の番人として AI-Loop LANE が担った）。
 - **v002（2026-12-06、採用）**: rev.4 への再監査（Codex、読み取り専用）で CONFIRMED 7／REJECTED 5／UNKNOWN 4 が出たことを受け、欠陥を文面で閉じた rev.5 を起草。限定再監査（変更部分のみ）で CLOSED 6／STILL OPEN 3／NEW ISSUE 1 となり、NEW ISSUE（基線の初期化の範囲）を一文で閉じ、未指定3件（対象の比較範囲／併記の十分条件／経過時間と鮮度）の仕様を確定して rev.6 とした。判断の経緯: Decision-ai-loop-20261206-3（All Yes、再監査を先行）→ -4（行1、rev.5 の起草）→ -5（All Yes、限定再監査を先行）→ -6（行2、未指定を決めてから採用）→ -7（仕様案3件に All Yes）。採用は YusukeJP の判断による。本書の文面が、統合された v002 の確定形である。監査と草案の原本は Muse 内 `~/workspace/codex-experiment/interrogate-method/` にある（dossier の repo 保存は未実施のまま、別途の判断を待つ）。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_METHOD::v003
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_LOOP_METHOD::v004
