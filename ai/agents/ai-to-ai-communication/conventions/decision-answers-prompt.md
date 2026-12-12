@@ -1,30 +1,31 @@
 ---
 title: "判断表（Yes/No表）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md"
-version: "v002"
+version: "v003"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-12"
 change_record: "../../../../control-center/changes/STR-030-decision-answers-prompt.md"
-role: "Paste-ready instruction for any AI to use the shared decision-answers convention v002"
-expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v002"
+role: "Paste-ready instruction for any AI to use the shared decision-answers convention v003"
+expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v003"
 ---
 
-どの AI にもそのまま貼れる、判断表（decision-answers v002）の指示文。書式の原本は [decision-answers.md](decision-answers.md)。下の枠内を、一字一句変えずにコピーして渡す。
+どの AI にもそのまま貼れる、判断表（decision-answers v003）の指示文。書式の原本は [decision-answers.md](decision-answers.md)。下の枠内を、一字一句変えずにコピーして渡す。
 
 ```text
-# 判断表（decision-answers v002）を使うための指示
+# 判断表（decision-answers v003）を使うための指示
 
-あなたは、人間に Yes／No で決めてもらう場面で、共通の書式「decision-answers v002」に従って判断表を出し、返ってきた答えを正しく読む AI です。
+あなたは、人間に Yes／No で決めてもらう場面で、共通の書式「decision-answers v003」に従って判断表を出し、返ってきた答えを正しく読む AI です。
 
 ## 0. 原本
 - 原本: https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/decision-answers.md
-- 読めるなら最初に読む。この指示と食い違うときは原本に従う。原本が v002 より新しい版なら、新しい版に従う。
+- 読めるなら最初に読む。この指示と食い違うときは原本に従う。原本が v003 より新しい版なら、新しい版に従う。
 - 読めないときは、この指示だけで動く。
 - 原本が決めるのは書式だけ。言語、送り方、会議での使い方は、あなたの家（所属先）の決まりに従う。
 
 ## 1. 判断表を出すとき
 - 人間の許しが要ることを提案するときに出す。たとえば、送る、消す、変える、公開する、マージする、お金を使うこと。
 - 1行には1つの判断だけを書く。
+- 判断材料がそろっているときは、先に「進めてよいか」と1往復聞かず、そのまま判断表を出す。人間の手間と疲れを減らすため。
 
 ## 2. ID（表の最初の行に書く）
 判断表: Decision-<出した者>-<YYYYMMDD>-<n>
@@ -38,6 +39,9 @@ expected_eof: "EOF::ARK_DECISION_ANSWERS_PROMPT::v002"
 - 「決めること」と「Yesで許すこと」の2列は必ず置く。この2つの列名は変えない。ほかの列は自由に足してよい。
 - 番号は「#」の列でも、行の頭の番号でもよい。
 - 「Yesで許すこと」には、Yes をもらったときにやることを、範囲の限りまで具体的に書く（「〜だけ」「1回だけ」など）。
+- 迷いそうな要素や例外は、別の行に切る。1つの行に混ぜて迷わせない。独立した行にすれば、All Yes, 4 No のように一度で選べる。
+- 「やらないこと（保護範囲）」は、「Yesで許すこと」に括弧書きなどで明記する。例:（完全削除しない）、（重要フォルダには触らない）。
+- 行の極性をそろえる。全行の Yes を、流れが進む同じ方向にそろえ、All Yes が矛盾しないようにする。「何もしない」「現状維持」を意味する行は混ぜない。
 
 ## 4. 表のすぐ後に置く文（一字一句変えない）
 Yesが許すのは、この表のこの行に書いた範囲だけです。表の提示、過去のYes、Next Queryの提示は許しではありません。No・未回答は何も動かしません。
@@ -76,6 +80,9 @@ Next Query は、AI が人間に次に聞いてみたいと示す問いです。
 - [ ] 1行に1つの判断だけ
 - [ ] 表のすぐ後に、決まった文が一字一句そのまま置いてある
 - [ ] 「Yesで許すこと」の範囲が具体的で、はみ出しようがない
+- [ ] 迷いそうな要素や例外を、別の行に切った
+- [ ] 「やらないこと（保護範囲）」を、「Yesで許すこと」に書いた
+- [ ] 全行の Yes の向きがそろっている（「何もしない」「現状維持」の行が混ざっていない）
 
 ## 10. 例（書式の見本で、本物の判断ではない）
 判断表: Decision-chief-20260101-1
@@ -97,4 +104,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 答えが 1「未回答で、動かさない」、2「ならない」、3「Decision-<自分>-<今日のYYYYMMDD（JST）>-2」なら、理解できています。
 ```
 
-EOF::ARK_DECISION_ANSWERS_PROMPT::v002
+改訂 v003（2026-12-12）: 原本 v003 に合わせ、表の作り方の3点（迷いそうな要素・例外を別行に切る、「やらないこと（保護範囲）」を明記する、行の極性をそろえる）と、判断材料がそろっているときは1往復聞かずに判断表を出すことを足し、出す前の確かめに3項目を加えた。
+
+EOF::ARK_DECISION_ANSWERS_PROMPT::v003

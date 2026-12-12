@@ -1,12 +1,12 @@
 ---
 title: "判断表（Yes/No表）— 共通書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/decision-answers.md"
-version: "v002"
+version: "v003"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-12"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shared Yes/No decision-table format for every AI-Agent"
-expected_eof: "EOF::ARK_DECISION_ANSWERS::v002"
+expected_eof: "EOF::ARK_DECISION_ANSWERS::v003"
 ---
 
 # 判断表（Yes/No表）
@@ -27,6 +27,12 @@ Yes か No かで一行ずつ決める表の、全 AI 共通の書式。言語�
 ## 2. 表
 
 番号は「#」の列でも、行の頭の番号でもよい。各行は「決めること」と「Yesで許すこと」の列を持つ。ほかの列名は自由。1行は1判断。
+
+作表のときに守ること。
+
+- 迷いそうな要素や例外は、別の行に切る。1つの行に混ぜて迷わせない。独立した行にすれば、`All Yes, 4 No` のように一度で選べる。
+- 「やらないこと（保護範囲）」は、「Yesで許すこと」に括弧書きなどで明記する。例: `（完全削除しない）`、`（重要フォルダには触らない）`。
+- 行の極性をそろえる。全行の Yes を、流れが進む同じ方向にそろえ、`All Yes` が矛盾しないようにする。「何もしない」「現状維持」を意味する行は混ぜない（`judgment-table-spec.md` §1.5 行の極性と同じ原則）。
 
 ## 3. 表の直後の決まった文
 
@@ -68,4 +74,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 改訂 v002（2026-12-05）: n の始まり、番号の置き方、「3だけダメ」のとき他の行を推測で Yes にしないこと、見出しの4点を、意味を変えずにはっきりさせた。
 
-EOF::ARK_DECISION_ANSWERS::v002
+改訂 v003（2026-12-12）: 表の作り方として、迷いそうな要素・例外を別行に切ること、「やらないこと（保護範囲）」を「Yesで許すこと」に明記すること、行の極性をそろえることの3点を足した。既存の書式と決まった文は変えていない。
+
+EOF::ARK_DECISION_ANSWERS::v003
