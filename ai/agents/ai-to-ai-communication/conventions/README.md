@@ -28,4 +28,6 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v002"
 
 改訂 v002（2026-12-05）: どの AI にも貼れる指示文 `decision-answers-prompt.md` を棚に加えた（STR-030）。原本 v002 は変えていない。
 
+改訂 v003（2026-12-12）: `decision-answers.md` と `decision-answers-prompt.md` を v003 にした。迷いそうな要素・例外を別行に切ること、「やらないこと（保護範囲）」を「Yesで許すこと」に明記すること、行の極性をそろえること、判断材料がそろっているときは1往復聞かずに判断表を出すことを足した。
+
 EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v002
