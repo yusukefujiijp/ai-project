@@ -5,13 +5,13 @@ version: "v001"
 created: "2026-12-05"
 updated: "2026-12-05"
 change_record: "../../../control-center/changes/STR-028-decision-answers-convention.md"
-role: "Grok Bot house layer for the shared decision-answers convention v002"
+role: "Grok Bot house layer for the shared decision-answers convention v003"
 expected_eof: "EOF::ARK_GROK_BOT_DECISION_TABLE::v001"
 ---
 
 # 判断表（Grok Bot）
 
-共通の書式は [decision-answers.md](../ai-to-ai-communication/conventions/decision-answers.md) v002 が所有する。このファイルはそれを複製しない。
+共通の書式は [decision-answers.md](../ai-to-ai-communication/conventions/decision-answers.md) v003 が所有する。このファイルはそれを複製しない。
 
 Grok Bot の家では、次だけを足す。
 
