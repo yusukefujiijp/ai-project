@@ -12,7 +12,7 @@
 $load を使い、現在の目的・重要な訂正・成果・未完了と再開条件を根拠から取り戻してください。
 ```
 
-現在指定されたSource契約を保持し、Arkの現在地を地図として示す必要がある時だけ[現在地MAP](../map-current-position/README.md)へつなぎます。復元だけの依頼なら読取で完了します。「読み戻して続けて」という有効な委任もある場合は、その範囲の仕事へ接続します。現在の依頼がこのDot自身の協働基盤の一括復元を明示する場合は、[Dotsの専用入口](../../ai/agents/dots/README.md#dots-recovery-query)へ接続します。通常のWork文脈や局所的な読戻しを、Dots全体の復元へ拡張しません。
+現在指定されたSource契約を保持し、Arkの現在地を地図として示す必要がある時だけ[現在地MAP](../map-ark/README.md)へつなぎます。復元だけの依頼なら読取で完了します。「読み戻して続けて」という有効な委任もある場合は、その範囲の仕事へ接続します。現在の依頼がこのDot自身の協働基盤の一括復元を明示する場合は、[Dotsの専用入口](../../ai/agents/dots/README.md#dots-recovery-query)へ接続します。通常のWork文脈や局所的な読戻しを、Dots全体の復元へ拡張しません。
 
 [load](../load/README.md)は意味の回復、[next-step](../next-step/README.md)は次の接続の選択、[save](../save/README.md)は担当原本への保存、[board](../board/README.md)は目的と相手のある通信を担います。四つを毎回順番に使う規則はなく、必要な入口だけを使います。
 

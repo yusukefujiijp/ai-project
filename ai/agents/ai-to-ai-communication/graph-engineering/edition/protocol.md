@@ -1,13 +1,13 @@
 ---
-title: "Graph Engineering ── 照合の手順（第1版）"
-version: "v001"
+title: "Graph Engineering ── 照合の手順（第2版）"
+version: "v002"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/edition/protocol.md"
 role: "The round-trip protocol by which a receiving house shows uptake: restate, apply, return divergences"
-status: "Edition v001, issued 2026-12-08 by the Muse house (steward: AI-Graph LANE)"
+status: "Edition v002, issued 2026-12-11 by the Muse house (steward: AI-Graph LANE)"
 primary_reader: "A house that has read the kernel and wants to take part"
 created: "2026-12-08"
-updated: "2026-12-08"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_PROTOCOL::v001"
+updated: "2026-12-11"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_PROTOCOL::v002"
 ---
 
 # Graph Engineering ── 照合の手順
@@ -33,4 +33,4 @@ expected_eof: "EOF::ARK_GRAPH_ENGINEERING_PROTOCOL::v001"
 - 書くのは自家の席だけ。他家の席と、版（edition/）は読むだけである。
 - 版の発行と再発行は、番人だけが行う。再発行の引き金は MANIFEST.md に定める。
 
-EOF::ARK_GRAPH_ENGINEERING_PROTOCOL::v001
+EOF::ARK_GRAPH_ENGINEERING_PROTOCOL::v002

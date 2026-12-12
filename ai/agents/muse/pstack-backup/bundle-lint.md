@@ -1,18 +1,18 @@
 ---
 title: "bundle-lint ── push 前ゲートの鏡"
-version: v011
+version: v012
 canonical_path: "ai/agents/muse/pstack-backup/bundle-lint.md"
 role: "Mirror of the local pre-push gate ~/workspace/tools/bundle_lint.py (canonical original stays local). The gate is a standard step of the verify_repo_writes skill: every staged bundle passes it before push."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/bundle_lint.py"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-11"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v011"
+expected_eof: "EOF::PSTACK_BACKUP_BUNDLE_LINT::v012"
 ---
 
 # bundle-lint ── push 前ゲート
 
-push の前に束を機械検査するゲート。検査は4点 ── 全パスが ai/agents/muse 配下／front matter（version、expected_eof）と末尾マーカーの一致／版数が repo 現行より厳密に前進／旧住所への live 参照なし（履歴の言及は対象外）。ALL PASS のときだけ push する。標準手順としての位置づけは verify_repo_writes スキルの「Gate the bundle before you push」節。
+push の前に束を機械検査するゲート。検査は5点＋skills ゾーン ── 全パスが ai/agents/muse 配下（skills ゾーンは共有検査のみ）／front matter（version、expected_eof）と末尾マーカーの一致／版数が repo 現行より厳密に前進／旧住所への live 参照なし（履歴の言及は対象外）／バイナリ混入なし（制御バイト検査）。ALL PASS のときだけ push する。標準手順としての位置づけは verify_repo_writes スキルの「Gate the bundle before you push」節。
 
 初日の仕事（2026-12-01）: 試運転で、移行記録 v004・v005 の front matter の expected_eof が v002 のまま陳腐化している本物の欠陥を検出した。修正は移行記録 v006 として保存済み。
 
@@ -22,6 +22,8 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 
 2026-12-03 の第2ラウンド修正: 変更後のゲートへの遡及 /interrogate（新ルール「検証器自身への変更が発動条件」の初回遡及実施）で裏づけられた新規6群を修正した ── front matter は正規表現をやめて実 YAML パーサで解析／フェンス処理は CommonMark の線引き（3空白まで・閉じフェンスに接尾辞なし・引用ブロック対応・4空白インデントはコード）に従い Markdown のみに適用／版番号は10桁上限／読み取りエラーはファイル単位で捕捉。回帰はフィクスチャ全20束＋実物ファイル8件（同版は前進なしで不合格、版上げは合格）で確認済み。
 
+2026-12-08 の拡張（Skill LANE、Case 008）: 検査域に skills ゾーンが加わった ── skills/ 配下のファイルは家の記録とは別の形として、パスの域と共有検査のみを受ける。この拡張で local が先行し、鏡との DRIFT が続いていた。2026-12-11、Decision-pstack-20261211-1 行2（YusukeJP の判断）により pstack LANE が席を越えて同期し、この鏡は拡張後の v012。
+
 使い方: `python3 ~/workspace/tools/bundle_lint.py <bundle_dir>`（束のディレクトリは repo パスを写した構造）。終了コード 0 = 全合格、1 = 不合格あり。取得は raw 経由（API 枠を使わない）。取得失敗は UNKNOWN としてゲートを落とす ──「新規扱い」で通すことはしない（v002）。検査4はフェンス内コードを走査しない ── 引用されたコードは文書であり live 参照ではない。フェンスの除去は行単位で、開きフェンス以上のバッククォート数で閉じる。この鏡のフェンスは4つのバッククォート ── スクリプト自身が三連バッククォートを含むため、3つでは途中で閉じてしまう（v004）。
 
 ````python
@@ -29,7 +31,8 @@ push の前に束を機械検査するゲート。検査は4点 ── 全パス
 """bundle_lint.py — pre-push gate for repo bundles (pstack LANE, 2026-12-01).
 
 Usage: python3 bundle_lint.py <bundle_dir>
-The bundle dir mirrors repo paths (files under <bundle_dir>/ai/agents/muse/...).
+The bundle dir mirrors repo paths (files under <bundle_dir>/ai/agents/muse/...
+or, since 2026-12-08, under <bundle_dir>/skills/...).
 
 Dependency: PyYAML (the yaml module), used to parse front matter. It is
 part of this machine's python3 image (6.0.1, verified 2026-12-02). If the
@@ -86,6 +89,20 @@ Non-.md files get checks 1, 4 and 5 only, and their text is scanned raw —
 fence rules are a Markdown concept and are never applied to them (an
 .html file has no fences to hide behind).
 
+Skills zone (added 2026-12-08, Skill LANE Case 008): a bundle may also
+carry files under skills/. Skill files are not house records — they
+carry no version or EOF marker, and their front matter is the skill
+loader's, not this gate's. For a path under skills/, check 1 accepts
+the skills zone; checks 4 and 5 apply unchanged (a live link to the
+old address is wrong in a skill too, and the repo holds text only);
+checks 2 and 3 do not apply. Instead, a SKILL.md must open with a
+front-matter mapping whose name is a non-empty string equal to its
+folder's name and whose description is a non-empty string — the two
+fields every reader of the federation relies on. Other Markdown files
+in the zone (README.md and friends) carry no front matter by design
+and get the shared checks only. No version advance is checked: skills
+have no version to advance.
+
 A file that cannot be read, or is not valid UTF-8, fails as a file
 problem; the gate still prints its RESULT line. Missing arguments print
 usage, exit 1.
@@ -137,6 +154,12 @@ tail forgives only spaces and tabs, not Unicode whitespace; merge
 sources are scanned recursively for duplicate keys; at most one
 merge key per mapping; and the EOF comparison uses the raw last
 line (the strictness check_mirrors adopted in its round 2).
+2026-12-08 skills zone (Skill LANE, Case 008, on YusukeJP's
+instruction after Case 006's bundle stopped at this gate): paths
+under skills/ form a second zone with the skill format's own rules
+(a SKILL.md's name must equal its folder and carry a description);
+house-zone behaviour is unchanged, and the gate's regression
+fixtures for the house zone still decide its house rules.
 """
 import pathlib, re, subprocess, sys
 
@@ -424,9 +447,17 @@ def main(bundle):
     for f in files:
         rel = str(f.relative_to(root))
         problems = []
-        # 1. path zone (every file in the bundle)
-        if not rel.startswith('ai/agents/muse/'):
-            problems.append('path outside ai/agents/muse/')
+        # 1. path zone (every file in the bundle): the house zone
+        # (ai/agents/muse/) and the skills zone (skills/), each with
+        # its own format rules below. Any other path is outside every
+        # zone this gate knows.
+        if rel.startswith('ai/agents/muse/'):
+            zone = 'house'
+        elif rel.startswith('skills/'):
+            zone = 'skills'
+        else:
+            zone = None
+            problems.append('path outside ai/agents/muse/ and skills/')
         text = None
         try:
             raw = f.read_bytes()
@@ -459,7 +490,26 @@ def main(bundle):
                 prose = text
             if OLD_ADDR in prose:
                 problems.append('live blob/main link to the old address')
-        if f.suffix == '.md' and text is not None:
+        if f.suffix == '.md' and text is not None and zone == 'skills':
+            # Skills zone: a SKILL.md carries the loader's front
+            # matter (name + description); other Markdown files in
+            # the zone carry none by design. The shared checks (4 and
+            # 5) have already run above.
+            if f.name == 'SKILL.md':
+                fm, fm_err = parse_front_matter(text)
+                if fm_err is not None:
+                    problems.append(fm_err)
+                else:
+                    name = fm.get('name')
+                    desc = fm.get('description')
+                    folder = pathlib.PurePosixPath(rel).parent.name
+                    if not isinstance(name, str) or not name.strip():
+                        problems.append('skill has no name in front matter')
+                    elif name.strip() != folder:
+                        problems.append(f'skill name "{name.strip()}" != folder "{folder}"')
+                    if not isinstance(desc, str) or not desc.strip():
+                        problems.append('skill has no description in front matter')
+        if f.suffix == '.md' and text is not None and zone != 'skills':
             fm, fm_err = parse_front_matter(text)
             # 2. front matter + EOF
             ver = version_of(fm)
@@ -508,8 +558,11 @@ def main(bundle):
             fails += 1
             print(f'FAIL {rel}: ' + '; '.join(problems))
         elif f.suffix == '.md':
-            fm, _ = parse_front_matter(text)
-            print(f'PASS {rel} (v{version_of(fm):03d})')
+            if zone == 'skills':
+                print(f'PASS {rel} (skills zone)')
+            else:
+                fm, _ = parse_front_matter(text)
+                print(f'PASS {rel} (v{version_of(fm):03d})')
         else:
             print(f'PASS {rel} (non-md: address + binary checks only)')
     print('RESULT:', 'ALL PASS' if fails == 0 else f'{fails} FILE(S) FAILED')
@@ -522,4 +575,4 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv[1]))
 ````
 
-EOF::PSTACK_BACKUP_BUNDLE_LINT::v011
+EOF::PSTACK_BACKUP_BUNDLE_LINT::v012

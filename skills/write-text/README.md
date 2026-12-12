@@ -31,7 +31,7 @@ https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md
 
 通常の質問への回答を、本Skillの必須対象にしません。文章そのものを成果物として作る時に使用し、SNS投稿・Handoff・ファイル形式等の固有条件は専門Skillへ、保存先と永続化はsave・適用保存手順へ接続します。
 
-コピー用Queryの共通条件は[AGENTS第6.1節](https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md#skill-query-portability)が所有し、本Skillは受け手へ渡す本文を組み立てます。next-stepは接続選択、map-current-positionは現在地との整合を担います。すべてを毎回起動する工程表ではありません。
+コピー用Queryの共通条件は[AGENTS第6.1節](https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md#skill-query-portability)が所有し、本Skillは受け手へ渡す本文を組み立てます。next-stepは接続選択、map-thread（Thread内）とmap-ark（Ark全体）は現在地との整合を担います。すべてを毎回起動する工程表ではありません。
 
 ## 旧名・旧共有URLから読む
 

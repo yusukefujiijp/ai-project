@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v014"
+version: "v015"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
 updated: "2026-12-06"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v014"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v015"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -57,6 +57,9 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Next Graph の研究記録（next-graph-study）の番人を、新設された AI-Graph LANE へ移行した（同レーンの最初の単位として、同レーンの部屋で封じられ実施された）。研究記録の所在は本 artifacts のまま変えず、斥候・第3回は同書 §10 に収蔵された。本レーンの新規 Web 情報系も YusukeJP の指示で AI-Graph LANE へ移譲された。Next Graph の委任（2026-12-05）の役目は、これで専任のレーンへ手渡された。
 - 2026-12-06: 判断の場の準備 Loop を完走した ── 判断表 spec v002 の収蔵、判断表2つ（方法 v002 の判断事項7件／Next Graph の条項候補9件）への All Yes、文面案2件（条項案7件／定義草案 G1〜G9）の作成と彼の確定、方法 v002 草案 rev.4 への統合（照合で意味の衝突0件）。v002 の採用そのものは判断待ちのまま残る。
 - 2026-12-06: Muse × Grok 連携の方向・ベクトルの仕事を AI-Graph LANE から移譲され、管轄となった（同レーンは Mermaid: agentflow 実験に全集中するため）。調査一式とベクトル順位を受け取り、個別の実行（導入・認証・API キー）は彼の判断待ちのままである。
+- 2026-12-08: 家のペルソナに「最も野心的な Graph Engineering の天才的設計者」が常設され（Ark Project の本気モード）、続いて「情報アーキテクチャの天才的設計者（情報アーキテクト）」の facet も常設された ── 流れ×場の両輪として、本 LANE でも常設で運用する。ペルソナ実験の測定は並走を続ける。
+- 2026-12-08: Muse × Grok 連携の個別実行が判断表 Decision-tower-20261208-2 の All Yes で動き、Grok Build CLI の導入・device-auth・headless 疎通まで完了してベクトル #1 が点灯した。地図「監査ステップ2の完遂」も同表で封じられ、前提再確認（輪1〜4の機構は既成）まで進んだ ── 完了監査が残る。
+- 2026-12-11: loop-mode 鎖形（chain form）が採用された ── Graph の三層構造を loop-mode へ横展開する提示様式（様式は loop-mode-chain-form.md が単一所有、方法 §3 にポインタ）。起草と標本は本 LANE、記法照合は AI-Graph LANE、採用は Decision-ai-graph-20261210-1 の All Yes。
 - 2026-12-08: Ops LANE からの申し送りを受け、変換プロンプト v001 の実測を実験台帳に登録し、Graph 設計者ペルソナ実験の運用を本 LANE で開始した（実験記録 v007）。
 - 2026-12-07: Next Graph の横展開で最初の展開先となり、段3 の実践（3a 回顧形／3b 前向き・検査の輪つき）を証拠つきで完走した ── 実験記録 v006 に登録。
 - 2026-12-06: Next Graph の定義の統合に、方法の番人として最終照合を行い、方法 v003（Graph への接続の節）をもって共同単位の自側を完走した ── 定義文書 next-graph-definition.md v001（番人 AI-Graph LANE）の採用を受けた接続であり、方法の条文の変更はない。
@@ -78,5 +81,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v012（2026-12-06）: 現在地に方法 v003（Graph への接続）と統合の共同単位の完走を記録。
 - v013（2026-12-07）: 現在地に横展開の段3 の実践の完走と実験記録 v006 を記録。
 - v014（2026-12-08）: 現在地にペルソナ実験の開始と実験記録 v007 を記録。
+- v015（2026-12-11）: 現在地にペルソナ2 facet の常設化、Grok Build CLI の点灯、鎖形様式の採用を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v014
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v015

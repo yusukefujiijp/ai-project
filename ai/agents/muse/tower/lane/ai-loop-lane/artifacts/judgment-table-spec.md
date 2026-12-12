@@ -1,18 +1,19 @@
 ---
 title: "組み合わせ形式（判断表 × Next Loop）仕様"
-version: v002
+version: v003
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/judgment-table-spec.md
 role: The single-owner specification of the judgment table (pre-output of judgment) combined with Next Loop execution — house presentation etiquette, standalone
-status: specification v002; v001 audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match) and adopted as a standalone document by YusukeJP's decision 2026-12-05; v002 reflects the shared decision-answers format v002 (adopted by YusukeJP 2026-12-05) and the registered C1 clarification; NOT part of the Next Loop method definition
+status: specification v002; v001 audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match) and adopted as a standalone document by YusukeJP's decision 2026-12-05; v002 reflects the shared decision-answers format v002 (adopted by YusukeJP 2026-12-05) and the registered C1 clarification; NOT part of the Next Loop method definition; v003 adds §1.5 (row polarity — every row's Yes points in the direction of flow), on YusukeJP's instruction 2026-12-11, recorded by the pstack LANE
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-11
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v002
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
 ---
 
-# 組み合わせ形式（判断表 × Next Loop）仕様 v002
+# 組み合わせ形式（判断表 × Next Loop）仕様 v003
 
 - 位置づけ: 家の提示作法として別建てで置く仕様（正典ではない）。方式の番人（AI-Loop LANE）の照合（言語化のずれゼロ、分離基準の再適用11行全件一致）を経て、2026-12-05 に YusukeJP の決定（All Yes）で別建ての採用が決まった。v002 は、同日に採用された共通書式 decision-answers v002 の反映と、登録済みの C1 の明確化を含む
+- v003（2026-12-11）: §1.5「行の極性」を追加した ── 全行の Yes を流れが進む方向に揃える作表の規律。YusukeJP の指示により pstack LANE が記録した（実例は §1.5）
 - 出自: 2026-12-05、Grok Bot の報告形式（決まったこと／改善案の Yes-No 表／保留の分離）を YusukeJP が持ち込み、TOWER で「判断の事前出力（判断表）× 実行の事前出力（Next Loop）」の組み合わせとして設計した
 - 原理の一句: 判断は束で、実行は鎖で
 
@@ -45,6 +46,13 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v002
 
 - 朝の8件: 全件、5列を過不足なく埋められる（実績として提示・決定済み）。**合格**
 - v002 の6件: 「提案」列は書けるが、「帰結」列を1行で正直に書けない ── 各件とも複数の選択肢があり、選択肢ごとに帰結が実質的に異なり、1行に潰すと選択肢間の差が消える。よって §3 の基準で要熟議へ落ちる。**どちらの箱にも入らない項目は0件 ── 輪1の検証目標を満たす**
+
+## §1.5 行の極性 ── All Yes で流れる形（v003 で追加）
+
+- 判断表は半自動化のための前出力である ── All Yes は表全体への一括の封であり、表は All Yes がそのまま実行可能な集合になるよう作る。行同士が引っかかる表は、その目的を果たさない
+- **全行の Yes は、流れが進む方向に揃える** ── Yes が「実行する」を意味する行の隣に、Yes が「何もしない／保持する／現状維持」を意味する行を置かない。その混在のもとでの All Yes は自己矛盾し、対象が一意に定まらず、核の規則により発火できない
+- **「何もしない」は行にしない** ── 何も動かさない帰結は、表の直後の決まった文（No・未回答は何も動かしません）が既に担う既定である。保持か解除かをあえて問う必要がある場合は行を反転させる ── Yes を「解除して進める」側に置き、保持は No の側に置く
+- 実例（2026-12-11、Decision-pstack-20261211-1）: 行1・行2（Yes＝鏡の同期を提示した部屋が実行する）と行3（Yes＝その部屋は何も実行せず、本来の席の同期待ちとする）を並べた表に All Yes が届き、発火せず差し戻しとなった。行3は「差し戻しを取り下げ、行き先を行1・行2に委ねる（Yes＝解除され、行1・行2の範囲で実行が進む）」と反転して書くべきものだった。YusukeJP の言葉: 判断表は半自動化のためにある ── All Yes でどんどん通る形にするべきである
 
 ## §2 一括の封の言い返し（輪2）
 
@@ -140,4 +148,4 @@ C1〜C5 のどれも発火しなければ、その項目は判断表の行にな
 - 本仕様の採用の形 ── 2026-12-05 に「別建て（家の提示作法）」と決定済み
 - Grok 側への翻訳形の実際の提示 ── Phase の仕事（本仕様は形式の設計まで）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v002
+EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
