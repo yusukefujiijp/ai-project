@@ -115,7 +115,7 @@ Humanは本週次レビューで指摘されたTopicとSTRの状態重複を重�
 
 ### 三パスの変更と互換境界
 
-- [Board入口](../../board/README.md)をv002へ改訂し、各Topic内の一つのCurrent欄、時点付きの根拠、STRの構造変更記録という更新責務を明記する。保存担当AIが根拠とCurrentを統合し、保存後に再取得する判断を既存入口に置く。
+- Board入口（当時の `board/README.md`）をv002へ改訂し、各Topic内の一つのCurrent欄、時点付きの根拠、STRの構造変更記録という更新責務を明記する。保存担当AIが根拠とCurrentを統合し、保存後に再取得する判断を既存入口に置く。
 - [本Topic](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md)は§6 Currentを最新観測の更新先とし、冒頭statusを案内へ変更する。通知・受信・対話・保存の記録はHistoryとして保持する。通知v001、receipt revision 2とその観測時刻、依頼の意味、既存の返信二原本を維持する。
 - 本記録はv002として、冒頭statusを初版の構造実装・検証へ限定し、通信のCurrentをTopicへ案内する。§1–5の当時の経緯を残し、今回の理由・変更・検証を本節へ置く。
 
