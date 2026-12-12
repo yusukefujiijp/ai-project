@@ -1,11 +1,8 @@
 # Existing dead links in live docs: `file -> target`. Delete a line when its link is fixed; do not add lines without the owner approving.
-# Left in place: upstream benchmark-checklist is not a local skill; GitHub LANE diagnosis 001 quotes a CONTROL-relative row and LANE.md is not a file; STR-001 keeps the removed query path as historical evidence (control-center/github/ARCHIVE.md); write-ark-markdown compat files are absent; fxtwitter's (URL) is an example of the wrong notation.
+# Left in place: upstream benchmark-checklist is not a local skill; GitHub LANE diagnosis 001 quotes a CONTROL-relative row and LANE.md is not a file; STR-001 keeps the removed query path as historical evidence (control-center/github/ARCHIVE.md); fxtwitter's (URL) is an example of the wrong notation.
 ai/agents/muse/pstack-backup/explain-the-number.md -> ../benchmark-checklist/SKILL.md
 ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/README.md
 ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/lane/github-lane/
 ai/agents/muse/tower/lane/github-lane/diagnoses/001_initial-composition-inventory.md -> tower/lane/github-lane/LANE.md
 control-center/changes/STR-001-navigation-and-ownership.md -> ../../prompts/ark-open-knowledge-format_query.md
-skills/README.md -> write-ark-markdown/README.md
 skills/read-social-post/references/fxtwitter-protocol.md -> URL
-skills/write-text/README.md -> ../write-ark-markdown/README.md
-skills/write-text/README.md -> ../write-ark-markdown/SKILL.md

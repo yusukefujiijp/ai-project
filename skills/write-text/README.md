@@ -1,7 +1,7 @@
 ---
 title: "Text Writer"
-version: v002
-updated: 2026-10-24
+version: v003
+updated: 2026-12-13
 scope: "write-textの説明・標準Query・旧共有URL・形成と確認記録"
 ---
 # Text Writer
@@ -35,7 +35,7 @@ https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md
 
 ## 旧名・旧共有URLから読む
 
-現行名は`write-text`、表示名はText Writerです。旧[SKILL.md](../write-ark-markdown/SKILL.md)と[README](../write-ark-markdown/README.md)には現行原本への案内を残します。旧URLでの本文到達と、旧名だけでの自動呼出しは別です。旧名の自動別名対応は保証しません。
+`write-ark-markdown` は `write-text`（表示名 Text Writer）に改名しました。改名時に旧住所 `skills/write-ark-markdown/` に残した移転案内2件は、2026年11月30日（JST）に削除されました。現在の使い方はこのREADME、手順は同じフォルダの `SKILL.md` を参照してください。旧名での自動呼出しは保証しません。
 
 同じ既存登録物を継続し、別名の第二Writerを新規登録しません。表示名・呼出し名・GitHubの物理path・登録物の識別子を区別します。固定Bindingが旧本文を指定する場合はその固定版を使い、現行の案内でBindingを移行済みとは扱いません。
 
