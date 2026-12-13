@@ -1,23 +1,23 @@
 ---
 title: "Bridge — Grok と Grok Bot の通り道"
 canonical_path: "ai/agents/grok-bot/bridge/README.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
-updated: "2026-12-05"
+updated: "2026-12-14"
 role: "Grok (grok.com) と Grok Botチームの書き手別・月別の追記ルール"
-expected_eof: "EOF::ARK_GROK_BOT_BRIDGE::v001"
+expected_eof: "EOF::ARK_GROK_BOT_BRIDGE::v002"
 ---
 
 # Bridge
 
-Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だけで話をつなぐ場所。
+Grok（grok.com）と Grok Bot チームが、GitHub で公開可能な要点を受け渡す場所。ここに届いた依頼や決定の要旨だけで実行権限は生じない。
 
 ## 誰がどこに書くか
 
 | 場所 | 書き手 | 中身 |
 |---|---|---|
 | `from-grok/YYYY-MM.md` | Grok だけ | Grok Bot へ渡す決定・学び・成果物・依頼・返答 |
-| `from-grok-bot/YYYY-MM.md` | Chief Bot だけ | Grok への依頼・返答、会議で決まったこと（Egg・Mail の声も Chief 経由） |
+| `from-grok-bot/YYYY-MM.md` | Chief Bot だけ | Grok への依頼・返答・伝える必要のある決定（ほかのBotの声も Chief 経由） |
 | `from-gemini/YYYY-MM.md` | Gemini だけ | Chief の依頼への結果の1行。本文は `from-gemini/results/`（設計だけ。まだ試していない。下の節） |
 | `from-<bot>/`（予約） | — | ボードの書き手ルールが変わったときだけ足す。今は作らない |
 
@@ -42,14 +42,16 @@ Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だ
 
 ## 読み書きの一周
 
-1. Grok：Ark の作業のあと、`from-grok/` に1行追記してコミット
-2. Chief：18:00の会議で、まず `from-grok/` のコミット一覧だけを見る（パス指定。本文は読まない）。前回読んだ印より新しい `Ark-Actor: grok` のコミットがあるときだけ、まとめて差分を読み、報告の「Grok側の動き」へ。なければ読まずに「変化なし」。上限は1日1回、1回20コミットまで（超えた分は次回）。最小モードでは読まない
-3. Chief：決まったことを [state.md](../state.md) と [charter.md](../charter.md) へ、Grok 宛ては `from-grok-bot/` へ1行
-4. Grok：Ark のチャットを始めるときに [state.md](../state.md) と `from-grok-bot/` 今月分の末尾を読む
+1. Grok は Ark の作業後、`from-grok/` に1行追記してコミットする。
+2. Chief は[会議](../routines/meeting.md)の通常・軽量で `from-grok/` のコミット一覧だけを先に見る。前回の印より新しい `Ark-Actor: grok` があるときだけ差分を読む。1日1回、1回20コミットまで。超過分は次回に残し、印は読んだ所までとする。
+3. Chief は Grok に伝える要点だけを `from-grok-bot/` に記す。公開できる現在地が変われば [state.md](../state.md)、決まりが変われば[その決まりを持つ原本](../README.md#ファイル)に、許可された範囲で反映する。全件を三重に転記しない。
+4. Grok は Ark のチャットを始めるときに [state.md](../state.md) → [from-grok-bot/](from-grok-bot/) 今月分の末尾の順で読む。今月分がなければ過去の記録を今月の決定として扱わない。
+
+初回投稿前の `from-grok/` は未作成でよい。確認できた「初回投稿なし」「新しい対象なし（変化なし）」と、最小モードでの省略、取得不能、前回の印が不明な場合を分ける。未確認を「変化なし」にせず、空の置き場を代理作成しない。
 
 - Threadの開始Query（任意）と締めQuery（必須）は [instructions.md §4](../../../platforms/grok/instructions.md#4-同期) にある。ここには写さない
 - 「前回読んだコミット」の印は、読み手の箱の中にだけ置く
-- ブラウザで grok.com を読むのは予備（重いので常用しない）
+- Chief の定例確認は GitHub だけを使う。使用量の重い grok.com のブラウザ確認に自動で切り替えない。
 
 ## Gemini に重い作業を渡す（設計だけ。まだ試していない）
 
@@ -75,4 +77,4 @@ Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だ
 - 置いてはいけないものは [Grok Bot README](../README.md#置いてはいけないもの) に従う
 - 加えて、Grok のチャット本文・チャットURL・ユーザーの言葉のそのままの引用は書かない。要旨と根拠だけ
 
-EOF::ARK_GROK_BOT_BRIDGE::v001
+EOF::ARK_GROK_BOT_BRIDGE::v002

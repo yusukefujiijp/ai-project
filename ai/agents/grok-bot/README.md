@@ -1,16 +1,16 @@
 ---
 title: "Grok Bot — Ark Projectチームの復元入口"
 canonical_path: "ai/agents/grok-bot/README.md"
-version: "v002"
+version: "v003"
 created: "2026-12-01"
-updated: "2026-12-05"
+updated: "2026-12-14"
 role: "Grok Bot team save/restore after unexpected box reset"
-expected_eof: "EOF::ARK_GROK_BOT_HOME::v002"
+expected_eof: "EOF::ARK_GROK_BOT_HOME::v003"
 ---
 
 # Grok Bot
 
-箱がリセットされても、Chief Bot / Egg Bot / Mail Bot のチームが文脈を取り戻すための入口。
+箱のリセットや会話の文脈消失後に、Grok Bot チームが現在地と復旧の要否を判断する入口。会話が消えても、箱の中身や外部の設定まで消えたとは限らない。
 Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)、共通の判断契約は [AGENTS.md](../../../AGENTS.md)、Grok本体の庭は [platforms/grok](../../platforms/grok/README.md) が所有する。ここはGrok Botチームの運用だけを持つ。
 
 ## なぜ公開か
@@ -19,15 +19,22 @@ Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)�
 
 ## リセット後に読む順
 
-1. このREADME（置いてはいけないものと、なぜ公開かを確認する）
-2. [charter.md](charter.md)（目的・関所・Ark Loop）
-3. [state.md](state.md)（いまの判断待ちと次の一手）
-4. 必要なら [bots/](bots/chief.md) と [routines/meeting.md](routines/meeting.md)
-5. 憲章スキルと会議ルーチンを、この原本から箱へ戻す
-6. 私的な情報（メールアドレスなど）が要るときは、箱の中のローカル専用ファイルを使う。中身はGitHubに無い
-7. 旧「Ark Project 会議室」へは投稿しない（読み取り専用・廃止の流れ）
+1. このページの[公開境界](#置いてはいけないもの)を確認し、[憲章](charter.md) → [現在地](state.md) → 担当する仕事の原本の順で読む。決定日・適用先・本人が許した範囲を確かめる。更新日の新しさだけで決めない。
+2. **復旧操作の前に、何が残っているか確かめる。** 共有スキルは本体の有無と各Botからの参照を分ける。私用ファイルや非公開の参照先は有無だけを確かめ、内容や場所を公開しない。
+3. 権限のある範囲で、停止中を含むルーチンの一覧と個別設定を照合する。担当・目的・時刻と曜日・タイムゾーン・有効／停止・最終実行日時と結果・保存プロンプトを確認する。見えない項目は未確認とする。同時刻でも別の仕事がある。[会議の運び](routines/meeting.md)は保存プロンプトの完全な写しではない。
+4. 読める範囲でKANBANと本人の決定・訂正を照合する。公開原本、ローカル憲章、保存プロンプトの差や未確認点を、対象ごとに本人へ示す。予定のままのものや意図して退役したものを欠損に数えない。既存の許可を推測で広げない。
 
-Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/](bridge/README.md) の `from-grok-bot/` 今月分の末尾を読む。
+| 確認結果 | 復旧の判断 |
+|---|---|
+| 存在し、有効・一致 | 既存のまま保つ。再作成しない。有効でも実行成功は別に確かめる |
+| 停止中 | 停止を保つ。再開や代替作成をしない |
+| 重複・矛盾・旧版の疑い | 既存設定を保持し、食い違う指示による操作を保留する |
+| 取得不能・一覧の省略・権限不足 | 未確認。欠損に数えず、作成・上書きしない |
+| 必要な資産の欠損を確認 | 対象と復旧内容を絞り、本人がその復旧を明示的に許した範囲だけ戻す |
+
+GitHubに届かないときの復旧作業は、参照を許された範囲の読み取りにとどめる。非公開情報を守り、旧コピーから送信・変更・削除・マージの権限を補わない。再取得後は残存確認から再開する。旧グループチャットは過去ログとして読むだけ。
+
+Grok（grok.com）の入口は [state.md](state.md)。続けて [Bridge](bridge/README.md) の [from-grok-bot/](bridge/from-grok-bot/) 今月分の末尾を読む。
 
 ## ファイル
 
@@ -36,8 +43,9 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 | このREADME | 入口、復元手順、なぜ公開か、置いてはいけないもの |
 | [charter.md](charter.md) | チーム憲章（現行ルールと変更履歴） |
 | [state.md](state.md) | いまの状態（公開してよいことだけ） |
-| [bots/](bots/chief.md) | 各Botの役割 |
-| [routines/meeting.md](routines/meeting.md) | 毎日18:00の会議の運び |
+| [Chief](bots/chief.md)・[Egg](bots/egg.md)・[Mail](bots/mail.md) | 個別の役割と制限 |
+| [routines/meeting.md](routines/meeting.md) | 会議の相手、参加条件、進め方 |
+| [decision-table.md](decision-table.md) | 共通の判断表への入口とチームの使い方 |
 | [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
 | [references/success-cases/](references/success-cases/README.md) | Grok Botチームの成功事例（想定内化 ほか） |
 | [Grokのカスタム指示](../../platforms/grok/instructions.md) | 正本はGrokの庭。ここはリンクだけ |
@@ -46,18 +54,18 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 
 - 会議やカイゼンが溜まったら `log/`（月ごとのファイル、追記専用。将来の Log Bot の受け皿）
 - 公開してよい原本資料が出てから `raw/`（LLMは書き換えない）
-- 新しい公式Botは、関所を通してから `bots/` に1ファイル
+- 新しい公式Botの個別文書は、関所を通り本人が承認した範囲で `bots/` へ
 
 ## 置いてはいけないもの
 
-- メール本文、配信停止の対象一覧、個人のメールアドレス
+- メール本文・件数・送信元・アドレス、配信停止の対象一覧、個別の常設許可
 - パスワード、鍵、トークン、ワンタイムコード
 - ユーザーの私的な言葉のそのままの引用
 - カード・銀行・行政など機微な記録
-- キャンバスのURLや内部ID、Botの内部ID
+- 非公開URL、私用ファイルのパス、ボード・Bot・ルーチンなどの内部ID
 
 ボット向けの私的な情報は、箱の中の分かりやすい名前のローカル専用ファイルにだけ置く。その中身はGitHubに書かない。
 
 書き方は短い箇条書きと表。KISS / DRY / YAGNI / Lean / SRP。
 
-EOF::ARK_GROK_BOT_HOME::v002
+EOF::ARK_GROK_BOT_HOME::v003
