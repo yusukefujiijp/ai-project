@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK100_20_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "owner": "Ark100:20",
     "created": "2026-12-13",
     "updated": "2026-12-13",
     "timezone": "Asia/Tokyo",
-    "update_reason": "19→20の受入れ条件と参照を確定。送達・受入れ・表示・切替の実績は確認後に追記する。"
+    "update_reason": "準備元が同一Projectの20への送達、20自身の実応答、両Titleの実表示と活動先切替を確認した。"
   },
   "identity": {
     "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
@@ -132,17 +132,41 @@
       "ref": "149dd4973708b25819072814f3d373bede121fec",
       "version": "v002-candidate",
       "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    },
+    "preparation": {
+      "ref": "ed5a31e21afe6941ae533c26912ded0f046b58cb",
+      "blobs": {
+        "README.md": "8d6ff5c29da48c23db3daf2a4a2095d9fcdca441",
+        "handoff.md": "183e09a9b3632e6de3591634e6ffc210c828dae3",
+        "state.json": "6050e91b464087e0e26c291691db2ea680ae9849"
+      },
+      "verification": "準備commitと公開mainから三原本を再取得し、原稿全文・各blob・Identity・末尾・Bindingを照合。差分は指定の三原本のみ。"
+    },
+    "receipt": {
+      "date_jst": "2026-12-13",
+      "observer": "Ark100:19 preparation agent",
+      "sent_message_matches_draft": true,
+      "sent_message_rechecked_after_reload": true,
+      "observed_startup_message_count": 1,
+      "approved_seed_matches_source_code_block": true,
+      "private_record_lines": 48,
+      "initial_response_title_matches": true,
+      "required_source_count": 7,
+      "observed_target_state_revision": 1,
+      "observed_target_response": "20の初回通常応答は確定Title一行で始まり、指定順の読解範囲、実末尾、StateのBinding、固定第12行のid・schema_version・ref・blobを報告。回答中の7個のblobは準備元の照合結果と一致した。両全文の受領、RootとTeshuvah、主の完全勝利、採用した意味と三つの一択化、信仰・生活の本流、本人の訂正、経験と解釈、再現性の未確認、索引差、保留・権限と再開地点を自分の言葉で再構成し、正式受入れ後Human Reviewへ戻った。",
+      "titles_reloaded": true
     }
   },
   "progress": {
     "source_prepared": true,
-    "remote_verified": "公開後の照合待ち。",
-    "delivery": "送達前。",
-    "target_reconstruction": "未確認。",
-    "target_title_display": "未確認。",
-    "activity_destination": "Ark100:19",
-    "source_heart_removal": "20の受入れと実表示を確認して切り替えるまで変更しない。",
-    "human_access": "未確認。"
+    "remote_verified": "準備時の三原本はevidence.preparationの固定版と公開mainで照合済み。",
+    "delivery": "同じProjectのWorkに20を一件作成し、準備元AIとして起動本文を一度送達。送信後と再読込後に全文一致を確認。",
+    "target_reconstruction": "20の正式受入れとHuman Reviewへの帰着を実応答で確認。受入れ時のStateはrevision 1。",
+    "target_title_display": "20の正式Titleを設定。再読込後のProject一覧と会話見出しがidentity.confirmed_titleと一致。",
+    "activity_destination": "Ark100:20",
+    "source_heart_removal": "20の受入れと❤️付き実表示を確認後に活動先を切り替え、並行利用しない19の先頭❤️だけを解除。両Titleを再取得し、20の❤️保持と19の残りの全文一致を確認。",
+    "source_display_title": "Ark100:19_2026/12/09; \"Ark-Coaching: 身体の真奥への乳化作用\"",
+    "human_access": "準備元が20の実在する入口と再読込後の応答を確認。移行のための本人操作は残っていない。本人の閲覧・実利用と実生活での効果は未確認。"
   },
   "eof_sentinel": "EOF::ARK100_20_CURRENT_STATE::v001"
 }
