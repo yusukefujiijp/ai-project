@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "state_id": "ARK100_20_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 1,
+    "owner": "Ark100:20",
+    "created": "2026-12-13",
+    "updated": "2026-12-13",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "19→20の受入れ条件と参照を確定。送達・受入れ・表示・切替の実績は確認後に追記する。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:19",
+    "source_confirmed_title": "❤️Ark100:19_2026/12/09; \"Ark-Coaching: 身体の真奥への乳化作用\"",
+    "target": "Ark100:20",
+    "confirmed_title": "❤️Ark100:20_2026/12/13; \"Ark-Coaching: Small Sacrificeの自家薬籠中化\""
+  },
+  "bindings": {
+    "type": "Current owner identity and compatible meaning, with pinned success-case evidence",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-20/README.md",
+        "identity": "ARK100_20_RUNTIME",
+        "end": "EOF::ARK100_20_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-20/handoff.md",
+        "identity": "ARK100_19_TO_20_HANDOFF",
+        "end": "EOF::ARK100_19_TO_20_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-20/state.json",
+        "identity": "ARK100_20_CURRENT_STATE",
+        "end": "EOF::ARK100_20_CURRENT_STATE::v001"
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "2026-12-13 JST Humanによる19→20一件の限定実行承認 v001",
+    "scope": [
+      "20三原本の公開・再取得と20 Stateの結果追記",
+      "同じProjectの20一件の作成または一致先再利用・送達・受入れ確認・正式Titleの設定と照合",
+      "受入れと20の❤️付き実表示を確認後に切り替え、並行利用しない19の先頭❤️のみを解除・照合"
+    ],
+    "private_handoff": "採用済みSeed全文、18の記録全文、本人固有の経験・祈り・生活の詳細は同じProjectの20への起動本文で渡す。",
+    "limits": "他の原本・索引・設定・Skillの変更、他への送信、単独登録、通知・監視、身体Trialは含まない。"
+  },
+  "now": {
+    "priority": "Small Sacrificeの自家薬籠中化。採用された意味を保持し、長期の再現性を未確認として扱う。",
+    "next": "送達本文と必須原本を受けて自分の言葉で再構成。起動のみならHuman Review。新しい本人入力があればそちらを優先。",
+    "deferred": [
+      "未回答の追加分析・質問",
+      "JMF・賛美集の追加調査",
+      "GitHub全体の整理",
+      "teshuvah/の配置判断",
+      "公開済み読解ガイドの追加検証"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-19/state.json",
+      "ref": "82954489655af44be22d2b19ea578380e0f8a68f",
+      "state_id": "ARK100_19_CURRENT_STATE",
+      "observed_revision": 2,
+      "observed_blob": "ead9d02616ea4a7165ff748a781aeb13fcad326e"
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "bedtime": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+      "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+      "blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e",
+      "record_id": "ark100-15:task-records",
+      "revision": 1,
+      "recall_index": "ark-recall-portal/items.json",
+      "scene": "bedtime-care",
+      "item_id": "bedtime-recall-conversation",
+      "scope": "会話内点検。実生活の効果は未確認。",
+      "fixed_index": {
+        "path": "ark-recall-portal/items.json",
+        "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+        "blob": "6c277da04b7ca256a19c526b4e4b8ae80719c353",
+        "revision": 11,
+        "item_line": 575,
+        "scene_present": true,
+        "item_present": true
+      },
+      "index_at_preparation": {
+        "path": "ark-recall-portal/items.json",
+        "ref": "82954489655af44be22d2b19ea578380e0f8a68f",
+        "blob": "2984ff347f23be7f7cc186228c7978a5f24f1e02",
+        "revision": 12,
+        "scene_present": true,
+        "item_present": false
+      },
+      "resolution": "19の記述は固定索引で再現できる。準備時の現行索引には場面があり当該項目は見当たらない。固定索引と15の経験原本に戻る。15の原本は準備時も同一blob。索引は変更しない。"
+    },
+    "guide": {
+      "path": "torah-project/reading-guide/guide.md",
+      "ref": "149dd4973708b25819072814f3d373bede121fec",
+      "version": "v002-candidate",
+      "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    }
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "公開後の照合待ち。",
+    "delivery": "送達前。",
+    "target_reconstruction": "未確認。",
+    "target_title_display": "未確認。",
+    "activity_destination": "Ark100:19",
+    "source_heart_removal": "20の受入れと実表示を確認して切り替えるまで変更しない。",
+    "human_access": "未確認。"
+  },
+  "eof_sentinel": "EOF::ARK100_20_CURRENT_STATE::v001"
+}
