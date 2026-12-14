@@ -10,7 +10,7 @@ expected_eof: "EOF::ARK_GROK_BOT_SUCCESS_CASES::v002"
 
 # Grok Botチームの成功事例
 
-ユーザーが価値を認めた、Grok Botチーム（Chief / Egg / Mail）固有の成功を残す。本文の原本は [success-cases.jsonl](success-cases.jsonl)（1行1件。行形式は[共有契約](https://github.com/yusukefujiijp/ai-project/blob/main/references/success-cases/README.md)の case schema 1）。
+ユーザーが価値を認めた、Grok Botチーム（[名簿](../../charter.md#体制)）固有の成功を残す。本文の原本は [success-cases.jsonl](success-cases.jsonl)（1行1件。行形式は[共有契約](https://github.com/yusukefujiijp/ai-project/blob/main/references/success-cases/README.md)の case schema 1）。
 
 ## 事例
 

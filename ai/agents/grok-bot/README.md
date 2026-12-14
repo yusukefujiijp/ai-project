@@ -10,7 +10,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HOME::v002"
 
 # Grok Bot
 
-箱がリセットされても、Chief Bot / Egg Bot / Mail Bot のチームが文脈を取り戻すための入口。
+箱がリセットされても、[Botチーム](charter.md#体制)が文脈を取り戻すための入口。
 Ark全体の意味は [ARK.md](../../../ARK.md) と [Home](../../../README.md)、共通の判断契約は [AGENTS.md](../../../AGENTS.md)、Grok本体の庭は [platforms/grok](../../platforms/grok/README.md) が所有する。ここはGrok Botチームの運用だけを持つ。
 
 ## なぜ公開か
