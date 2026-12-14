@@ -1,12 +1,12 @@
 ---
 title: "改善表（Improve）— 実験版"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/improve-table.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の実験としての採用（YusukeJP の依頼）。判断表（decision-answers.md）とは別の表として単独ファイルにした"
 role: "Experimental table format for deciding what to fix, starting from facts that actually tripped someone"
-expected_eof: "EOF::ARK_IMPROVE_TABLE::v001"
+expected_eof: "EOF::ARK_IMPROVE_TABLE::v002"
 ---
 
 # 改善表（Improve）— 実験版
@@ -23,14 +23,16 @@ expected_eof: "EOF::ARK_IMPROVE_TABLE::v001"
 - 1行目：`種類：改善表（Improve）＝実際につまずいた事実から「何を直すか」を決める表。判断表（Decision）とは別物。`
 - 2行目：`答えると起きること：Yes の行の直しだけを実行する。No・未回答は何も変えない。`
 
-| # | 気づき（事実：いつ・どこで・何が＋リンク1つ） | 直し方 | 代償 | 手間 | Yesで許すこと |
+| # | 気づき（事実：いつ・どこで・何が＋リンク1つ） | Yesで許すこと | 直し方 | 代償 | 手間 |
 |---|---|---|---|---|---|
 
+- 並びは結論先行：左ほど判断に効く。気づきの次に「Yesで何が起きるか」を置き、直し方・代償・手間は迷ったときに読む補足。手間はAI側の目安なので一番右。
+
 - 気づき：推測ではなく事実だけを書く。PR・コミット・ログなど、確かめられる場所へのリンクを1つ添える。
+- Yesで許すこと：Yes で実行してよい範囲を、具体的に1つ書く。
 - 直し方：頭に「減らす：」か「足す：」を付ける。減らす案を先に考える。
 - 代償：その直しで何が増えるか、誰が待つことになるか。なければ「なし」。
 - 手間：小＝1ファイル・数行、中＝数ファイル、大＝設定や仕組みの変更。
-- Yesで許すこと：Yes で実行してよい範囲を、具体的に1つ書く。
 - 行は1〜3行まで。
 
 ## 終わりの固定文（判断表と同じ）
@@ -44,10 +46,12 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 - 3回使ったら見直す。重い列や守られない決まりは削る。続かない形より、続く形を選ぶ。
 
 ## 例
-| # | 気づき | 直し方 | 代償 | 手間 | Yesで許すこと |
+| # | 気づき | Yesで許すこと | 直し方 | 代償 | 手間 |
 |---|---|---|---|---|---|
-| 1 | 2026-12-15、3か所が v004 の DESIGN-LAW.md を「v003」と引用していた（[PR #35](https://github.com/yusukefujiijp/ai-project/pull/35)） | 減らす：版数を消してリンクだけにする | なし | 小 | その3か所だけ直す PR を1本作る |
+| 1 | 2026-12-15、3か所が v004 の DESIGN-LAW.md を「v003」と引用していた（[PR #35](https://github.com/yusukefujiijp/ai-project/pull/35)） | その3か所だけ直す PR を1本作る | 減らす：版数を消してリンクだけにする | なし | 小 |
 
 改訂 v001（2026-12-15）: 新規。改善表の標準を単独のファイルにした（実験版）。
 
-EOF::ARK_IMPROVE_TABLE::v001
+改訂 v002（2026-12-15）: 列を結論先行の順に並べ替え。
+
+EOF::ARK_IMPROVE_TABLE::v002
