@@ -18,6 +18,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003"
 - [判断表（Yes/No表）](decision-answers.md)
 - [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md)
 - [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md)
+- [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md)
 
 ## 境界
 
