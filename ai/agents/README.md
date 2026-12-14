@@ -37,7 +37,7 @@ expected_eof: "EOF::ARK_AGENTS_HOME::v005"
 
 [Muse（AI-Mammoth）](muse/README.md)は、Actorの復元、司令塔と各レーン、作品・経験の入口。変更範囲は[MuseのHARNESS](muse/HARNESS.md)が所有する。
 
-[Grok Bot](grok-bot/README.md)は、Chief Bot / Egg Bot / Mail Bot のチームが、箱のリセット後に文脈を取り戻すための入口。
+[Grok Bot](grok-bot/README.md)は、[Botチーム](grok-bot/charter.md#体制)が、箱のリセット後に文脈を取り戻すための入口。
 
 [AGENTS](../../AGENTS.md)は共通判断・権限、[Home](../../README.md#ark-identity)はArk全体の意味と入口を所有する。本入口はそれらを置換しない。Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human Foreground Oneは主の完全勝利（祈り・イメージVision・行動）。Humanは意味・方針・Correction・STOP・最終判断を保持し、AI・この領域・方法はKeliとして働く。
 

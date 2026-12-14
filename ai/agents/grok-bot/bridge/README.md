@@ -10,7 +10,7 @@ expected_eof: "EOF::ARK_GROK_BOT_BRIDGE::v001"
 
 # Bridge
 
-Grok（grok.com）と Grok Bot チーム（Chief / Egg / Mail）が、GitHub だけで話をつなぐ場所。
+Grok（grok.com）と Grok Bot チーム（[名簿](../charter.md#体制)）が、GitHub だけで話をつなぐ場所。
 
 ## 誰がどこに書くか
 
