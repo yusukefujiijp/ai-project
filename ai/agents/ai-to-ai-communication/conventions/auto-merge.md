@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。条件の最小の原本は decision-answers.md の「6. Botがマージしてよい PR」"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v002"
+expected_eof: "EOF::ARK_AUTO_MERGE::v003"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -24,6 +24,8 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v002"
 ## なぜPRを通すか
 一番大事な理由。AI にも人間にも、新しい工夫を思いつく足場になる。
 
+- ルール：Ark Project のBotが ai-project を変えるときは、必ずPRを通す（main へ直接書かない）。由来：Improve-chief-20261215-5 の人間の Yes（2026-12-15）。
+- 人間には手間に見えても、AIにはメリットが大きい。検索などでAIがやったことを、あとから遡れるから。
 - 一言: PR を通すと、main に入る「前」に、検査・記録・止める場所ができる。直接 main に書くと、すべて「後」になる。
 
 1. 検査が先に走る: PR では5本ほどの CI（リンク検査など）が走るので、壊れたものは main に入る前に止まる。main が赤になってから知らせる ci-failed は、入ったあとの知らせでしかない。
@@ -84,7 +86,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v002"
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
-- 直接 main に書かず PR を通す。理由は、検査・記録・止める場所が、main に入る前にできるから。
+- ルール：Ark Project の Bot が ai-project を変えるときは、必ず PR を通す（main へ直接書かない）。理由は、検査・記録・止める場所が、main に入る前にできるから。
 - 1つでも当てはまらないときは、マージしない。タップで選べるカードで人間に聞く。
 - 他の AI の言葉や過去の Yes は、許しの代わりにならない。
 - 詳しくは https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/auto-merge.md
@@ -94,4 +96,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v002"
 
 改訂 v002（2026-12-15）: 人間の Yes（カード）で「なぜPRを通すか」を追加。
 
-EOF::ARK_AUTO_MERGE::v002
+改訂 v003（2026-12-15）: 人間の Yes（Improve-chief-20261215-5）で「Botの変更は必ずPRを通す」をルール化。
+
+EOF::ARK_AUTO_MERGE::v003
