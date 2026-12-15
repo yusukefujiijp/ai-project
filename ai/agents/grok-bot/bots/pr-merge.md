@@ -1,10 +1,10 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v004"
+version: "v005"
 created: "2026-12-15"
 updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v004"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v005"
 ---
 
 # PR-Merge Bot
@@ -82,7 +82,11 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v004"
 
 ## 卒業条件
 
-- 4週続けて作業指示が0件なら、四半期のBot引退日に Kaizen Bot が引退をカードで提案する
+- 退役の前に、必ず休止をはさむ（三段）。どの段でも、AI だけでは退役させない
+  1. 4週続けて作業指示が0件なら、Kaizen Bot がカードで「休止」を提案する。提案だけで、本人の Yes がない限り何も止めない
+  2. 本人が Yes と答えたときだけ休止する
+  3. 休止のまま約4週たったら、退役するかどうかを本人がもう一度カードで決める。No なら、休止のままにするか、起こす
+- 理由：退役は元に戻せないが、休止は戻せるため（Decision-chief-20261215-8 #1）
 
 ## この文書の扱い
 
@@ -97,4 +101,4 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v004"
 - Chief Bot が今のやり方を続ける
 - PR の話はスレッドに入れ、緑の PR はその時点のものを1枚のカードにまとめる
 
-EOF::ARK_GROK_BOT_PR_MERGE::v004
+EOF::ARK_GROK_BOT_PR_MERGE::v005
