@@ -1,12 +1,12 @@
 ---
 title: "改善表（Improve）— 実験版"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/improve-table.md"
-version: "v003"
+version: "v004"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の実験としての採用（YusukeJP の依頼）。判断表（decision-answers.md）とは別の表として単独ファイルにした"
 role: "Experimental table format for deciding what to fix, starting from facts that actually tripped someone"
-expected_eof: "EOF::ARK_IMPROVE_TABLE::v003"
+expected_eof: "EOF::ARK_IMPROVE_TABLE::v004"
 ---
 
 # 改善表（Improve）— 実験版
@@ -33,7 +33,7 @@ expected_eof: "EOF::ARK_IMPROVE_TABLE::v003"
 - Yesで許すこと：Yes で実行してよい範囲を、具体的に1つ書く。
 - 直し方：頭に「減らす：」か「足す：」を付ける。減らす案を先に考える。
 - 代償：その直しで何が増えるか、誰が待つことになるか。なければ「なし」。
-- 行は1〜3行まで。
+- 1行に直しを1つ。行数の上限なし（分けて何度も聞くより、1枚で聞く）。
 
 ## 終わりの固定文（判断表と同じ）
 Yesが許すのは、この表のこの行に書いた範囲だけです。表の提示、過去のYes、Next Queryの提示は許しではありません。No・未回答は何も動かしません。
@@ -56,4 +56,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 改訂 v003（2026-12-15）: 人間の Yes（カード）で、手間の列を削除。
 
-EOF::ARK_IMPROVE_TABLE::v003
+改訂 v004（2026-12-15）: 人間の Yes（カード「Yes、上限をなくす」）で、「行は1〜3行まで」を「1行に直しを1つ。行数の上限なし」に変更。理由：3行の根拠がなく（推測で決めた）、Improve-chief-20261215-7 は5行でも1回のタップで問題なく通ったため。
+
+EOF::ARK_IMPROVE_TABLE::v004
