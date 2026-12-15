@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v015"
+version: "v016"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
-updated: "2026-12-06"
+updated: "2026-12-15"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v015"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v016"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -65,6 +65,8 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - 2026-12-06: Next Graph の定義の統合に、方法の番人として最終照合を行い、方法 v003（Graph への接続の節）をもって共同単位の自側を完走した ── 定義文書 next-graph-definition.md v001（番人 AI-Graph LANE）の採用を受けた接続であり、方法の条文の変更はない。
 - 2026-12-06: 方法 v002 が採用された ── 判断表4つ（Decision-ai-loop-20261206-3〜-7）と2回の /interrogate 監査（再監査で核の欠陥2件を確定、限定再監査で NEW ISSUE 1件を検出）を経て、rev.6 を確定形として方法の定義を v002 に上げた。v001 は superseded。判断事項7件は全て条文化され、未決から外れた。
 
+- 2026-12-15: 方法 v005 を用意した（伝播の束）── 用語を「封」から「点火」へ（Ops LANE で確定した言葉の組: 点火する／点火の文／点火済み・未点火）、点火の文（2026-12-12 採用、Decision-tower-20261212-1）の対象選択規則の方法への反映、点火の提示形式（タップカード ── 根拠 tap-to-answer.md v003）の追加。束の調整は TOWER、push は YusukeJP のいる時に認識回数1で提示する。
+
 ## 来歴
 
 - v001（2026-12-04）: 家の新設。憲章は本書に内包する（仕様002）。
@@ -82,5 +84,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v013（2026-12-07）: 現在地に横展開の段3 の実践の完走と実験記録 v006 を記録。
 - v014（2026-12-08）: 現在地にペルソナ実験の開始と実験記録 v007 を記録。
 - v015（2026-12-11）: 現在地にペルソナ2 facet の常設化、Grok Build CLI の点灯、鎖形様式の採用を記録。
+- v016（2026-12-15）: 現在地に方法 v005（点火の用語・規則・提示形式の伝播の束）を記録。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v015
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v016
