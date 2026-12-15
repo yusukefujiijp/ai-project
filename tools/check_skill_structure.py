@@ -7,6 +7,16 @@ Rules, each checked per skills/<name>/SKILL.md:
   readme       skills/<name>/README.md is missing
   dead-link    a link in the Hub table points at a file that does not exist
 
+The new location .agents/skills/ gets a smaller set (no Hub row, count or README.md
+needed). Its names in the baseline and in messages start with ".agents/skills/":
+  new-skill-md     a direct child folder (not starting with _) has no SKILL.md
+  new-frontmatter  its SKILL.md does not open with a front matter block whose `name:` is the folder name
+  new-description  its front matter `description:` is missing, empty or whitespace only
+  misplaced        a SKILL.md sits anywhere but directly in a non-reserved child folder
+                   (inside a _reserved folder, or at any deeper depth)
+  name-collision   the name is also a live skill under skills/
+Direct child folders starting with _ are reserved and need no SKILL.md.
+
 Existing violations live in tools/skill-structure-baseline.txt, one per line:
     rule<TAB>name<TAB>reason
 A new violation fails. A baseline line whose violation is gone also fails, so the
@@ -29,6 +39,37 @@ def hub_rows(root: Path) -> list[str]:
     return [r for r in section.splitlines() if r.startswith("| ") and not r.startswith("| Skill")]
 
 
+NEW_ROOT = ".agents/skills"
+
+
+def front_matter(skill_md: Path) -> str | None:
+    head = re.match(r"---\n(.*?)\n---\n", skill_md.read_text(encoding="utf-8"), re.S)
+    return head.group(1) if head else None
+
+
+def new_root_violations(root: Path, old_names: set[str]) -> set[tuple[str, str]]:
+    found: set[tuple[str, str]] = set()
+    base = root / NEW_ROOT
+    for skill_md in sorted(base.glob("**/SKILL.md")):
+        if skill_md.parent.parent != base or skill_md.parent.name.startswith("_"):
+            found.add(("misplaced", skill_md.relative_to(root).as_posix()))
+    for folder in sorted(p for p in base.glob("*") if p.is_dir() and not p.name.startswith("_")):
+        name, label = folder.name, f"{NEW_ROOT}/{folder.name}"
+        if not (folder / "SKILL.md").exists():
+            found.add(("new-skill-md", label))
+            continue
+        head = front_matter(folder / "SKILL.md")
+        declared = re.search(r"^name:\s*[\"']?([^\"'\n]+)", head, re.M) if head else None
+        if not declared or declared.group(1).strip() != name:
+            found.add(("new-frontmatter", label))
+        described = re.search(r"^description:[ \t]*(\S.*)$", head, re.M) if head else None
+        if not described or not described.group(1).strip("\"' \t"):
+            found.add(("new-description", label))
+        if name in old_names:
+            found.add(("name-collision", label))
+    return found
+
+
 def violations(root: Path) -> set[tuple[str, str]]:
     found: set[tuple[str, str]] = set()
     rows = hub_rows(root)
@@ -40,13 +81,14 @@ def violations(root: Path) -> set[tuple[str, str]]:
         name = skill_md.parent.name
         if name not in indexed:
             found.add(("unindexed", name))
-        head = re.match(r"---\n(.*?)\n---\n", skill_md.read_text(encoding="utf-8"), re.S)
-        declared = re.search(r"^name:\s*[\"']?([^\"'\n]+)", head.group(1), re.M) if head else None
+        head = front_matter(skill_md)
+        declared = re.search(r"^name:\s*[\"']?([^\"'\n]+)", head, re.M) if head else None
         if not declared or declared.group(1).strip() != name:
             found.add(("frontmatter", name))
         if not (skill_md.parent / "README.md").exists():
             found.add(("readme", name))
-    return found
+    old_names = {m.parent.name for m in (root / "skills").glob("*/SKILL.md") if not m.parent.name.startswith("_")}
+    return found | new_root_violations(root, old_names)
 
 
 def load_baseline(path: Path) -> dict[tuple[str, str], str]:
@@ -63,6 +105,11 @@ FIXES = {
     "frontmatter": "start skills/{0}/SKILL.md with a front matter block containing `name: {0}`",
     "readme": "add skills/{0}/README.md",
     "dead-link": "skills/README.md links {0}, which does not exist; fix or remove the row",
+    "new-skill-md": "add {0}/SKILL.md, or rename the folder to start with _ if it is a reserved folder",
+    "new-frontmatter": "start {0}/SKILL.md with a front matter block whose `name:` is the folder name",
+    "new-description": "give {0}/SKILL.md a non-empty `description:` in its front matter",
+    "misplaced": "{0} is in the wrong place; a SKILL.md belongs directly in a non-reserved folder of .agents/skills/",
+    "name-collision": "{0} has the same name as a live skill under skills/; rename one of them",
 }
 
 
