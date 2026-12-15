@@ -19,6 +19,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003"
 - [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md)
 - [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md)
 - [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md)
+- [自動マージ（Botがマージしてよい条件と手順）](auto-merge.md)
 
 ## 境界
 
