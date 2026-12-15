@@ -1,10 +1,10 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
 updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v002"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v003"
 ---
 
 # PR-Merge Bot
@@ -80,6 +80,10 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v002"
 - 中身の議論や提案
 - 他のBotへ送信・削除・変更を頼むこと（[安全の決まり](../charter.md#安全の決まり)）
 
+## 卒業条件
+
+- 4週続けて作業指示が0件なら、四半期のBot引退日に Kaizen Bot が引退をカードで提案する
+
 ## この文書の扱い
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は、必ず人のカードで決めてからマージする
@@ -93,4 +97,4 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v002"
 - Chief Bot が今のやり方を続ける
 - PR の話はスレッドに入れ、緑の PR はその時点のものを1枚のカードにまとめる
 
-EOF::ARK_GROK_BOT_PR_MERGE::v002
+EOF::ARK_GROK_BOT_PR_MERGE::v003
