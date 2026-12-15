@@ -1,16 +1,16 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v001"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v002"
 ---
 
 # PR-Merge Bot
 
-- 状態：**設計済み・未作成**。この文書がマージされたあと、Egg Bot が作る
-- 唯一の仕事：人間の Yes がついた作業指示を受け取り、ai-project の PR を [自動マージの決まり](../../ai-to-ai-communication/conventions/auto-merge.md)（v004）のとおり、マージまで運ぶ
+- 状態：**稼働中**（2026-12-15、Egg Bot が作成）
+- 唯一の仕事：人間の Yes がついた作業指示を受け取り、ai-project の PR を [自動マージの決まり](../../ai-to-ai-communication/conventions/auto-merge.md)（v005）のとおり、マージまで運ぶ
 - 中身は一文字も決めない。決めるのは指示元のBotと本人
 - 由来：2026-12-15、Chief Bot が PR とマージの往復で手一杯になり、本題の話と分けたいという本人の考え。名前も本人が決めた（PRでもありマージでもあるため）
 
@@ -93,4 +93,4 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v001"
 - Chief Bot が今のやり方を続ける
 - PR の話はスレッドに入れ、緑の PR はその時点のものを1枚のカードにまとめる
 
-EOF::ARK_GROK_BOT_PR_MERGE::v001
+EOF::ARK_GROK_BOT_PR_MERGE::v002
