@@ -1,13 +1,15 @@
 ---
 title: "タップで答える（Tap-to-Answer）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/tap-to-answer.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の採用（YusukeJP の依頼）。書式の根拠は decision-answers.md の「5. 答え方：タップで選べるカード」"
 role: "Paste-ready instruction for any AI to ask the human with tap-to-answer choices"
-expected_eof: "EOF::ARK_TAP_TO_ANSWER::v002"
+expected_eof: "EOF::ARK_TAP_TO_ANSWER::v003"
 ---
+
+通称：タップカード（tap card）。Grok Bot では SendQuestion のカード。他AIではボタンや番号付きの選択肢。
 
 どの AI にもそのまま貼れる、タップで選べる答えの指示文。判断表の書式の原本は [decision-answers.md](decision-answers.md)（§5 が根拠）。下の枠内を、一字一句変えずにコピーして渡す。
 
@@ -56,8 +58,16 @@ expected_eof: "EOF::ARK_TAP_TO_ANSWER::v002"
 2. まだマージしない
 ```
 
+## ルールの育て方
+
+- タップカードの重要ルールは、このファイル1本に足していく（ほかのファイルに重ねて書かない）。
+- 足すルールの1行ごとに、いつ・どの Yes（Decision／Improve の名前やカード）から来たかを添える。
+- 判断表・改善表の答え方は、このファイルにリンクして任せる。
+
 改訂 v001（2026-12-15）: 新規。人間への質問をタップで選べる答えで出す指示文として、単独のファイルにした。
 
 改訂 v002（2026-12-15）: 人間の Yes（Improve-chief-20261215-4・カード）で、練り途中でも Yes/No ならカードにする行を追加。
 
-EOF::ARK_TAP_TO_ANSWER::v002
+改訂 v003（2026-12-15）: 人間の選択（カード）で、ファイル名は維持し通称「タップカード」とルールの育て方を追加。
+
+EOF::ARK_TAP_TO_ANSWER::v003
