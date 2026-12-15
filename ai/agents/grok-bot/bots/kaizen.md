@@ -25,7 +25,7 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v001"
 
 - ai-project の履歴、各Botのスレッドと稼働ログ、使用量の傾向
 - 7つの観点：①良い点・悪い点 ②サイクルの浪費（再試行・往復・使用量の偏り） ③ツール改善 ④静的化・再利用 ⑤制約（レート制限・文脈の長さ・人間待ち） ⑥エラーと再試行 ⑦観測できるか（足りないログ・記録・指標）
-- あわせて、[自動マージの4条件](../../ai-to-ai-communication/conventions/auto-merge.md)と「Botの変更は必ずPRを通す」が守られているか
+- あわせて、[自動マージの5条件](../../ai-to-ai-communication/conventions/auto-merge.md)と「Botの変更は必ずPRを通す」が守られているか
 
 ## 届け方
 
