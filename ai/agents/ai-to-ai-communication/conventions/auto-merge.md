@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v005"
+version: "v006"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。条件の最小の原本は decision-answers.md の「6. Botがマージしてよい PR」"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v005"
+expected_eof: "EOF::ARK_AUTO_MERGE::v006"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -42,9 +42,9 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v005"
 
 - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
 - ② 決められたワークフロー名と Job 名が全部、最終の head SHA で success であることを確かめる（件数ではなく名前で照合）。
-  - 今のワークフロー名は5つ（括弧は GitHub のチェックに出る Job 名）：check-count-claims（count-claims）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）。
+  - 今のワークフロー名は6つ（括弧は GitHub のチェックに出る Job 名）：check-count-claims（count-claims）、check-doc-versions（doc-versions）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）。
   - Job 名は、ワークフローのファイルに従う（Job 名の変更は別の PR で行う。#50 で `check` から上の名前に変えた）。照合の表は、ワークフロー名と Job 名の組で持つ。
-  - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。
+  - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。check-doc-versions は #58 で足し、人間の Yes（カード、2026-12-15）で一覧に加えた。
 - ③ 変更が文書（`.md`）だけである。
 - ④ ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない。
 - ⑤ 権限文書は、`.md` でも自動マージの対象外である。
@@ -93,7 +93,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v005"
 
 - 次の5つが全部そろった PR だけ、あなた自身がマージしてよい。
   1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-  2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。今のワークフロー名（括弧は Job 名）は check-count-claims（count-claims）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）
+  2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。今のワークフロー名（括弧は Job 名）は check-count-claims（count-claims）、check-doc-versions（doc-versions）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
@@ -115,4 +115,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v005"
 
 改訂 v005（2026-12-15）: 人間の Yes（カード）で、条件②のチェック名を、#50 のあとの Job 名にそろえた（意味は変えず、名前だけ）。
 
-EOF::ARK_AUTO_MERGE::v005
+改訂 v006（2026-12-15）: 人間の Yes（カード）で、条件②の一覧に check-doc-versions（doc-versions）を加えた（#58 で追加した、版数と EOF の一致チェック）。
+
+EOF::ARK_AUTO_MERGE::v006
