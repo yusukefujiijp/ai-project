@@ -67,7 +67,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 - 次の5条件を全部満たす PR は、Bot がマージしてよい。
   - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
-  - ② GitHub のチェックが全部緑である。
+  - ② 決められたワークフロー名と Job 名が全部、最終の head SHA で success である（件数ではなく名前で照合）。
   - ③ 変更が文書（`.md`）だけである。
   - ④ 削除・ワークフロー・設定・Skill 構造の変更を含まない。
   - ⑤ 権限文書（auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など）ではない。権限文書は `.md` でも対象外で、人間に聞く。
