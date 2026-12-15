@@ -1,12 +1,12 @@
 ---
 title: "改善表（Improve）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/improve-table-prompt.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15、人間の All Yes（Improve-chief-20261215-7 #3）。判断表には貼れる指示文があるが、改善表にはなかったため"
 role: "Paste-ready instruction for any AI to produce the improve table defined in improve-table.md (the original; it wins on conflict)"
-expected_eof: "EOF::ARK_IMPROVE_TABLE_PROMPT::v001"
+expected_eof: "EOF::ARK_IMPROVE_TABLE_PROMPT::v002"
 ---
 
 どの AI にもそのまま貼れる、改善表（Improve）の指示文。書式の原本は [improve-table.md](improve-table.md)。この文と原本がちがうときは、原本が勝つ。下の枠内を、一字一句変えずにコピーして渡す。
@@ -47,7 +47,7 @@ Improve-<出した者>-<YYYYMMDD>-<n>
 - Yesで許すこと：Yes で実行してよい範囲を、具体的に1つ書く（「〜だけ」「1本だけ」など）。
 - 直し方：頭に「減らす：」か「足す：」を付ける。減らす案を先に考える。
 - 代償：その直しで何が増えるか、誰が待つことになるか。なければ「なし」。設定や仕組みに触る直しは、そのことを書く。
-- 行は1〜3行まで。
+- 1行に直しを1つ。行数の上限なし（分けて何度も聞くより、1枚で聞く）。
 - 列の並びは、この順のまま変えない。
 
 ## 5. 表のすぐ後に置く文（一字一句変えない）
@@ -85,7 +85,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 - [ ] 気づきは事実だけで、確かめられるリンクが1つある
 - [ ] 「Yesで許すこと」の範囲が具体的で、はみ出しようがない
 - [ ] 直し方の頭に「減らす：」か「足す：」が付いている
-- [ ] 行は1〜3行まで
+- [ ] 1行に直しを1つ（行数の上限なし）
 - [ ] 表のすぐ後に、決まった文が一字一句そのまま置いてある
 
 ## 11. 例（書式の見本で、本物の改善ではない）
@@ -105,4 +105,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 改訂 v001（2026-12-15）: 新規。人間の All Yes（Improve-chief-20261215-7 #3）で、改善表をどのAIにも貼れる指示文にした。
 
-EOF::ARK_IMPROVE_TABLE_PROMPT::v001
+改訂 v002（2026-12-15）: 人間の Yes（カード「Yes、上限をなくす」）で、「行は1〜3行まで」を「1行に直しを1つ。行数の上限なし」に変更。原本 improve-table.md v004 に合わせた。
+
+EOF::ARK_IMPROVE_TABLE_PROMPT::v002
