@@ -1,12 +1,12 @@
 ---
 title: "タップで答える（Tap-to-Answer）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/tap-to-answer.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の採用（YusukeJP の依頼）。書式の根拠は decision-answers.md の「5. 答え方：タップで選べるカード」"
 role: "Paste-ready instruction for any AI to ask the human with tap-to-answer choices"
-expected_eof: "EOF::ARK_TAP_TO_ANSWER::v001"
+expected_eof: "EOF::ARK_TAP_TO_ANSWER::v002"
 ---
 
 どの AI にもそのまま貼れる、タップで選べる答えの指示文。判断表の書式の原本は [decision-answers.md](decision-answers.md)（§5 が根拠）。下の枠内を、一字一句変えずにコピーして渡す。
@@ -28,6 +28,7 @@ expected_eof: "EOF::ARK_TAP_TO_ANSWER::v001"
   - マージしてよいか、送ってよいか、実行してよいか、の確認
   - 「招待した」「終わった」など、決まった言葉で返事をしてもらうとき
   - 2〜6個の候補から1つを選んでもらうとき
+- 答えが Yes/No で済む質問は、案を練っている途中でもカードにする（チャットで返すのも自由）。
 - 使わないとき：答えが自由記述でしか出ない質問（名前、文章の中身など）。そのときは普通の文で1つだけ聞く。
 
 ## どうやるか
@@ -57,4 +58,6 @@ expected_eof: "EOF::ARK_TAP_TO_ANSWER::v001"
 
 改訂 v001（2026-12-15）: 新規。人間への質問をタップで選べる答えで出す指示文として、単独のファイルにした。
 
-EOF::ARK_TAP_TO_ANSWER::v001
+改訂 v002（2026-12-15）: 人間の Yes（Improve-chief-20261215-4・カード）で、練り途中でも Yes/No ならカードにする行を追加。
+
+EOF::ARK_TAP_TO_ANSWER::v002
