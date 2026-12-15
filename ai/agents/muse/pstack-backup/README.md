@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v042
+version: v043
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-11
+updated: 2026-12-15
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v042
+expected_eof: EOF::PSTACK_BACKUP_README::v043
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -45,7 +45,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | check-mirrors.md | v012 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
-| skill-lint.md | v007 | 2026-12-09 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
+| skill-lint.md | v008 | 2026-12-15 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
 | eval-scan.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/eval_scan.py（Eval の事前登録と結果の汚染スキャナ。監査ステップ2・F5） |
 | renderer-smoke.md | レンダラ煙テスト renderer_smoke.py の鏡 | ~/workspace/tools/renderer_smoke.py |
 | bug-fix.md | 適応ヘッダつきプレイブック | custom-skills/pstack_playbook_bug_fix/ |
@@ -195,5 +195,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-11・鏡の同期2件、Decision-pstack-20261211-1 行1・行2）: (行2) bundle-lint.md を v012 へ同期 ── Skill LANE の Case 008（2026-12-08）で local の bundle_lint.py に skills ゾーンが加わり先行していた DRIFT を解消した。あわせて、この台帳の当該行に残っていた「検査4点」の化石化を「検査5点＋skills ゾーン」へ訂正した。(行1) 同じ束で runtime-mirror の agents-conventions.md も v003 へ同期した（原本 Conventions への長文作法＋境界4,000文字の追加を反映。あちらの台帳は runtime-mirror README）。両件とも本来の席（Skill LANE／TOWER）を越えた実行で、YusukeJP の判断表による。
 
-EOF::PSTACK_BACKUP_README::v042
+更新記録（2026-12-15・スキル作成パックの新設、Decision-pstack-20261215-1）: 家のスキル「pstack スキル作成パック」を新設した（実体は custom-skills と repo の skills 棚 ── 索引型で、原本のコピーは持たない）。skill_lint の REGISTRY に ORIGINAL として登録し、RESULT 行・docstring の分類記述を実態へ合わせた ── 変更した検証器への /interrogate は1ラウンド、所見は文言の精度2件（いずれも修正済み）で verdict は SAFE TO SHIP。鏡は skill-lint.md v008。あわせて日次ウォッチ cron の step 4 にパック関係分の旗を追加し、鏡 watch-cron.md を v014 へ同期した（schedule の記載 18:00 → 16:45 の訂正を含む）。
+
+EOF::PSTACK_BACKUP_README::v043
 
