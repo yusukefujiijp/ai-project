@@ -5010,6 +5010,33 @@
           "context": "本人メッセージ全文。Lat Pulldownの片手First Moveを55kgから60kgへ、Shoulder Pressの両手First Moveを65kgから70kgへ更新。片手はTriangleへの切替基準、両手は下降開始基準。FRS重量、実施日、来館、完了は未報告。"
         }
       }
+    },
+    {
+      "id": "cz-record-0092",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-15",
+      "created_at": "2026-12-15T14:49:21Z",
+      "reference_scope": "current",
+      "date_basis": "2026-12-15（Asia/Tokyo）に本人報告を受領。実施日は未報告。created_atは記録作成時刻。",
+      "spots": [
+        {
+          "id": "O001",
+          "machine": "レッグプレス",
+          "mode": "片足",
+          "kg": 105,
+          "source": "S01",
+          "report_kind": "update",
+          "previous_ref": "cz-record-0089/O001"
+        }
+      ],
+      "sources": {
+        "S01": {
+          "text": "Leg press\n片足: 105kg(マシンmax)に更新しました！",
+          "reported_date": "2026-12-15",
+          "context": "本人メッセージ全文。Leg Press片脚のFirst Moveを85kgから105kgへ更新。マシンmaxは本人が利用するマシンの表示上限。両脚105kg（cz-record-0090/O001）は別条件として継続。左右別の実施、FRS重量、来館、回数は未報告。"
+        }
+      }
     }
   ]
 }
