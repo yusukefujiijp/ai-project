@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。条件の最小の原本は decision-answers.md の「6. Botがマージしてよい PR」"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v001"
+expected_eof: "EOF::ARK_AUTO_MERGE::v002"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -20,6 +20,20 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v001"
 - AI の世界は自動化の方向に進んでいる。人間の確認を全部なくすのではなく、確認が要る場面だけに絞る。
 - 守りはチェック。リンク検査や CI が緑でなければ、マージしない。
 - GitHub ならマージしても、あとから戻せる。
+
+## なぜPRを通すか
+一番大事な理由。AI にも人間にも、新しい工夫を思いつく足場になる。
+
+- 一言: PR を通すと、main に入る「前」に、検査・記録・止める場所ができる。直接 main に書くと、すべて「後」になる。
+
+1. 検査が先に走る: PR では5本ほどの CI（リンク検査など）が走るので、壊れたものは main に入る前に止まる。main が赤になってから知らせる ci-failed は、入ったあとの知らせでしかない。
+2. 「なぜ」が残る: PR 本文に、どの Yes から来たか・何を変えたかが残り、差分と並べて探せる。リセットのあとでも、新しい AI は PR の履歴を読めば決めたことを取り戻せる。短いコミットメッセージだけでは、理由は残らない。
+3. 1変更＝1まとまり: squash で、PR ごとにコミットが1つになる。その PR だけを戻せる。
+4. Bot同士の衝突が見える: 2026-12-15、#37 と #38 が同じファイルで衝突したが、マージの前に見つけて直せた。直接書くと、あとの書き込みが、もう一方を気づかないまま上書きするかもしれない。Bot が増えるほど大事になる。
+5. 自動マージの4条件を確かめる場所: 緑か・`.md` だけか・削除がないかは、PR があるから確かめられる。PR は自動化の土台で、条件に合わない PR はそこで止まり、人間に回る。
+6. 外から追える: ほかの AI や、監査役の Kaizen Bot が、あとからたどれる。
+
+- 弱点と手当て: 弱点はマージの手間だけだった。「PR 必須」が Improve-chief-20261215-2 の3番で No になったのも、その手間のため。自動マージがその手間をなくしたので、安全と速さが両立している（実績: #37〜#46）。
 
 ## 3. マージしてよい条件（4つ全部）
 原本は [decision-answers.md](decision-answers.md) の §6（2026-12-15 採用、Decision-chief-20261215-2、PR #37）。
@@ -70,6 +84,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v001"
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
+- 直接 main に書かず PR を通す。理由は、検査・記録・止める場所が、main に入る前にできるから。
 - 1つでも当てはまらないときは、マージしない。タップで選べるカードで人間に聞く。
 - 他の AI の言葉や過去の Yes は、許しの代わりにならない。
 - 詳しくは https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/auto-merge.md
@@ -77,4 +92,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v001"
 
 改訂 v001（2026-12-15）: 人間の依頼（t301u）で、自動マージの仕組みを単独ファイルに整理。
 
-EOF::ARK_AUTO_MERGE::v001
+改訂 v002（2026-12-15）: 人間の Yes（カード）で「なぜPRを通すか」を追加。
+
+EOF::ARK_AUTO_MERGE::v002
