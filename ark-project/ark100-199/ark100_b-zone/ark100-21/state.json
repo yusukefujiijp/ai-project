@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "state_id": "ARK100_21_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 1,
+    "owner": "Ark100:21",
+    "created": "2026-12-15",
+    "updated": "2026-12-15",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "初回読解用の準備。実行結果は後続revisionで区別する。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:20",
+    "source_confirmed_title": "❤️Ark100:20_2026/12/13; \"Ark-Coaching: Small Sacrificeの自家薬籠中化\"",
+    "target": "Ark100:21",
+    "confirmed_title": "❤️Ark100:21_2026/12/15; \"Ark-Coaching: 一択化の正のLoopと時間の整理整頓\""
+  },
+  "bindings": {
+    "type": "Current common sources; initial runtime, handoff and state at the preparation commit specified in the private message; pinned historical evidence.",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/README.md",
+        "identity": "ARK100_21_RUNTIME",
+        "end": "EOF::ARK100_21_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/handoff.md",
+        "identity": "ARK100_20_TO_21_HANDOFF",
+        "end": "EOF::ARK100_20_TO_21_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/state.json",
+        "identity": "ARK100_21_CURRENT_STATE",
+        "end": "EOF::ARK100_21_CURRENT_STATE::v001",
+        "initial_revision": 1
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "Decision-Ark100-20-20261215-14 第1〜4行。20→21一件の限定実行。",
+    "scope": [
+      "21の三原本を専用Branchと移行用PR一件で保存・照合し、結果を21 Stateに追記する。",
+      "同一Projectの21一件を作成または再利用し、起動本文の送達・受入れ・Titleを確認する。",
+      "21の受入れと正式Title表示後に活動先を切り替え、並行使用しない20の先頭の活動目印だけを外し、両表示を確認する。"
+    ],
+    "limits": "main変更、マージ・予約、他PR・他Threadの変更、Skill登録・退役、Project設定、通知・監視、身体Trialは含まない。準備元への委任を21の新規権限にしない。"
+  },
+  "now": {
+    "priority": "一択化の正のLoopと時間の整理整頓。本人の今の言葉に合う想起と再開。",
+    "next": "必須読解と再構成後、起動のみならHuman Reviewへ。新しい本人入力があればそちらを優先。",
+    "deferred": [
+      "未回答の追加分析・質問と既存の保留事項",
+      "移行手順の試験後のPR・登録・利用切替と旧版の扱い。技術作業は別途判断。"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-20/state.json",
+      "ref": "0caa145a1d57af6262c8b7a673319a179c2750d9",
+      "state_id": "ARK100_20_CURRENT_STATE",
+      "observed_revision": 2,
+      "observed_blob": "0e4d7fba4d8d7f32bc3d750cf0cc70404b7f7791"
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "tooling": {
+      "scope": "移行準備時の観測。日常の支援を始めるための追加読解条件にしない。",
+      "skill": ".agents/skills/ark-transition/SKILL.md",
+      "ref": "ac87a0a4a25e113ae37cc054fb14b9e7e268e2a8",
+      "blob": "2cb792dca28d54e07893a1b272b6eb35a5cdb1f5",
+      "pr_63": "Draft。初回のCIは6組中5組成功。最終結果の再確認・マージ・登録は別工程。",
+      "pr_64": "Museの件数修正はmainに反映済み。",
+      "pr_64_merge": "c39f6ec0e4b3d0cb72e4e8bd4081cb408679639d"
+    }
+  },
+  "progress": {
+    "source_prepared": "初回用の三原本。非公開本文は同じProjectで別途送達する。",
+    "remote_verified": "準備時点では未記録。",
+    "delivery": "未確認",
+    "target_reconstruction": "未確認",
+    "target_title_display": "未確認",
+    "activity_destination": "Ark100:20",
+    "source_heart_removal": "未実施",
+    "human_access": "未確認"
+  },
+  "eof_sentinel": "EOF::ARK100_21_CURRENT_STATE::v001"
+}
