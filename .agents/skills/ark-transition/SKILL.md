@@ -1,11 +1,11 @@
 ---
 name: ark-transition
-description: "Plan or carry out authorized Ark thread handoffs, chapter transitions and support reconnections. Verify receiver understanding or resume interrupted work. Use for requests about the transition procedure itself without launching a thread. Skip ordinary coaching, quoted requests and standalone summaries."
+description: "Plan or carry out authorized Ark thread or chapter transitions, support reconnections, reception and recovery. Include source-thread records in Google Drive when planning a handoff. Use for 移行準備, transition-related record recovery and procedure reviews. Skip ordinary coaching, quoted requests and standalone summaries."
 ---
 
 # Ark Transition — 移行と受入れ
 
-本人が一度伝えた目的と許可を活かし、受け手が元の会話を見なくても協働を続けられるようにする。毎回の手順をHumanのPromptへ押し戻さない。依頼が短くても、必要な読解・判断・検証を尽くす。
+**「移行準備しよう！」だけなら読取と計画まで。** 元Threadで何が生まれたかをGoogle Driveに残す計画と、次Threadで協働を再開する計画を一度に立てる。本人が実行も委ねた時は、その範囲で完了まで進める。短い依頼でも元の会話を見られない受け手が再開できるようにする。
 
 ## まず今回の仕事を見分ける
 
@@ -13,7 +13,7 @@ description: "Plan or carry out authorized Ark thread handoffs, chapter transiti
 
 | 軸 | 確認すること |
 |---|---|
-| 仕事 | 仕組みの改善、移行計画、準備、送達、受入れ、復旧のどこからどこまでか。 |
+| 仕事 | 仕組みの改善、移行計画、元Threadの記録・復元、準備、送達、受入れ、復旧のどこからどこまでか。 |
 | 種別 | 同章のThread継続、章移行、支援からの再接続、現地の独立新件、作業委任のどれか。 |
 | 権限 | 読取・下書き・保存・公開・作成・送信・設定・活動先切替のうち、今回どの相手と内容に何が許されているか。 |
 | 実態 | 何がすでに済み、何が未実施、応答待ち、結果不明か。どの証拠に戻れるか。 |
@@ -36,11 +36,14 @@ description: "Plan or carry out authorized Ark thread handoffs, chapter transiti
 
 | 今の判断 | 読む資料 | 次へ進める条件 |
 |---|---|---|
-| 引継ぎ先・到達点・役割を決める | [計画](references/planning.md) | 正しい再開に必要な意味・根拠と残る判断が分かる。計画限定ならここまで。 |
+| 引継ぎ先・到達点・役割を決める | [計画](references/planning.md) | 元Threadの記録の要否を含めて計画する。記録が関係すれば次の行も適用してから計画を返す。 |
+| 元Threadの記録を計画・保存・復元する | [対話記録](references/thread-record.md) | 計画限定なら保存案まで。実行時は保存後の再取得、検索、意味の復元を区別する。 |
 | 原本や起動本文を用意する | [準備](references/preparation.md) | 公開範囲、必須読解、Title、Bindingを照合。保存を頼まれた時はRemoteで確認。 |
 | 直接起動・送達・手動引渡しを行う | [送達](references/delivery.md) | 対象と本文の状態を観測し、実際の送達と未送信の提示を区別できる。 |
 | 自分が受け取る、相手の受入れを確認する、活動先を切り替える | [受入れ](references/reception.md) | 受け手自身の根拠付き再構成と、依頼された表示・切替を別々に確認。 |
 | 中断・拒否・証拠不足・訂正から再開する | [復旧](references/recovery.md) | 既存結果と許可を回復し、該当する未完了工程に戻れる。 |
+
+移行に伴う記録だけを扱う場合は対話記録へ直接進み、新規移行を始めない。受入れだけの時は記録の復元が必要な場合に限って対話記録を読む。
 
 **結果不明なら、何より先に再実行を止めて現物を照合する。** 必須の同梱資料が読めない場合は同じ配布版から回収し、回収できなければ影響する工程と必要な資料を明示する。旧 `prepare-ark-transition` を自動起動しない。新旧や同名の候補が見える時は選択した出所・本文・版を確かめ、複数の配布版を混ぜない。
 

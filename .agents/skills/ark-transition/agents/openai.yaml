@@ -1,7 +1,7 @@
 interface:
   display_name: "Ark Transition｜移行と受入れ"
-  short_description: "Threadの引継ぎを計画し、承認された受渡し・受入れ・中断復旧を支えます"
-  default_prompt: "$ark-transition 次のThreadへの引継ぎを計画してください。今回は読み取りと提案までです。"
+  short_description: "元Threadの対話記録と、次Threadでの協働再開を一括で計画します"
+  default_prompt: "$ark-transition 移行準備しよう！"
 
 policy:
   allow_implicit_invocation: false
