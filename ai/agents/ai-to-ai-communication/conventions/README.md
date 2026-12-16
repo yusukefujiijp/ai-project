@@ -1,12 +1,12 @@
 ---
 title: "Conventions — 全AI共通の書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/README.md"
-version: "v003"
+version: "v004"
 created: "2026-12-05"
-updated: "2026-12-12"
+updated: "2026-12-15"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shelf of one-file promises shared by every AI-Agent"
-expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003"
+expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
 ---
 
 # Conventions
@@ -20,6 +20,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003"
 - [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md)
 - [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md)
 - [自動マージ（Botがマージしてよい条件と手順）](auto-merge.md)
+- [外のAIへ（リポジトリに書くときのルールと、外のAIの名簿）](for-outside-ais.md)
 
 ## 境界
 
@@ -33,4 +34,6 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003"
 
 改訂 v003（2026-12-12）: `decision-answers.md` と `decision-answers-prompt.md` を v003 にした。`decision-answers.md` には、表の作り方として、迷いそうな要素・例外を別行に切ること、「やらないこと（保護範囲）」を「Yesで許すこと」に明記すること、行の極性をそろえることを足した。`decision-answers-prompt.md` には、それに加えて、判断材料がそろったら1往復聞かずに最初から判断表を出すことを足した。
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v003
+改訂 v004（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6）で、外のAI向けの案内 `for-outside-ais.md` を棚に加えた。
+
+EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004
