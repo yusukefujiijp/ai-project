@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "state_id": "ARK100_21_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 2,
+    "owner": "Ark100:21",
+    "created": "2026-12-15",
+    "updated": "2026-12-15",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "同一Projectへの送達、21自身の受入れと両Titleの実表示、活動先切替を確認して記録。初回読解は準備時のrevision 1。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:20",
+    "source_confirmed_title": "❤️Ark100:20_2026/12/13; \"Ark-Coaching: Small Sacrificeの自家薬籠中化\"",
+    "target": "Ark100:21",
+    "confirmed_title": "❤️Ark100:21_2026/12/15; \"Ark-Coaching: 一択化の正のLoopと時間の整理整頓\""
+  },
+  "bindings": {
+    "type": "Current common sources; initial runtime, handoff and state at the preparation commit specified in the private message; pinned historical evidence.",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/README.md",
+        "identity": "ARK100_21_RUNTIME",
+        "end": "EOF::ARK100_21_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/handoff.md",
+        "identity": "ARK100_20_TO_21_HANDOFF",
+        "end": "EOF::ARK100_20_TO_21_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-21/state.json",
+        "identity": "ARK100_21_CURRENT_STATE",
+        "end": "EOF::ARK100_21_CURRENT_STATE::v001",
+        "initial_revision": 1
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "Decision-Ark100-20-20261215-14 第1〜4行。20→21一件の限定実行。",
+    "scope": [
+      "21の三原本を専用Branchと移行用PR一件で保存・照合し、結果を21 Stateに追記する。",
+      "同一Projectの21一件を作成または再利用し、起動本文の送達・受入れ・Titleを確認する。",
+      "21の受入れと正式Title表示後に活動先を切り替え、並行使用しない20の先頭の活動目印だけを外し、両表示を確認する。"
+    ],
+    "limits": "main変更、マージ・予約、他PR・他Threadの変更、Skill登録・退役、Project設定、通知・監視、身体Trialは含まない。準備元への委任を21の新規権限にしない。"
+  },
+  "now": {
+    "priority": "一択化の正のLoopと時間の整理整頓。本人の今の言葉に合う想起と再開。",
+    "next": "正式受入れ後、Human Reviewに帰着。次に本人から届く言葉を受け取って続ける。",
+    "deferred": [
+      "未回答の追加分析・質問と既存の保留事項",
+      "移行手順の試験後のPR・登録・利用切替と旧版の扱い。技術作業は別途判断。"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-20/state.json",
+      "ref": "0caa145a1d57af6262c8b7a673319a179c2750d9",
+      "state_id": "ARK100_20_CURRENT_STATE",
+      "observed_revision": 2,
+      "observed_blob": "0e4d7fba4d8d7f32bc3d750cf0cc70404b7f7791"
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "tooling": {
+      "scope": "移行準備時の観測。日常の支援を始めるための追加読解条件にしない。",
+      "skill": ".agents/skills/ark-transition/SKILL.md",
+      "ref": "ac87a0a4a25e113ae37cc054fb14b9e7e268e2a8",
+      "blob": "2cb792dca28d54e07893a1b272b6eb35a5cdb1f5",
+      "pr_63": "Draft。初回のCIは6組中5組成功。最終結果の再確認・マージ・登録は別工程。",
+      "pr_64": "Museの件数修正はmainに反映済み。",
+      "pr_64_merge": "c39f6ec0e4b3d0cb72e4e8bd4081cb408679639d"
+    },
+    "preparation": {
+      "ref": "f0fe0fc2554a4372a2001c69c56606d0eeea6a37",
+      "revision": 1,
+      "branch": "work/ark100-21-transition",
+      "pull_request": "https://github.com/yusukefujiijp/ai-project/pull/67",
+      "base_at_preparation": "a2ea0da46e1055ea03cf55eafa7ddcfcca93735c",
+      "blobs": {
+        "ark-project/ark100-199/ark100_b-zone/ark100-21/README.md": "8077c90c1c029d73a4067f850bf0ff4c3a22b116",
+        "ark-project/ark100-199/ark100_b-zone/ark100-21/handoff.md": "5abb69612bbb6e3d409a8c5cd036c3c635b88cce",
+        "ark-project/ark100-199/ark100_b-zone/ark100-21/state.json": "d26f4f9fc7e37963fa77744173abb436a509b71a"
+      },
+      "verification": "固定commitと専用Branchから初回の三原本を再取得して本文と各blobを照合。初回のPR検査は6組成功。マージ・予約は対象外。"
+    },
+    "receipt": {
+      "source": "同一Project内に届いた起動本文と21自身の初回応答、保存後に再読込したProject一覧を準備元が照合。",
+      "initial_state_revision": 1,
+      "initial_state_ref": "f0fe0fc2554a4372a2001c69c56606d0eeea6a37",
+      "source_blobs_in_read_order": [
+        "0b5eeebbe20fc8cb34f675d3d7600d6432d66250",
+        "b3645716186b9f508e2a0c2bb56ae58974e3a993",
+        "bb2bd5e7c61f5ca62a454a97cfe0047c28639fac",
+        "8077c90c1c029d73a4067f850bf0ff4c3a22b116",
+        "5abb69612bbb6e3d409a8c5cd036c3c635b88cce",
+        "d26f4f9fc7e37963fa77744173abb436a509b71a",
+        "9d7690233bc3263b9558306497a70117ad6ded7b"
+      ],
+      "verified": "21は指定順の読解と欠落部分の回収、登録版と共有版の一致、初回State全体、固定証拠の指定行全体、各Identity・実末尾・Bindingの照合結果を提示。報告された7件のblobが一致。",
+      "private_body": "送信後の全文一致と末尾、二つの原文の全文受領を確認。非公開本文と会話URLは公開記録に含めない。"
+    }
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "初回に使用した三原本の固定版はevidence.preparationに保持。後続revisionと区別する。",
+    "delivery": "同一Projectに21を一件作成し、起動本文を一度送信。受信先で再取得した本文が送信前と全文一致。",
+    "target_reconstruction": "21自身による正式受入れ、重要な訂正と意味の再構成、経験・解釈・保留・権限の区別、Human Reviewへの帰着を確認。",
+    "target_title_display": "初回応答冒頭の独立した一行のコードブロック、会話の表示名、再読込後のProject一覧がidentity.confirmed_titleと一致。先頭の❤️は一つ。",
+    "activity_destination": "Ark100:21",
+    "source_heart_removal": "21の正式受入れと確定Titleの実表示を確認して活動先を切り替え、20の現在の表示名から先頭❤️だけを解除。変更後に一覧を再読込し、同じ二件で20の残り全文と21の確定Titleが一致。",
+    "source_display_title": "Ark100:20_2026/12/13; \"Ark-Coaching: Small Sacrificeの自家薬籠中化\"",
+    "human_access": "21の入口と受入れ応答を準備元が確認。移行のための本人操作は残っていない。本人の閲覧・実利用および実生活での効果は未確認。"
+  },
+  "eof_sentinel": "EOF::ARK100_21_CURRENT_STATE::v001"
+}
