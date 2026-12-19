@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v006"
+version: "v007"
 created: "2026-12-15"
-updated: "2026-12-15"
-origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。条件の最小の原本は decision-answers.md の「6. Botがマージしてよい PR」"
+updated: "2026-12-19"
+origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v006"
+expected_eof: "EOF::ARK_AUTO_MERGE::v007"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -38,7 +38,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v006"
 - 弱点と手当て: 弱点はマージの手間だけだった。「PR 必須」が Improve-chief-20261215-2 の3番で No になったのも、その手間のため。自動マージがその手間をなくしたので、安全と速さが両立している（実績: #37〜#46）。
 
 ## 3. マージしてよい条件（5つ全部）
-原本は [decision-answers.md](decision-answers.md) の §6（2026-12-15 採用、Decision-chief-20261215-2、PR #37）。
+この §3 が自動マージの条件の原本である（2026-12-15 採用、Decision-chief-20261215-2、PR #37。2026-12-19 の Decision-chief-20261216-1 #1 で一本化）。
 
 - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
 - ② 決められたワークフロー名と Job 名が全部、最終の head SHA で success であることを確かめる（件数ではなく名前で照合）。
@@ -117,4 +117,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v006"
 
 改訂 v006（2026-12-15）: 人間の Yes（カード）で、条件②の一覧に check-doc-versions（doc-versions）を加えた（#58 で追加した、版数と EOF の一致チェック）。
 
-EOF::ARK_AUTO_MERGE::v006
+改訂 v007（2026-12-19）: Decision-chief-20261216-1 #1（2026-12-19 All Yes）で、自動マージ条件の原本をこの文書の §3 に一本化し、origin と §3 の記述を更新した（§8 の貼り付け用全文はそのまま）。
+
+EOF::ARK_AUTO_MERGE::v007
