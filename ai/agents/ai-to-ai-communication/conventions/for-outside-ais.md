@@ -1,12 +1,12 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
 updated: "2026-12-15"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
-expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
+expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
 ---
 
 # 外のAIへ
@@ -73,7 +73,15 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 - 直した文（全文、または「前」と「後」の組）を、人間経由で Chief Bot に渡す。Chief Bot が PR にする。
 - マージは、ルール3に従う。
 
-## 5. 外のAIの名簿
+## 5. 人間に聞くときの2つの表
+- 判断表＝何を許すか。改善表＝何を直すか。どちらも、原本が勝つ。この節は場所を指すだけで、ルールは写さない。
+
+| 表 | 原本 | 貼れる指示文 | スキル |
+|---|---|---|---|
+| 判断表（Decision） | [decision-answers.md](decision-answers.md) | [decision-answers-prompt.md](decision-answers-prompt.md) | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
+| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | skills/improve-table/（作成中。入ったらリンクにする） |
+
+## 6. 外のAIの名簿
 宛先を書く前に、この表を見て確かめる（2026-12-15、Chief Bot が Muse を ChatGPT Dots と取り違えたため）。
 
 | 呼び名 | 作った会社・製品 | リポジトリのフォルダ | メモ |
@@ -88,7 +96,9 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 - 「不明」は、リポジトリに書かれていないという意味。推測で埋めない。分かったら1行を直す。
 - 新しい外のAIが加わるたびに、1行足す。
 
-## 6. 改訂
+## 7. 改訂
 改訂 v001（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6 #1・#2）で新設。外のAI向けのルール案内と、外のAIの名簿。
 
-EOF::ARK_FOR_OUTSIDE_AIS::v001
+改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
+
+EOF::ARK_FOR_OUTSIDE_AIS::v002

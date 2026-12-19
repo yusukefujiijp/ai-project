@@ -1,12 +1,12 @@
 ---
 title: "Conventions — 全AI共通の書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/README.md"
-version: "v004"
+version: "v005"
 created: "2026-12-05"
 updated: "2026-12-15"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shelf of one-file promises shared by every AI-Agent"
-expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
+expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v005"
 ---
 
 # Conventions
@@ -19,6 +19,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
 - [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md)
 - [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md)
 - [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md)
+- [改善表を使うための指示文（どのAIにも貼れる）](improve-table-prompt.md)
 - [自動マージ（Botがマージしてよい条件と手順）](auto-merge.md)
 - [外のAIへ（リポジトリに書くときのルールと、外のAIの名簿）](for-outside-ais.md)
 
@@ -36,4 +37,6 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
 
 改訂 v004（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6）で、外のAI向けの案内 `for-outside-ais.md` を棚に加えた。
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004
+改訂 v005（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #3）で、改善表の指示文 `improve-table-prompt.md` を棚に加えた。原本 `improve-table.md` は変えていない。
+
+EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v005
