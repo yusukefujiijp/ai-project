@@ -16,17 +16,31 @@ In scope: tracked .md files whose leading front matter has expected_eof. Rules:
                     part of expected_eof after the last "::" or "_EOF_". A leading "v" is
                     optional on either side (1.14.0 == v1.14.0); suffixes such as -candidate
                     must match exactly.
-TOKEN is a version when it starts with an optional "v" and a digit; every expected_eof on
-main does. Any other trailing part is a NAME, so the marker is versionless.
+TOKEN is a version when it starts with "v" and a digit; every versioned EOF on main does.
+A trailing part that starts with a digit but not "v" (a date such as ::20261003) is part of
+the NAME. Any other trailing part is a NAME, so the marker is versionless.
 `__archives/` and `ark-project/` are frozen records and are not scanned, as in
 check_markdown_links.py.
 
 Existing mismatches live in tools/doc-versions-baseline.txt as "file -> problem". A new
 mismatch fails. A baseline line that no longer occurs also fails, so the file only shrinks.
-Fix a legacy mismatch by making all three markers say the same version, or by moving the
-document to the versionless form.
+Fix a legacy mismatch by moving the document to the versionless form:
+  python3 tools/check_doc_versions.py --fix <file>
 
-Usage: python3 tools/check_doc_versions.py [--root DIR] [--baseline FILE]
+One-way ratchet for versioned EOF markers (tools/versioned-eof-baseline.txt):
+  versioned-eof  a live .md file has a versioned expected_eof, or a
+                 versioned trailing EOF line (EOF::...::vNNN, END::...::vNNN, NAME_EOF_vNNN or
+                 the HTML comment form <!-- NAME_EOF_vNNN -->), and is not listed in
+                 tools/versioned-eof-baseline.txt. New documents and documents that were
+                 already versionless cannot (re)introduce a versioned EOF.
+The list is shrink-only. A listed file that has migrated to the versionless form, or is gone,
+does not fail, so a .md-only pull request that migrates a document needs no .txt change.
+Remove such lines later with: python3 tools/check_doc_versions.py --prune-baseline
+
+Usage:
+  python3 tools/check_doc_versions.py [--root DIR] [--baseline FILE] [--versioned-baseline FILE]
+  python3 tools/check_doc_versions.py --fix FILE [FILE ...] [--root DIR]
+  python3 tools/check_doc_versions.py --prune-baseline [--root DIR] [--versioned-baseline FILE]
 """
 from __future__ import annotations
 
@@ -38,8 +52,12 @@ from pathlib import Path
 
 FROZEN = ("__archives/", "ark-project/")
 TOKEN = re.compile(r"(?:::|_EOF_)([^:]+)$")
-VERSION = re.compile(r"v?\d")
+VERSION = re.compile(r"v\d")
+HTML_COMMENT = re.compile(r"^<!--\s*(.*?)\s*-->$")
+EXPECTED_LINE = re.compile(r"^(expected_eof:[ \t]*)(.*?)([ \t]*)$")
 GUIDANCE = "新規・更新は版数なし EOF::名前 を推奨"
+FIX_HINT = "strip the version suffix to use versionless EOF::NAME (run: python3 tools/check_doc_versions.py --fix <file>)"
+VERSIONED_BASELINE = "tools/versioned-eof-baseline.txt"
 
 
 def tracked_files(root: Path) -> list[str]:
@@ -70,6 +88,50 @@ def version_token(expected: str) -> str:
     return m.group(1) if m and VERSION.match(m.group(1)) else ""
 
 
+def marker_body(line: str) -> str:
+    """The marker inside an HTML comment line, or the line itself."""
+    m = HTML_COMMENT.match(line)
+    return m.group(1) if m else line
+
+
+def is_eof_marker(line: str) -> bool:
+    body = marker_body(line)
+    return body.startswith(("EOF::", "END::")) or "_EOF" in body
+
+
+def strip_version(marker: str) -> str:
+    """The marker without its version suffix; unchanged when it carries no version."""
+    m = HTML_COMMENT.match(marker)
+    if m:
+        return marker[: m.start(1)] + strip_version(m.group(1)) + marker[m.end(1):]
+    token = version_token(marker)
+    if not token:
+        return marker
+    head = marker[: len(marker) - len(token)]
+    return head[:-2] if head.endswith("::") else head[:-1]
+
+
+def trailing_index(lines: list[str]) -> int | None:
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].strip():
+            return i
+    return None
+
+
+def versioned_eof(text: str) -> str:
+    """The versioned EOF marker of the document, or "" when it has none."""
+    block = front_matter(text)
+    expected = field(block, "expected_eof") if block is not None else None
+    if expected and version_token(expected):
+        return expected
+    lines = text.splitlines()
+    i = trailing_index(lines)
+    last = lines[i].strip() if i is not None else ""
+    if last and is_eof_marker(last) and version_token(marker_body(last)):
+        return last
+    return ""
+
+
 def doc_problems(text: str) -> list[str]:
     block = front_matter(text)
     expected = field(block, "expected_eof") if block is not None else None
@@ -96,37 +158,151 @@ def doc_problems(text: str) -> list[str]:
 
 
 def hint(problem: str) -> str:
+    if problem.split(" -> ", 1)[-1].startswith("version-mismatch"):
+        return f"migrate to the versionless form: {FIX_HINT}; {GUIDANCE}"
     expected = problem.split("expected_eof ", 1)[1].split(",")[0].rstrip(")")
     if "version-mismatch" not in problem and not version_token(expected):
         return f"make the trailing EOF line equal expected_eof; {GUIDANCE}"
     return f"make version, expected_eof and the trailing EOF line say the same version; {GUIDANCE}"
 
 
+def live_docs(root: Path) -> list[str]:
+    return [f for f in tracked_files(root) if f.endswith(".md") and not f.startswith(FROZEN)]
+
+
+def read(root: Path, f: str) -> str:
+    return (root / f).read_text(encoding="utf-8", errors="replace")
+
+
 def mismatches(root: Path) -> set[str]:
     found = set()
-    for f in tracked_files(root):
-        if not f.endswith(".md") or f.startswith(FROZEN):
-            continue
-        text = (root / f).read_text(encoding="utf-8", errors="replace")
-        found.update(f"{f} -> {p}" for p in doc_problems(text))
+    for f in live_docs(root):
+        found.update(f"{f} -> {p}" for p in doc_problems(read(root, f)))
     return found
 
 
-def check(root: Path, baseline: Path) -> list[str]:
-    allowed = {l for l in baseline.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")} if baseline.exists() else set()
+def versioned_eof_files(root: Path) -> dict[str, str]:
+    found = {}
+    for f in live_docs(root):
+        marker = versioned_eof(read(root, f))
+        if marker:
+            found[f] = marker
+    return found
+
+
+def baseline_lines(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    return [l for l in path.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+
+
+def check(root: Path, baseline: Path, versioned_baseline: Path | None = None) -> list[str]:
+    allowed = set(baseline_lines(baseline))
     found = mismatches(root)
     problems = [f"{m}; {hint(m)}" for m in sorted(found - allowed)]
     problems += [f"stale-baseline: '{b}' is fixed or gone; delete it from {baseline.name}" for b in sorted(allowed - found)]
+    if versioned_baseline is None:
+        versioned_baseline = root / VERSIONED_BASELINE
+    listed = set(baseline_lines(versioned_baseline))
+    # Listed files that already migrated are tolerated: the list shrinks later via --prune-baseline.
+    for f, marker in sorted(versioned_eof_files(root).items()):
+        if f not in listed:
+            problems.append(f"{f} -> versioned-eof ({marker}); {FIX_HINT}")
     return problems
 
 
-def main() -> int:
+def fix(root: Path, paths: list[str]) -> int:
+    status = 0
+    for raw in paths:
+        path = Path(raw)
+        full = path if path.is_absolute() else (Path.cwd() / path if (Path.cwd() / path).exists() else root / path)
+        try:
+            rel = full.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            rel = full.as_posix()
+        if rel.startswith(FROZEN):
+            print(f"doc-versions: --fix refuses frozen path {raw}")
+            status = 1
+            continue
+        if not full.is_file():
+            print(f"doc-versions: --fix: no such file {raw}")
+            status = 1
+            continue
+        text = full.read_bytes().decode("utf-8")
+        lines = text.split("\n")
+        block = front_matter(text)
+        changed = False
+        if block is not None:
+            fm_end = text.find("\n---", 3)
+            fm_lines = text[:fm_end].count("\n") + 1
+            for i in range(1, min(fm_lines, len(lines))):
+                m = EXPECTED_LINE.match(lines[i].rstrip("\r"))
+                if not m:
+                    continue
+                value = m.group(2)
+                quote = value[0] if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'" else ""
+                inner = value[1:-1] if quote else value
+                stripped = strip_version(inner)
+                if stripped != inner:
+                    cr = "\r" if lines[i].endswith("\r") else ""
+                    lines[i] = f"{m.group(1)}{quote}{stripped}{quote}{m.group(3)}{cr}"
+                    changed = True
+                break
+        t = trailing_index(lines)
+        if t is not None:
+            line = lines[t]
+            cr = "\r" if line.endswith("\r") else ""
+            core = line.rstrip("\r")
+            body = core.strip()
+            if is_eof_marker(body):
+                stripped = strip_version(body)
+                if stripped != body:
+                    start = core.index(body)
+                    lines[t] = core[:start] + stripped + core[start + len(body):] + cr
+                    changed = True
+        if changed:
+            full.write_bytes("\n".join(lines).encode("utf-8"))
+        print(f"doc-versions: --fix {rel}: {'updated' if changed else 'no change'}")
+    return status
+
+
+def prune_baseline(root: Path, versioned_baseline: Path) -> int:
+    if not versioned_baseline.exists():
+        print(f"doc-versions: --prune-baseline: no such file {versioned_baseline}")
+        return 1
+    still = versioned_eof_files(root)
+    lines = versioned_baseline.read_text(encoding="utf-8").splitlines()
+    first_entry = next((i for i, l in enumerate(lines) if l and not l.startswith("#")), len(lines))
+    header, entries = lines[:first_entry], [l for l in lines[first_entry:] if l and not l.startswith("#")]
+    removed = [l for l in entries if l not in still]
+    kept = sorted(l for l in entries if l in still)
+    versioned_baseline.write_text("".join(f"{l}\n" for l in header + kept), encoding="utf-8")
+    for r in removed:
+        print(f"doc-versions: --prune-baseline removed {r}")
+    print(f"doc-versions: --prune-baseline: removed {len(removed)}, kept {len(kept)}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
     default_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", type=Path, default=default_root)
-    parser.add_argument("--baseline", type=Path, default=default_root / "tools/doc-versions-baseline.txt")
-    args = parser.parse_args()
-    problems = check(args.root, args.baseline)
+    parser.add_argument("--baseline", type=Path, default=None)
+    parser.add_argument("--versioned-baseline", type=Path, default=None)
+    parser.add_argument("--fix", nargs="*", metavar="FILE", default=None)
+    parser.add_argument("--prune-baseline", action="store_true")
+    args = parser.parse_args(argv)
+    root = args.root
+    versioned_baseline = args.versioned_baseline or root / VERSIONED_BASELINE
+    if args.fix is not None and args.prune_baseline:
+        parser.error("--fix and --prune-baseline cannot be combined")
+    if args.fix is not None:
+        if not args.fix:
+            parser.error("--fix needs at least one file path")
+        return fix(root, args.fix)
+    if args.prune_baseline:
+        return prune_baseline(root, versioned_baseline)
+    problems = check(root, args.baseline or root / "tools/doc-versions-baseline.txt", versioned_baseline)
     for p in problems:
         print(f"doc-versions: {p}")
     return 1 if problems else 0
