@@ -71,6 +71,70 @@ class DocVersions(unittest.TestCase):
         self.assertTrue(problem.startswith("stale-baseline"))
         self.assertIn("b.md -> eof-missing", problem)
 
+    # Versionless EOF markers (EOF::NAME, END::NAME, NAME_EOF): version lives only in "version:".
+
+    def test_versionless_marker_matching_trailing_line_passes(self):
+        files = {
+            "a.md": doc("v003", "EOF::NAME", "EOF::NAME"),
+            "b.md": doc("v003", "END::NAME", "END::NAME"),
+            "c.md": doc("1.2.0", "NAME_EOF", "NAME_EOF"),
+            "d.md": "---\nexpected_eof: EOF::D\n---\nno version field\nEOF::D\n",
+        }
+        self.assertEqual(self.run_check(files), [])
+
+    def test_versionless_marker_without_trailing_marker_fails_with_guidance(self):
+        for expected in ("EOF::NAME", "END::NAME", "NAME_EOF"):
+            with self.subTest(expected=expected):
+                (problem,) = self.run_check({"a.md": doc("v003", expected, "last paragraph of prose")})
+                self.assertIn(f"a.md -> eof-missing (expected_eof {expected})", problem)
+                self.assertIn(cdv.GUIDANCE, problem)
+
+    def test_versionless_marker_with_other_trailing_marker_fails_as_missing(self):
+        (problem,) = self.run_check({"a.md": doc("v003", "EOF::NAME", "EOF::OTHER")})
+        self.assertIn("a.md -> eof-missing (expected_eof EOF::NAME)", problem)
+        self.assertIn(cdv.GUIDANCE, problem)
+
+    def test_versionless_marker_with_leftover_version_suffix_is_mismatch(self):
+        for expected, last in (("EOF::NAME", "EOF::NAME::v003"), ("NAME_EOF", "NAME_EOF_v003")):
+            with self.subTest(expected=expected):
+                (problem,) = self.run_check({"a.md": doc("v003", expected, last)})
+                self.assertIn(f"a.md -> eof-mismatch (expected_eof {expected}, last line {last})", problem)
+                self.assertIn(cdv.GUIDANCE, problem)
+
+    def test_versionless_marker_never_reports_version_mismatch(self):
+        # Bumping "version:" alone is fine: the EOF marker carries no version to disagree with.
+        self.assertEqual(cdv.doc_problems(doc("v009", "EOF::NAME", "EOF::NAME")), [])
+        self.assertEqual(cdv.version_token("EOF::NAME"), "")
+        self.assertEqual(cdv.version_token("EOF::NAME::v003"), "v003")
+        self.assertEqual(cdv.version_token("NAME_EOF_v0.1.0"), "v0.1.0")
+
+    def test_legacy_versioned_markers_still_fail_as_before(self):
+        cases = {
+            "version-mismatch": (doc("v006", "EOF::ARK_A::v005", "EOF::ARK_A::v005"), "version-mismatch (version v006, expected_eof v005)"),
+            "eof-mismatch": (doc("v006", "EOF::ARK_A::v006", "EOF::ARK_A::v005"), "eof-mismatch (expected_eof EOF::ARK_A::v006, last line EOF::ARK_A::v005)"),
+            "eof-missing": (doc("v001", "B_EOF_v001", "prose"), "eof-missing (expected_eof B_EOF_v001)"),
+            "end-mismatch": (doc("v002", "END::C::v002", "END::C::v001"), "eof-mismatch (expected_eof END::C::v002, last line END::C::v001)"),
+        }
+        for kind, (text, key) in cases.items():
+            with self.subTest(kind=kind):
+                (problem,) = self.run_check({"a.md": text})
+                self.assertTrue(problem.startswith(f"a.md -> {key}"), problem)
+                self.assertIn("say the same version", problem)
+                self.assertIn(cdv.GUIDANCE, problem)
+
+    def test_existing_baseline_lines_still_match_their_problems(self):
+        baseline = Path(__file__).resolve().parents[1] / "doc-versions-baseline.txt"
+        lines = [l for l in baseline.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        self.assertTrue(lines)
+        for line in lines:
+            path, problem = line.split(" -> ", 1)
+            m = problem.split("(version ", 1)[1]
+            version, token = m.rstrip(")").split(", expected_eof ")
+            with self.subTest(line=line):
+                self.assertTrue(problem.startswith("version-mismatch"), problem)
+                found = cdv.doc_problems(doc(version, f"EOF::X::{token}", f"EOF::X::{token}"))
+                self.assertEqual(found, [problem])
+
 
 if __name__ == "__main__":
     unittest.main()
