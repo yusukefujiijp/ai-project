@@ -7,3 +7,4 @@ control-center/changes/STR-012-control-center-domain-entries.md -> version-misma
 control-center/changes/STR-013-github-plan-and-archive-relocation.md -> version-mismatch (version v001-human-authorized, expected_eof v001)
 control-center/changes/STR-014-super-special-prompt-modernization.md -> version-mismatch (version v001-human-authorized, expected_eof v001)
 formats/task-records/README.md -> version-mismatch (version v002-candidate, expected_eof v002)
+skills/README.md -> version-mismatch (version v0.64.0, trailing EOF v0.63.1)
