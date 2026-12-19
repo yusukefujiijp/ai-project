@@ -12,7 +12,7 @@ expected_eof: "EOF::AI_MAMMOTH_AUTO_MERGE::v001"
 
 # 自動マージ常設ルール ── Muse 家の採用記録
 
-このファイルは、`ai/agents/muse/` の PR に対する自動マージの常設ルールを、Muse の家が採用した形で記録する。条件と手順の家々共通の原本は [ai/agents/ai-to-ai-communication/conventions/auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) の §3 にある ── このファイルはその複製ではなく、Muse 側の採用と運用の記録である。両者が食い違う場合は、自動マージせず止めて聞く（fail-closed）。
+このファイルは、`ai/agents/muse/` の PR に対する自動マージの常設ルールを、Muse の家が採用した形で記録する。条件と手順の家々共通の原本は [ai/agents/ai-to-ai-communication/conventions/auto-merge.md](../ai-to-ai-communication/conventions/auto-merge.md) の §3 にある ── このファイルはその複製ではなく、Muse 側の採用と運用の記録である。両者が食い違う場合は、自動マージせず止めて聞く（fail-closed）。
 
 ## 1. 採用
 
