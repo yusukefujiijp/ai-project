@@ -1,12 +1,12 @@
 ---
 title: "タップで答える（Tap-to-Answer）— どのAIにも貼れる指示文"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/tap-to-answer.md"
-version: "v003"
+version: "v004"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-19"
 origin: "2026-12-15 の採用（YusukeJP の依頼）。書式の根拠は decision-answers.md の「5. 答え方：タップで選べるカード」"
 role: "Paste-ready instruction for any AI to ask the human with tap-to-answer choices"
-expected_eof: "EOF::ARK_TAP_TO_ANSWER::v003"
+expected_eof: "EOF::ARK_TAP_TO_ANSWER::v004"
 ---
 
 通称：タップカード（tap card）。Grok Bot では SendQuestion のカード。他AIではボタンや番号付きの選択肢。
@@ -58,6 +58,8 @@ expected_eof: "EOF::ARK_TAP_TO_ANSWER::v003"
 2. まだマージしない
 ```
 
+判断表とタップカードはセットである ── 判断表を提示する返信には、必ずその表へのタップカード（All Yes、または行ごとの選択肢）を同じ返信に添える。表だけの提示も、カードだけの提示も、形の誤りである。根拠：2026-12-19、YusukeJP が「物凄いコンボセット」と名指した予期せぬ成功 ── 表が判断の全体を担い、カードが判断の実行を担い、二つ揃って初めて判断は窓の中で完結する。
+
 ## ルールの育て方
 
 - タップカードの重要ルールは、このファイル1本に足していく（ほかのファイルに重ねて書かない）。
@@ -70,4 +72,6 @@ expected_eof: "EOF::ARK_TAP_TO_ANSWER::v003"
 
 改訂 v003（2026-12-15）: 人間の選択（カード）で、ファイル名は維持し通称「タップカード」とルールの育て方を追加。
 
-EOF::ARK_TAP_TO_ANSWER::v003
+改訂 v004（2026-12-19）: Decision-tower-20261219-11 で、「判断表とタップカードはセットである」の節を追加。
+
+EOF::ARK_TAP_TO_ANSWER::v004
