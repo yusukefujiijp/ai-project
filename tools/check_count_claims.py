@@ -22,6 +22,9 @@ from pathlib import Path
 
 PILLARS = ("feedback", "lessons", "success-cases")
 PILLAR_DIR = "ai/agents/muse/references"
+# A row that no longer types the counts is resolved only if it says, in these words, that
+# each .jsonl file owns the counts. A loose mention of .jsonl is not enough.
+POINTER = re.compile(r"件数の原本は各\s*`?\.jsonl`?\s*ファイル")
 
 
 def jsonl_records(path: Path) -> int:
@@ -44,8 +47,10 @@ def stale_claims(root: Path) -> dict[tuple[str, str, str], str]:
         None,
     )
     claimed = re.search(r"feedback (\d+)／lessons (\d+)／success-cases (\d+)", row or "")
-    if not claimed:
-        problems[(control, "sentence-missing", "")] = f"{control}: the 経験の基盤 row no longer states 'feedback N／lessons N／success-cases N'; update tools/check_count_claims.py"
+    if not claimed and POINTER.search(row or ""):
+        pass
+    elif not claimed:
+        problems[(control, "sentence-missing", "")] = f"{control}: the 経験の基盤 row states neither 'feedback N／lessons N／success-cases N' nor the pointer '件数の原本は各 .jsonl ファイル'; update tools/check_count_claims.py"
     else:
         for pillar, said in zip(PILLARS, map(int, claimed.groups())):
             actual = jsonl_records(root / PILLAR_DIR / pillar / f"{pillar}.jsonl")

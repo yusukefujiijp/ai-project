@@ -1,12 +1,12 @@
 ---
 title: "判断表（Yes/No表）— 共通書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/decision-answers.md"
-version: "v003"
+version: "v004"
 created: "2026-12-05"
-updated: "2026-12-12"
+updated: "2026-12-19"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shared Yes/No decision-table format for every AI-Agent"
-expected_eof: "EOF::ARK_DECISION_ANSWERS::v003"
+expected_eof: "EOF::ARK_DECISION_ANSWERS::v004"
 ---
 
 # 判断表（Yes/No表）
@@ -65,16 +65,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 ## 6. Botがマージしてよい PR
 
-- 次の5条件を全部満たす PR は、Bot がマージしてよい。
-  - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
-  - ② 決められたワークフロー名と Job 名が全部、最終の head SHA で success である（件数ではなく名前で照合）。
-  - ③ 変更が文書（`.md`）だけである。
-  - ④ 削除・ワークフロー・設定・Skill 構造の変更を含まない。
-  - ⑤ 権限文書（auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など）ではない。権限文書は `.md` でも対象外で、人間に聞く。
-- マージしたら、チャットに1行で報告する。
-- 当てはまらない PR は、今まで通り「5. 答え方：タップで選べるカード」で人間に聞く。
-- なぜ: 人間のマージ待ちが作業の最後に挟まって止まるのを減らすため。GitHub ならいつでも戻せる（2026-12-15 採用、Decision-chief-20261215-2）。
-- 詳しい手順・実績・他AI向けの指示文: [auto-merge.md](auto-merge.md)
+条件・手順・他AI向けの指示文の原本は [auto-merge.md](auto-merge.md) の §3 にある。当てはまらない PR は §5 のタップカードで人間に聞く。
 
 ## 例
 
@@ -99,4 +90,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 改訂 v003（2026-12-12）: 表の作り方として、迷いそうな要素・例外を別行に切ること、「やらないこと（保護範囲）」を「Yesで許すこと」に明記すること、行の極性をそろえることの3点を足した。既存の書式と決まった文は変えていない。
 
-EOF::ARK_DECISION_ANSWERS::v003
+改訂 v004（2026-12-19）: Decision-chief-20261216-1 #1（2026-12-19 All Yes）で、§6 の条件の重複をやめ、原本を auto-merge.md §3 に一本化した。
+
+EOF::ARK_DECISION_ANSWERS::v004
