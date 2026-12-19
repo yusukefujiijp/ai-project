@@ -59,7 +59,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
 | ワークフロー名 | Job 名 | 見ること |
 |---|---|---|
 | check-count-claims | count-claims | 文書に書いた件数が、実物の件数と合っているか |
-| check-doc-versions | doc-versions | front matter の version・expected_eof・ファイル最後の EOF 行が合っているか |
+| check-doc-versions | doc-versions | front matter の version・expected_eof・ファイル最後の EOF 行が合っているか（新規・更新の EOF は版数なしの `EOF::名前` にする） |
 | check-markdown-links | markdown-links | .md の中のリンク先があるか |
 | check-payload-counts | payload-counts | データファイルの件数の整合 |
 | check-skill-structure | skill-structure | .agents/skills の構成 |
