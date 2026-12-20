@@ -1,12 +1,12 @@
 ---
 title: "判断表（Yes/No表）— 共通書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/decision-answers.md"
-version: "v004"
+version: "v005"
 created: "2026-12-05"
 updated: "2026-12-19"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shared Yes/No decision-table format for every AI-Agent"
-expected_eof: "EOF::ARK_DECISION_ANSWERS::v004"
+expected_eof: "EOF::ARK_DECISION_ANSWERS::v005"
 ---
 
 # 判断表（Yes/No表）
@@ -62,6 +62,7 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 - なぜ: 人間はスマホ中心で、コピー＆ペーストより1タップのほうが速く、迷わない（2026-12-15 採用）。
 - 変わらないこと: 「Yesが許すこと」の範囲のルールと、§3 の固定文はそのまま。カードを出すこと自体は許しではない。答えの出所は §4 のとおり、人間本人の言葉だけ。
 - 貼れる指示文: [tap-to-answer.md](tap-to-answer.md)
+- 判断表とタップカードはセットである ── 定めと根拠は [tap-to-answer.md](tap-to-answer.md) の同名の節にある。
 
 ## 6. Botがマージしてよい PR
 
@@ -92,4 +93,6 @@ Yesが許すのは、この表のこの行に書いた範囲だけです。表�
 
 改訂 v004（2026-12-19）: Decision-chief-20261216-1 #1（2026-12-19 All Yes）で、§6 の条件の重複をやめ、原本を auto-merge.md §3 に一本化した。
 
-EOF::ARK_DECISION_ANSWERS::v004
+改訂 v005（2026-12-19）: Decision-tower-20261219-11 で、§5 に tap-to-answer.md の「判断表とタップカードはセットである」の節へのポインタを足した。
+
+EOF::ARK_DECISION_ANSWERS::v005
