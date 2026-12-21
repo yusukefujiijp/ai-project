@@ -1,23 +1,24 @@
 ---
 title: "herd-cards/ ── 復活の群れカード（収蔵）"
-version: "v006"
+version: "v007"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/README.md"
 role: "Canonical storage of the herd cards — the production wing of the Herd LANE; the lane's charter and design law live in its house (tower/lane/herd-lane/)"
-status: "active — storage created 2026-10-27; v006 (2026-12-05) migrated the charter to the Herd LANE house and added this front matter"
+status: "active — storage created 2026-10-27; v006 (2026-12-05) migrated the charter to the Herd LANE house and added this front matter; v007 (2026-12-20) stored the adopted deck as herd-cards.html and unified version information into VERSIONS.md"
 created: "2026-10-27"
-updated: "2026-12-05"
+updated: "2026-12-20"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS::v006"
+expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS::v007"
 ---
 
 # 復活の群れカード（収蔵）
 
 AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典としての収蔵場所。
 
-- `herd-cards_v003.html` ── 全7枚（No.0〜No.6）。スプライトを内蔵した単一HTMLで、単体で完結する。**現在の版**。
+- `herd-cards.html` ── **現在の採用形**（版番号なしの正規名）。実験デッキ v029 と同一内容で、2026-12-07 に採用が確定した形。版の情報（現在・各版の変更・実機判定・節目）は [VERSIONS.md](VERSIONS.md) が所有する。
+- `herd-cards_v003.html` ── 全7枚（No.0〜No.6）。スプライトを内蔵した単一HTMLで、単体で完結する。初期の本編（収蔵線）の最終版。
 - `herd-cards_v002.html` ── 前版。
 - `herd-cards_v001.html` ── 初版（収蔵時の版）。
-- `experiments/` ── 実験レーン。「1カード×1アイデア」を全部入りの一枚にした実験デッキと、その設計原則・Bottleneck地図。本編とは別に、壊してよい場所。実験デッキの現在の版は v012（本番スリム版＋No.0修正 ── Fujii の実機で全カード動作が確認され 101/100 の評定を受けた到達点： Fujii の実機で v011 が動作し「成功しました！」と確認された後の残件 ── No.0 のスライダーで絵が変わらない問題に、層ごとの明確な入れ替え方式で対処した版。前版 v011 は本番スリム版（ 全画像を圧縮し総量 1,542,528 bytes ── プローブで実証された「表示面で動くサイズ」1.68MB 以下に収めた版。機能は v010 の全てを継承。前版 v010 は覚醒の致命的バグ修正版（ 覚醒を独立スクリプトへ分離し、各カードの処理を障害分離した版。前版 v009 は覚醒1タップ化版（ Fujii の指示「もっと単純にしよう」により、覚醒は長押しチャージを廃して1タップのトグルに変更。ズーム全面抑止と操作集約は継承。前版 v008 はズーム全面抑止＋操作集約版（ Fujii の Plan Mode 計画承認に基づく版。タップ拡大を文書全体で三層に抑止 ── viewport（実験デッキのみ user-scalable=no）／文書全体の touch-action／JS ガード ── し、全ての画像操作を絵の真下の1パネルに集約。前版 v007 はレイアウト修正版（ 操作パネルを絵の真下へ移し、操作と画像の変化が同じ視界で見えるようにした版。タップ競合の修正も継承。前版 v006 はタップ競合の修正版（表示側の「タップで画像拡大」仕様と長押しコールアウトがカードの操作を奪っていたため、画像はタップを受けず絵の面が全ての操作を受けるよう硬化。中身は v005 と同一）── なお v006 の説明文は次に続く： 表示側の「タップで画像拡大」仕様と長押しコールアウトがカードの操作を奪っていたため、画像はタップを受けず絵の面が全ての操作を受けるよう硬化した版。中身は v005 と同一。前版 v005 は全カードに新規スプライト＝状態フレームを実装し、さらに全カード共通の「覚醒」レイヤーを導入した版。前版 v004 は本番・第一歩として No.4 に新規スプライト＝遠吠えの微差フレームを実装し、長押しの間だけ実スプライトが吠える版。前版 v003 は User のアクションでカード画像そのものが変化する実験に全集中し、過去の実験アイデアを Reset した版）。
+- `experiments/` ── 実験レーン。「1カード×1アイデア」を全部入りの一枚にした実験デッキと、その設計原則・Bottleneck地図。本編とは別に、壊してよい場所。実験デッキの版列・現在地・実機判定は [VERSIONS.md](VERSIONS.md) が所有する（本書は版の現行表現を持たない）。
 - 各カードは、実在の性能の写像としてのステータス、バイオミミクリーの特技、そして記録に基づく絶滅した理由を持つ。
 - 仮説の正典は [../../CONCEPT.md](../../CONCEPT.md)、設計の正典は [../../tower/lane/herd-lane/DESIGN-LAW.md](../../tower/lane/herd-lane/DESIGN-LAW.md)（Herd LANE の家に収蔵）。
 - 生成元はローカルの `workspace/herd-cards/build_cards.py`。版名は _vNNN 採番に従う。
@@ -73,6 +74,7 @@ AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典と�
 更新： 2026-11-04、全体 brushup の展開完了 ── herd-cards-experiments_v021.html（gate 通過、1,798,744 bytes）。判断Task 2 の決定（画布は乙）を受け、法則候補『一つの画布』を統合デッキへ展開した。(1) No.5 は証明版 v003 の構成をそのまま統合（主役は 2:1 の画布、ミニは切り抜き、群れシーンは画布への cover 収納、層順は物語の奥行き）。(2) No.6 は判断Task 3 を「甲」として実施 ── 素材が全部 1:1 なのに対し箱だけが横長だったので、箱を画布に従属させた（軌跡キャンバスと魚の座標も絵と一致）。(3) gate を G5′ に進化 ── 全カード・全層の画布検査とし、シーン型の免除を廃止。v021 は G5′ 全カード適合（画布： No.0 1.0／No.1 1.5／No.2 1.5／No.3 1.0／No.4 1.0／No.5 2.0／No.6 1.0）。data URI はミニ切り抜きの追加で 35 に。総量は証明の統合でむしろ下がった。判断Task 一覧（judgment-tasks.md）も更新し、判断Task 14（LP 要素の導入）を追加した。実機確認は Fujii の指による。
 
 実験： 2026-11-04、LP 化（判断Task 14・乙 フルLP）── herd-cards-experiments_v022.html（gate 通過、1,803,677 bytes）。Fujii の実験決定と文面初稿への承認を受け、デッキの外側に LP 層を実装した： ヒーロー（「絶滅は、終わりではなくなった。」）／物語／概念（3つのギャップ）／読み方／群れの目次（アンカー付き）／締め（証しへの招き＋協働の一言）。v014 時代の古い page-head は置き換え、川の序章とカード 7 枚は無変更。新規画像ゼロ、純増は +4,933 bytes（古い自己説明の除去と相殺）、梯子は同じ段（880/q76）のため画像品質への影響なし。DOM 検証： LP の順序、目次アンカー 7 件の解決、カード機能の回帰を確認。この実験が良い方向性か悪い方向性かの判定は Fujii の実機の目による（v021 が非LP版として残る）。文面初稿は herd-cards/lp-draft_v001.md（ローカル作業文書）。
+更新： 2026-12-20、束A（Decision-shortvideo-20261219-3 ── 追加だけの束）── 現在の採用形である実験デッキ v029 を、版番号なしの正規名 `herd-cards.html` として本フォルダに追加し、版の索引 [VERSIONS.md](VERSIONS.md) を新設した。あわせて本書と experiments/・brushup/ の README の地図を現行へ合わせ、版の現行表現は索引へ一本化した（本書が「実験デッキの現在の版は v012」と名乗り、experiments/README が v022 を最新と名乗る矛盾を含む）。削除は1件もなし。v029 は 2026-12-07 の採用確定以来、記録の上では採用形でありながら repo には入っていなかった ── 本束で実在と記録が一致した。
 
 ---
 
@@ -89,6 +91,7 @@ AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典と�
 - v003（2026-11-27）: 判断Task 11 の実施を登録 ── §2 の座標に描画検証の記録（render-check-report_v001.md／metrics）と共有画像 v004 の所在を追記し、開いている判断の行で Task 11 を実施済みに更新した。本文の他の部分は v002 のまま保持する。
 - v004（2026-11-27）: バイナリの置き場所を「甲（repo はテキスト記録、実ファイルはローカル）」として確定し、§4 の約束に明記した。本文の他の部分は v003 のまま保持する。
 - v005（2026-11-27）: 「Feedback」の定義を §4 の約束に明記した（YusukeJP との共有語として）。本文の他の部分は v004 のまま保持する。
+- v007（2026-12-20）: 束A の実施 ── `herd-cards.html`（v029 由来）を現在の採用形として追加し、版の索引 VERSIONS.md を新設。本書の地図（収蔵線 v003 の「現在の版」表記と、実験デッキの現行表現）を索引へのポインタへ置き換えた。本文の他の部分は v006 のまま保持する。
 - v006（2026-12-05）: レーン憲章を Herd LANE の家（tower/lane/herd-lane/README.md）へ移転し、本書の憲章の節を家へのポインタに置き換えた。あわせて設計法則の住所変更（家の root → 家）に伴い、本書のポインタを新住所へ更新した。本文の他の部分は v005 のまま保持する。
 
-EOF::AI_MAMMOTH_HERD_CARDS::v006
+EOF::AI_MAMMOTH_HERD_CARDS::v007
