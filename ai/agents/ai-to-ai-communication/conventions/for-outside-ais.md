@@ -1,12 +1,12 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-25"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
-expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
+expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v003"
 ---
 
 # 外のAIへ
@@ -46,7 +46,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
 次の5つが全部そろったときだけ、Bot は人間に聞かずにマージしてよい。
 
 1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-2. 決められたチェック（ルール4の6本）が、最終の head SHA で全部 success。かつ mergeable
+2. 決められたチェック（ルール4）が、最終の head SHA で全部 success。かつ mergeable
 3. 変更が `.md` ファイルだけ
 4. ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない
 5. 権限文書ではない
@@ -55,19 +55,11 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
 - 権限文書は、5つがそろっていても、必ず人間のカードを通す。例：auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md。Bot の働き方を決める bots/ の下の .md も、この仲間として扱う。判定は変更前（base の main）の規約で行う。
 - 最新の条件は auto-merge.md の「3. マージしてよい条件」を見る。
 
-### ルール4：PR で必ず通るチェック（6本）
-| ワークフロー名 | Job 名 | 見ること |
-|---|---|---|
-| check-count-claims | count-claims | 文書に書いた件数が、実物の件数と合っているか |
-| check-doc-versions | doc-versions | front matter の version・expected_eof・ファイル最後の EOF 行が合っているか（新規・更新の EOF は版数なしの `EOF::名前` にする） |
-| check-markdown-links | markdown-links | .md の中のリンク先があるか |
-| check-payload-counts | payload-counts | データファイルの件数の整合 |
-| check-skill-structure | skill-structure | .agents/skills の構成 |
-| check-tools-tests | test | tools/ のテスト |
-
+### ルール4：PR で必ず通るチェック
+- 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
 - 手元で確かめるときは、`tools/check_*.py` を動かす（例：`python3 tools/check_count_claims.py`）。
 - 新しいファイルは、先に `git add` してから検査する。
-- 6本の最新の一覧は、auto-merge.md の「3. マージしてよい条件」の②を見る。
+- 最新の条件は、auto-merge.md の「3. マージしてよい条件」の②を見る。
 
 ## 4. GitHub に直接書けないとき
 - 直した文（全文、または「前」と「後」の組）を、人間経由で Chief Bot に渡す。Chief Bot が PR にする。
@@ -101,4 +93,6 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v002"
 
 改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
 
-EOF::ARK_FOR_OUTSIDE_AIS::v002
+改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
+
+EOF::ARK_FOR_OUTSIDE_AIS::v003

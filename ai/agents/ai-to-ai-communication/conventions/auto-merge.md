@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v008"
+version: "v009"
 created: "2026-12-15"
-updated: "2026-12-23"
+updated: "2026-12-25"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v008"
+expected_eof: "EOF::ARK_AUTO_MERGE::v009"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -42,8 +42,8 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v008"
 
 - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
 - ② 決められたワークフロー名と Job 名が全部、最終の head SHA で success であることを確かめる（件数ではなく名前で照合）。
-  - 今のワークフロー名は6つ（括弧は GitHub のチェックに出る Job 名）：check-count-claims（count-claims）、check-doc-versions（doc-versions）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）。
-  - Job 名は、ワークフローのファイルに従う（Job 名の変更は別の PR で行う。#50 で `check` から上の名前に変えた）。照合の表は、ワークフロー名と Job 名の組で持つ。
+  - 決められたワークフロー名と Job 名の原本は [.github/workflows/](../../../../.github/workflows/) である。
+  - Job 名は、ワークフローのファイルに従う（Job 名の変更は別の PR で行う。#50 で `check` から各ファイルの Job 名に変えた）。照合の表は、ワークフロー名と Job 名の組で持つ。
   - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。check-doc-versions は #58 で足し、人間の Yes（カード、2026-12-15）で一覧に加えた。
 - ③ 変更が文書（`.md`）だけである。
 - ④ ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない。
@@ -93,7 +93,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v008"
 
 - 次の5つが全部そろった PR だけ、あなた自身がマージしてよい。
   1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-  2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。今のワークフロー名（括弧は Job 名）は check-count-claims（count-claims）、check-doc-versions（doc-versions）、check-markdown-links（markdown-links）、check-payload-counts（payload-counts）、check-skill-structure（skill-structure）、check-tools-tests（test）
+  2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。決められたワークフロー名と Job 名の原本は .github/workflows/ である。
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
@@ -121,4 +121,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v008"
 
 改訂 v008（2026-12-23）: Decision-chief-20261222-2 の All Yes で、権限文書の一覧（§3-⑤ と §8）に human-decisions.md を加えた。ほかの自動マージ条件は変えていない。
 
-EOF::ARK_AUTO_MERGE::v008
+改訂 v009（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、条件②と §8 の手書きワークフロー一覧と件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。ほかの自動マージ条件は変えていない。
+
+EOF::ARK_AUTO_MERGE::v009
