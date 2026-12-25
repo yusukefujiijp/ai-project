@@ -6,7 +6,7 @@ created: "2026-12-15"
 updated: "2026-12-25"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
-expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v003"
+expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 ---
 
 # 外のAIへ
@@ -95,4 +95,4 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v003"
 
 改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
 
-EOF::ARK_FOR_OUTSIDE_AIS::v003
+EOF::ARK_FOR_OUTSIDE_AIS
