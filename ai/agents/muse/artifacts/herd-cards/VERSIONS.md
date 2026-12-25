@@ -1,13 +1,13 @@
 ---
 title: "herd-cards/VERSIONS.md ── 群れカードの版の索引"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/VERSIONS.md"
 role: "Single owner of herd-cards version information: which version is current, what each version changed, its device verdict, and where each version lives"
 status: "active — created 2026-12-20 (Decision-shortvideo-20261219-3, bundle A: additions only)"
 created: "2026-12-20"
-updated: "2026-12-20"
+updated: "2026-12-26"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS::v001"
+expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 ---
 
 # 群れカードの版の索引
@@ -94,6 +94,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS::v001"
 
 ## 版と変更
 
+- v002（2026-12-26）: EOF 記法を現行ルール（版数なし）へ移行 ── expected_eof と末尾 EOF から版サフィックスを除去した。本文の版情報に変更はない。PR #98 マージ（42f506c）で main が赤化した（doc-versions / test）ことへの是正で、YusukeJP の 2026-12-26 の是正指示による。
 - v001（2026-12-20）: 新設。Decision-shortvideo-20261219-3（束A ── 追加だけの束）の実施として、現在の採用形 `herd-cards.html` の収蔵と同時に、版情報の所有を本索引へ一本化した。各版の変更と判定は、収蔵 README の更新記録・judgment-tasks.md・Herd LANE の判断記録から照合して転記した。
 
-EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS::v001
+EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS
