@@ -1,13 +1,13 @@
 ---
 title: "herd-lane/ ── Herd LANE の家（入口と憲章）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/herd-lane/README.md"
 role: "Entrance and charter of the Herd LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-05 on YusukeJP's seal, completing the Standard 002 section 4 follow-up left pending since 2026-11-15; the charter migrated here from artifacts/herd-cards/README.md and DESIGN-LAW.md moved in from the house root, both on the same day"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-26"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_LANE_README::v001"
+expected_eof: "EOF::AI_MAMMOTH_HERD_LANE_README::v002"
 ---
 
 # herd-lane/ ── Herd LANE の家
@@ -33,7 +33,7 @@ Herd LANE（専門部門「絶滅種×AI」）の入口と憲章。この家は�
 
 ### 2. 現在地の座標
 
-- デッキ最新：**v022**（LP 実験版、gate 合格 1,803,677 bytes）── [experiments/herd-cards-experiments_v022.html](../../../artifacts/herd-cards/experiments/herd-cards-experiments_v022.html)、repo commit 69596b6c（SHA 照合済み）。**v021** が非 LP の戻り先。
+- デッキ最新：採用形は **v029** ── 正規名 [herd-cards.html](../../../artifacts/herd-cards/herd-cards.html) に収蔵（束A、PR #98、2026-12-26 マージ）。版の来歴と旧版の取り出し方は [VERSIONS.md](../../../artifacts/herd-cards/VERSIONS.md) が所有する。旧版の実ファイル（v022 を含む）は削除の束（Step 3）で repo から外れ、git 履歴から復元できる（復元照合済み）。
 - 未了の判定（Human の実機の目）：v021（一つの画布の展開）、v022（LP 実験 ── 良い方向か悪い方向か。判定は本レーンの事項、結果の一行は司令塔の地図へ）。
 - 開いている判断：[judgment-tasks.md](../../../artifacts/herd-cards/judgment-tasks.md) が原本（Task 1・4・5・6・7・8・9・10・12・13 が未決、2・3 は決定済みで実機判定待ち、11 は 2026-11-27 実施済み（共有画像 v004 を生成、使用前の実機の目待ち）、14 = LP 判定）。
 - カード単位の来歴と実験の記録は、成果物の家（[../../../artifacts/herd-cards/README.md](../../../artifacts/herd-cards/README.md)）が所有する。
@@ -56,6 +56,7 @@ Herd LANE（専門部門「絶滅種×AI」）の入口と憲章。この家は�
 
 ## 来歴
 
+- v002（2026-12-26）: デッキ最新の行を現行へ是正 ── v022 実ファイルへのリンク（Step 3 で削除される対象）を、正規名 herd-cards.html と版の所有者 VERSIONS.md へのポインタに付け替えた。削除の束（Step 3）の同梱変更。
 - v001（2026-12-05）: 家の新設。憲章は artifacts/herd-cards/README の「レーン憲章」の節から本書へ移転し（本文は 2026-11-07 の v001 のまま、自己言及と座標のみ本家の形へ）、設計法則 DESIGN-LAW.md（v003）を家の root から本家の直下へ移転した（内容無変更）。棚（tower/lane/README v009）では七番目の住人として登録された。
 
-EOF::AI_MAMMOTH_HERD_LANE_README::v001
+EOF::AI_MAMMOTH_HERD_LANE_README::v002
