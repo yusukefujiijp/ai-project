@@ -1,9 +1,9 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-25"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
 expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
@@ -56,20 +56,10 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 - 最新の条件は auto-merge.md の「3. マージしてよい条件」を見る。
 
 ### ルール4：PR で必ず通るチェック
-| ワークフロー名 | Job 名 | 見ること |
-|---|---|---|
-| check-count-claims | count-claims | 文書に書いた件数が、実物の件数と合っているか |
-| check-doc-versions | doc-versions | front matter の version・expected_eof・ファイル最後の EOF 行が合っているか（新規・更新の EOF は版数なしの `EOF::名前` にする） |
-| check-json | json | 追跡中の .json / .jsonl が正しい JSON か（重複キーがないか） |
-| check-markdown-links | markdown-links | .md の中のリンク先があるか |
-| check-payload-counts | payload-counts | データファイルの件数の整合 |
-| check-skill-structure | skill-structure | .agents/skills の構成 |
-| check-tools-tests | test | tools/ のテスト |
-| check-version-citations | version-citations | 生きた文書が、ほかの文書の版数を書いていないか |
-
+- 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
 - 手元で確かめるときは、`tools/check_*.py` を動かす（例：`python3 tools/check_count_claims.py`）。
 - 新しいファイルは、先に `git add` してから検査する。
-- 最新の一覧の原本は [.github/workflows/](../../../../.github/workflows/) である。
+- 最新の条件は、auto-merge.md の「3. マージしてよい条件」の②を見る。
 
 ## 4. GitHub に直接書けないとき
 - 直した文（全文、または「前」と「後」の組）を、人間経由で Chief Bot に渡す。Chief Bot が PR にする。
@@ -102,5 +92,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v001（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6 #1・#2）で新設。外のAI向けのルール案内と、外のAIの名簿。
 
 改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
+
+改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
 
 EOF::ARK_FOR_OUTSIDE_AIS
