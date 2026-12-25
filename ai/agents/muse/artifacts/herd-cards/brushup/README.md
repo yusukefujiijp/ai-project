@@ -1,13 +1,13 @@
 ---
 title: "brushup/ ── 群れカード単体の手直し収蔵"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/brushup/README.md"
 role: "Entrance to the brushup folder: single-card refinement builds of the herd deck"
-status: "active / created 2026-11-15 under Standard 001 (every folder has a README); the folder itself opened 2026-11-02"
+status: "active / created 2026-11-15 under Standard 001 (every folder has a README); the folder itself opened 2026-11-02; v003 (2026-12-20) added the pointer to ../VERSIONS.md"
 created: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-20"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_BRUSHUP::v002"
+expected_eof: "EOF::AI_MAMMOTH_HERD_BRUSHUP::v003"
 ---
 
 # brushup/ ── 単体カードの手直し
@@ -28,6 +28,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_BRUSHUP::v002"
 ## 所有へのポインタ
 
 - 各件の来歴・検証・判定の記録 ── [../README.md](../README.md) が所有する。
+- 版の情報（各版の変更・実機判定・節目）── [../VERSIONS.md](../VERSIONS.md) が所有する。
 - 設計法則の原本 ── [../../../tower/lane/herd-lane/DESIGN-LAW.md](../../../tower/lane/herd-lane/DESIGN-LAW.md)。開いている判断は [../judgment-tasks.md](../judgment-tasks.md) が所有する。
 
-EOF::AI_MAMMOTH_HERD_BRUSHUP::v002
+EOF::AI_MAMMOTH_HERD_BRUSHUP::v003
