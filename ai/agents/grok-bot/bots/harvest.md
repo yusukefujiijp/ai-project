@@ -1,7 +1,7 @@
 ---
 title: "Harvest Bot"
 canonical_path: "ai/agents/grok-bot/bots/harvest.md"
-version: "v002"
+version: "v003"
 created: "2026-12-25"
 updated: "2026-12-26"
 expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
@@ -24,6 +24,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 
 - ①外部の刺激リサーチ（`@poteto` 等の最新発信・AIエージェント運用知見の深掘り）
 - ②リポジトリ・運用監査（まっさら復帰ドリル・二重書き・Open PR 棚卸し）。直近1週間のマージ済みPR・文書を逆張り視点で点検し地雷を最大3件挙げる事後レッドチーム監査も、この②に収まる
+- まっさら復帰ドリルは月1回の別スケジュールを作らず、Harvest Bot の余剰枠メニュー②に一本化して担当する
 - ③可視化・整理レポート（Page・1枚見取り図）
 - Grok Build での PR 作成は、読み取り専用で運用が安定してから第2段階として本人承認のうえ解禁
 
@@ -53,5 +54,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は、必ず人のカードで決めてからマージする
 
 改訂 v002（2026-12-26）: YusukeJP 採用（t424s2142）で、第1段階メニュー②に事後レッドチーム監査が収まる旨と、「しないこと」に PR ごとの必須ゲートを足した。
+
+改訂 v003（2026-12-26）: YusukeJP 追加承認（t427s2161）で、まっさら復帰ドリルを月1回の別スケジュールにせず、余剰枠メニュー②へ一本化する旨を1行足した。
 
 EOF::ARK_GROK_BOT_HARVEST
