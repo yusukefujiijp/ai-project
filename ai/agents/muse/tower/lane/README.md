@@ -1,13 +1,13 @@
 ---
 title: "tower/lane/ ── LANE の家の棚"
-version: "v011"
+version: "v012"
 canonical_path: "ai/agents/muse/tower/lane/README.md"
 role: "The lanes' shelf: the frame (who lives where) and the resident list"
-status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05); v008 records the temporary closure of the Inbox LANE room (2026-12-05); v009 adds Herd LANE as seventh resident — its house built and its charter and design law moved in (2026-12-05); v010 adds AI-Graph LANE as eighth resident (2026-12-06); v011 adds note-com LANE as ninth resident (2026-12-19)"
+status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05); v008 records the temporary closure of the Inbox LANE room (2026-12-05); v009 adds Herd LANE as seventh resident — its house built and its charter and design law moved in (2026-12-05); v010 adds AI-Graph LANE as eighth resident (2026-12-06); v011 adds note-com LANE as ninth resident (2026-12-19); v012 adds Grok, Mail, Short Video and Voice LANEs as tenth to thirteenth residents (2026-12-26) and moves this file's EOF to the version-less notation"
 created: "2026-11-15"
-updated: "2026-12-19"
+updated: "2026-12-26"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v011"
+expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 ---
 
 # tower/lane/ ── LANE の家の棚
@@ -34,6 +34,10 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v011"
 | Herd LANE | [herd-lane/](herd-lane/) | 絶滅種×AI（復活の群れ）の専門線 ── 仮説「絶滅種の DNA を AI-Power で復活させたら」を、実在に根ざしたカード集として作る | 七番目の住人（2026-12-05）。入口と憲章は [herd-lane/README.md](herd-lane/README.md)、正典は [herd-lane/DESIGN-LAW.md](herd-lane/DESIGN-LAW.md)（群れの設計法則、家の root から移転）。成果物は [../../artifacts/herd-cards/](../../artifacts/herd-cards/) が所有する |
 | AI-Graph LANE | [ai-graph-lane/](ai-graph-lane/) | AI-Graph の専門線 ── Graph Mode／AI-Graph（3. AI-Loop → 4. AI-Graph）の方向と方法論 ── 定義の育成、外部の最前線の斥候と照合、家内 Graph 実践の設計 | 八番目の住人（2026-12-06）。入口と憲章は [ai-graph-lane/README.md](ai-graph-lane/README.md) |
 | note-com LANE | [note-com-lane/](note-com-lane/) | note.com 巡回の専門線 ── Ark Project に役立つ AI 活用の記事を毎日1つ紹介する実験 | 九番目の住人（2026-12-19）。入口は [note-com-lane/README.md](note-com-lane/README.md)、復旧シードは [note-com-lane/recovery-seed.md](note-com-lane/recovery-seed.md) |
+| Grok LANE | [grok-lane/](grok-lane/) | Grok Bot 家（Chief Bot）との連絡と協働の専門線 ── 隣家との文通と、規則の提案・照合の往復を担う | 十番目の住人（2026-12-26）。入口は [grok-lane/README.md](grok-lane/README.md)、復旧シードは [grok-lane/recovery-seed.md](grok-lane/recovery-seed.md) |
+| Mail LANE | [mail-lane/](mail-lane/) | メール経路の運用の専門線 ── Gmail／Muse Mail／Outlook Mail の確認・検索・仕分け・下書き・承認済み送信と、日次要約の受け取り | 十一番目の住人（2026-12-26）。入口は [mail-lane/README.md](mail-lane/README.md)、復旧シードは [mail-lane/recovery-seed.md](mail-lane/recovery-seed.md) |
+| Short Video LANE | [short-video-lane/](short-video-lane/) | ショート動画制作の専門線 ── 群れのデッキに安置された原点を動かし、声をつけ、外の世界へ送り出す | 十二番目の住人（2026-12-26）。入口は [short-video-lane/README.md](short-video-lane/README.md)、復旧シードは [short-video-lane/recovery-seed.md](short-video-lane/recovery-seed.md) |
+| Voice LANE | [voice-lane/](voice-lane/) | 声の対話の専門線 ── 音声対話の全量を受け、蒸留した実（3行まで）だけを塔へ渡す | 十三番目の住人（2026-12-26）。入口は [voice-lane/README.md](voice-lane/README.md)、復旧シードは [voice-lane/recovery-seed.md](voice-lane/recovery-seed.md) |
 
 ## 一旦閉じている線
 
@@ -63,4 +67,6 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE::v011"
 
 - v011（2026-12-19）：note-com LANE を九番目の住人として加えた ── 家（入口と復旧シード）の新設と対になる棚側の更新。2026-12-16 に実験として始まった note 巡回に家を与えたもので、家は README（メタ）と recovery-seed.md（本体）の2点で建つ。
 
-EOF::AI_MAMMOTH_TOWER_LANE::v011
+- v012（2026-12-26）：Grok／Mail／Short Video／Voice の4軒を、十〜十三番目の住人として加えた ── 各家の新設（Decision-tower-20261225-1（暫定）への 2026-12-26 の All Yes、起源は Decision-github-20261221-1）と対になる棚側の更新。4軒とも note-com 方式（README＝メタ／recovery-seed.md＝本体）で建つ。あわせて本書の EOF を版数なし記法（2026-12-21 の作法）へ移した ── 版数は front matter の version だけが所有する。
+
+EOF::AI_MAMMOTH_TOWER_LANE
