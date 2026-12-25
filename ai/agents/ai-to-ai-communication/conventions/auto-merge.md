@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v009"
+version: "v010"
 created: "2026-12-15"
-updated: "2026-12-25"
+updated: "2026-12-26"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v009"
+expected_eof: "EOF::ARK_AUTO_MERGE::v010"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -32,12 +32,12 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v009"
 2. 「なぜ」が残る: PR 本文に、どの Yes から来たか・何を変えたかが残り、差分と並べて探せる。リセットのあとでも、新しい AI は PR の履歴を読めば決めたことを取り戻せる。短いコミットメッセージだけでは、理由は残らない。
 3. 1変更＝1まとまり: squash で、PR ごとにコミットが1つになる。その PR だけを戻せる。
 4. Bot同士の衝突が見える: 2026-12-15、#37 と #38 が同じファイルで衝突したが、マージの前に見つけて直せた。直接書くと、あとの書き込みが、もう一方を気づかないまま上書きするかもしれない。Bot が増えるほど大事になる。
-5. 自動マージの5条件を確かめる場所: 緑か・`.md` だけか・削除がないかは、PR があるから確かめられる。PR は自動化の土台で、条件に合わない PR はそこで止まり、人間に回る。
+5. 自動マージの条件を確かめる場所: 緑か・`.md` だけか・削除がないかは、PR があるから確かめられる。PR は自動化の土台で、条件に合わない PR はそこで止まり、人間に回る。
 6. 外から追える: ほかの AI や、監査役の Kaizen Bot が、あとからたどれる。
 
 - 弱点と手当て: 弱点はマージの手間だけだった。「PR 必須」が Improve-chief-20261215-2 の3番で No になったのも、その手間のため。自動マージがその手間をなくしたので、安全と速さが両立している（実績: #37〜#46）。
 
-## 3. マージしてよい条件（5つ全部）
+## 3. マージしてよい条件（6つ全部）
 この §3 が自動マージの条件の原本である（2026-12-15 採用、Decision-chief-20261215-2、PR #37。2026-12-19 の Decision-chief-20261216-1 #1 で一本化）。
 
 - ① 人間（YusukeJP）の Yes か依頼から生まれた PR である。
@@ -52,6 +52,8 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v009"
   - 判定は、変更前（base の main）の規約で行う。
   - 理由：規約が自分を書き換えて自動マージする循環を防ぐ。
   - 由来：Decision-chief-20261215-4 #1（2026-12-15 Yes）。
+- ⑥ マージ直前に、PR ブランチが最新 `main` に追従しており、その最新 head SHA で全必須 CI が緑である。`main` が進んでいて古い基準のままの PR はマージせず、「最新 `main` へ追従して再確認」で差し戻す。
+  - 由来：YusukeJP 採用（t424s2142、2026-12-26）。
 
 あわせて、GitHub 上で mergeable であること（衝突がないこと）も確かめる。
 
@@ -70,7 +72,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v009"
    - `承認の出どころ：`（判断原本へのリンク、または判断表 ID）
    - これは記録であって、承認の証明ではない。PR 本文は書き換えられるため。証明は、判断原本・実際の差分・最終の SHA の照合で行う。
 5. CI が終わるのを待つ。
-6. §3 の5条件と mergeable を確かめる。②は、最終の head SHA で、決められた名前の Job が全部 success かを、名前で照合する。
+6. §3 の6条件と mergeable を確かめる。②は、最終の head SHA で、決められた名前の Job が全部 success かを、名前で照合する。⑥は、マージ直前の最新 `main` 追従と、その最新 head SHA での全必須 CI 緑を確かめる。
 7. 全部そろっていたら squash でマージする（`sha` に PR の先頭コミットを渡し、動いていたら断らせる）。
 8. 人間に、PR のリンクを付けて、チャットに1行で報告する。
 
@@ -91,12 +93,13 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v009"
 ```text
 # 指示：自動マージのルール（Ark Project）
 
-- 次の5つが全部そろった PR だけ、あなた自身がマージしてよい。
+- 次の6つが全部そろった PR だけ、あなた自身がマージしてよい。
   1. 人間（YusukeJP）の Yes か依頼から生まれた PR
   2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。決められたワークフロー名と Job 名の原本は .github/workflows/ である。
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
+  6. マージ直前に、PR ブランチが最新 main に追従しており、その最新 head SHA で全必須 CI が緑である。main が進んでいて古い基準のままの PR はマージせず、「最新 main へ追従して再確認」で差し戻す
 - PR 本文に「作成Bot：」と「承認の出どころ：（判断原本へのリンクまたは判断表 ID）」の2行を必ず書く。これは記録であって、承認の証明ではない（PR 本文は書き換えられるため。証明は判断原本・実際の差分・最終 SHA の照合）。
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
 - ルール：Ark Project の Bot が ai-project を変えるときは、必ず PR を通す（main へ直接書かない）。理由は、検査・記録・止める場所が、main に入る前にできるから。
@@ -123,4 +126,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v009"
 
 改訂 v009（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、条件②と §8 の手書きワークフロー一覧と件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。ほかの自動マージ条件は変えていない。
 
-EOF::ARK_AUTO_MERGE::v009
+改訂 v010（2026-12-26）: YusukeJP 採用（t424s2142）で、条件⑥として、マージ直前の最新 `main` 追従と、その最新 head SHA での全必須 CI 緑を必須にした。`main` が進んで古い基準のままの PR はマージせず、「最新 `main` へ追従して再確認」で差し戻す。
+
+EOF::ARK_AUTO_MERGE::v010
