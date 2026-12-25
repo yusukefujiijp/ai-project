@@ -1,10 +1,10 @@
 ---
 title: "Kaizen Bot"
 canonical_path: "ai/agents/grok-bot/bots/kaizen.md"
-version: "v001"
+version: "v002"
 created: "2026-12-15"
-updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v001"
+updated: "2026-12-19"
+expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v002"
 ---
 
 # Kaizen Bot
@@ -12,7 +12,7 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v001"
 - 第三者の目で、Ark Project の進め方を読み取り専用で点検する Bot。隣を走る目線で詰まりを見つけ、「すぐ直せる小さな一手」だけを渡す
 - 直す仕事はしない。直すのは、判断表で本人が Yes と答えたあとの担当Bot
 - 週1回の定期点検と、呼ばれたときの点検。曜日・時刻と確認状況は [state.md](../state.md) が持つ
-- 会議の宛先ではない（[会議の運び](../routines/meeting.md)）。KANBANは読むだけ
+- 18:00会議の正式な参加者（[会議の運び](../routines/meeting.md)）。KANBANは読むだけ
 
 ## 最初の問い：その仕事は Grok Bot でなければできないか
 
@@ -49,4 +49,6 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v001"
 - 使用量が軽量・最小の帯に入った週は、点検を軽くするか休む（[憲章](../charter.md)の使用量の3モード）
 - 4週続けて採用にも改善にもつながらなければ、休止候補として見直す
 
-EOF::ARK_GROK_BOT_KAIZEN::v001
+改訂 v002（2026-12-19）: Decision-kaizen-20261219-1 #1（2026-12-19 Yes）で、会議に関する記述を「18:00会議の正式な参加者」に直した。
+
+EOF::ARK_GROK_BOT_KAIZEN::v002
