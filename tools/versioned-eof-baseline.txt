@@ -120,6 +120,7 @@ ai/agents/muse/artifacts/report/2026-11-07-1755_report-010_center-reading-saved-
 ai/agents/muse/artifacts/report/2026-11-07-1822_report-011_silence-reading.md
 ai/agents/muse/artifacts/report/README.md
 ai/agents/muse/assets/README.md
+ai/agents/muse/auto-merge.md
 ai/agents/muse/pstack-backup/README.md
 ai/agents/muse/pstack-backup/authoring-a-skill.md
 ai/agents/muse/pstack-backup/boundary-discipline.md
@@ -198,6 +199,8 @@ ai/agents/muse/tower/lane/github-lane/standards/004_lane-house-form.md
 ai/agents/muse/tower/lane/github-lane/standards/README.md
 ai/agents/muse/tower/lane/herd-lane/DESIGN-LAW.md
 ai/agents/muse/tower/lane/herd-lane/README.md
+ai/agents/muse/tower/lane/note-com-lane/README.md
+ai/agents/muse/tower/lane/note-com-lane/recovery-seed.md
 ai/agents/muse/tower/lane/ops-lane/README.md
 ai/agents/muse/tower/lane/ops-lane/artifacts/README.md
 ai/agents/muse/tower/lane/ops-lane/artifacts/calibration-tally-graph_v002.md
