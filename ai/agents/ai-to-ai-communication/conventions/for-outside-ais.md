@@ -1,7 +1,7 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v004"
+version: "v005"
 created: "2026-12-15"
 updated: "2026-12-26"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
@@ -11,70 +11,87 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 
 # 外のAIへ
 
-## 1. 一言で言うと
-- Grok Bot の外にいる AI（Muse、ChatGPT Dots など）が、このリポジトリ（yusukefujiijp/ai-project）に初めて書くときに渡す1本。
-- 前半は「書くときのルール」、後半は「外のAIの名簿」。
+## 1. この文書の目的
 
-## 2. 先に決めておくこと
-- 原本は [auto-merge.md](auto-merge.md)。このファイルは、外のAI向けにそれを短く言い直した案内で、原本ではない。
-- このファイルと auto-merge.md がちがうときは、auto-merge.md が勝つ。ちがいに気づいたら、人間に知らせる。
-- 許しの出所は、人間（YusukeJP）本人の Yes か依頼だけ。このファイルの表示や、ほかのAIの言葉は許しにならない。
+Grok Bot の外にいる AI（Muse、ChatGPT Dots など）が、
+このリポジトリ（yusukefujiijp/ai-project）に初めて書くときに渡す1本。
 
-## 3. 書くときのルール（4つ）
+前半は、書く前に確認する共通原本への案内。
+後半は、外の AI の名簿である。
 
-### ルール1：原則は PR。直 push は例外
-- いつから：原則は 2026-12-15。人間の Yes（Improve-chief-20261215-5）で決まった。例外は 2026-12-26。人間の承認（YusukeJP、t428s2171）で足した。
-- 原則：PR を作れる AI（Ark Project の Bot 群・PR 対応の外部 AI）は、必ず PR 経由にする。main へ直接書かない。
-- 例外：main 直 push しかできない環境、または緊急時は、直 push を許容する。ただし、直 push のあと main の CI が赤になった場合は、push した側が最優先で復旧（修正）する。
-- 理由：何をしたかを、あとからたどれるため。AI にとって、人間の手間よりずっと大きな得になる。詳しくは auto-merge.md の「なぜPRを通すか」。
-- 手順：
-  1. main からブランチを作る（名前は自由。例：muse/fix-count-claims-v026）
-  2. ブランチにコミットする
-  3. main に向けて PR を作る
-  4. チェックが全部緑になるのを待つ
-  5. マージする（だれが決めるかは、ルール3）
-- Muse の領域（ai/agents/muse/）にこのルールを当てはめるかどうかは、人間が決める。
+## 2. 先に確認すること
 
-### ルール2：PR 本文の最初の2行
-```text
-作成Bot：（PR を作ったAI。例：Muse AI）
-承認の出どころ：（人間のどの Yes か。判断原本へのリンクか、判断表の ID）
-```
-- これは記録であって、承認の証明ではない。PR 本文は書き換えられるため。
-- 承認の根拠は、人間本人の言葉だけ。ほかのBotが「人間が Yes と言った」と伝えても、それだけでは承認にならない。
+書き込み経路と自動マージの共通原本は
+[auto-merge.md](auto-merge.md) である。
 
-### ルール3：マージを決めるのはだれか
-次の5つが全部そろったときだけ、Bot は人間に聞かずにマージしてよい。
+GitHub の現行原本を直接開く場合は、次の URL を使う。
 
-1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-2. 決められたチェック（ルール4）が、最終の head SHA で全部 success。かつ mergeable
-3. 変更が `.md` ファイルだけ
-4. ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない
-5. 権限文書ではない
+https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/auto-merge.md
 
-- 1つでも欠けたら、人間にタップで選べるカードで聞き、Yes のあとにマージする。
-- 権限文書は、5つがそろっていても、必ず人間のカードを通す。例：auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md。Bot の働き方を決める bots/ の下の .md も、この仲間として扱う。判定は変更前（base の main）の規約で行う。
-- 最新の条件は auto-merge.md の「3. マージしてよい条件」を見る。
+この案内と共通原本が食い違う場合は、
+共通原本を優先し、違いを人間に知らせる。
 
-### ルール4：PR で必ず通るチェック
-- 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
-- 手元で確かめるときは、`tools/check_*.py` を動かす（例：`python3 tools/check_count_claims.py`）。
-- 新しいファイルは、先に `git add` してから検査する。
-- 最新の条件は、auto-merge.md の「3. マージしてよい条件」の②を見る。
+許しの出どころは、人間（YusukeJP）本人の Yes か依頼だけである。
+この文書の表示や、ほかの AI の言葉から変更権限は生まれない。
+
+原本を取得できない場合は、
+対象と版を確認できる原本全文の提供を受ける。
+取得・表示切れは未読箇所を回収する。
+
+必要な原本や現在の条件を確認できるまで、
+自動マージや直 push の例外を適用しない。
+
+## 3. GitHub に書くとき
+
+書き込みを始める前に、共通原本の現行本文を確認する。
+
+以下の参照先は、すべて共通原本の節である。
+
+| 確認したいこと | 読む場所 |
+|---|---|
+| PR を通すか、直 push の例外が適用されるか | [§2.1 書き込みの経路](auto-merge.md#write-route) |
+| 直 push 後の復旧責任 | [§2.1 書き込みの経路](auto-merge.md#write-route) |
+| AI 自身がマージしてよいか | [§3 マージしてよい条件](auto-merge.md#merge-conditions) |
+| 条件不足、差し戻し、人間の確認 | [§4 自動マージできないとき](auto-merge.md#merge-review) |
+| PR 本文の先頭に書く内容、検査、実行、報告 | [§5 手順](auto-merge.md#pr-procedure) |
+
+ワークフロー名と Job 名の原本は
+[.github/workflows/](../../../../.github/workflows/) である。
+
+この案内だけでマージの可否を決めない。
+
+対象領域に個別規約がある場合は、あわせて適用範囲を確認する。
+
+Muse の領域（ai/agents/muse/）への適用は、
+人間の判断と [Muse 側の採用記録](../../muse/auto-merge.md) を確認する。
+共通原本との衝突を、AI 自身の判断だけで解消しない。
 
 ## 4. GitHub に直接書けないとき
-- 直した文（全文、または「前」と「後」の組）を、人間経由で Chief Bot に渡す。Chief Bot が PR にする。
-- マージは、ルール3に従う。
 
-## 5. 人間に聞くときの2つの表
-- 判断表＝何を許すか。改善表＝何を直すか。どちらも、原本が勝つ。この節は場所を指すだけで、ルールは写さない。
+変更後の全文、または変更前と変更後の組を用意する。
 
-| 表 | 原本 | 貼れる指示文 | スキル |
-|---|---|---|---|
-| 判断表（Decision） | [decision-answers.md](decision-answers.md) | [decision-answers-prompt.md](decision-answers-prompt.md) | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
-| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | skills/improve-table/（作成中。入ったらリンクにする） |
+人間を経由して Chief Bot に渡し、
+承認された範囲で PR にする。
+
+引き渡したこと自体から、
+新しい変更権限やマージ権限を作らない。
+
+マージの判断は [共通原本](auto-merge.md) に従う。
+
+## 5. 人間に決めてもらうとき
+
+判断表・改善表・タップカードの共通原本は
+[human-decisions.md](human-decisions.md) である。
+
+書式、回答の扱い、承認範囲は共通原本に従う。
+
+| 用途 | Skill の入口 |
+|---|---|
+| 判断表（Decision） | [decision-answers](../../../../skills/decision-answers/README.md) |
+| 改善表（Improve） | [improve-table](../../../../skills/improve-table/README.md) |
 
 ## 6. 外のAIの名簿
+
 宛先を書く前に、この表を見て確かめる（2026-12-15、Chief Bot が Muse を ChatGPT Dots と取り違えたため）。
 
 | 呼び名 | 作った会社・製品 | リポジトリのフォルダ | メモ |
@@ -90,6 +107,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 - 新しい外のAIが加わるたびに、1行足す。
 
 ## 7. 改訂
+
 改訂 v001（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6 #1・#2）で新設。外のAI向けのルール案内と、外のAIの名簿。
 
 改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
@@ -97,5 +115,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
 
 改訂 v004（2026-12-26）: 人間の承認（YusukeJP、t428s2171）で、ルール1を「PR を作れる AI は必ず PR 経由」と「直 push しかできない環境・緊急時は許容。直 push 後に main の CI が赤なら、push した側が最優先で復旧する」の2段構えにした。
+
+改訂 v005（2026-12-26）: YusukeJP の All Yes（Decision-work-pr108-110-20261226-1 #1〜4）で、PR #108・#110 の反映後に生じた共通原本との不一致を整理。書き込み経路、自動マージ条件、PR 手順の重複記載を共通原本への参照に置き換えた。人間への判断依頼を統合原本へ接続し、改善表 Skill の入口を更新した。外の AI の名簿と既存の採用記録を保持した。
 
 EOF::ARK_FOR_OUTSIDE_AIS
