@@ -8,10 +8,9 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-from .checks import reference_checks
 from .contracts import ReadMark, Request, Result, Snapshot, SourceInput, json_loads
-from .review import (active, add_tree, bundle, code_digest, event, finish, ingest, load_run,
-                     mark_read, pause, resume, snapshots, start, verified_sources)
+from .review import (active, add_tree, bundle, check_link, code_digest, event, finish, ingest, load_run,
+                     mark_read, pause, resume, start, verified_sources)
 from .sources import local_path, read_coverage
 
 
@@ -124,18 +123,16 @@ def main(argv=None):
                 return 0 if validation.passed else 1
             elif args.command == "bundle":
                 emit(bundle(args.run, args.out))
+            elif args.command == "check-link":
+                checks = check_link(args.run, args.source_id, args.href)
+                emit([c.to_dict() for c in checks])
+                return 1 if any(c.status == "fail" for c in checks) else 0
             else:
                 run = load_run(args.run)
                 sources = verified_sources(args.run, run)
                 if args.command == "status":
                     emit({"run": run.to_dict(), "sources": [{"source_id": s.source_id,
                           "lines": s.line_count, "reading": read_coverage(s)} for s in sources.sources]})
-                elif args.command == "check-link":
-                    if not any(s.source_id == args.source_id for s in sources.sources):
-                        raise ValueError("origin must be a verified source")
-                    checks = reference_checks(args.href, args.source_id, snapshots(args.run, run))
-                    emit([c.to_dict() for c in checks])
-                    return 1 if any(c.status == "fail" for c in checks) else 0
                 elif args.command == "show":
                     source = next((s for s in sources.sources if s.source_id == args.source_id), None)
                     if source is None:
