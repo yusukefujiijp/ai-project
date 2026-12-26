@@ -12,7 +12,7 @@ from pathlib import Path
 from ark_harness.__main__ import main as cli_main
 from ark_harness.contracts import Evidence, Finding, LineRange, Output, ReadMark, Request, Result, SourceInput
 from ark_harness.review import add_tree, bundle, finish, ingest, load_run, mark_read, pause, resume, start, verified_sources
-from ark_harness.sources import json_bytes, read_coverage, sha256
+from ark_harness.sources import json_bytes, read_coverage, read_model, sha256
 from test_sources import FIXTURE, snapshot, source
 
 
@@ -202,6 +202,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         commands = [
             (("status",), None),
             (("show", "--source-id", record.source_id), None),
+            (("check-link", "--source-id", record.source_id, "--href", "README.md"), None),
             (("ingest", "--input", "-"), json_bytes(source(record.path))),
             (("finish", "--input", "-"), json_bytes(partial)),
         ]
@@ -309,6 +310,26 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         (self.run_root / "deliverables/review.html").write_text("changed after validation")
         with self.assertRaisesRegex(ValueError, "changed"):
             bundle(self.run_root, self.root / "changed.zip")
+
+    def test_ingest_and_check_link_parse_each_tree_once_per_command(self):
+        historical = "a" * 40
+        add_tree(self.run_root, snapshot(commit=historical))
+
+        def assert_trees_read_once(read):
+            files = [call.args[1] for call in read.call_args_list]
+            self.assertEqual(files.count("tree.json"), 1)
+            self.assertEqual(files.count(f"trees/{historical}.json"), 1)
+
+        with patch("ark_harness.review.read_model", wraps=read_model) as read:
+            sid = ingest(self.run_root, source(commit=historical))
+            assert_trees_read_once(read)
+            read.reset_mock()
+            with patch("ark_harness.__main__.emit") as emit:
+                code = cli_main(["check-link", "--run", str(self.run_root),
+                                 "--source-id", sid, "--href", "README.md"])
+            self.assertEqual(code, 0)
+            self.assertEqual(emit.call_args.args[0][0]["detail"], historical + ":README.md")
+            assert_trees_read_once(read)
 
     def test_historical_snapshot_keeps_own_version(self):
         historical = "a" * 40

@@ -3,6 +3,8 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from typing import get_type_hints
+from unittest.mock import patch
 
 from ark_harness.contracts import (LineRange, ReadMark, Request, Snapshot, SourceInput,
                                    TreeEntry, json_loads, repo_path)
@@ -101,6 +103,20 @@ class SourceTests(unittest.TestCase):
         incoming.content = body.replace("\r\n", "\n")
         with self.assertRaises(ValueError):
             build_source(snap, incoming)
+
+    def test_hints_are_resolved_once_but_each_entry_is_validated(self):
+        class Entry(TreeEntry):
+            pass
+
+        fields = snapshot().entries[0].to_dict()
+        with patch("ark_harness.contracts.get_type_hints", wraps=get_type_hints) as resolve:
+            Entry.from_dict(fields)
+            Entry.json_schema()
+            with self.assertRaisesRegex(ValueError, "Entry.path"):
+                Entry.from_dict(fields | {"path": "../outside"})
+            with self.assertRaisesRegex(ValueError, "mode/type mismatch"):
+                Entry.from_dict(fields | {"type": "tree"})
+            resolve.assert_called_once_with(Entry, include_extras=True)
 
     def test_truncated_and_duplicate_tree_rejected(self):
         data = snapshot().to_dict()
