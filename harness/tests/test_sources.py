@@ -6,8 +6,6 @@ from pathlib import Path
 from typing import get_type_hints
 from unittest.mock import patch
 
-from ark_harness import contracts
-
 from ark_harness.contracts import (LineRange, ReadMark, Request, Snapshot, SourceInput,
                                    TreeEntry, json_loads, repo_path)
 from ark_harness.sources import (build_source, check_mark, covers, git_blob_sha,
@@ -50,6 +48,8 @@ def source(path="README.md", content=None, commit=None):
 
 class SourceTests(unittest.TestCase):
     def test_resolve_hints_once_but_validate_every_entry(self):
+        from ark_harness import contracts
+
         contracts._contract_hints.cache_clear()
         self.addCleanup(contracts._contract_hints.cache_clear)
         with patch.object(contracts, "get_type_hints", wraps=get_type_hints) as resolve:

@@ -122,10 +122,9 @@ def _schema(annotation):
 
 
 @cache
-def _contract_hints(model: type):
-    # These classes are fixed for the life of the CLI process. Cache only
-    # resolved annotations, never a value, a check result or a generated schema.
-    return get_type_hints(model, include_extras=True)
+def _contract_hints(cls):
+    # Contract classes are fixed for this process. Never cache input data or validation results.
+    return get_type_hints(cls, include_extras=True)
 
 
 @dataclass(kw_only=True)
