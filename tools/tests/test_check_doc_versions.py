@@ -215,8 +215,15 @@ class VersionedEofRatchet(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         listed = set(cdv.baseline_lines(root / cdv.VERSIONED_BASELINE))
         self.assertTrue(listed)
-        self.assertEqual(sorted(set(cdv.versioned_eof_files(root)) - listed), [])
         self.assertEqual(cdv.check(root, root / "tools/doc-versions-baseline.txt"), [])
+
+    def test_mismatches_do_not_hide_the_versioned_marker(self):
+        text = doc("v002", "EOF::A::v001", "EOF::A::v003")
+        problems = self.run_check({"a.md": text}, HEADER)
+        self.assertEqual(len(problems), 3)
+        self.assertIn("eof-mismatch", problems[0])
+        self.assertIn("version-mismatch", problems[1])
+        self.assertIn("versioned-eof (EOF::A::v001)", problems[2])
 
     def test_version_mismatch_hint_points_to_fix(self):
         (problem,) = self.run_check({"a.md": doc("v006", "EOF::A::v005", "EOF::A::v005")}, HEADER + "a.md\n")
