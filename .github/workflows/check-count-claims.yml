@@ -1,8 +1,6 @@
 name: check-count-claims
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   count-claims:
     runs-on: ubuntu-latest

@@ -1,8 +1,6 @@
 name: check-json
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   json:
     runs-on: ubuntu-latest

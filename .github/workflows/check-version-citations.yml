@@ -1,8 +1,6 @@
 name: check-version-citations
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   version-citations:
     runs-on: ubuntu-latest
