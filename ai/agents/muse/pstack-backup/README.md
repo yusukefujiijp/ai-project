@@ -1,13 +1,13 @@
 ---
 title: pstack-backup — Muse 内 pstack 移植の差分バックアップと再建手順
-version: v043
+version: v044
 canonical_path: ai/agents/muse/pstack-backup/README.md
 role: Muse 内（~/workspace/custom-skills/）にある pstack 移植のうち、カスタムされた差分だけを保存し、原文移植を上流から再建する手順を保持する。復元専用の鏡であり、編集の本命は Muse 内。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-15
+updated: 2026-12-26
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_README::v043
+expected_eof: EOF::PSTACK_BACKUP_README
 ---
 
 # pstack-backup — 差分だけを保存する
@@ -42,7 +42,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 | explain-the-number.md | 適応ヘッダつき原則 | custom-skills/pstack_principle_explain_the_number/ |
 | watch-cron.md | 日次ウォッチ cron（poteto-pstack-daily）の指示文と定義の鏡 | Muse の cron 保存定義（owner: goal:lauren-tan-poteto-pstack-daily-watch） |
 | bundle-lint.md | v012 | 2026-12-11 | ローカル原本 ~/workspace/tools/bundle_lint.py（push 前ゲート。検査5点＋skills ゾーン、ALL PASS でなければ push しない。標準手順は verify_repo_writes スキル） |
-| check-mirrors.md | v012 | 2026-12-08 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
+| check-mirrors.md | v013 | 2026-12-26 | ローカル原本 ~/workspace/pstack-port/check_mirrors.py（鏡の新鮮度チェッカー。台帳との突合で網羅性も担保し、自身の鏡も検査対象に含む） |
 | reply-lint.md | v001 | 2026-12-06 | ローカル原本 ~/workspace/tools/reply_lint.py（返信契約チェッカー。監査ステップ2・F6＋F12） |
 | proc-check.md | v002 | 2026-12-06 | ローカル原本 ~/workspace/tools/proc_check.py（決定ログの完了証拠チェッカー。監査ステップ2・F8） |
 | skill-lint.md | v008 | 2026-12-15 | ローカル原本 ~/workspace/tools/skill_lint.py（移植の完全性チェッカー。監査ステップ2・F7） |
@@ -197,5 +197,7 @@ Lauren Tan (@poteto) の pstack（本体は cursor/plugins、MIT）を Muse へ�
 
 更新記録（2026-12-15・スキル作成パックの新設、Decision-pstack-20261215-1）: 家のスキル「pstack スキル作成パック」を新設した（実体は custom-skills と repo の skills 棚 ── 索引型で、原本のコピーは持たない）。skill_lint の REGISTRY に ORIGINAL として登録し、RESULT 行・docstring の分類記述を実態へ合わせた ── 変更した検証器への /interrogate は1ラウンド、所見は文言の精度2件（いずれも修正済み）で verdict は SAFE TO SHIP。鏡は skill-lint.md v008。あわせて日次ウォッチ cron の step 4 にパック関係分の旗を追加し、鏡 watch-cron.md を v014 へ同期した（schedule の記載 18:00 → 16:45 の訂正を含む）。
 
-EOF::PSTACK_BACKUP_README::v043
+更新記録（2026-12-26・判断表 Decision-pstack-20261226-1 行1・行4）: (行1) rule-table の鏡を v006 へ同期 ── 第10類「コピー可能テキストの埋没」（2026-12-15 追加）を含む現行11行に一致し、残存 DRIFT は解消する。(行4) check_mirrors のローカル読み3箇所に UTF-8 を明示し、標準出力も UTF-8 へ再構成した（ロケール依存の排除）── /interrogate 2ラウンドで、読み側の修正が出力側の UnicodeEncodeError を到達可能にした所見と、docstring の DRIFT 主張の過大さを修正・宣言した。鏡は check-mirrors.md v013。あわせて本束の改訂ファイルは EOF 表記を版なし形へ移した（2026-12-21 の作法）。
+
+EOF::PSTACK_BACKUP_README
 
