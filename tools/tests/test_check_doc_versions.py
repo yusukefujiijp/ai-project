@@ -24,13 +24,15 @@ def doc(version: str, expected: str, last: str) -> str:
 
 
 class DocVersions(unittest.TestCase):
-    def run_check(self, files, baseline_text=""):
+    def run_check(self, files, baseline_text="", versioned_text=None):
         with repo(files) as tmp:
             baseline = Path(tmp) / "baseline.txt"
             baseline.write_text(baseline_text, encoding="utf-8")
             versioned = Path(tmp) / "versioned.txt"
-            # Isolate mismatch diagnostics from the versioned EOF ratchet.
-            versioned.write_text("".join(f"{f}\n" for f in files), encoding="utf-8")
+            if versioned_text is None:
+                # Tests written before the ratchet: list every file so the ratchet stays silent.
+                versioned_text = "".join(f"{f}\n" for f in files)
+            versioned.write_text(versioned_text, encoding="utf-8")
             return cdv.check(Path(tmp), baseline, versioned)
 
     def test_agreeing_markers_pass_in_every_marker_format(self):
@@ -64,7 +66,7 @@ class DocVersions(unittest.TestCase):
             "c.md": doc("1.2.0", "NAME_EOF", "NAME_EOF"),
             "d.md": "---\nexpected_eof: EOF::D\n---\nno version field\nEOF::D\n",
         }
-        self.assertEqual(self.run_check(files), [])
+        self.assertEqual(self.run_check(files, versioned_text=""), [])
 
     def test_versionless_marker_without_trailing_marker_fails_with_guidance(self):
         for expected in ("EOF::NAME", "END::NAME", "NAME_EOF"):
@@ -87,7 +89,6 @@ class DocVersions(unittest.TestCase):
 
     def test_legacy_versioned_markers_still_fail_as_before(self):
         cases = {
-            "version-mismatch": (doc("v006", "EOF::ARK_A::v005", "EOF::ARK_A::v005"), "version-mismatch (version v006, expected_eof v005)"),
             "eof-mismatch": (doc("v006", "EOF::ARK_A::v006", "EOF::ARK_A::v005"), "eof-mismatch (expected_eof EOF::ARK_A::v006, last line EOF::ARK_A::v005)"),
             "eof-missing": (doc("v001", "B_EOF_v001", "prose"), "eof-missing (expected_eof B_EOF_v001)"),
             "end-mismatch": (doc("v002", "END::C::v002", "END::C::v001"), "eof-mismatch (expected_eof END::C::v002, last line END::C::v001)"),
@@ -98,11 +99,7 @@ class DocVersions(unittest.TestCase):
             with self.subTest(kind=kind):
                 (problem,) = [p for p in problems if p.startswith(f"{kind}.md -> ")]
                 self.assertTrue(problem.startswith(f"{kind}.md -> {key}"), problem)
-                if kind == "version-mismatch":
-                    self.assertIn("python3 tools/check_doc_versions.py --fix <file>", problem)
-                    self.assertNotIn("say the same version", problem)
-                else:
-                    self.assertIn("say the same version", problem)
+                self.assertIn("say the same version", problem)
                 self.assertIn(cdv.GUIDANCE, problem)
 
 
@@ -169,7 +166,16 @@ class VersionedEofRatchet(unittest.TestCase):
     def test_repository_baseline_covers_every_versioned_eof_on_this_tree(self):
         root = Path(__file__).resolve().parents[2]
         listed = set(cdv.baseline_lines(root / cdv.VERSIONED_BASELINE))
+        self.assertTrue(listed)
         self.assertEqual(sorted(set(cdv.versioned_eof_files(root)) - listed), [])
+        self.assertEqual(cdv.check(root, root / "tools/doc-versions-baseline.txt"), [])
+
+    def test_version_mismatch_hint_points_to_fix(self):
+        (problem,) = self.run_check({"a.md": doc("v006", "EOF::A::v005", "EOF::A::v005")}, HEADER + "a.md\n")
+        self.assertTrue(problem.startswith("a.md -> version-mismatch (version v006, expected_eof v005)"), problem)
+        self.assertIn("python3 tools/check_doc_versions.py --fix <file>", problem)
+        self.assertNotIn("say the same version", problem)
+        self.assertIn(cdv.GUIDANCE, problem)
 
 
 class FixAndPrune(unittest.TestCase):
