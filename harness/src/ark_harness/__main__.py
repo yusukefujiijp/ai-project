@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .checks import reference_checks
 from .contracts import ReadMark, Request, Result, Snapshot, SourceInput, json_loads
-from .review import (active, add_tree, bundle, code_digest, event, finish, ingest, load_run,
+from .review import (active, add_tree, bundle, code_digest, event, finish, ingest_many, load_run,
                      mark_read, pause, resume, snapshots, start, verified_sources)
 from .sources import local_path, read_coverage
 
@@ -56,7 +56,10 @@ def parser():
     for name in ("ingest", "mark-read", "add-tree", "finish"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--run", type=Path, required=True)
-        cmd.add_argument("--input", default="-", help="JSON filename or - for stdin")
+        if name == "ingest":
+            cmd.add_argument("--input", action="append", help="one source JSON file per --input, or - for stdin")
+        else:
+            cmd.add_argument("--input", default="-", help="JSON filename or - for stdin")
     for name in ("status", "pause", "resume", "bundle", "show", "check-link", "note"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--run", type=Path, required=True)
@@ -99,7 +102,11 @@ def main(argv=None):
             return 0
         with exclusive(args.run):
             if args.command == "ingest":
-                emit({"source_id": ingest(args.run, incoming(args.input, SourceInput))})
+                names = args.input or ["-"]
+                if names.count("-") > 1:
+                    raise ValueError("stdin can only supply one source")
+                ids = ingest_many(args.run, (incoming(name, SourceInput) for name in names))
+                emit({"source_id": ids[0]} if len(ids) == 1 else {"source_ids": ids})
             elif args.command == "mark-read":
                 mark_read(args.run, incoming(args.input, ReadMark))
                 emit({"reading": "host declaration recorded; comprehension not machine-proven"})
