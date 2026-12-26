@@ -10,9 +10,10 @@ from pathlib import Path
 
 from .checks import reference_checks
 from .contracts import ReadMark, Request, Result, Snapshot, SourceInput, json_loads
-from .review import (active, add_tree, bundle, code_digest, event, finish, ingest_many, load_run,
+from .review import (active, add_tree, bundle, code_digest, event, finish, ingest, load_run,
                      mark_read, pause, resume, snapshots, start, verified_sources)
 from .sources import local_path, read_coverage
+from .review import ingest_many
 
 
 def incoming(name: str, model):
@@ -105,8 +106,11 @@ def main(argv=None):
                 names = args.input or ["-"]
                 if names.count("-") > 1:
                     raise ValueError("stdin can only supply one source")
-                ids = ingest_many(args.run, (incoming(name, SourceInput) for name in names))
-                emit({"source_id": ids[0]} if len(ids) == 1 else {"source_ids": ids})
+                if len(names) == 1:
+                    emit({"source_id": ingest(args.run, incoming(names[0], SourceInput))})
+                else:
+                    ids = ingest_many(args.run, (incoming(name, SourceInput) for name in names))
+                    emit({"source_ids": ids})
             elif args.command == "mark-read":
                 mark_read(args.run, incoming(args.input, ReadMark))
                 emit({"reading": "host declaration recorded; comprehension not machine-proven"})
