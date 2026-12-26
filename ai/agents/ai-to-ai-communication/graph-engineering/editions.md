@@ -1,13 +1,13 @@
 ---
 title: "Graph Engineering ── 発行記録"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/editions.md"
 role: "The issue ledger of the Graph Engineering editions: sources, triggers, and verification results per issue"
 status: "Opened 2026-12-08 with the first issue"
 primary_reader: "Any reader who needs to know what each edition changed and why"
 created: "2026-12-08"
-updated: "2026-12-11"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_EDITIONS::v002"
+updated: "2026-12-26"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_EDITIONS"
 ---
 
 # 発行記録
@@ -32,4 +32,12 @@ expected_eof: "EOF::ARK_GRAPH_ENGINEERING_EDITIONS::v002"
 - **検品**： 発行前に、文脈を持たない読み手（Codex ── 発行元の家の文書を一切渡さず、このフォルダのファイルだけを読ませた）による冷間読みを行った。言い直し7点（解く問題と梯子／Loop の骨格／合流の宣言と対の規則／排他分岐＋barrier の小ケース／「身についた」の条件／合流が数える到着（同じ版の証拠）／旧版の置き場と番人の返信先）は全て意味のズレなしで一致し、小ケースの答え（DEADLOCK・実行前に差し戻す・sync が正しい宣言）も正しかった。読み手が正直に「読み取れなかった」とした1点（番人から他家への具体的な届け方）は、フォルダの外にある家の作法に属するものであり、版の欠陥とは判定しない
 - **実績**： 2026-12-11、YusukeJP の封（判断表 Decision-ai-graph-20261211-1 の All Yes と、定数の封による地図「第2版の発行設計」の発火）により発行。commit `7383cb5d`（12ファイル）、読み戻しのハッシュ照合 12/12 一致
 
-EOF::ARK_GRAPH_ENGINEERING_EDITIONS::v002
+## 第3版（v003）── 2026-12-26
+
+- **発行の理由**： 再発行の引き金1（抽出元の方法の版の前進）── 方法が v004 から v005 へ進んだ。差分のうち実質の変更は1点 ── 点火の対象の選択が「直近に提示された未封の単位」（形）から「まだ実行されていない仕事を、意味で見つける」へ変わったこと。第2版の核は対象の見つけ方を書いておらず、旧い形の規則を補って読む余地が残っていた
+- **抽出元**： 方法 v005／定義 v003／キット v006／研究記録 v041（詳細は edition/MANIFEST.md）
+- **変更**： 核 §3-2 に「対象は、形・名前・置き場所ではなく、意味で見つける ── 提示された地図そのものに限らず、報告や連絡の中で示された仕事も対象になる。候補が1つに定まらなければ、候補を挙げて差し戻す」という一文を追加。specimens／protocol／glossary は本文の変更なし（版の表示のみ第3版へ）。あわせて、本版から EOF の表記を版番号なしの形に改めた（家の新しい記法 ── 版番号は front matter の version だけが持つ。archive の旧版は発行時の姿のまま）
+- **検討して載せなかったもの**： 方法 v005 に加わったタップカードの提示形式は、他家の実行環境に依存する発行元の家の作法であるため、版には載せない（番人の判断として、ここに記録する）
+- **検品**： 発行前に、文脈を持たない読み手（Codex ── 発行元の家の文書を一切渡さず、このフォルダのファイルだけを読ませた）による冷間読みを行った。言い直し7点（解く問題と梯子／Loop の骨格／承認の対象の見つけ方／合流の宣言と対の規則と数える到着／「身についた」の条件／旧版の置き場／番人の返信先）は全て意味のズレなしで一致し、小ケース2件（排他分岐＋barrier は DEADLOCK で sync が正しい宣言／日報に示された「渡す」仕事は承認の対象の候補になり、一意に定まれば発火する）も正しかった。読み手が「読み取れなかった」とした3点 ── 定数の承認文の文面そのもの（版に載せない設計どおり）／番人から他家への具体的な届け方（フォルダの外にある家の作法）／発行記録が第2版で終わっている点（発行と同時に本項を追記する段階のため）── は、いずれも版の欠陥とは判定しない。検品が実際に捕まえた欠陥が1点 ── MANIFEST の検品の記録の節が「第2版の項」と旧い項を指していた ── は、発行前に修復路で直した
+
+EOF::ARK_GRAPH_ENGINEERING_EDITIONS

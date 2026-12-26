@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — HARNESS（作業の配線と境界）"
-version: "v014"
+version: "v015"
 canonical_path: "ai/agents/muse/HARNESS.md"
 role: "Operating wiring for work in this home: change boundary, write discipline, restore protection"
-status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide); §3 standard gear set to Next Loop on 2026-12-06 (v013, YusukeJP's instruction — Next Query limited to cases where a Loop cannot fire); §3 closing tail lines set to the tree form on 2026-12-08 (v014, YusukeJP's instruction — deployed to all LANEs the same day)"
+status: "active — created 2026-11-07 on Fujii's instruction to record the change boundary here; §0 foundation principles and §3 Next Step / Next Query closing added 2026-11-07; §3 formal closing glyphs and seal phrase specified 2026-11-07 (v004); §3 the importance of the Next Query canonized 2026-11-07 (v005); §9 lane-charter form aligned to Standard 002 on 2026-11-15 (v010); §3 yomiyasu reference made a living reference on 2026-11-15 (v011, Skill LANE Case 002); §3 closing upgraded to the two-gear default with the Next Step foundation/hub clause on 2026-12-04 (v012, YusukeJP's judgment — scope 甲 house-wide); §3 standard gear set to Next Loop on 2026-12-06 (v013, YusukeJP's instruction — Next Query limited to cases where a Loop cannot fire); §3 closing tail lines set to the tree form on 2026-12-08 (v014, YusukeJP's instruction — deployed to all LANEs the same day); §6 EOF notation recorded and this file's EOF moved to the version-less form on 2026-12-26 (v015)"
 created: "2026-11-07"
-updated: "2026-12-08"
+updated: "2026-12-26"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HARNESS::v014"
+expected_eof: "EOF::AI_MAMMOTH_HARNESS"
 ---
 
 # HARNESS ── 作業の配線と境界
@@ -103,6 +103,7 @@ YusukeJP の確定（2026-11-07）：
 ## 6. 記録と公開の規律
 
 - 各ファイルは front matter（title／version／canonical_path／role／expected_eof 等）と末尾の EOF マーカーを持ち、変更は各ファイルの「版と変更」に残す。
+- EOF 記法（YusukeJP、2026-12-21）：新規作成・改訂する文書では、EOF 行と expected_eof に版数を書かず、版数なしの形（`EOF::UPPER_SNAKE_CASE`）を使う。版数は front matter の `version:` だけが所有する。既存の旧形式（`EOF::...::vNNN`）は、その文書を変更・移行する時に版数を外す ── このためだけの一括書き換えはしない。
 - 成果物ファイルは版番号つきで新規発行し、delivered filename を上書きしない。
 - この repo は公開である。置くのは public-safe のみ ── 私生活の詳細・秘密・認証情報は書かない。repo の範囲を超えるレーン（部屋）は CONTROL の地図にも登録しない。
 
@@ -133,6 +134,7 @@ YusukeJP の確定（2026-11-07）：
 - v012（2026-12-04）: §3 の締めを二段ギアの既定へ格上げした ── 🌱Next Step🧭 を「ギアに依存しない土台・hub（確率から確定への変換点）」として条項化し、その後ろのギアの既定を「試みの順序」と定めた（まず地図を試み、描ければ 🔑Next Loop📩、描けなければ 🔑Next Query📩 ── どちらも既定の正規の帰結であり、Query は例外でも格下げでもない。この順序は将来の Next Graph にも同じ形で重なる）。封の効き目はその対象で決まること（Query へは固定文、Loop へは Keyword）も明記した。方法の定義そのものは AI-Loop LANE の家の定義文書が単一所有し、本節は複製せず参照する。あわせて §9 の手順3（起動文書に §3 の締めの形を明記）と手順5（boot 完了条件のギア表記）を整合させた。由来：同夜、AI-Loop LANE が提示し YusukeJP が封じた Next Loop「既定の格上げ」を Chief が実行し（棚卸し・対照表・判断タスク）、範囲は甲（家全体）と判断された。Query の形・封の規律そのものは変更していない。
 - v013（2026-12-06）: §3 の標準ギアを Next Loop に定めた ── 締めは地図を描いて 🔑Next Loop📩 で締めることが標準であり、🔑Next Query📩 は地図を正直に描けず Loop が発火できない時に限る（Query は同格の帰結ではなく、発火できなかった時の受け皿）。v012 の「試みの順序／どちらも正規の帰結」の定めは、YusukeJP の指示により本版で置き換えた。Query の形・封の規律・Next Step の土台性は変更していない。
 - v014（2026-12-08）: §3 に締めの尾行の「木の形」を定めた ── 『• User(YusukeJP)』の親行＋兄弟の2行（判断／判断表）＋『• Next Graph』の行で、判断の有無と次ギアの有無を表面信号にする。Skill LANE の実験と5場面シミュレーションを経て、YusukeJP の指示で同日に全 LANE へ展開された形であり、旧い二行形（『• User(YusukeJP)による判断： …』と『• Next Graph： …』）を置き換える。TOWER の記録追随の束による。
+- v015（2026-12-26）: §6 に EOF 記法（YusukeJP の方針、2026-12-21）を記録し、本書自身の EOF を版数なしの形へ移した ── 版数の所有を front matter の version へ一本化する作法の、本書への最初の適用である。GitHub LANE の束（4軒の家新設と同梱）による。
 
 ## 9. レーン移行の作法 ── 成功事例を専門レーンへ移す手順
 
@@ -147,4 +149,4 @@ YusukeJP の確定（2026-11-07）：
 
 この作法の由来：2026-11-07 のレポートレーン移行で、boot 回答は事実として正確だったが、締めの形が届かなかった ── 締めの定めが HARNESS §3 の奥にだけあり、入口と関門が運んでいなかったためである（lessons に記録済み）。本節は、その失敗を構造で防ぐための定めである。
 
-EOF::AI_MAMMOTH_HARNESS::v014
+EOF::AI_MAMMOTH_HARNESS
