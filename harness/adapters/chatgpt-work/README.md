@@ -1,6 +1,6 @@
-# ChatGPT Work Adapter — 文書 v0.1.1
+# ChatGPT Work Adapter — 文書 v0.1.2
 
-対象実行実装は`ark-harness` v0.1.0、交換schemaは1。今回の文書・回帰検査の改訂は、実行コードの版や能力を変更しない。
+対象実行実装は`ark-harness` v0.2.0、交換schemaは1。複数の取得済み原本を一回の`ingest`で照合し、登録できる。
 
 このAdapterは**Hostが実行する接続手順**。PythonからWorkのTool registryを呼ぶプラグインではない。[Harness入口](../../README.md)・現行AGENTS・現在の依頼を適用し、レビュー方法は`repository-reviews/review-prompt.md`の原本から読む。ここへ方法本文を写さない。
 
@@ -95,6 +95,17 @@ PYTHONPATH=harness/src python3 -m ark_harness ingest \
 ```
 
 `--input /absolute/path/inputs/source.json`によるファイル入力も使える。この二つは代替経路であり、同じ操作を二重実行する指示ではない。標準入力対応だけでConnectorとの自動接続が成立するわけではなく、入力を正確に渡す工程はHostが担当する。受け渡し不能なら、取得できた範囲とPythonへの受け渡しが成立した範囲を分ける。
+
+複数の原本が手元に揃ったら、原本ごとに`--input`を繰り返す。同じrunのlockを一度取得し、固定treeと既存cacheの照合を一回にまとめる。各原本のbyte照合は個別に行う。
+
+```sh
+PYTHONPATH=harness/src python3 -m ark_harness ingest \
+  --run /absolute/path/outside-repository/review-run \
+  --input /absolute/path/inputs/entry.json \
+  --input /absolute/path/inputs/method.json
+```
+
+標準入力の`-`は一回まで指定できる。一件の場合は従来の`source_id`、複数の場合は入力順に重複を含む`source_ids`を返す。同じ原本は一度だけ登録する。新規原本の内容を全件の検査が終わるまでメモリに保持するため、大きな入力は数回に分ける。入力に誤りがあれば登録前に止まる。書込中断時はcache、索引、eventがすべて揃ったとは限らないため、§4に従い現物を確認する。
 
 `ingest`でbyte照合する対象は通常のUTF-8 Git blob。symlink、submodule、binaryを暗黙に追わない。登録済みcacheが健全な場合、同じsourceの再取得は既存の読解申告を保持する。失敗は、その状態で実行できる`note --kind fetch-failed --detail ...`等、またはHost側の受領記録へURL・Path・原因・未確認範囲を最小限残し、秘密やTool応答全体を混ぜない。cache欠損時は§4.2へ進む。
 

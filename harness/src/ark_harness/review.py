@@ -6,8 +6,10 @@ import platform
 import tomllib
 import uuid
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
+from .contracts import SourceRecord
 from . import __version__
 from .checks import validate_result
 from .contracts import Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
@@ -77,10 +79,14 @@ def snapshots(root: Path, run: Run) -> dict[str, Snapshot]:
 
 
 def verified_sources(root: Path, run: Run) -> SourceIndex:
+    return _verified_sources(root, snapshots(root, run))
+
+
+def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
+    """Share parsed trees within one command, rechecking every stored source."""
     sources = read_model(root, "sources.json", SourceIndex)
     if len({s.source_id for s in sources.sources}) != len(sources.sources):
         raise ValueError("duplicate source identity")
-    trees = snapshots(root, run)
     for source in sources.sources:
         if source.commit not in trees:
             raise ValueError("source snapshot is not registered")
@@ -118,17 +124,47 @@ def ingest(root: Path, incoming: SourceInput) -> str:
     if incoming.commit not in trees:
         raise ValueError("register this commit's complete tree before ingesting sources")
     record, data = build_source(trees[incoming.commit], incoming)
-    sources = verified_sources(root, run)
+    sources = _verified_sources(root, trees)
     previous = next((s for s in sources.sources if s.source_id == record.source_id), None)
     if previous:
         if previous.sha256 != record.sha256:
             raise ValueError("conflicting source content")
         return previous.source_id
-    atomic_bytes(local_path(root, f"objects/{record.blob_sha}"), data)
-    sources.sources.append(record)
-    write_json(root, "sources.json", sources)
-    event(root, "ingest", record.source_id)
+    _store_sources(root, sources, [(record, data)])
     return record.source_id
+
+
+def ingest_many(root: Path, inputs: Iterable[SourceInput]) -> list[str]:
+    """Validate the whole batch under the caller's run lock before writing new sources."""
+    trees = snapshots(root, active(root))
+    sources = _verified_sources(root, trees)
+    known = {s.source_id: s for s in sources.sources}
+    ids = []
+    pending = []
+    for incoming in inputs:
+        if incoming.commit not in trees:
+            raise ValueError("register this commit's complete tree before ingesting sources")
+        record, data = build_source(trees[incoming.commit], incoming)
+        ids.append(record.source_id)
+        previous = known.get(record.source_id)
+        if previous:
+            if previous.sha256 != record.sha256:
+                raise ValueError("conflicting source content")
+            continue
+        known[record.source_id] = record
+        pending.append((record, data))
+    if pending:
+        _store_sources(root, sources, pending)
+    return ids
+
+
+def _store_sources(root: Path, sources: SourceIndex, pending: list[tuple[SourceRecord, bytes]]) -> None:
+    for record, data in pending:
+        atomic_bytes(local_path(root, f"objects/{record.blob_sha}"), data)
+        sources.sources.append(record)
+    write_json(root, "sources.json", sources)
+    for record, _ in pending:
+        event(root, "ingest", record.source_id)
 
 
 def mark_read(root: Path, mark: ReadMark) -> None:
