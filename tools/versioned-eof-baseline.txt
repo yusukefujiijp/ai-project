@@ -48,6 +48,11 @@ ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v001/glossary
 ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v001/kernel.md
 ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v001/protocol.md
 ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v001/specimens.md
+ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v002/MANIFEST.md
+ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v002/glossary.md
+ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v002/kernel.md
+ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v002/protocol.md
+ai/agents/ai-to-ai-communication/graph-engineering/edition/archive/v002/specimens.md
 ai/agents/ai-to-ai-communication/graph-engineering/edition/glossary.md
 ai/agents/ai-to-ai-communication/graph-engineering/edition/kernel.md
 ai/agents/ai-to-ai-communication/graph-engineering/edition/protocol.md
