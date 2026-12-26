@@ -38,10 +38,14 @@ class CountClaims(unittest.TestCase):
     def test_matching_claims_pass(self):
         self.assertEqual(self.run_check(3, 2), [])
 
+    # Good regression cases: stale success-cases (#23) and lessons (#68, #73).
     def test_stale_pillar_count_is_named(self):
         (problem,) = self.run_check(2, 2)
         self.assertIn("success-cases 2", problem)
         self.assertIn("has 3 records", problem)
+        (problem,) = self.run_check(3, 2, row_tail="feedback 2／lessons 0／success-cases 3")
+        self.assertIn("lessons 0", problem)
+        self.assertIn("lessons.jsonl has 1 ", problem)
 
     def test_stale_skill_count_is_named(self):
         (problem,) = self.run_check(3, 1)

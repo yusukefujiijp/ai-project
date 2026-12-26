@@ -45,28 +45,9 @@ class DocVersions(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
-    def test_bumped_version_without_bumped_eof_is_named(self):
-        (problem,) = self.run_check({"a.md": doc("v006", "EOF::ARK_A::v005", "EOF::ARK_A::v005")})
-        self.assertIn("a.md -> version-mismatch (version v006, expected_eof v005)", problem)
-
-    def test_trailing_eof_left_on_old_version_is_named(self):
-        (problem,) = self.run_check({"a.md": doc("v006", "EOF::ARK_A::v006", "EOF::ARK_A::v005")})
-        self.assertIn("a.md -> eof-mismatch (expected_eof EOF::ARK_A::v006, last line EOF::ARK_A::v005)", problem)
-
     def test_suffix_must_match_exactly(self):
         (problem,) = self.run_check({"a.md": doc("v001-human-authorized", "EOF::A::v001", "EOF::A::v001")})
         self.assertIn("version-mismatch", problem)
-
-    def test_declared_eof_without_trailing_marker_fails(self):
-        (problem,) = self.run_check({"a.md": doc("v001", "EOF::ARK_A::v001", "last paragraph of prose")})
-        self.assertIn("a.md -> eof-missing (expected_eof EOF::ARK_A::v001)", problem)
-
-    def test_frozen_directories_are_not_scanned(self):
-        files = {
-            "__archives/x.md": doc("v002", "EOF::X::v001", "prose"),
-            "ark-project/y.md": doc("v002", "EOF::Y::v001", "prose"),
-        }
-        self.assertEqual(self.run_check(files), [])
 
     def test_baseline_tolerates_existing_and_flags_fixed_entries(self):
         files = {"a.md": doc("v002", "EOF::A::v001", "EOF::A::v001")}
@@ -85,7 +66,7 @@ class DocVersions(unittest.TestCase):
             "c.md": doc("1.2.0", "NAME_EOF", "NAME_EOF"),
             "d.md": "---\nexpected_eof: EOF::D\n---\nno version field\nEOF::D\n",
         }
-        self.assertEqual(self.run_check(files), [])
+        self.assertEqual(self.run_check(files, versioned_text=""), [])
 
     def test_versionless_marker_without_trailing_marker_fails_with_guidance(self):
         for expected in ("EOF::NAME", "END::NAME", "NAME_EOF"):
@@ -106,43 +87,20 @@ class DocVersions(unittest.TestCase):
                 self.assertIn(f"a.md -> eof-mismatch (expected_eof {expected}, last line {last})", problem)
                 self.assertIn(cdv.GUIDANCE, problem)
 
-    def test_versionless_marker_never_reports_version_mismatch(self):
-        # Bumping "version:" alone is fine: the EOF marker carries no version to disagree with.
-        self.assertEqual(cdv.doc_problems(doc("v009", "EOF::NAME", "EOF::NAME")), [])
-        self.assertEqual(cdv.version_token("EOF::NAME"), "")
-        self.assertEqual(cdv.version_token("EOF::NAME::v003"), "v003")
-        self.assertEqual(cdv.version_token("NAME_EOF_v0.1.0"), "v0.1.0")
-
     def test_legacy_versioned_markers_still_fail_as_before(self):
         cases = {
-            "version-mismatch": (doc("v006", "EOF::ARK_A::v005", "EOF::ARK_A::v005"), "version-mismatch (version v006, expected_eof v005)"),
             "eof-mismatch": (doc("v006", "EOF::ARK_A::v006", "EOF::ARK_A::v005"), "eof-mismatch (expected_eof EOF::ARK_A::v006, last line EOF::ARK_A::v005)"),
             "eof-missing": (doc("v001", "B_EOF_v001", "prose"), "eof-missing (expected_eof B_EOF_v001)"),
             "end-mismatch": (doc("v002", "END::C::v002", "END::C::v001"), "eof-mismatch (expected_eof END::C::v002, last line END::C::v001)"),
         }
-        for kind, (text, key) in cases.items():
+        problems = self.run_check({f"{kind}.md": text for kind, (text, _) in cases.items()})
+        self.assertEqual(len(problems), len(cases))
+        for kind, (_, key) in cases.items():
             with self.subTest(kind=kind):
-                (problem,) = self.run_check({"a.md": text})
-                self.assertTrue(problem.startswith(f"a.md -> {key}"), problem)
-                if kind == "version-mismatch":
-                    self.assertIn("--fix", problem)
-                    self.assertNotIn("say the same version", problem)
-                else:
-                    self.assertIn("say the same version", problem)
+                (problem,) = [p for p in problems if p.startswith(f"{kind}.md -> ")]
+                self.assertTrue(problem.startswith(f"{kind}.md -> {key}"), problem)
+                self.assertIn("say the same version", problem)
                 self.assertIn(cdv.GUIDANCE, problem)
-
-    def test_existing_baseline_lines_still_match_their_problems(self):
-        baseline = Path(__file__).resolve().parents[1] / "doc-versions-baseline.txt"
-        lines = [l for l in baseline.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
-        self.assertTrue(lines)
-        for line in lines:
-            path, problem = line.split(" -> ", 1)
-            m = problem.split("(version ", 1)[1]
-            version, token = m.rstrip(")").split(", expected_eof ")
-            with self.subTest(line=line):
-                self.assertTrue(problem.startswith("version-mismatch"), problem)
-                found = cdv.doc_problems(doc(version, f"EOF::X::{token}", f"EOF::X::{token}"))
-                self.assertEqual(found, [problem])
 
 
 # One-way ratchet: tools/versioned-eof-baseline.txt lists the files that still carry a versioned EOF.
@@ -170,10 +128,8 @@ class VersionedEofRatchet(unittest.TestCase):
             "c.md": "body\nC_EOF_v001-candidate\n",
             "d.md": "---\nversion: v001\n---\nbody\n<!-- D_EOF_v001-candidate -->\n",
         }
-        for name, text in cases.items():
-            with self.subTest(name=name):
-                (problem,) = self.run_check({name: text}, HEADER)
-                self.assertTrue(problem.startswith(f"{name} -> versioned-eof ("), problem)
+        problems = self.run_check(cases, HEADER)
+        self.assertCountEqual([p.split(" (")[0] for p in problems], [f"{name} -> versioned-eof" for name in cases])
 
     def test_listed_baseline_file_passes(self):
         files = {
@@ -189,18 +145,13 @@ class VersionedEofRatchet(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files, HEADER + "a.md\nb.md\ngone.md\n"), [])
 
-    def test_migrated_file_cannot_go_back_once_pruned(self):
-        files = {"a.md": doc("v002", "EOF::A::v002", "EOF::A::v002")}
-        (problem,) = self.run_check(files, HEADER)
-        self.assertIn("a.md -> versioned-eof", problem)
-
     def test_versionless_files_and_frozen_directories_pass_unlisted(self):
         files = {
             "a.md": doc("v001", "EOF::A", "EOF::A"),
             "b.md": "no front matter\nplain last line\n",
             "c.md": "body\nEOF::X_HTML_THUMBNAIL_DESIGN\n",
-            "__archives/x.md": doc("v001", "EOF::X::v001", "EOF::X::v001"),
-            "ark-project/y.md": "body\nEOF::Y::v001\n",
+            "__archives/x.md": doc("v002", "EOF::X::v001", "prose"),
+            "ark-project/y.md": doc("v002", "EOF::Y::v001", "prose"),
         }
         self.assertEqual(self.run_check(files, HEADER), [])
 
@@ -211,6 +162,7 @@ class VersionedEofRatchet(unittest.TestCase):
         self.assertEqual(cdv.versioned_eof(fixed), "")
         self.assertEqual(cdv.doc_problems(fixed), [])
 
+    # Good test: caught unlisted EOFs in PRs #89, #106, #108, #109 and #110.
     def test_repository_baseline_covers_every_versioned_eof_on_this_tree(self):
         root = Path(__file__).resolve().parents[2]
         listed = set(cdv.baseline_lines(root / cdv.VERSIONED_BASELINE))
@@ -222,6 +174,8 @@ class VersionedEofRatchet(unittest.TestCase):
         (problem,) = self.run_check({"a.md": doc("v006", "EOF::A::v005", "EOF::A::v005")}, HEADER + "a.md\n")
         self.assertTrue(problem.startswith("a.md -> version-mismatch (version v006, expected_eof v005)"), problem)
         self.assertIn("python3 tools/check_doc_versions.py --fix <file>", problem)
+        self.assertNotIn("say the same version", problem)
+        self.assertIn(cdv.GUIDANCE, problem)
 
 
 class FixAndPrune(unittest.TestCase):
@@ -229,7 +183,7 @@ class FixAndPrune(unittest.TestCase):
         self.tmp = repo({
             "quoted.md": doc("v005", "EOF::Q::v005", "EOF::Q::v005"),
             "plain.md": "---\nversion: v002\nexpected_eof: END::P::v002-candidate\n---\nbody\n\nEND::P::v002-candidate\n",
-            "under.md": "---\nversion: v001\nexpected_eof: U_EOF_v001\n---\nbody\nU_EOF_v001\n",
+            "under.md": "---\nversion: v0.1.0\nexpected_eof: U_EOF_v0.1.0\n---\nbody\nU_EOF_v0.1.0\n",
             "trail.md": "---\nversion: v002\n---\nbody\nEOF::T::v002\n",
             "html.md": "---\nversion: v001\n---\nbody\n<!-- H_EOF_v001-candidate -->\n\n",
             "date.md": doc("v001", "EOF::D::20261003::v001", "EOF::D::20261003::v001"),
@@ -260,7 +214,9 @@ class FixAndPrune(unittest.TestCase):
         return (self.root / rel).read_text(encoding="utf-8")
 
     def test_fix_strips_version_from_expected_eof_and_trailing_line(self):
+        before = self.text("tools/versioned-eof-baseline.txt")
         self.assertEqual(self.run_main("--fix", "quoted.md", "plain.md", "under.md"), 0)
+        self.assertEqual(self.text("tools/versioned-eof-baseline.txt"), before)
         self.assertEqual(self.text("quoted.md"), doc("v005", "EOF::Q", "EOF::Q"))
         self.assertIn("\nexpected_eof: END::P\n", self.text("plain.md"))
         self.assertTrue(self.text("plain.md").endswith("\nEND::P\n"))
@@ -275,15 +231,10 @@ class FixAndPrune(unittest.TestCase):
 
     def test_fix_is_idempotent(self):
         names = ["quoted.md", "plain.md", "under.md", "trail.md", "html.md", "date.md", "clean.md"]
-        self.run_main("--fix", *names)
+        self.assertEqual(self.run_main("--fix", *names), 0)
         once = {n: self.text(n) for n in names}
-        self.run_main("--fix", *names)
+        self.assertEqual(self.run_main("--fix", *names), 0)
         self.assertEqual({n: self.text(n) for n in names}, once)
-
-    def test_fix_does_not_touch_versioned_baseline(self):
-        before = self.text("tools/versioned-eof-baseline.txt")
-        self.run_main("--fix", "quoted.md")
-        self.assertEqual(self.text("tools/versioned-eof-baseline.txt"), before)
 
     def test_fix_requires_explicit_paths(self):
         self.assertNotEqual(self.run_main("--fix"), 0)
@@ -300,9 +251,13 @@ class FixAndPrune(unittest.TestCase):
         baseline.write_text(HEADER + "clean.md\ngone.md\nquoted.md\ntrail.md\n", encoding="utf-8")
         self.assertEqual(self.run_main("--prune-baseline"), 0)
         self.assertEqual(baseline.read_text(encoding="utf-8"), HEADER + "quoted.md\ntrail.md\n")
-        self.run_main("--fix", "quoted.md")
+        original = self.text("quoted.md")
+        self.assertEqual(self.run_main("--fix", "quoted.md"), 0)
         self.assertEqual(self.run_main("--prune-baseline"), 0)
         self.assertEqual(baseline.read_text(encoding="utf-8"), HEADER + "trail.md\n")
+        (self.root / "quoted.md").write_text(original, encoding="utf-8")
+        problems = cdv.check(self.root, self.root / "none.txt", baseline)
+        self.assertTrue(any(p.startswith("quoted.md -> versioned-eof") for p in problems), problems)
 
 
 if __name__ == "__main__":

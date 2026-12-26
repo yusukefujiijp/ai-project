@@ -35,7 +35,8 @@ class PayloadCounts(unittest.TestCase):
             return pc.check(Path(tmp), baseline)
 
     def test_matching_count_passes(self):
-        self.assertEqual(self.run_check(3, "abc"), [])
+        # Count Unicode code points, including the newline, even outside the BMP.
+        self.assertEqual(self.run_check(3, "文\n𠮷"), [])
 
     def test_stale_payload_count_is_named(self):
         (problem,) = self.run_check(4, "abc", prose="本文は**4文字／上限5000文字**。")
