@@ -15,7 +15,7 @@ class PreflightTests(unittest.TestCase):
         commands = []
         for workflow in (preflight.ROOT / ".github/workflows").glob("check-*.yml"):
             # Each current check has one literal Python step. A change needs review.
-            steps = re.findall(r"^\s*- run: python3 (.+)$", workflow.read_text(), re.M)
+            steps = re.findall(r"^[ \t]*(?:- )?run: python3 (.+)$", workflow.read_text(), re.M)
             self.assertEqual(len(steps), 1, workflow)
             commands.append(tuple(steps[0].split()))
         self.assertCountEqual(preflight.COMMANDS, commands)
