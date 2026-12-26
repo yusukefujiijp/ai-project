@@ -3,6 +3,10 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from typing import get_type_hints
+from unittest.mock import patch
+
+from ark_harness import contracts
 
 from ark_harness.contracts import (LineRange, ReadMark, Request, Snapshot, SourceInput,
                                    TreeEntry, json_loads, repo_path)
@@ -45,6 +49,22 @@ def source(path="README.md", content=None, commit=None):
 
 
 class SourceTests(unittest.TestCase):
+    def test_resolve_hints_once_but_validate_every_entry(self):
+        contracts._contract_hints.cache_clear()
+        self.addCleanup(contracts._contract_hints.cache_clear)
+        with patch.object(contracts, "get_type_hints", wraps=get_type_hints) as resolve:
+            entry = dict(path="x", mode="100644", type="blob", sha="a" * 40)
+            TreeEntry.from_dict(entry)
+            TreeEntry.json_schema()["properties"].clear()
+            self.assertIn("path", TreeEntry.json_schema()["properties"])
+            for invalid in (dict(path="../escape"), dict(sha="bad"), dict(size=True),
+                            dict(type="tree"), dict(mode="other")):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    TreeEntry.from_dict(entry | invalid)
+            resolve.assert_called_once_with(TreeEntry, include_extras=True)
+            LineRange(start=1, end=1)
+            self.assertEqual(resolve.call_count, 2)
+
     def test_published_request_example_matches_parser_and_detects_h1(self):
         text = ADAPTER.read_text(encoding="utf-8")
         request = published_request(text)
