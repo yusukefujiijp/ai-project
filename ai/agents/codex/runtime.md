@@ -1,12 +1,13 @@
 ---
 title: "Codex Runtime — 確認した条件と再開時の判断"
 canonical_path: "ai/agents/codex/runtime.md"
-version: "v001"
+version: "v002"
 created: "2026-10-31"
-updated: "2026-10-31"
+updated: "2026-12-26"
+updated_reason: "複数の資料を読む際のシェルと Git の反復起動を減らす例を追加。"
 date_basis: "UTC; activity records use their own Asia/Tokyo placement contract"
 role: "Codex environment evidence and resumption routing; shared methods retain their own originals"
-expected_eof: "EOF::ARK_CODEX_RUNTIME::v001"
+expected_eof: "EOF::ARK_CODEX_RUNTIME"
 ---
 
 # Codexの実行条件
@@ -30,6 +31,29 @@ expected_eof: "EOF::ARK_CODEX_RUNTIME::v001"
 
 プロフィール情報と実際の画面が食い違う時は、[プロフィールの学び](references/lessons/README.md)へ。ローカル導入の成功からクラウドでの利用を期待している時は、同じ入口の環境別発見の学びへ進む。今回の依頼が読取・計画限定なら、ブラウザ接続や設定変更は開始しない。
 
+## 複数のローカル資料を読むとき
+
+[監査の生出力](../muse/tower/lane/pstack-lane/artifacts/interrogate-method/README.md)の第3回では4資料を別々に開き、第4回では同じ4資料の表示を1回のシェル呼び出しにまとめた。対象が既に決まっていて、表示枠に収まる独立した資料なら、次のようにパスを区切り、ファイルごとに行番号を振る。リポジトリのルートから実行する。
+
+```sh
+for file in ai/agents/codex/README.md ai/agents/codex/runtime.md; do
+  printf '\n--- %s ---\n' "$file"
+  nl -ba -- "$file" || exit 1
+done
+```
+
+作業コピーと固定コミットを区別する。固定版の多数の本文をプログラムで比較する場合は、1件ずつ `git show` を起動する代わりに、同じコミットの `git cat-file --batch` を使える。例は改行のない既知のパスを使う。
+
+```sh
+commit=$(git rev-parse --verify 'HEAD^{commit}') || exit 1
+printf '%s\n' "$commit:ai/agents/codex/README.md" "$commit:ai/agents/codex/runtime.md" |
+  git cat-file --batch
+```
+
+返答は入力順。各ヘッダーのオブジェクトID・種類（`blob`）・バイト数を確かめ、そのバイト数の本文と区切りの改行を分けて扱う。`missing` はコマンドが正常終了しても未取得。ローカルの取得ではリモートの保存確認はできない。
+
+明示された読取順や前の資料で読む先が決まる場合は段階を分ける。長い出力は分割し、表示切れがあれば未読部分を回収する。取得だけで全文を読んだと扱わない。
+
 ## 新しい結果が分かったら
 
 - Codex全体の実行環境・使える経路の変化は、この文書の該当箇所へ確認環境・時点・根拠とともに反映する。
@@ -38,4 +62,4 @@ expected_eof: "EOF::ARK_CODEX_RUNTIME::v001"
 
 いずれも現在の保存承認の範囲で行う。この記録から追加試験・再認証・自動運用の権限を作らない。
 
-EOF::ARK_CODEX_RUNTIME::v001
+EOF::ARK_CODEX_RUNTIME
