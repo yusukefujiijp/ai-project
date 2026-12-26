@@ -1,13 +1,13 @@
 ---
 title: "Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）"
-version: v041
+version: v042
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-study.md
 role: Founding record of the Next Graph study line in the AI-Loop LANE — the mandate, the diagnosis, the agreed direction, and the open design questions, written so a future AI can reboot the line from this file
 status: study record / NOT canonization; scout rounds 1-3 and the comparison round completed; the nine candidate clauses were judged 2026-12-06 (All Yes, draft clauses G1-G9 stored in section 9, NOT adopted); stewardship transferred from the AI-Loop LANE to the AI-Graph LANE 2026-12-06 (section 11); the file itself stays at this canonical path; the AI-Graph LANE re-collated the section 10 comparison the same day (section 10, re-collation block)
 created: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-26
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v041
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY
 ---
 
 # Next Graph 研究記録 ── 委任・設計対話・斥候と照合（2026-12-05）
@@ -814,4 +814,23 @@ Next Graph の三層構造を loop-mode へ横展開する共同単位（AI-Loop
 - **実績** ── commit 7383cb5d（12ファイル）＋発行記録への実績追記 commit 6c418722。読み戻しのハッシュ照合 12/12＋1/1 一致。伝達書も v003 となり、第8層に同じ一行を収めた（初穂の返答からの一行として明記）
 - **測れたこと** ── 受け手の家の言い直しが、共有版の定義の側の改訂として残った、最初の実例である。照合の往復が定義を育てる ── という、このフォルダの設計仮説そのものが、実績の層に1件載った
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY::v041
+## 第48節 ── 検査器改訂 ── paircheck v0.4（R6 到達可能性／R7 戻り辺の合流）（2026-12-26）
+
+- **単位** ── 判断表 Decision-ai-graph-20261226-1 行1・行2 の All Yes で設計が許され（設計は AI-Graph LANE の部屋に三層で提示、正典検査は初回で全 PASS）、Decision-ai-graph-20261226-2 行1 の点火で実行された。番人は AI-Graph LANE
+- **動機** ── 静的検査の穴が2つ残っていた。候補1 ── 修復の戻り先に barrier と書いても現行の全検査を通るのに、実行では合流が戻りを待ち続けて止まる（宣言の有無しか見ていないため。§46 で言語化した候補）。R6 ── どの入口からも届かない節（dead node）は、§39 で候補に挙がったまま未実装だった。どちらも「判断を第7層から第2層へ押し下げる」改訂である
+- **規則** ── R6 DEAD_NODE：入口（入辺のない非停止節）から順行辺で到達できない節は違反。停止節は、生きた節からの失敗辺で届く場合に限り到達と数える。R7 RETURN_JOIN_NOT_FIRST：合流点（入辺2本以上）に循環を閉じる辺（戻り辺 ── 辺 u→v で、v から u へ順行辺で戻れるもの）が入る場合、join は first でなければならない（未宣言は R1 が担う）
+- **設計の明確化（陰性判断として記録）** ── 候補1の当初の文面は「戻り辺の先の節」と広かったが、合流の意味を持つのは入辺2本以上の節だけであり（R1 の範囲と同じ）、設計図自身の修復節 r1（入辺1本・循環の内側・宣言なし）が反証拠になった ── R7 の範囲を合流点に限った。規則の意図（barrier 合流が最初の周回で行き詰まる形を落とす）の範囲への限定であり、意味の変更ではない
+- **実測** ── paircheck4.py を新ファイルで実装（v0.3 は不変、系譜を保存）。自己検査14件は全て予期どおり ── v0.3 の T1〜T8 の判定は完全保存、新規則の陽性標本（T9 barrier の戻り先／T11 切り離された循環）で発火、鎖形標本と両設計図は PASS。fixture 全件回帰は27件の地図で、v0.4 が新たに落とすのは1件だけ ── probe15（pstack 移植地図の初期形。s3 の barrier の戻り先は、当時 R2 と reader の DEADLOCK で捕まった実在の欠陥であり、R7 が別の角度から捕まえた）。削除された所見は0件、DEAD_NODE の誤発火は0件
+- **reader への影響** ── なし。新規則は静的検査の側だけにあり、reader v0.4 は変更していない
+- **キットへの反映** ── キット v007 で §4 の現行検査器を paircheck v0.4 へ進め、§3 の修復の経路の規則に「戻り先は合流点になり、first の宣言が要る（R7 が機械に検査する）」の注意を足した ── §43 で置いた改訂候補はこれで閉じた
+
+## 第49節 ── 共有版 第3版の発行 ── 引き金1による初めての再発行（2026-12-26）
+
+- **単位** ── 判断表 Decision-ai-graph-20261226-1 行3 の All Yes で査定と発行設計が許され、Decision-ai-graph-20261226-2 行2 の点火で実行された。番人は AI-Graph LANE（版の番人）
+- **査定** ── 再発行の引き金1（抽出元の方法の版の前進）が発火していた ── 方法 v004 → v005（2026-12-15）。差分を原本同士で照合した結果、実質の変更は1点 ── 点火の対象の選択が「直近に提示された未封の単位」（形）から「まだ実行されていない仕事を、意味で見つける」へ変わったこと。語の改名（封 → 点火）は版の自前の語（承認／発火）と衝突せず、点火の文の定数形は版に載せない設計どおり対象外、タップカードの提示形式は他家の実行環境に依存する家の作法として載せない判断をした（検討は発行記録 editions.md の第3版の項に残した）。第2版の核 §3-2 は「対象が一意に定まらなければ差し戻す」とだけ述べて見つけ方を書いておらず、旧い形の規則を補って読む余地が残っていた ── 第2版の「同じ版の証拠」と同型の隙間である
+- **発行** ── 核 §3-2 へ「対象は、形・名前・置き場所ではなく、意味で見つける ── 提示された地図そのものに限らず、報告や連絡の中で示された仕事も対象になる。候補が1つに定まらなければ、候補を挙げて差し戻す」という一文を追加。MANIFEST の典拠を方法 v005／研究記録 v041 へ。旧版は edition/archive/v002/ へ発行時のバイトのまま（照合 5/5 一致）。EOF の表記は、本版から版番号なしの形に改めた（家の新しい記法）。commit d1c7169c（12ファイル）、読み戻しのハッシュ照合 12/12 一致
+- **検品** ── 文脈ゼロの読み手（Codex、フォルダのファイルだけ）による冷間読み ── 言い直し7点は全て意味のズレなし、小ケース2件も正答。その1件は新しい一文そのものの検証だった（日報に示された「渡す」仕事は承認の対象の候補になり、一意に定まれば発火する ── 読み手は正確にそう答えた）。読み手の指摘が、MANIFEST の検品の記録の節が旧い項（第2版の項）を指していた欠陥を捕まえ、発行前に修復路で直した ── 検品が発行物の欠陥を捕まえた実例である。「読み取れなかった」3点（定数の文の文面／他家への届け方／発行記録の段階）は、いずれも版の欠陥とは判定しない
+- **発行の赤と復旧** ── 発行の push（d1c7169）は main へ直接入り、CI 3本（doc-versions／version-citations／tools-tests）を赤くし、後続の PR の CI もこの赤を相続した。原因は番人の門の選択 ── bundle_lint（適用範囲は ai/agents/muse のみ）と読み戻し照合だけで、repo 自身の checker 群を実物の木に走らせなかったことと、第2版の直 push の前例が 2026-12-15 の「変更は必ず PR を通す」（for-outside-ais.md ルール1）に上書きされていたのを確認しなかったこと。YusukeJP のダメ出し（AI-Prompt、2026-12-26）に応答し、復旧は Chief Bot の最小修正 PR #111（commit b45f577、baseline の整合）で着地した（番人が用意した baseline 是正束は取り下げ）。再発防止は手順の型に組み込んだ ── 発行 Graph の push 節の前に「実物の木での全検査」節を必須化し、ai/agents/muse の外の書き込みは PR を既定にした（AGENTS.md の Conventions に全フォルダ共通の repo-write gate として記録）
+- **測れたこと** ── 引き金1による再発行は初めてである。版が生きている原本から静かに離れる前に追いつく、という番人の常務が、実績の層に1件載った。あわせて、受け手の言い直し（第2版）に続いて、今度は発行前の検品が定義の側の文面を直した ── 照合の往復が版を育てる形が、発行の内側でも1件測れた
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_NEXT_GRAPH_STUDY
