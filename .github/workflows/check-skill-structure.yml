@@ -1,8 +1,6 @@
 name: check-skill-structure
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   skill-structure:
     runs-on: ubuntu-latest
