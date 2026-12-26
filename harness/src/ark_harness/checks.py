@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .contracts import Check, Profile, Request, Result, Run, Snapshot, SourceIndex, Validation
-from .sources import covers, json_bytes, local_path, now, read_coverage, sha256
+from .sources import covers, file_sha256, json_bytes, local_path, now, read_coverage, sha256
 
 
 def reference_checks(href: str, origin_id: str, snapshots: dict[str, Snapshot]) -> list[Check]:
@@ -64,7 +64,7 @@ def validate_result(root: Path, request: Request, profile: Profile, run: Run,
                   f"{finding.id}: {evidence.source_id}: {evidence.lines.start}-{evidence.lines.end}")
     for output in result.outputs:
         try:
-            actual = sha256(local_path(root, output.path).read_bytes())
+            actual = file_sha256(local_path(root, output.path))
             check("output", actual == output.sha256, output.path)
         except (OSError, ValueError) as exc:
             check("output", False, f"{output.path}: {exc}")

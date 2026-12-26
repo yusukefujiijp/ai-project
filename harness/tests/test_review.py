@@ -292,6 +292,48 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immutable"):
             load_run(self.run_root)
 
+    def test_bundle_streams_large_output_and_returns_zip_digest(self):
+        self.populate()
+        result = self.result()
+        path = self.run_root / result.outputs[0].path
+        data = bytes(range(256)) * 4096 + b"tail"
+        path.write_bytes(data)
+        result.outputs[0].sha256 = sha256(data)
+        destination = self.root / "large.zip"
+        read_bytes = Path.read_bytes
+
+        def guard(file):
+            if file in (path, destination):
+                self.fail(f"whole file read: {file}")
+            return read_bytes(file)
+
+        with patch.object(Path, "read_bytes", guard), patch.object(zipfile.ZipFile, "read",
+                                                                  side_effect=AssertionError("whole member read")):
+            self.assertTrue(finish(self.run_root, result).passed)
+            receipt = bundle(self.run_root, destination)
+        self.assertEqual(receipt["sha256"], sha256(destination.read_bytes()))
+        with zipfile.ZipFile(destination) as archive:
+            self.assertEqual(archive.read(result.outputs[0].path), data)
+
+    def test_bundle_readback_detects_different_lengths_and_corrupt_crc(self):
+        from ark_harness.review import BUNDLE_CHUNK, _verify_bundle
+
+        destination = self.root / "check.zip"
+        name = "deliverables/result"
+        data = b"x" * BUNDLE_CHUNK
+        with zipfile.ZipFile(destination, "w") as archive:
+            archive.writestr(name, data)
+        path = self.run_root / name
+        altered = b"y" + data[1:]
+        for changed in (data[:-1], data + b"x", altered):
+            path.write_bytes(changed)
+            with self.assertRaisesRegex(ValueError, "member differs"):
+                _verify_bundle(destination, self.run_root, [name])
+        # The extracted bytes would now match the original, but the ZIP checksum is stale.
+        destination.write_bytes(destination.read_bytes().replace(data, altered, 1))
+        with self.assertRaisesRegex(ValueError, "readback failed"):
+            _verify_bundle(destination, self.run_root, [name])
+
     def test_complete_html_and_readback_bundle(self):
         self.populate()
         self.assertTrue(finish(self.run_root, self.result()).passed)
