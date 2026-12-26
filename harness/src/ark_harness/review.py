@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import platform
+import shutil
+import time
 import tomllib
 import uuid
 import zipfile
@@ -12,7 +14,7 @@ from . import __version__
 from .checks import validate_result
 from .contracts import Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
 from .sources import (atomic_bytes, build_source, check_mark, json_bytes, local_path, now,
-                      read_model, sha256, verify_source, write_json)
+                      file_sha256, read_model, sha256, verify_source, write_json)
 
 
 def code_digest() -> str:
@@ -58,7 +60,7 @@ def load_run(root: Path) -> Run:
     if code_digest() != run.tool_code_sha256:
         raise ValueError("harness code differs from this run; use its recorded version")
     for path, expected in run.immutable_files.items():
-        if sha256(local_path(root, path).read_bytes()) != expected:
+        if file_sha256(local_path(root, path)) != expected:
             raise ValueError(f"immutable run file changed: {path}")
     return run
 
@@ -180,6 +182,27 @@ def finish(root: Path, result: Result) -> Validation:
     return validation
 
 
+BUNDLE_CHUNK = 256 * 1024
+
+
+def _verify_bundle(destination: Path, root: Path, names: list[str]) -> None:
+    # Reading each member to EOF also verifies its CRC, so no separate testzip pass.
+    try:
+        with zipfile.ZipFile(destination) as archive:
+            if sorted(archive.namelist()) != names:
+                raise ValueError("bundle readback failed")
+            for name in names:
+                with archive.open(name) as member, local_path(root, name).open("rb") as original:
+                    while True:
+                        chunk = member.read(BUNDLE_CHUNK)
+                        if chunk != original.read(BUNDLE_CHUNK):
+                            raise ValueError(f"bundle member differs: {name}")
+                        if not chunk:
+                            break
+    except zipfile.BadZipFile as exc:
+        raise ValueError("bundle readback failed") from exc
+
+
 def bundle(root: Path, destination: Path) -> dict:
     run = load_run(root)
     if run.state not in ("complete", "partial"):
@@ -204,12 +227,13 @@ def bundle(root: Path, destination: Path) -> dict:
     with destination.open("xb") as stream:
         with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name in names:
-                archive.writestr(name, local_path(root, name).read_bytes())
-    with zipfile.ZipFile(destination) as archive:
-        if archive.testzip() is not None or sorted(archive.namelist()) != names:
-            raise ValueError("bundle readback failed")
-        for name in names:
-            if archive.read(name) != local_path(root, name).read_bytes():
-                raise ValueError(f"bundle member differs: {name}")
-    return {"path": str(destination), "sha256": sha256(destination.read_bytes()),
+                path = local_path(root, name)
+                # Keep writestr's private permissions and timestamp, without copying host metadata.
+                info = zipfile.ZipInfo(name, time.localtime()[:6])
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.file_size = path.stat().st_size
+                with path.open("rb") as original, archive.open(info, "w") as member:
+                    shutil.copyfileobj(original, member, BUNDLE_CHUNK)
+    _verify_bundle(destination, root, names)
+    return {"path": str(destination), "sha256": file_sha256(destination),
             "members": len(names), "readback_verified": True, "durable_save": "not-performed-by-python"}
