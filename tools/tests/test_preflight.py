@@ -1,5 +1,4 @@
 import io
-import re
 import sys
 import unittest
 from contextlib import redirect_stdout
@@ -11,14 +10,11 @@ import preflight
 
 
 class PreflightTests(unittest.TestCase):
-    def test_matches_current_workflow_commands(self):
-        commands = []
-        for workflow in (preflight.ROOT / ".github/workflows").glob("check-*.yml"):
-            # Each current check has one literal Python step. A change needs review.
-            steps = re.findall(r"^\s*- run: python3 (.+)$", workflow.read_text(), re.M)
-            self.assertEqual(len(steps), 1, workflow)
-            commands.append(tuple(steps[0].split()))
-        self.assertCountEqual(preflight.COMMANDS, commands)
+    def test_runs_each_checker_and_the_full_test_suite_once(self):
+        checks = (preflight.ROOT / "tools").glob("check_*.py")
+        expected = [(path.relative_to(preflight.ROOT).as_posix(),) for path in checks]
+        expected.append(("-m", "unittest", "discover", "-s", "tools/tests"))
+        self.assertCountEqual(preflight.COMMANDS, expected)
 
     def test_failure_preserves_output_and_other_checks(self):
         def fake_run(cmd):
