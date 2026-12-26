@@ -1,12 +1,13 @@
 ---
 title: "Codex — 目的と経験から再開する協働の入口"
 canonical_path: "ai/agents/codex/README.md"
-version: "v001"
+version: "v002"
 created: "2026-10-31"
-updated: "2026-10-31"
+updated: "2026-12-26"
+updated_reason: "公開した複数の本文を一度に再取得して照合する手順への入口を追加。"
 date_basis: "UTC; activity records use their own Asia/Tokyo placement contract"
 role: "Codex collaboration entry; route to runtime, experience and shared method owners"
-expected_eof: "EOF::ARK_CODEX_HOME::v001"
+expected_eof: "EOF::ARK_CODEX_HOME"
 ---
 
 # Codex
@@ -19,6 +20,7 @@ YusukeJPとCodexの協働を、元の会話を知らないCodexや他AIが引き
 
 | 今したいこと | 読む先と判断 |
 |---|---|
+| GitHub に反映した複数の本文を確認する | [一括再取得](../../../tools/verify_remote.py)の使用例へ。Git と GitHub CLI の読み取り権限がある環境で、意図したコミットと対象パスを指定する |
 | 本人のChatGPTへ接続・再接続する | [実行条件](runtime.md)で環境差と確認範囲を把握し、[connect-chatgpt](https://github.com/yusukefujiijp/ai-project/blob/main/skills/connect-chatgpt/SKILL.md)へ。接続操作は現在の依頼に従う |
 | 同じ問題やHumanの違和感を繰り返したくない | [References](references/README.md)から関連するFeedback・lessonと後続訂正を読む |
 | 成功した方法を別の環境や機会へ持ち込む | [成功事例の入口](references/success-cases/README.md)から、成果の意味・成立条件・未確認へ戻る |
@@ -26,6 +28,18 @@ YusukeJPとCodexの協働を、元の会話を知らないCodexや他AIが引き
 | 新しい経験を残す・訂正する | [Referencesの更新先](references/README.md#戻す先を選ぶ)を選び、現在の保存範囲と共有save契約に従う |
 
 すべてを毎回読む必要はない。指定された必須Sourceと読取条件を守り、今回の判断に効く記録の本文・出典・限界まで進む。読めなかったものを「記録なし」とせず、未確認の範囲を示す。
+
+## GitHub 保存後の確認
+
+必要な変更とコミット内容を先に照合する。このリポジトリのルートで、公開したブランチと確認したい UTF-8 ファイルを明示する。例は現在の作業ブランチに HEAD をプッシュした後の確認。
+
+```sh
+python3 tools/verify_remote.py --branch "$(git branch --show-current)" "$(git rev-parse HEAD)" ai/agents/codex/README.md tools/verify_remote.py
+```
+
+GitHub GraphQL の読み取りクエリで指定した本文を再取得し、バイト数を検査する。本文から計算した Git blob ID が、返却 ID とローカルの固定コミット内の該当パスの blob ID の両方に一致することを確認する。`--branch` を省くと固定版のみを確認する。作業コピーの未コミット部分、移動元や削除の確認、他のパス、PR 自体の確認は別途行う。
+
+応答の欠落や切断、大きなファイル、バイナリ、LFS などで確認できない場合は、許可された個別取得経路で未確認分を照合する。GraphQL を利用できない環境や GET 限定の作業では従来の手順を使う。取得・照合と、必要な本文の読解を区別する。
 
 ## 役割と原本の住所
 
@@ -50,4 +64,4 @@ Humanは複雑になったアーカイブ作業を停止し、ログイン成功
 
 Humanが用意した改行のみのREADMEを基準点とし、入口・実行条件・経験の三本柱へ育てた。初期の配置と実記録、GitHub保存と受け手の理解・実利用効果を区別する。Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah。HumanのMeaning・Correction・STOPを保持し、AIとこの入口はKeliとして協働を支える。
 
-EOF::ARK_CODEX_HOME::v001
+EOF::ARK_CODEX_HOME
