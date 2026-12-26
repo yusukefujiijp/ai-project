@@ -1,9 +1,9 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v003"
+version: "v004"
 created: "2026-12-15"
-updated: "2026-12-25"
+updated: "2026-12-26"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
 expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
@@ -22,9 +22,10 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 
 ## 3. 書くときのルール（4つ）
 
-### ルール1：変更は必ず PR を通す
-- いつから：2026-12-15。人間の Yes（Improve-chief-20261215-5）で決まった。
-- 対象：Ark Project の Bot が ai-project を変えるとき。main へ直接書かない。
+### ルール1：原則は PR。直 push は例外
+- いつから：原則は 2026-12-15。人間の Yes（Improve-chief-20261215-5）で決まった。例外は 2026-12-26。人間の承認（YusukeJP、t428s2171）で足した。
+- 原則：PR を作れる AI（Ark Project の Bot 群・PR 対応の外部 AI）は、必ず PR 経由にする。main へ直接書かない。
+- 例外：main 直 push しかできない環境、または緊急時は、直 push を許容する。ただし、直 push のあと main の CI が赤になった場合は、push した側が最優先で復旧（修正）する。
 - 理由：何をしたかを、あとからたどれるため。AI にとって、人間の手間よりずっと大きな得になる。詳しくは auto-merge.md の「なぜPRを通すか」。
 - 手順：
   1. main からブランチを作る（名前は自由。例：muse/fix-count-claims-v026）
@@ -94,5 +95,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
 
 改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
+
+改訂 v004（2026-12-26）: 人間の承認（YusukeJP、t428s2171）で、ルール1を「PR を作れる AI は必ず PR 経由」と「直 push しかできない環境・緊急時は許容。直 push 後に main の CI が赤なら、push した側が最優先で復旧する」の2段構えにした。
 
 EOF::ARK_FOR_OUTSIDE_AIS
