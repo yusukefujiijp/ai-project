@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 from pathlib import Path
 
@@ -38,6 +39,14 @@ execute_target_code = false
         self.run = start(self.run_root, self.profile, self.request, snapshot(), "f" * 40)
 
     def cli(self, *args, input_bytes=None):
+        # State transitions need the real parser, lock and filesystem, but no new interpreter.
+        stdout, stderr = io.StringIO(), io.StringIO()
+        stdin = io.StringIO((input_bytes or b"").decode("utf-8"))
+        with patch("sys.stdin", stdin), redirect_stdout(stdout), redirect_stderr(stderr):
+            code = cli_main(args)
+        return subprocess.CompletedProcess(args, code, stdout.getvalue(), stderr.getvalue())
+
+    def cli_process(self, *args, input_bytes=None):
         env = os.environ.copy()
         env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
         env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -86,9 +95,9 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             with self.subTest(mode=mode):
                 root = self.root / ("transport-" + mode)
                 start(root, self.profile, self.request, snap, "f" * 40)
-                result = self.cli("ingest", "--run", str(root), "--input",
-                                  str(input_path) if mode == "file" else "-",
-                                  input_bytes=payload if mode == "stdin" else None)
+                result = self.cli_process("ingest", "--run", str(root), "--input",
+                                          str(input_path) if mode == "file" else "-",
+                                          input_bytes=payload if mode == "stdin" else None)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 records = verified_sources(root, load_run(root)).sources
                 self.assertEqual(len(records), 1)
@@ -104,12 +113,12 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         request_path.write_bytes(json_bytes(self.request))
         tree_path.write_bytes(json_bytes(snapshot()))
         root = self.root / "cli-start"
-        result = self.cli("start", "--run", str(root), "--profile", str(self.profile),
+        result = self.cli_process("start", "--run", str(root), "--profile", str(self.profile),
             "--request", str(request_path), "--tree", str(tree_path), "--tool-commit", "f" * 40)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(load_run(root).snapshot_commit, FIXTURE["commit"])
         invalid_root = self.root / "double-stdin"
-        rejected = self.cli("start", "--run", str(invalid_root), "--profile", str(self.profile),
+        rejected = self.cli_process("start", "--run", str(invalid_root), "--profile", str(self.profile),
             "--request", "-", "--tree", "-", "--tool-commit", "f" * 40,
             input_bytes=json_bytes(self.request))
         self.assertEqual(rejected.returncode, 2, rejected.stderr)
@@ -217,14 +226,15 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
     def test_cli_finish_codes_and_written_results_stay_distinct(self):
         self.populate(read=False)
         proposed = self.result()
-        rejected = self.cli("finish", "--run", str(self.run_root), "--input", "-",
-                            input_bytes=json_bytes(proposed))
+        rejected = self.cli_process("finish", "--run", str(self.run_root), "--input", "-",
+                                    input_bytes=json_bytes(proposed))
         self.assertEqual(rejected.returncode, 1, rejected.stderr)
         self.assertEqual(load_run(self.run_root).state, "active")
         self.assertEqual(json.loads((self.run_root / "result.json").read_bytes()), proposed.to_dict())
         validation = json.loads((self.run_root / "validation.json").read_bytes())
         self.assertEqual(json.loads(rejected.stdout), validation)
-        self.assertTrue(any(check["status"] == "fail" for check in validation["checks"]))
+        self.assertTrue(any(check["code"] == "required-read" and check["status"] == "fail"
+                            for check in validation["checks"]))
         before = self.business_files()
         malformed = self.cli("finish", "--run", str(self.run_root), "--input", "-", input_bytes=b"{")
         self.assertEqual(malformed.returncode, 2)
@@ -258,7 +268,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             code = cli_main(["finish", "--run", str(self.run_root), "--input", str(input_path)])
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(errors.getvalue())["error"], "BrokenPipeError")
-        status = self.cli("status", "--run", str(self.run_root))
+        status = self.cli_process("status", "--run", str(self.run_root))
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertEqual(json.loads(status.stdout)["run"]["state"], "partial")
         self.assertEqual(json.loads((self.run_root / "result.json").read_bytes()), proposed.to_dict())
@@ -320,10 +330,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
     def test_cli_resume_in_fresh_process(self):
         self.populate()
         pause(self.run_root, "process-boundary test")
-        env = os.environ.copy()
-        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
-        result = subprocess.run([sys.executable, "-m", "ark_harness", "resume", "--run", str(self.run_root),
-                                 "--authority", "existing test authority"], env=env, text=True, capture_output=True)
+        result = self.cli_process("resume", "--run", str(self.run_root), "--authority", "existing test authority")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(load_run(self.run_root).state, "active")
 
@@ -342,7 +349,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             for args in (("note", "--kind", "fetch-failed", "--detail", "unavailable source"),
                          ("status",), ("show", "--source-id", source_id)):
                 with self.subTest(command=args[0]):
-                    result = self.cli(args[0], "--run", str(self.run_root), *args[1:])
+                    result = self.cli_process(args[0], "--run", str(self.run_root), *args[1:])
                     self.assertEqual(result.returncode, 2)
                     self.assertIn("another command", json.loads(result.stderr)["detail"])
                     self.assertEqual(self.business_files(), before)

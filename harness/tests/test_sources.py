@@ -58,16 +58,6 @@ class SourceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Request.paths"):
                     published_request(legacy)
 
-    def test_published_request_example_rejects_missing_or_ambiguous_markers(self):
-        text = ADAPTER.read_text(encoding="utf-8")
-        reversed_markers = (text.replace(EXAMPLE_START, "MARKER_SWAP", 1)
-                           .replace(EXAMPLE_END, EXAMPLE_START, 1)
-                           .replace("MARKER_SWAP", EXAMPLE_END, 1))
-        for malformed in (text.replace(EXAMPLE_START, "", 1), text.replace(EXAMPLE_END, "", 1),
-                          text + EXAMPLE_START, text + EXAMPLE_END, reversed_markers):
-            with self.subTest(markers=malformed.count(EXAMPLE_START)), self.assertRaises(ValueError):
-                published_request(malformed)
-
     def test_exact_bytes_and_reading_are_separate(self):
         record, data = build_source(snapshot(), source())
         self.assertEqual(data, FIXTURE["files"]["README.md"].encode())

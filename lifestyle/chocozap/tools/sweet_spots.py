@@ -687,7 +687,9 @@ class RegressionTests(unittest.TestCase):
 
     def test_visits_do_not_create_weight_observations_or_complete_open_stays(self):
         data = self.visit_fixture()
-        self.assertEqual(validate_data(data)["visits"], 2)
+        counts = validate_data(data)
+        self.assertEqual(counts["visits"], 2)
+        self.assertEqual(counts["observations"], 1)
         self.assertEqual(flatten(data), flatten(fixture()))
         self.assertEqual(latest(data), latest(fixture()))
         summary = visit_summary(data)
@@ -831,9 +833,6 @@ class RegressionTests(unittest.TestCase):
         original = fingerprint(data, ["r1/v1"])
         data["records"][0]["visits"][0]["exited_at"] = "2026-01-01T19:20+09:00"
         self.assertNotEqual(fingerprint(data, ["r1/v1"]), original)
-
-    def test_fixture(self):
-        self.assertEqual(validate_data(fixture())["observations"], 1)
 
     def test_sequence_start_only_and_repeats_preserved(self):
         data = fixture()
