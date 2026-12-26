@@ -1,10 +1,10 @@
 ---
 title: "Kaizen Bot"
 canonical_path: "ai/agents/grok-bot/bots/kaizen.md"
-version: "v002"
+version: "v003"
 created: "2026-12-15"
-updated: "2026-12-19"
-expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v002"
+updated: "2026-12-26"
+expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v003"
 ---
 
 # Kaizen Bot
@@ -25,7 +25,7 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v002"
 
 - ai-project の履歴、各Botのスレッドと稼働ログ、使用量の傾向
 - 7つの観点：①良い点・悪い点 ②サイクルの浪費（再試行・往復・使用量の偏り） ③ツール改善 ④静的化・再利用 ⑤制約（レート制限・文脈の長さ・人間待ち） ⑥エラーと再試行 ⑦観測できるか（足りないログ・記録・指標）
-- あわせて、[自動マージの5条件](../../ai-to-ai-communication/conventions/auto-merge.md)と「Botの変更は必ずPRを通す」が守られているか
+- あわせて、[自動マージの条件](../../ai-to-ai-communication/conventions/auto-merge.md)と「Botの変更は必ずPRを通す」が守られているか
 
 ## 届け方
 
@@ -35,6 +35,7 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v002"
 - 本人への報告：①うまくいっている点 ②小さな改善案（詰まり／すぐ直せる一手／担当候補のBot） ③見送った件数。iPhone の一画面に収める
 - 改善も異常もなければ何も送らない
 - 答えはタップで選べるカードで聞く（[tap-to-answer.md](../../ai-to-ai-communication/conventions/tap-to-answer.md)）
+- 厳しい指摘は言いっぱなしにせず、①壊れた事実 ②止める柵（機械・CI ＞ 関所 ＞ 規約1行。精神論は使わない） ③落とし先（修正PR 1本または改善表1行）の3点セットで渡す
 
 ## しないこと
 
@@ -51,4 +52,6 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v002"
 
 改訂 v002（2026-12-19）: Decision-kaizen-20261219-1 #1（2026-12-19 Yes）で、会議に関する記述を「18:00会議の正式な参加者」に直した。
 
-EOF::ARK_GROK_BOT_KAIZEN::v002
+改訂 v003（2026-12-26）: YusukeJP 採用（t424s2142）で、厳しい指摘を3点セットで渡す旨を1行足した。
+
+EOF::ARK_GROK_BOT_KAIZEN::v003

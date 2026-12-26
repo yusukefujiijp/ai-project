@@ -1,10 +1,10 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v005"
+version: "v006"
 created: "2026-12-15"
-updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v005"
+updated: "2026-12-26"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v006"
 ---
 
 # PR-Merge Bot
@@ -48,7 +48,8 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v005"
   - `作成Bot：PR-Merge Bot`
   - `承認の出どころ：判断表ID（判断原本へのリンク）`
 - 本文の中ほどに `指示元：〇〇 Bot` を添える（必須の行は増やさない）
-- 5つの条件がそろえば、自動マージの道でマージする。条件は最後の head SHA で、ワークフローと Job の名前で照合する
+- [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) の条件がそろえば、自動マージの道でマージする。条件は最後の head SHA で、ワークフローと Job の名前で照合する
+- マージ直前に最新 `main` への追従を確かめ、遅れていれば自分で直さず「最新 `main` へ追従して再確認」で差し戻す（正本は [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md)）
 - そろわない PR（権限文書・条件外）は、承認カードを出して人の Yes を待つ。カードには承認の対象として head SHA の先頭7文字を出す
   - マージは、その SHA を `sha` に渡して行う
   - マージ前に SHA が変わっていたら、マージせず、新しい SHA でカードを出し直す
@@ -101,4 +102,6 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v005"
 - Chief Bot が今のやり方を続ける
 - PR の話はスレッドに入れ、緑の PR はその時点のものを1枚のカードにまとめる
 
-EOF::ARK_GROK_BOT_PR_MERGE::v005
+改訂 v006（2026-12-26）: YusukeJP 採用（t424s2142）で、最新 `main` 追従の確認と、遅れているときの差し戻しを1行足した。正本は auto-merge.md。
+
+EOF::ARK_GROK_BOT_PR_MERGE::v006
