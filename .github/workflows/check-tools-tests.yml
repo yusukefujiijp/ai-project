@@ -9,13 +9,7 @@ permissions:
 
 jobs:
   test:
-    # Temporary PR benchmark, removed before review.
-    strategy:
-      fail-fast: false
-      matrix:
-        trial: [1, 2, 3]
-        runner: [ubuntu-latest, ubuntu-24.04-arm, ubuntu-slim]
-    runs-on: ${{ matrix.runner }}
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
         with:
