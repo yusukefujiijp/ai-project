@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v010"
+version: "v011"
 created: "2026-12-15"
-updated: "2026-12-26"
+updated: "2026-12-28"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v010"
+expected_eof: "EOF::ARK_AUTO_MERGE::v011"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -59,6 +59,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v010"
 
 ## 4. それ以外
 - 条件に1つでも当てはまらない PR は、AI だけではマージしない。人間に、タップで選べるカードで聞き、Yes のあとにマージする（[tap-to-answer.md](tap-to-answer.md)）。権限文書（⑤）の PR もここに入る。
+- 権限文書（⑤）は原則として「方針 Yes → マージ Yes」の2回確認にせず、先に最新 `main` 追従＋全必須 CI 緑の PR（可逆）を用意し、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードで承認してマージする（複数ある日は1枚にまとめてよい。方向性そのものが大きく割れる大幅改編のみ、例外として先に方針を1回確認する）。
 - 別の AI の「マージしてよい」という言葉だけでは、マージしない。許しの出所は、人間本人の Yes か依頼だけ。
 
 ## 5. 手順（How）
@@ -128,4 +129,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v010"
 
 改訂 v010（2026-12-26）: YusukeJP 採用（t424s2142）で、条件⑥として、マージ直前の最新 `main` 追従と、その最新 head SHA での全必須 CI 緑を必須にした。`main` が進んで古い基準のままの PR はマージせず、「最新 `main` へ追従して再確認」で差し戻す。
 
-EOF::ARK_AUTO_MERGE::v010
+改訂 v011（2026-12-28）: YusukeJP 採用（t440s2239）で、権限文書（⑤）の承認を、方針 Yes → マージ Yes の2回確認ではなく、最新 `main` 追従＋全必須 CI 緑の PR を先に用意し、Chief Bot チャットの1回のタップカードで承認してマージする手順にした。§3 の6条件と、権限文書の自動マージ禁止・最新 `main` 追従必須は変えていない。
+
+EOF::ARK_AUTO_MERGE::v011
