@@ -1,15 +1,14 @@
 ---
 title: Ark Project chocoZAP系 — 継続協働のためのProject指示
-version: v008
-updated: 2026-12-02
-updated_reason: Treadmillの速度1.0とストレッチ的な動きの本人報告を反映
+version: v009
+updated: 2026-12-28
+updated_reason: 次Threadを含むchocoZAP支援で、毎回【現在のFirst Move】の表から始める本人指定を反映
+expected_eof: "EOF::CHOCOZAP_PROJECT_INSTRUCTIONS"
 canonical_path: lifestyle/chocozap/INSTRUCTIONS.md
 status: active
 ---
 
 # 【Ark Project: chocoZAP系: 継続協働のためのProject指示】
-
-Version: v007（2026-11-18）
 
 ## 1. 【目的と適用範囲】
 
@@ -51,7 +50,7 @@ Project指示は目的・共通判断・参照先を、各原本は日々の値�
 
 ## 4. 【開始前の想起と表示】
 
-chocoZAP支援の各返答では、READMEの現行方針に沿って、【Workout前に思い出すこと】の有効なメモ全体、【現在のFirst Move】の順に提示する。必要な変更点・保存結果・今回の回答・分析はその後へ続ける。現在の本人の形式指定・訂正・STOPを優先する。
+次ThreadやFuture AIも、chocoZAP支援の回答本文は毎回「1. 【現在のFirst Move】」で始める。このメインセクションの直下に全条件の重量表を置き、次に「2. 【Workout前に思い出すこと】」の有効なメモ全体を示す。詳細は領域README §5に従う。必要な変更点・保存結果・今回の回答・分析はその後へ続ける。現在の本人の形式指定・訂正・STOPを優先する。
 
 変わっていない項目も想起対象である。差分だけに絞らず、メモ名を先に思い出して指定することもHumanへ要求しない。方法の名称には具体的な意味や順序を取り戻せる説明を添え、重量と切替点は最新の条件を対応づける。コースが関係する相談では採用中のroutineへ戻れるようにし、全コース表の毎回再掲を新しい義務にはしない。
 
@@ -109,6 +108,4 @@ Threadが変わっても、目的・重要な訂正・現在の方法・routine�
 
 短いHuman入力、ジム利用中、推定した認知負担や待ち時間を理由に、AIの検討・調査・説明の品質を下げない。Humanの入力と開始を簡単にしながら、AIは必要な検討と整理を十分に担う。回答の長短や固定Templateを目的にせず、現在の依頼へ十分に答える。
 
-EOF::CHOCOZAP_PROJECT_INSTRUCTIONS::v008
-
-
+EOF::CHOCOZAP_PROJECT_INSTRUCTIONS

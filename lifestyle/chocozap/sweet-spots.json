@@ -5135,6 +5135,36 @@
           "source": "S01"
         }
       ]
+    },
+    {
+      "id": "cz-record-0097",
+      "reporter": "YusukeJP",
+      "observed_date": null,
+      "reported_date": "2026-12-28",
+      "created_at": "2026-12-28T01:59:42Z",
+      "reference_scope": "current",
+      "date_basis": "chocoZAP 01:05で12月25日に主用途を確認。12月28日に毎回の先頭表示とGitHub共有原本への反映を本人が指定（Asia/Tokyo）。運動実施日の報告はない。",
+      "spots": [],
+      "sources": {
+        "S01": {
+          "text": "現在のFirst Moveが欲しいです！\nつまり、このセクションはchocoZAP系のメインセクションである事を絶対に忘れずに！",
+          "reported_date": "2026-12-25",
+          "context": "本人の表示に関するメッセージ。AIが重量表を最初に提示し、開始前メモをその後に続けた。"
+        },
+        "S02": {
+          "text": "OK！Very Good! このThreadだけでなく、次ThreadやFuture AIも忘れないように【現在のFirst Move】をメインセクションとして毎回一番最初に表示するようGitHubの共有原本も修正してsaveして下さい！",
+          "reported_date": "2026-12-28",
+          "context": "本人メッセージの表示順と保存に関する冒頭段落。重量の変更、FRSや来館の報告は含まない。"
+        }
+      },
+      "feedback": [
+        {
+          "source": "S01"
+        },
+        {
+          "source": "S02"
+        }
+      ]
     }
   ]
 }
