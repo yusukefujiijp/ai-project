@@ -6,6 +6,7 @@ import json
 import re
 import types
 from dataclasses import MISSING, asdict, dataclass, field, fields
+from functools import cache
 from pathlib import PurePosixPath
 from typing import Annotated, Literal, Union, get_args, get_origin, get_type_hints
 
@@ -120,10 +121,16 @@ def _schema(annotation):
     return {"type": {str: "string", int: "integer", bool: "boolean", type(None): "null"}[annotation]}
 
 
+@cache
+def _contract_hints(cls):
+    # Contract classes are fixed for this process. Never cache input data or validation results.
+    return get_type_hints(cls, include_extras=True)
+
+
 @dataclass(kw_only=True)
 class Contract:
     def __post_init__(self):
-        hints = get_type_hints(type(self), include_extras=True)
+        hints = _contract_hints(type(self))
         for item in fields(self):
             try:
                 setattr(self, item.name, _value(hints[item.name], getattr(self, item.name)))
@@ -151,7 +158,7 @@ class Contract:
 
     @classmethod
     def json_schema(cls):
-        hints = get_type_hints(cls, include_extras=True)
+        hints = _contract_hints(cls)
         return {"title": cls.__name__, "type": "object", "additionalProperties": False,
                 "properties": {f.name: _schema(hints[f.name]) for f in fields(cls)},
                 "required": [f.name for f in fields(cls) if f.default is MISSING and f.default_factory is MISSING],
