@@ -17,6 +17,9 @@ from urllib.parse import unquote, urljoin, urlparse
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 FORMAT = 'gfm+footnotes+yaml_metadata_block+tex_math_dollars'
+# Match HTML syntax in ASCII, allowing Unicode word characters inside the ID.
+ANCHOR = re.compile(r"""<a\s+id\s*=\s*(["'])(?P<id>(?u:[\w.:-]+))\1\s*>(?P<close></a>)?""",
+                    re.ASCII | re.I)
 
 
 def run_pandoc(args, text):
@@ -66,6 +69,27 @@ def raw_inline(text):
 
 def raw_block(text):
     return {'t': 'RawBlock', 'c': ['html', text]}
+
+
+def anchor_at(items, index):
+    """Recognize only a complete, empty HTML anchor with a single quoted ID."""
+    node = items[index]
+    if not isinstance(node, dict) or node.get('t') not in ('RawInline', 'RawBlock'):
+        return None
+    fmt, markup = node['c']
+    if fmt != 'html':
+        return None
+    block = node['t'] == 'RawBlock'
+    match = ANCHOR.fullmatch(markup.strip(' \t\r\n') if block else markup)
+    if not match:
+        return None
+    if match['close']:
+        return match['id'], 1
+    # GFM can emit the opening and closing tags as adjacent raw inlines.
+    if not block and index + 1 < len(items):
+        if items[index + 1] in (raw_inline('</a>'), raw_inline('</A>')):
+            return match['id'], 2
+    return None
 
 
 def esc(text):
@@ -123,7 +147,7 @@ def main():
         parser.error('--mermaid-js requires --mermaid-license so the distribution notice is preserved.')
     root = (args.asset_root or source.parent).resolve()
     warnings, network_images, headings, notes, note_ids, refs = [], [], [], [], {}, Counter()
-    stats, used_ids, heading_ids = Counter(), set(), {}
+    stats, used_ids, fragment_ids = Counter(), set(), {}
     front = re.match(r'\A---\r?\n(.*?)\r?\n(?:---|\.\.\.)\s*(?:\r?\n|$)', text, re.S)
     metadata_text = front.group(1) if front else ''
 
@@ -142,9 +166,35 @@ def main():
         base = args.asset_base if image else (args.link_base or args.source_url)
         return urljoin(base, clean) if base else clean
 
+    def allocate_id(original):
+        identifier = original or 'section-' + str(len(headings) + 1)
+        if identifier.startswith('mdhtml-') or identifier == 'reading-font-license':
+            identifier = 'source-' + identifier
+            warnings.append('A source fragment used a reserved ID and was prefixed with source-.')
+        base, number = identifier, 2
+        while identifier in used_ids:
+            identifier = base + '-' + str(number)
+            number += 1
+        used_ids.add(identifier)
+        if original:
+            fragment_ids.setdefault(original, identifier)
+        return identifier
+
     def transform(node):
         if isinstance(node, list):
-            return [transform(v) for v in node]
+            result = []
+            index = 0
+            while index < len(node):
+                anchor = anchor_at(node, index)
+                if anchor:
+                    original, size = anchor
+                    tag = 'Div' if node[index]['t'] == 'RawBlock' else 'Span'
+                    result.append({'t': tag, 'c': [[allocate_id(original), [], []], []]})
+                    index += size
+                else:
+                    result.append(transform(node[index]))
+                    index += 1
+            return result
         if not isinstance(node, dict):
             return node
         tag, content = node.get('t'), node.get('c')
@@ -165,17 +215,7 @@ def main():
         if tag == 'Header':
             level, attr, inlines = content
             label = plain(inlines)
-            identifier = attr[0] or 'section-' + str(len(headings) + 1)
-            if identifier.startswith('mdhtml-'):
-                identifier = 'source-' + identifier
-                warnings.append('A source heading used the reserved mdhtml- prefix; its ID was prefixed with source-.')
-            base, number = identifier, 2
-            while identifier in used_ids:
-                identifier = base + '-' + str(number)
-                number += 1
-            used_ids.add(identifier)
-            if attr[0]:
-                heading_ids.setdefault(attr[0], identifier)
+            identifier = allocate_id(attr[0])
             headings.append((level, identifier, label))
             node = copy.deepcopy(node)
             node['c'][1][0] = identifier
@@ -239,15 +279,14 @@ def main():
         blocks.append(raw_block('</ol></section>'))
 
     def reconnect_fragments(node):
-        # Run after all headings (including headings inside notes) are allocated,
-        # so forward links and collisions use the same final IDs as the TOC.
+        # Allocate headings and anchors, including those in notes, before resolving links.
         if isinstance(node, dict):
             if node.get('t') == 'Link':
                 target = node['c'][2][0]
                 if target.startswith('#'):
                     identifier = unquote(target[1:])
-                    if identifier in heading_ids:
-                        node['c'][2][0] = '#' + heading_ids[identifier]
+                    if identifier in fragment_ids:
+                        node['c'][2][0] = '#' + fragment_ids[identifier]
             for value in node.values():
                 reconnect_fragments(value)
         elif isinstance(node, list):
