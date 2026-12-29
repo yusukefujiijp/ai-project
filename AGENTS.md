@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.25-candidate"
+version: "v004.26-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-12-29"
+updated: "2026-12-30"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-30: 第5.1節に、開いている PR が触るファイルには手を出さない先着優先、PR タイトルでの担当の見分け、依頼文に PR 番号の範囲を決め打ちしないこと、Chief Bot が GitHub で突き合わせることを追加（YusukeJP 本人の Yes、2026-12-30 07:59 JST）。"
   - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。第5.1節に、書き込み前に共通のPR規約と外部AI向け案内を確認する手順を追加。"
   - "2026-12-29: 第6.2節に、タップカードが使えるときは Next Query をカードの選択肢（推奨を先頭）で示し、カードが使えないときだけコピー用コードブロックを使う規則を1段落追加（Decision-kaizen-20261229-5）。三節構成とコピー範囲の定義は変えない。"
   - "2026-12-15: Add one non-boot pointer in section 6.2 to the shared improve-table convention, next to the decision-answers pointer (Improve-chief-20261215-7 #1). Not a startup read; no other AGENTS text changes."
@@ -399,6 +400,16 @@ mainはCanonical GitHub Realityの基準である。現在の明示Refを勝手�
 - 外部AI向けの[for-outside-ais.md](ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md) §3で、PRを作れるAIへの適用、mainへの直接書き込みの例外とその際の復旧責任を確認する。正本と異なる場合は正本を優先する。
 
 適用される規約と承認Scopeの範囲内で、Current Request、適用Tool、競合、変更の性質に応じてBranch、Worktree等の作業方法を選ぶ。
+
+#### 開いている PR の先着優先 / 全 AI 共通
+
+このリポジトリで作業するすべての AI（Ark Project の Bot、Codex Bot、ChatGPT の Codex、そのほかの外部 AI）は、次を守る。出典は、YusukeJP 本人の Yes（2026-12-30 07:59 JST、Chief Bot のチャットのタップカード）。
+
+1. 作業を始める前に、開いている PR の一覧を確かめる。開いている PR がすでに触っているファイルには手を出さない（先に出したほうが優先）。そのファイルが必要なときは、待つか、報告する。
+2. PR のタイトルで担当を見分ける。`[Codex]` は ChatGPT の Codex（直接）、`[Codex Bot]` は Codex Bot、ブランチ名の先頭が `chief/` なら Chief Bot。ほかの AI は、これまでのタグをそのまま使う。
+3. 作業の依頼文や Prompt に、PR 番号の範囲を決め打ちしない。共有の地図は、GitHub の開いている PR の一覧そのものとする。
+4. Chief Bot が GitHub を見て突き合わせる。所有者が AI どうしの結果を取り次ぐ必要はない。
+
 
 承認済みのGitHub作業では次を行う。
 
