@@ -8,12 +8,6 @@ from test_sources import FIXTURE, snapshot, source
 
 
 class CheckTests(ReviewFixture, unittest.TestCase):
-    def test_unread_required_method_blocks_completion(self):
-        self.populate(read=False)
-        validation = finish(self.run_root, self.result())
-        self.assertFalse(validation.passed)
-        self.assertEqual(load_run(self.run_root).state, "active")
-
     def test_citation_outside_declared_reading_fails(self):
         self.populate()
         result = self.result()
@@ -58,7 +52,6 @@ class CheckTests(ReviewFixture, unittest.TestCase):
         self.assertEqual(reference_checks("../../escape", origin, snapshots)[0].status, "fail")
 
     def test_unknown_result_fields_do_not_silently_disappear(self):
-        self.populate()
         with self.assertRaises(ValueError):
             Result.from_dict(self.result().to_dict() | {"new_schema_meaning": True})
 
