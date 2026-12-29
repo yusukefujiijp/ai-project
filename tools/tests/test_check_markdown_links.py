@@ -38,6 +38,7 @@ class MarkdownLinks(unittest.TestCase):
         self.assertEqual(cml.LINK.findall(text), ["a.md", "b.md", "c.md"])
 
     def test_link_left_behind_by_a_move_is_named(self):
+        # Good regression case: broken relative links caught locally in #77, #106 and #109.
         (problem,) = self.run_check({"a/one.md": "[x](../old/two.md)\n", "new/two.md": "x\n"})
         self.assertIn("a/one.md -> ../old/two.md", problem)
 
