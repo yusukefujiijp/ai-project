@@ -34,7 +34,7 @@ SNS投稿、Handoff、特定ファイル形式等では、対象を所有する�
 
 ## コピー用Queryを組み立てる
 
-現在の依頼と、既に選ばれた接続から、受け手に渡す本文を作る。Goal・対象・必要な方法・完了条件・現在のModeをそろえ、Query作成を理由に別Taskや新しい実行権限を加えない。接続自体の判断が必要ならnext-stepへ、現在地との整合が必要ならmap-current-positionへ接続する。
+現在の依頼と、既に選ばれた接続から、受け手に渡す本文を作る。Goal・対象・必要な方法・完了条件・現在のModeをそろえ、Query作成を理由に別Taskや新しい実行権限を加えない。接続自体の判断が必要ならnext-stepへ、現在地との整合が必要なら対象に応じてmap-threadまたはmap-arkへ接続する。
 
 Skillを使うコピー用Queryの共有原本URLと全文読解条件は、[共通条件](https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md#skill-query-portability)に従う。この条件を利用することから、別ProjectへArkのBoot・Thread固有契約を持ち込まない。
 

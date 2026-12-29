@@ -1,0 +1,4 @@
+# rule<TAB>name<TAB>reason. Remove a line when its violation is fixed; new violations are not added here without the owner approving it.
+frontmatter	ark-recall-portal	compatibility stub that points to recall-hub; no front matter by design (unverified, owner to confirm)
+unindexed	ark-recall-portal	old name of recall-hub; named in the Hub §2 prose, not a table row
+unindexed	map-ark-current-position	old name kept for compatibility; named in the Hub §2 prose, not a table row

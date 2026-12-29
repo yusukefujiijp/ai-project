@@ -63,7 +63,7 @@ Humanの対象指定を優先する。指定がなければ現在の役割・依
 
 ## 既存の入口と権限を保持する
 
-`map-current-position` は現在地全体を扱い、その中の残作業とGoalも保持する。本Skillは残作業の復元へ直接集中する入口であり、先に全体Map・Tree・Navigatorを作る必要はない。既存Mapの特定節を深掘りするQueryは、その指定範囲を保って使える。新Skillを理由に既存Queryを置換・改訂しない。
+`map-thread` はThread内、`map-ark` はArk全体の現在地を扱い、その中の残作業とGoalも保持する。本Skillは残作業の復元へ直接集中する入口であり、先に全体Map・Tree・Navigatorを作る必要はない。既存Mapの特定節を深掘りするQueryは、その指定範囲を保って使える。新Skillを理由に既存Queryを置換・改訂しない。
 
 `load`、`analyze-living-graph`、`living-review`、`next-step` は不足や目的に応じた補助であり、全件起動や登録を基本支援の条件にしない。本Skillは現在の仕事の第二原本・台帳ではない。個別の残件・私的会話をSkill本文へ蓄積しない。
 

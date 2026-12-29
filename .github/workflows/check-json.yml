@@ -1,0 +1,11 @@
+name: check-json
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_json.py

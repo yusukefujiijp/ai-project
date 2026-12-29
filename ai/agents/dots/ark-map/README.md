@@ -49,7 +49,7 @@ relocation_patch:
 
 ## 2. 共通の判断は既存の所有先を使う
 
-- 現在地の復元、Tree、Node & Edge、Evidenceの区別は [$map-current-positionスキル](../../../../skills/map-current-position/SKILL.md)
+- 現在地の復元、Tree、Node & Edge、Evidenceの区別は [$map-arkスキル](../../../../skills/map-ark/SKILL.md)
 - 理由と成立条件を持つ次の接続は [$next-stepスキル](../../../../skills/next-step/SKILL.md)
 - 保存先の選択、NO_CHANGE、競合・結果不明の扱いは [$saveスキル](../../../../skills/save/SKILL.md)
 - 共通権限・品質・停止は [AGENTS](../../../../AGENTS.md)、IdentityとRootは [ARK](../../../../ARK.md)

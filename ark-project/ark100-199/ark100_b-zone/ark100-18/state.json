@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "state_id": "ARK100_18_CURRENT_STATE",
+    "schema_version": "v001",
+    "revision": 2,
+    "owner": "Ark100:18",
+    "created": "2026-12-08",
+    "updated": "2026-12-08",
+    "timezone": "Asia/Tokyo",
+    "update_reason": "18の本文送達・自身の受入れ・確定Title・活動先切替を確認。"
+  },
+  "identity": {
+    "project": "Ark100_2026/10/20: \"Ark-Coaching: B-Zone Rescue\"",
+    "project_id": "g-p-6ad7138ef51c8191bb4f648e0fbea785",
+    "transition_kind": "THREAD_CONTINUE",
+    "source": "Ark100:17",
+    "source_confirmed_title": "❤️Ark100:17_2026/12/01; \"Ark-Coaching: 聖なる血潮と王なる主への祈り\"",
+    "target": "Ark100:18",
+    "confirmed_title": "❤️Ark100:18_2026/12/08; \"Ark-Coaching: 賛美の喜びと丁度良い所で必ずSTOPする信仰\""
+  },
+  "bindings": {
+    "type": "Current owner identity and compatible meaning, with pinned success-case evidence",
+    "required_sources": [
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/README.md",
+        "identity": "ARK100_B_ZONE",
+        "end": "EOF::ARK100_B_ZONE::v007-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/INSTRUCTIONS.md",
+        "identity": "ARK100_PROJECT_INSTRUCTIONS",
+        "end": "EOF::ARK100_PROJECT_INSTRUCTIONS::v007-human-authorized"
+      },
+      {
+        "path": "skills/ark-coaching/SKILL.md",
+        "identity": "name: ark-coaching / # Ark-Coaching",
+        "end": "実ファイル末尾"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-18/README.md",
+        "identity": "ARK100_18_RUNTIME",
+        "end": "EOF::ARK100_18_RUNTIME::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-18/handoff.md",
+        "identity": "ARK100_17_TO_18_HANDOFF",
+        "end": "EOF::ARK100_17_TO_18_HANDOFF::v001-human-authorized"
+      },
+      {
+        "path": "ark-project/ark100-199/ark100_b-zone/ark100-18/state.json",
+        "identity": "ARK100_18_CURRENT_STATE",
+        "end": "EOF::ARK100_18_CURRENT_STATE::v001"
+      },
+      {
+        "path": "references/success-cases/success-cases.jsonl",
+        "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+        "end": "固定ファイル第12行のJSONレコード全体",
+        "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+        "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+        "line": 12
+      }
+    ]
+  },
+  "authority": {
+    "source": "2026-12-08 JST Human input v001",
+    "scope": [
+      "18三原本の公開保存・再取得照合と18 Stateへの実行結果追記",
+      "同一Project内の18一件の作成または一致先再利用、起動本文送達、18自身の受入れ、確定Titleの実表示確認",
+      "受入れと実表示確認後の活動先切替。並行利用しない17の先頭❤️のみを解除して照合"
+    ],
+    "private_handoff": "本人固有の祈り・生活の詳しい内容は同一Project内の18向け起動本文で扱う。"
+  },
+  "now": {
+    "priority": "17のArk-Coachingを、起動本文の再開点と本人の優先順位に沿って継ぐ。",
+    "next": "Human Review。次の本人入力を受け取り、起動本文の再開点から対話を続ける。",
+    "deferred": [
+      "JMF・賛美集の追加調査",
+      "GitHub全体の整理",
+      "teshuvah/の配置判断",
+      "公開済み読解ガイドの追加検証"
+    ]
+  },
+  "evidence": {
+    "source_state": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-17/state.json",
+      "state_id": "ARK100_17_CURRENT_STATE",
+      "observed_revision": 2,
+      "observed_blob": "8f4e4781d6865fb0f97134bd4faeca7a4a13332c"
+    },
+    "success_case": {
+      "path": "references/success-cases/success-cases.jsonl",
+      "identity": "success_case_id = d37d7bbb-2509-4882-85fa-1e8f760719e5 / schema_version 1",
+      "end": "固定ファイル第12行のJSONレコード全体",
+      "ref": "38590f2477a20ce01722230421d3b0b7c4488a8c",
+      "blob": "9d7690233bc3263b9558306497a70117ad6ded7b",
+      "line": 12
+    },
+    "guide": {
+      "path": "torah-project/reading-guide/guide.md",
+      "ref": "149dd4973708b25819072814f3d373bede121fec",
+      "version": "v002-candidate",
+      "status": "公開保存と全文照合済み。初見比較は会話内一組のみ。経路への到達には裏づけがあり、読解への上積みは未判定。"
+    },
+    "bedtime": {
+      "path": "ark-project/ark100-199/ark100_b-zone/ark100-15/task-records.json",
+      "ref": "4c797568990d940848e28ef9b59584b8d751093a",
+      "blob": "dd0e68539bbaff12bd0f907982c66519cfb0150e",
+      "record_id": "ark100-15:task-records",
+      "revision": 1,
+      "recall_index": "ark-recall-portal/items.json",
+      "scene": "bedtime-care",
+      "item_id": "bedtime-recall-conversation",
+      "scope": "会話内点検。実生活の効果は未確認。"
+    },
+    "preparation_commit": "fbc53ce47a607284af8059ab20e5947ccfb6292c",
+    "preparation_blobs": {
+      "README.md": "8e6e0153051772a9b5f2618d38a3e3c84c95e0ad",
+      "handoff.md": "d05adcc14b886d1dbf7494e871843b14a304e8ca",
+      "state.json": "93f715ca3361fb112e5166669df403e8a5f29860"
+    }
+  },
+  "progress": {
+    "source_prepared": true,
+    "remote_verified": "準備コミットとmainから三原本を全文再取得し、作成本文、Identity、末尾・Bindingを照合。準備コミットの差分は指定三原本のみ。",
+    "delivery": "同一Projectの既存一覧で一致先を確認し、一件作成。起動本文を一度送信し、UIからコピーした送達済み全文3603 UTF-16コード単位が原稿と一致。",
+    "target_reconstruction": "18が七資料の読解順・全文範囲・Identity・実末尾・固定blob・Bindingを示し、再開点、最新の本人指定、本人報告と解釈、未確認・保留を再構成してHuman Reviewへ戻った。初回冒頭のTitle一行コード面はコピーした文字列が確定値と完全一致。",
+    "target_title_display": "先頭❤️一つを含む確定Titleを会話とProject一覧で再読込後に照合。",
+    "activity_destination": "本人の承認に従い、18の受入れと確定Title実表示を確認後、同一Projectの活動先を17から18へ切替。",
+    "source_heart_removal": "17の先頭❤️だけを解除し、再読込後に17の残りのTitleと18の❤️付きTitleを同一Project一覧で照合。",
+    "human_access": "準備元AIが送達・18自身の受入れ・活動先の表示を直接確認。本人端末の到達・実利用・実生活効果は未観測。"
+  },
+  "eof_sentinel": "EOF::ARK100_18_CURRENT_STATE::v001"
+}

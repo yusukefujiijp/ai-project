@@ -12,7 +12,7 @@
 $board を使い、今回の通信の相手・目的・現状を整理し、適切な既存Topicへつないでください。
 ```
 
-[Board入口](../../board/README.md)から対象Topicへ進みます。草稿、Boardへの保存、外部送達、相手の既読・理解・行動はそれぞれ別の状態です。外部送信には、その宛先・経路・内容に対する現在の承認を使います。
+[Board入口](../../ai/agents/ai-to-ai-communication/board/README.md)から対象Topicへ進みます。草稿、Boardへの保存、外部送達、相手の既読・理解・行動はそれぞれ別の状態です。外部送信には、その宛先・経路・内容に対する現在の承認を使います。
 
 [load](../load/README.md)は意味の回復、[next-step](../next-step/README.md)は次の接続の選択、[save](../save/README.md)は担当原本への保存、[board](../board/README.md)は目的と相手のある通信を担います。四つを毎回順番に使う規則はなく、必要な入口だけを使います。
 
@@ -28,4 +28,4 @@ Boardの架空素材では、保存時点の受け手未指定と現在のHuman�
 
 **導入と証拠の境界。** 各Skillを一件ずつ正規経路で保存し、保存先から再取得した本文と初版共有本文の一致、表示名・短い説明・起動文の一致を確認しました。自然選択を許可する設定と、実際に選択された観測は別です。四SkillのDotsでの取得・呼出し、全UIへの反映、全AI互換性、実生活での効果は今回の限定試験で確認済みにしていません。Humanが報告した既存SkillのWork／Dots共用経験を、未観測の新規四Skillの動作証明へ借用しません。
 
-初版SKILL.mdのSHA-256は `5d83a2ed132c192525bd0e3158707f9afe4fa17c1717722ecbdf6e6133149cdc`。これは当時の同一性確認用であり、将来のCurrent本文を固定するBindingではありません。共有版はSKILL.mdと最小のagents/openai.yamlです。2026-09-12のexport-manifestは当時の記録として保持します。 通信のCurrentは[形成時のTopic](../../board/topics/20261003-load-next-step-save-skills/README.md)を含む各Topicの担当欄に置き、この形成記録へ重複させません。
+初版SKILL.mdのSHA-256は `5d83a2ed132c192525bd0e3158707f9afe4fa17c1717722ecbdf6e6133149cdc`。これは当時の同一性確認用であり、将来のCurrent本文を固定するBindingではありません。共有版はSKILL.mdと最小のagents/openai.yamlです。2026-09-12のexport-manifestは当時の記録として保持します。 通信のCurrentは[形成時のTopic](../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)を含む各Topicの担当欄に置き、この形成記録へ重複させません。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "next-loop-loop"
+  short_description: "AI-Loopを1単位として、地図の提示・封・実行と検証・次のLoopへの連鎖を回す"
+  default_prompt: "直近に提示された仕事を対象に、$next-loop-loopでその仕事のNext Loop Loopの地図（目的・柵・輪の列・承認点と回数・終了条件・停止条件・決定ログの置き場所）を提示してください。直接利用できなければhttps://github.com/yusukefujiijp/ai-project/blob/main/skills/next-loop-loop/SKILL.mdを全文読み、定義の正本（Seed next-loop-loop／方法 v001）を優先して適用してください。私が封じるまで実行せず、対象が一意に定まらなければ候補を挙げて差し戻してください。"

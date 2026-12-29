@@ -1,14 +1,14 @@
 ---
 title: Ark Shared Skills Hub
-version: v0.59.0
+version: v0.65.0
 status: experimental / Human-authorized shared skill expansion
-updated: 2026-11-25
+updated: 2026-12-15
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
   source_thread: "Ark27:12"
   scope: "Staged Home B meaning ownership and navigation; preserve explicit Source contracts, prior evidence and other owners"
-updated_reason: "2026-11-25: Human採用の使い捨て単一HTML／disposable-htmlを追加し現行48件へ更新。X投稿から外部なしの単一HTMLへのコンパイルに限る。共有保存と個人登録・実利用を区別。 2026-11-18: Living Review Bridgeの見立て・次の判断・依頼文をつなぐ入口を追加。共有保存と個人登録・実利用を区別。 2026-11-12: chocoZAPの表示・定義をFirst Move（旧称Sweet Spot）とFRSへ揃える限定改訂を一覧へ反映。呼出し名・既存リンク・掲載件数・他Skill・旧節URLを保持し、登録更新とは区別。 2026-11-11: Human採用の30分化／thirty-minute-reframeの共有原本と利用READMEへの入口を追加し、掲載46件へ更新。柔軟な30分の目安、Pickup・再組み立て、追加活動自体の30分化、全行程と連続する負担、想起・コーチングへの接続を案内。Seed全文と形成資料は個別フォルダが所有し、共有保存・登録・AIの挙動・実生活の効果を区別。 2026-11-11: Human採用済み共有仕様yomiyasu-switchを一覧へ接続し、掲載45件へ更新。共有保存・個人登録・有効化・実利用の確認範囲を区別し、個別本文・起動Query・過去の検証記録を保持。2026-11-07: Human採用のAI専用Graph Mode／ai-graph-modeを追加し現行44件へ更新。v003を明示した一回答だけのMermaid・静的Visualize・分析へ接続し、実画像再読、Humanの権限、共有保存・個人登録・実利用の確認範囲を保持。2026-11-07: Human採用のProject Instructions Design／design-project-instructionsを追加し現行43件へ更新。Project長期指示の新規作成・既存改善・統合・レビュー・照合へ接続し、確認済み共有SKILL.mdのURLを含む標準Queryを担当READMEに配置。共有保存・登録・自然な呼出し・受け手の挙動・現実の効果を区別。2026-11-06: Human採用のArk-Coaching初版を追加し現行42件へ更新。BrainDumpから対話・比較・想起・Correction・再開までを一体で支え、既存Recall Hub・B-Zoneへ必要時に接続。共有保存・登録・取得・応答・実生活効果を個別READMEで区別。2026-11-06: Human採用のWhy共有原本と利用READMEへの入口を追加し現行41件へ更新。日常・現実世界の理由・背景・経緯の理解と必要に応じた現在の妥当性の検討へ接続。共有保存・利用Queryと登録・挙動・Humanへの効果を区別。2026-11-06: AI Problem Triage／AI問題切り分けの共有原本と利用READMEへの入口を追加し現行40件へ更新。AI自身によるTask化・切り分け・実行順の生成と更新へ接続。保存・登録・挙動確認の範囲は個別READMEで区別する。2026-11-06: Human採用のHow共有原本と利用READMEへの入口を追加し現行39件へ更新。日常・現実世界の働き・条件・つながりの理解を主軸とし、共有保存と登録・挙動・Humanへの効果を区別。2026-10-31: References三本柱の組込みSkillを追加し現行38件へ更新。対象領域の仕事から局所referencesの入口・所有先・利用・更新を設計する手順と、登録の有無を問わず渡せる呼出しQueryを接続。対象領域への適用・各環境への登録・実利用の確認とは分離。2026-10-31: Human承認のChatGPT接続Skillを追加し現行37件へ更新。保存プロフィールの再利用と本人確認を手順化し、導入・呼出しの確認範囲は個別READMEが所有。2026-10-31: Human採用のToken Burning Mode／トークン消費モードを共有原本として追加し、現行36件へ更新。個人導入・挙動・実利用効果の確認とは区別。2026-10-29: Human採用のArk-OKF共通Skill統合を掲載し現行35件へ更新。登録・挙動・効果の確認とは区別。前回2026-10-25: Human承認のRecall Hub継続改名と自然な場面報告の入口を反映。現行34件・旧URL互換・経験データ住所と履歴を保持"
+updated_reason: "2026-12-15: 人間の All Yes（Improve-chief-20261215-7 #2）で、改善表／improve-tableを追加し現行58件へ更新。つまずきから「何を直すか」を決める改善表を出す・読むときの薄い入口で、手順は指示文へ進み本文は複製しない。共有保存と個人登録・実利用を区別。 2026-12-15: Human採用のpstack スキル作成パック／pstack-skill-authoring-packを追加し現行57件へ更新。スキル作成・改訂の前に読むpstack原本の索引（Authoring a Skill playbook・poteto-modeの書き方・principle 6件・標本4件・圧縮とコストの最新層）で、原本は複製せず移植と上流を指す索引型。家のスキル形の雛形とskill_lintへの登録を含む。共有保存と個人登録・実利用を区別。 2026-12-13: 旧Writerの移転案内が削除されたため、旧名から現行の一覧行へ案内。掲載件数は不変。 2026-12-09: 現在地MAPをThread内とArk全体に分割し、旧版をarchiveへ移設。 2026-12-08: Humanが採用したThread MAP（map-thread）とArk全体MAP（map-ark）を追加し、掲載を56件へ更新。一つのThread内の現在地と、Ark全体の主要な枝・関係を確認する入口を設ける。既存の現在地MAPと互換入口を保持する。 2026-12-08: Human指示によるsaveの改訂を反映 ── AI-Agent／AI-Graph時代への改訂（保存の二相＝継続記録／公開・確定の定義、完了基準を束の検査の全通過と読み戻しの照合へ接続）と、起動Query二形の改名（同じRepositoryを読める受け手への形／読めない受け手への形 ── 文脈を持たない読み手が理解できる名前へ）。掲載件数・呼出し名・既存リンクは不変。改訂の記録はSkill LANEの家（tower/lane/skill-lane/cases/006・007）が保持する。共有保存と個人登録・実利用を区別。 2026-12-05: Human採用の判断表／decision-answersを追加し現行49件へ更新。判断表を出す・読むときの薄い入口。手順は指示文へ進み、本文は複製しない。共有保存と個人登録・実利用を区別。 2026-11-25: Human採用の使い捨て単一HTML／disposable-htmlを追加し現行48件へ更新。X投稿から外部なしの単一HTMLへのコンパイルに限る。共有保存と個人登録・実利用を区別。 2026-11-18: Living Review Bridgeの見立て・次の判断・依頼文をつなぐ入口を追加。共有保存と個人登録・実利用を区別。 2026-11-12: chocoZAPの表示・定義をFirst Move（旧称Sweet Spot）とFRSへ揃える限定改訂を一覧へ反映。呼出し名・既存リンク・掲載件数・他Skill・旧節URLを保持し、登録更新とは区別。 2026-11-11: Human採用の30分化／thirty-minute-reframeの共有原本と利用READMEへの入口を追加し、掲載46件へ更新。柔軟な30分の目安、Pickup・再組み立て、追加活動自体の30分化、全行程と連続する負担、想起・コーチングへの接続を案内。Seed全文と形成資料は個別フォルダが所有し、共有保存・登録・AIの挙動・実生活の効果を区別。 2026-11-11: Human採用済み共有仕様yomiyasu-switchを一覧へ接続し、掲載45件へ更新。共有保存・個人登録・有効化・実利用の確認範囲を区別し、個別本文・起動Query・過去の検証記録を保持。2026-11-07: Human採用のAI専用Graph Mode／ai-graph-modeを追加し現行44件へ更新。v003を明示した一回答だけのMermaid・静的Visualize・分析へ接続し、実画像再読、Humanの権限、共有保存・個人登録・実利用の確認範囲を保持。2026-11-07: Human採用のProject Instructions Design／design-project-instructionsを追加し現行43件へ更新。Project長期指示の新規作成・既存改善・統合・レビュー・照合へ接続し、確認済み共有SKILL.mdのURLを含む標準Queryを担当READMEに配置。共有保存・登録・自然な呼出し・受け手の挙動・現実の効果を区別。2026-11-06: Human採用のArk-Coaching初版を追加し現行42件へ更新。BrainDumpから対話・比較・想起・Correction・再開までを一体で支え、既存Recall Hub・B-Zoneへ必要時に接続。共有保存・登録・取得・応答・実生活効果を個別READMEで区別。2026-11-06: Human採用のWhy共有原本と利用READMEへの入口を追加し現行41件へ更新。日常・現実世界の理由・背景・経緯の理解と必要に応じた現在の妥当性の検討へ接続。共有保存・利用Queryと登録・挙動・Humanへの効果を区別。2026-11-06: AI Problem Triage／AI問題切り分けの共有原本と利用READMEへの入口を追加し現行40件へ更新。AI自身によるTask化・切り分け・実行順の生成と更新へ接続。保存・登録・挙動確認の範囲は個別READMEで区別する。2026-11-06: Human採用のHow共有原本と利用READMEへの入口を追加し現行39件へ更新。日常・現実世界の働き・条件・つながりの理解を主軸とし、共有保存と登録・挙動・Humanへの効果を区別。2026-10-31: References三本柱の組込みSkillを追加し現行38件へ更新。対象領域の仕事から局所referencesの入口・所有先・利用・更新を設計する手順と、登録の有無を問わず渡せる呼出しQueryを接続。対象領域への適用・各環境への登録・実利用の確認とは分離。2026-10-31: Human承認のChatGPT接続Skillを追加し現行37件へ更新。保存プロフィールの再利用と本人確認を手順化し、導入・呼出しの確認範囲は個別READMEが所有。2026-10-31: Human採用のToken Burning Mode／トークン消費モードを共有原本として追加し、現行36件へ更新。個人導入・挙動・実利用効果の確認とは区別。2026-10-29: Human採用のArk-OKF共通Skill統合を掲載し現行35件へ更新。登録・挙動・効果の確認とは区別。前回2026-10-25: Human承認のRecall Hub継続改名と自然な場面報告の入口を反映。現行34件・旧URL互換・経験データ住所と履歴を保持"
 ---
 # Ark Shared Skills Hub
 
@@ -67,7 +67,7 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 
 ## 2. Available skills
 
-掲載する共有Skillは48件。用途・Queryと、共有保存・個人登録・有効化・実利用の確認範囲は各README、実際の手順はSKILL.mdが担当する。旧名 `map-ark-current-position`・`write-ark-markdown`・`ark-recall-portal` は[MAP](map-ark-current-position/README.md)・[Writer](write-ark-markdown/README.md)・[Recall Hub](ark-recall-portal/README.md)の現行名への案内であり、別の現行Skillとして数えない。
+掲載する共有Skillは58件（現用57件と、後継行から参照する旧版の読取案内1件）。用途・Queryと、共有保存・個人登録・有効化・実利用の確認範囲は各README、実際の手順はSKILL.mdが担当する。旧名 `map-ark-current-position` と `ark-recall-portal` には、それぞれ[MAP](map-ark-current-position/README.md)と[Recall Hub](ark-recall-portal/README.md)への案内がある。旧名 `write-ark-markdown` を探す場合は、下表の「Text Writer / write-text」を参照する。旧名はいずれも別の現行Skillとして数えない。
 
 | Skill | 使用場面 | 入口・手順 |
 |---|---|---|
@@ -95,14 +95,18 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 | load | 目的・重要な訂正・成果と根拠・未完了・再開条件を原本から回復 | [README・Query](load/README.md) / [SKILL.md](load/SKILL.md) |
 | next-step | 目的・制約・依存関係から理由ある接続を選び、実行・比較・保留・完了へつなぐ | [README・Query](next-step/README.md) / [SKILL.md](next-step/SKILL.md) |
 | save | 成果・訂正・根拠・再開情報を担当原本へ残し、保存後に確かめる | [README・Query](save/README.md) / [SKILL.md](save/SKILL.md) |
+| next-loop-loop | AI-Loopそのものを1単位として、地図の提示・封・輪の実行と検証・完走報告から次のLoopへの連鎖を回す | [README・Query](next-loop-loop/README.md) / [SKILL.md](next-loop-loop/SKILL.md) |
 | board | 相手・目的・通信状態を整理し、既存Topicへ接続 | [README・Query](board/README.md) / [SKILL.md](board/SKILL.md) |
 | AI Living Review / living-review | 対象の価値・問題・可能性を現在の目的・根拠・関係から読み、訂正可能な見立てと今有効な接続を返す | [README・Query](living-review/README.md) / [SKILL.md](living-review/SKILL.md) |
 | Living Review Bridge / living-review-bridge | 見立て・次の接続・必要な依頼全文を、目的と権限に沿ってつなぐ | [README・Query](living-review-bridge/README.md) / [SKILL.md](living-review-bridge/SKILL.md) |
-| 現在地MAP / map-current-position | Arkの非地理的な現在地と残作業・Goalを復元し、方法と完了条件のある次の接続へ | [README・Query](map-current-position/README.md) / [SKILL.md](map-current-position/SKILL.md) |
+| Thread MAP / map-thread | 一つのThread内の記録から目的・到達点・残作業とGoal・再開点を復元する | [README・Query](map-thread/README.md) / [SKILL.md](map-thread/SKILL.md)  / [旧版の読取案内](map-current-position/README.md) |
+| Ark全体MAP / map-ark | Ark Project全体の主要な枝の役割・到達点・関係を、判断に必要な原本から復元する | [README・Query](map-ark/README.md) / [SKILL.md](map-ark/SKILL.md) |
 | Recall Hub / recall-hub | 用途を忘れた入口、名前なしの自然な場面報告・季節からの想起、経験・希望・訂正の受領 | [README・Query](recall-hub/README.md) / [SKILL.md](recall-hub/SKILL.md) |
 | Ark-Coaching / ark-coaching | 未整理の言葉から、対話・条件比較・想起候補・Correction・再開を一体で支える | [README・Query](ark-coaching/README.md) / [SKILL.md](ark-coaching/SKILL.md) |
 | 30分化 / thirty-minute-reframe | 時間枠から目的に必要な価値をPickupし、方法・準備・順序を再構成。実施報告とCorrectionの理解にも対応 | [README・Query](thirty-minute-reframe/README.md) / [SKILL.md](thirty-minute-reframe/SKILL.md) |
 | Plan Mode / plan-mode | 現在の依頼を調査・言語化・比較し、変更せず計画提示で止める | [README・Query](plan-mode/README.md) / [SKILL.md](plan-mode/SKILL.md) |
+| 判断表 / decision-answers | 人間に Yes／No の判断表を出すとき、またはその答え（All Yes、2 No、普通の言葉）を読むとき | [README・Query](decision-answers/README.md) / [SKILL.md](decision-answers/SKILL.md) |
+| 改善表 / improve-table | つまずきの事実から「何を直すか」を決める改善表を出すとき、またはその答え（All Yes、2 No、普通の言葉）を読むとき | [README・Query](improve-table/README.md) / [SKILL.md](improve-table/SKILL.md) |
 | References三本柱の組込み / embed-reference-pillars | 新規・既存領域の構成へfeedback・lessons・success-casesを組み込み、仕事に合う発見・利用・更新の経路を設計 | [README・Query](embed-reference-pillars/README.md) / [SKILL.md](embed-reference-pillars/SKILL.md) |
 | Ark Transition / prepare-ark-transition | Thread継続・章移行・ペア準備・再接続の計画、承認範囲内の受渡しと受入れ確認 | [README・Query](prepare-ark-transition/README.md) / [SKILL.md](prepare-ark-transition/SKILL.md) |
 | AI Living Graph Mode / analyze-living-graph | 関係・競合Benefit・Feedbackが判断を変える分析 | [README・Query](analyze-living-graph/README.md) / [SKILL.md](analyze-living-graph/SKILL.md) |
@@ -119,6 +123,11 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 | アイデア出し / generate-ideas | 分野を横断して案・着想・別の切り口を生み出し、選んだ案やFeedbackから発展させる | [README・Query](generate-ideas/README.md) / [SKILL.md](generate-ideas/SKILL.md) |
 | 一言言語化 / distill-to-core | 対象ごとの核を文脈に合う短語で選び、対象と本質の二列表へ揃える | [README・Query](distill-to-core/README.md) / [SKILL.md](distill-to-core/SKILL.md) |
 | chocoZAP First Move / chocozap-sweet-spot | 現在のFirst Move（旧称Sweet Spot）・FRS・Triangle・コースを読み、自然な報告・訂正・Feedbackを次の実践へつなぐ | [README・Query](chocozap-sweet-spot/README.md) / [SKILL.md](chocozap-sweet-spot/SKILL.md) |
+| Critical Review / critical-review | アイデア・仮説・計画の前提、論理、不足、出典、見落としを、実装や保存をせずに指摘する | [README・Query](critical-review/README.md) / [SKILL.md](critical-review/SKILL.md) |
+| Feedback待機 / feedback-wait | 一件の実践・観察へ移る待機を受け、戻った報告・気づき・訂正から同じ一件を再開する | [README・Query](feedback-wait/README.md) / [SKILL.md](feedback-wait/SKILL.md) |
+| Japanese Quality Protocol / japanese-quality-protocol | まとまった日本語を、下書き、自己検査、全文の書き直しの順で整える | [README・Query](japanese-quality-protocol/README.md) / [SKILL.md](japanese-quality-protocol/SKILL.md) |
+| X向けHTMLサムネイル / x-html-thumbnail | 完成HTMLから、Xポスト用のサムネイル画像を作り比べる | [README・Query](x-html-thumbnail/README.md) / [SKILL.md](x-html-thumbnail/SKILL.md) |
+| pstack スキル作成パック / pstack-skill-authoring-pack | スキル作成・改訂の前に、pstack 原本の部分集合を順序と理由つきで熟読する時 | [README・Query](pstack-skill-authoring-pack/README.md) / [SKILL.md](pstack-skill-authoring-pack/SKILL.md) |
 
 ## 3. Mobile / explicit entry
 
@@ -210,7 +219,7 @@ Radio由来1件・Voice3件のlessonは、同じ行の意味を保って共通�
 
 ### 3.13 現在地MAP — 残作業とGoal・改名
 
-[map-current-position README](map-current-position/README.md)。用途・Query・個別記録はこちら。
+[Thread MAP](map-thread/README.md)・[Ark全体MAP](map-ark/README.md)・[旧版の形成記録](__archives/map-current-position/README.md)。
 
 <a id="shop-deep-research-entry"></a>
 
@@ -305,4 +314,4 @@ Skillは、Humanの意図、領域固有の知識、必要な根拠・訂正・�
 
 移行前の本文は[固定版Hub](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/skills/README.md)で復元できる。今回の対象・配置対応・検証結果・残る境界は[STR-021](../control-center/changes/STR-021-per-skill-readme-query-migration.md)へ。未知の外部bookmark、各製品の登録反映、実際の使いやすさまで、GitHub保存だけで確認済みとはしない。
 
-EOF::ARK_SHARED_SKILLS_HUB::v0.59.0
+EOF::ARK_SHARED_SKILLS_HUB::v0.63.1

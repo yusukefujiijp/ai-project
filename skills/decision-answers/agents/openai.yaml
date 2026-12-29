@@ -1,0 +1,4 @@
+interface:
+  display_name: "判断表 / decision-answers"
+  short_description: "Yes／Noの判断表を出し、人間の答えを読む"
+  default_prompt: "$decision-answers を使い、判断表を出す・読む場面では、次の指示文を読んで従ってください。直接利用できない場合は、指示文を全文読んで適用してください。読めなければ、内容を推測せず、指示文の本文を貼ってもらってください。\nhttps://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md\nhttps://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md"

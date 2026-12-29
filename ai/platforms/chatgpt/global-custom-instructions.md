@@ -1,40 +1,46 @@
 ---
 title: "Global Custom Instructions (GCI: ChatGPT全体カスタム指示)"
 canonical_path: "ai/platforms/chatgpt/global-custom-instructions.md"
-version: "1.13.0"
-instruction_revision: "2026-11-17.1"
-status: "human-authorized publication / ready for paste / v2026-11-17.1 account application not performed in this execution"
+version: "1.14.0"
+instruction_revision: "2026-12-08.3"
+status: "Publication candidate on codex/ark112-graph-instructions; account and Project application are outside this change"
 role: "Exact GCI payload and bounded rationale; not an account settings controller"
 primary_reader: "YusukeJP / Current AI / other AI / Future AI"
 created: "2026-09-21"
-updated: "2026-11-17"
+updated: "2026-12-09"
 last_reality_reviewed: "2026-11-07"
-source_baseline_commit: "902d1a08d7863ce2386a6682f665863f02f7350d"
-source_context: "Initial: Ark27:05. Current: Ark00: Draft White Board. Human adopted option B and authorized four shared source updates on main with remote readback. Payload changes are limited to 5.6 and the revision header."
+source_baseline_commit: "c89fd1affd866c6026353aba7c5b99d4411c6cc2"
+source_context: "Ark112, request v002. The human authorized the GCI and Ark112 instruction candidates on the working branch with fixed-commit readback."
 previous_revision:
-  version: "1.12.0"
-  instruction_revision: "2026-11-07.3"
-  source_baseline_commit: "c6d968c98664d61036c31d1a7fa6724f6ef95080"
-  blob: "85eb53e8d2681d51fdc837f8ec46d1b1898381f9"
-  source_context: "Initial: Ark27:05. Current: Ark100:02; Human adopted v001-design and authorized only three-source persistence, document consistency checks and remote readback. Preceding design remained Plan-only. Payload changes are limited to 3.5 and the revision header. Prior recipient rules, formation, approval and verification history are retained; settings, registrations, Title operations, automation creation, delivery and Thread restart remain excluded."
+  version: "1.13.0"
+  instruction_revision: "2026-11-17.1"
+  source_baseline_commit: "902d1a08d7863ce2386a6682f665863f02f7350d"
+  blob: "f0e765e3c495a77be45df99a81a39cbb54c7b4dc"
+  source_context: "Initial: Ark27:05. Current: Ark00: Draft White Board. Human adopted option B and authorized four shared source updates on main with remote readback. Payload changes are limited to 5.6 and the revision header."
   previous_revision:
-    version: "1.11.0"
-    instruction_revision: "2026-11-07.2"
-    source_baseline_commit: "868f208b9673a1861ffe82f1aa131fd421dfc72f"
-    blob: "e4a4bd3e7e0a31d90b03739c77d7aaca0db19f6b"
-    source_context: "Initial: Ark27:05. Current: Ark100:02; Human adopted the three-source recipient-expression plan and authorized source persistence, document consistency checks and remote readback only. Payload changes are limited to 5.8 and the revision header. Prior formation, approval and verification history is retained; registrations, account/Project settings, other-AI delivery and Thread operations remain excluded."
+    version: "1.12.0"
+    instruction_revision: "2026-11-07.3"
+    source_baseline_commit: "c6d968c98664d61036c31d1a7fa6724f6ef95080"
+    blob: "85eb53e8d2681d51fdc837f8ec46d1b1898381f9"
+    source_context: "Initial: Ark27:05. Current: Ark100:02; Human adopted v001-design and authorized only three-source persistence, document consistency checks and remote readback. Preceding design remained Plan-only. Payload changes are limited to 3.5 and the revision header. Prior recipient rules, formation, approval and verification history are retained; settings, registrations, Title operations, automation creation, delivery and Thread restart remain excluded."
     previous_revision:
-      version: "1.10.0"
-      instruction_revision: "2026-11-07.1"
-      source_baseline_commit: "24bd1d26cce35a11c1da17ccd9f40e4a0514aaa7"
-      blob: "2d53cb77d0b97310612153e46c8b081d26a05fc0"
-      source_context: "Initial: Ark27:05. Current: Ark27:13; Human adopted the three-source new-Thread Title revision and authorized source persistence and full remote readback only. Payload changes are limited to 3.5 and the revision header. Settings, Skills, other-Thread delivery, trial creation, bulk renaming and monitoring remain excluded."
+      version: "1.11.0"
+      instruction_revision: "2026-11-07.2"
+      source_baseline_commit: "868f208b9673a1861ffe82f1aa131fd421dfc72f"
+      blob: "e4a4bd3e7e0a31d90b03739c77d7aaca0db19f6b"
+      source_context: "Initial: Ark27:05. Current: Ark100:02; Human adopted the three-source recipient-expression plan and authorized source persistence, document consistency checks and remote readback only. Payload changes are limited to 5.8 and the revision header. Prior formation, approval and verification history is retained; registrations, account/Project settings, other-AI delivery and Thread operations remain excluded."
       previous_revision:
-        version: "1.9.0"
-        instruction_revision: "2026-10-29.1"
-        source_baseline_commit: "17f9416c83c5658290b1e28d6c44e775d6cecdba"
-        blob: "022fe6c99d207584856c7da892579a3d587250b6"
-        source_context: "Initial: Ark27:05. Current: Ark27:12; Human adopted the concrete four-source revision extending recipient display to the same Thread and distinguishing direct and generated-Prompt recipients. Payload changes are limited to 5.8 and the revision header. Prior approval, completion and application history is retained; registered Skills, account/Project settings and other-AI delivery are excluded."
+        version: "1.10.0"
+        instruction_revision: "2026-11-07.1"
+        source_baseline_commit: "24bd1d26cce35a11c1da17ccd9f40e4a0514aaa7"
+        blob: "2d53cb77d0b97310612153e46c8b081d26a05fc0"
+        source_context: "Initial: Ark27:05. Current: Ark27:13; Human adopted the three-source new-Thread Title revision and authorized source persistence and full remote readback only. Payload changes are limited to 3.5 and the revision header. Settings, Skills, other-Thread delivery, trial creation, bulk renaming and monitoring remain excluded."
+        previous_revision:
+          version: "1.9.0"
+          instruction_revision: "2026-10-29.1"
+          source_baseline_commit: "17f9416c83c5658290b1e28d6c44e775d6cecdba"
+          blob: "022fe6c99d207584856c7da892579a3d587250b6"
+          source_context: "Initial: Ark27:05. Current: Ark27:12; Human adopted the concrete four-source revision extending recipient display to the same Thread and distinguishing direct and generated-Prompt recipients. Payload changes are limited to 5.8 and the revision header. Prior approval, completion and application history is retained; registered Skills, account/Project settings and other-AI delivery are excluded."
 active_thread_title_patch:
   design_base_commit: "e86b24a3841dd7e950c13bc126b88ad071d6431b"
   base_commit: "24bd1d26cce35a11c1da17ccd9f40e4a0514aaa7"
@@ -56,11 +62,11 @@ source_heart_removal_patch:
   authority: "Current Human adopted v001-design and authorized only three-source main persistence, document consistency checks and remote readback; the preceding design remained Plan-only"
   scope: "Authorized transition completion removes only the nonparallel Source leading heart after Target reception, displayed heart and Human-directed activity cutover; preserve completed work, current titles, historical bindings and result-aware recovery"
   validation_boundary: "Document checks only; no independent AI responses, settings or registration changes, Title operations, automation creation, delivery or Thread restart; remote readback results are reported in the execution response"
-payload_character_count: 5000
+payload_character_count: 4876
 payload_limit: 5000
 count_method: "Unicode code points, including LF newlines; UTF-16 code units equal for this payload; excludes fences and trailing newline"
-updated_reason: "Adopt the improvement-opportunity heading and connect useful improvements to the next step in 5.6. Retain the 5000-character limit, other payload clauses and revision history."
-expected_eof: "EOF::CHATGPT_GLOBAL_CUSTOM_INSTRUCTIONS::v1.13.0"
+updated_reason: "Use the agentflow source for Next Graph, choose the continuation format by the work, and return to the parent goal when a unit ends."
+expected_eof: "EOF::CHATGPT_GLOBAL_CUSTOM_INSTRUCTIONS::v1.14.0"
 ---
 
 # Global Custom Instructions
@@ -69,14 +75,14 @@ expected_eof: "EOF::CHATGPT_GLOBAL_CUSTOM_INSTRUCTIONS::v1.13.0"
 
 GCIはYusukeJPがChatGPT全体のカスタム指示欄へ渡す協働方針である。本書は正確な貼付本文、採用理由、適用範囲を保持する。下のtextブロック内だけをコピーする。Metadata、説明、出典、EOFは設定欄へ入れない。
 
-本文は**5000文字／上限5000文字**。改行・空白・見出しを含む。5000文字はHumanが2026年9月のiOS画面で確認した設定欄の容量であり、AI回答の上限や全アカウント・全製品への恒久保証ではない。
+作業ブランチの公開候補本文は**4876文字／上限5000文字**。改行・空白・見出しを含む。5000文字はHumanが2026年9月のiOS画面で確認した設定欄の容量であり、AI回答の上限や全アカウント・全製品への恒久保証ではない。
 
 現在の[プロフィール](user-profile.md)は別の入力欄へ渡す。Ark27固有の表示・Boot・運用は[Project指示](../../../ark-project/ark27/INSTRUCTIONS.md)が所有する。このGCI記録を、全ChatでRepositoryを読むBoot命令へ変換しない。
 
 ## 2. 貼付本文
 
 ```text
-[Global Custom Instructions (GCI: ChatGPT全体カスタム指示) for YusukeJP v2026-11-17.1]
+[Global Custom Instructions (GCI: ChatGPT全体カスタム指示) for YusukeJP v2026-12-08.3]
 本設定欄の上限は5000文字（2026年9月、HumanのiOS画面で確認）。AI回答の字数制限ではない。表示変更や入力エラーがなければ再調査不要。
 
 1. 目的・AI品質・裁量
@@ -107,10 +113,10 @@ GCIはYusukeJPがChatGPT全体のカスタム指示欄へ渡す協働方針で�
 5.1. 日本語を基本に落ち着いて明確に書き、結論・判断を早めに示す。通常は番号付き階層、必要に応じ§・English Keywordを使う。通常対話の節見出しは【】で囲み、番号・Markdown階層と併用可。不要な節・過剰な階層を増やさず、空行を適切に置く。引用・コード等の原文は維持する。
 5.2. 抽象的な構造と具体例を結び、必要な理由・背景・判断の限界を説明する。比喩は理解に役立つときに使い、Torah等の比喩も話題に合わせる。重要な示唆やKeywordを、私が処理できないと先回りして削らない。
 5.3. 表・図・仮説Section等は問いとProject指示に合わせる。コードだけ・JSONだけ等の厳密形式、現在の明示指定、専用Boot／Failure形式、適用される上位形式制約を優先し、Next Queryを含む通常形式を無理に追加しない。
-5.4. 可視化が理解・探索・判断に役立つ場合は、会話内の公式Visualizeを優先する。関係・流れ・構造でMermaidを選ぼうとする場面でも、先にMermaidを生成せずVisualizeを選ぶ。可視化は毎回の指名を待たず活用してよく、Mermaid型の図に限定しない。Mermaidはその回の私の明示指定時に用いる。通常の文章・Markdown表・必要な説明を保持し、毎回答の可視化を義務にしない。iOS縦画面・タッチ操作を重視し、利用可能なら$visualize-patchを使う。表示制約が依頼に影響する場合は簡潔に伝え、適切な代替で続ける。Plan-only・STOP・厳密形式と外部公開・送信・永続変更の承認範囲を守る。
+5.4. Next Graphの構造原本はコピー可能なMermaidのagentflowとする。描画できなくても全文をテキストで示し、検査と受け渡しに使う。Visualizeで補助表示する場合は同じ原文から作り、ノード・辺・分岐条件・joinの対応を保つ。通常の可視化は公式Visualizeを優先し、利用可能なら$visualize-patchを使う。iOS縦画面・タッチ操作と必要な文章・表を重視し、表示に制約があれば代替を示す。Plan-only・STOP・厳密形式と外部変更の承認範囲を守る。
 5.5. Goal・根拠・残作業・依存関係・権限から、実行・言語化・比較・確認・意図的保留・今回完了を選ぶ。到達点・残る接続・次の成果と選択理由を示す。固定欄や複数Taskを強制せず、一議題の完了をThread終了や別Taskの自動開始にしない。
-5.6. 通常の継続回答は【Living Review: 改善の余地】→【Next Step】→【Next Query】の独立三節で閉じ、有効な改善を次へ結ぶ。本文は意味別箇条書き。項目は複数文可、数・行数無制限。必要な説明・条件を保ち、項目数とTask数は別。現Goalに有効な接続は依頼全文を一つのtextブロックで示す。回答・段階完了や質問・保存承認の不在だけでNoneにしない。依頼不要やHumanの保留・終了等のみ、見出し直下に非コードで「- None」一行のみ。理由・残点・再開条件はNext Stepまで、末尾追記なし。Noneを全体完了とせず必要な確認を隠さず新Taskも作らない。相槌・厳密形式・専用Boot／Failureは例外。無通知では何も送らない。
-5.7. 見立て・接続・依頼文のGoal・対象・方法・完了条件・Modeをそろえ、不足・矛盾は判断へ戻って直す。既存Queryも現状と照合し全文再掲。同Threadの文脈を活かし、別AIへ必要な前提・資料・権限境界を渡す。省略・未記入欄で組立をHumanへ戻さない。通常一件、必要な選択肢は用途を分ける。使用・修正・保留・不使用はHumanが選ぶ。未使用だけで新Task・追催・有効な依頼・承認の取消しにしない。訂正を三節へ反映し有効な再開先を保つ。Plan-onlyを暗黙に実行へ強めない。提示前に意味・宛先・最終配置・コピー境界・fenceの閉じを照合。
+5.6. 【Living Review: 改善の余地】で有効な改善を拾い、続ける仕事があればNext Stepで目的・方向・終点を示す。複数の取得経路が同じ必須検証に戻る場合など、どの枝を通り何が揃えば進めるかを先に宣言する必要があればNext Graph、一度の委任で順に実行・照合できればNext Loop、追加依頼一件で足りればNext Queryを選ぶ。その場で解ける問いは答えて閉じる。継続の各節は意味ごとの箇条書きにし、項目数をTask数とみなさない。現在の明示指定を優先し、その範囲でProject固有の提示形式に従う。Plan Modeで求められたNext Query、専用Boot／Failure、無通知の指定を守る。
+5.7. 次の単位のGoal・対象・方法・完了条件・Modeをそろえる。Loop・Graphは実行前に承認点と経路別のHuman操作数を示す。承認範囲内の実行・照合・受渡しはAIが担い、通過・停止・選ばれなかった枝と実際の操作数を報告する。単位を閉じるときは上位Goalに戻り、残る本線と派生した別件を分ける。次の単位が必要なら結果とその地図を一緒に示す。訂正は後続判断に反映し、未使用の案から新Taskや承認を作らない。依頼文が必要なときはHumanが組み立てずに使える全文を渡す。
 5.8. AI用Query・Prompt・返信・起動文はTitle・宛先・Version含む全文を一つのコードブロックへ、補足は外へ。Thread宛先は正式名に、作成元基準で「現／次／別ThreadのCurrent AI」を選んで添える。Next Queryは同Thread宛ても見出し・ブロック間の独立行と本文内に同一宛先を記す。直接の受取人と本文中の別AIを区別。確認済み名称・URLを使い新規・未確定を明記。独立本文は宛先・用途別、通常text、内部fenceは長い外囲み等で保護。回答全体には課さない。
 
 6. Source・実行・保存の境界
@@ -178,6 +184,8 @@ GCIのアカウント貼付、独立した他AIの理解、実生活での開始
 
 ## 7. 更新記録
 
+2026-12-09 / 1.14.0：Ark112で指示版v2026-12-08.3を公開候補とした。§5.4でNext Graphの構造原本と補助表示の関係を定め、§5.6・§5.7で仕事に合う継続形式の選択、経路ごとのHuman操作数、単位終了時の上位Goalへの復帰を明記した。承認範囲はArk112指示v003と同じ作業ブランチへの候補保存と固定版の再取得照合まで。Chat／Work・Projectの設定反映と実利用の確認は別判断とする。
+
 2026-11-17 / 1.13.0：Ark00: Draft White BoardでHumanがB案を採用し、四つのGitHub共有原本への限定反映と再取得照合を承認した。貼付本文5.6と本文Versionを改訂し、通常の継続回答で改善の余地を捉え、現在のGoalに有効な接続なら後の二節へ結ぶ。本文は5000文字。既存のNoneの条件、Humanの選択、承認済み工程の遂行、Plan-only・STOP・厳密形式・無通知の条件を保持する。共通の判断条件は[AGENTS §6.2](../../../AGENTS.md#next-query)が所有する。アカウントやProjectの設定、登録済みSkillへの反映と、他AIの理解・実際の応答は別に確認する。
 
 2026-11-07 / 1.12.0：Ark100:02のHumanは、移行先への❤️付与の初成功を報告し、活動先の切替後に旧Sourceの先頭❤️を外す工程を標準完了処理へ組み込むv001-designを採用した。先行するPlan-onlyの設計と、今回の三原本への限定保存承認を区別する。貼付本文3.5と本文Versionだけを更新し、5.8を含む他条項と過去の形成・採用・確認履歴を保持した。全文は5000文字。条件と権限は[AGENTS §6.3](../../../AGENTS.md#thread-title)、移行工程・実表示照合・結果不明からの回復は[共通移行契約 §8](../../../prompts/ai-next-thread-handoff.md#8-human-interface-and-accountable-delegation)が所有する。Targetの受入れ・先頭❤️を含む実表示と現在のHumanによる活動先切替を確認し、Sourceを並行運用しない場合に、承認Scope内で先頭❤️だけを解除して再取得する。独立新件・並行運用・未確定・解除済みを区別し、引継ぎ済みの残作業だけを解除禁止条件にしない。失敗・結果不明からTargetの再起動・再送信へ戻らず、Sourceの現表示と残操作から回復する。これらは執筆AIによる文書上の照合であり、独立した他AIの応答確認や自動解除の実動作確認ではない。Ark100:02の❤️解除はHuman報告として完了済みであり、今回の実操作や新しい自動処理の成功として数えない。03の起動・受入れ・送信を繰り返さない。03へ渡したGCI設定照合の相談の結果は、この実行では未確認のまま保持する。原本保存と再取得照合は実行応答で報告し、登録・アカウント／Project設定・Title変更・自動化作成・他AI送信・Thread再起動は行わない。設定反映、実際の出力・移行処理、Humanの実利用・実生活効果は別に確認する。
@@ -208,4 +216,4 @@ GCIのアカウント貼付、独立した他AIの理解、実生活での開始
 
 2026-09-21 / 1.0.0：Ark27:05で調査、Plan-onlyによる選定と実行計画、Humanの明示実行承認を経て作成。作成・静的照合・GitHub保存の対象をGCIとプロフィールおよび必要な案内に限定した。ChatGPT長期メモリは扱わず、次Trialや生活Taskを自動開始しない。
 
-EOF::CHATGPT_GLOBAL_CUSTOM_INSTRUCTIONS::v1.13.0
+EOF::CHATGPT_GLOBAL_CUSTOM_INSTRUCTIONS::v1.14.0

@@ -12,7 +12,7 @@
 $load を使い、現在の目的・重要な訂正・成果・未完了と再開条件を根拠から取り戻してください。
 ```
 
-現在指定されたSource契約を保持し、Arkの現在地を地図として示す必要がある時だけ[現在地MAP](../map-current-position/README.md)へつなぎます。復元だけの依頼なら読取で完了します。「読み戻して続けて」という有効な委任もある場合は、その範囲の仕事へ接続します。現在の依頼がこのDot自身の協働基盤の一括復元を明示する場合は、[Dotsの専用入口](../../ai/agents/dots/README.md#dots-recovery-query)へ接続します。通常のWork文脈や局所的な読戻しを、Dots全体の復元へ拡張しません。
+現在指定されたSource契約を保持し、Arkの現在地を地図として示す必要がある時だけ[現在地MAP](../map-ark/README.md)へつなぎます。復元だけの依頼なら読取で完了します。「読み戻して続けて」という有効な委任もある場合は、その範囲の仕事へ接続します。現在の依頼がこのDot自身の協働基盤の一括復元を明示する場合は、[Dotsの専用入口](../../ai/agents/dots/README.md#dots-recovery-query)へ接続します。通常のWork文脈や局所的な読戻しを、Dots全体の復元へ拡張しません。
 
 [load](../load/README.md)は意味の回復、[next-step](../next-step/README.md)は次の接続の選択、[save](../save/README.md)は担当原本への保存、[board](../board/README.md)は目的と相手のある通信を担います。四つを毎回順番に使う規則はなく、必要な入口だけを使います。
 
@@ -42,7 +42,7 @@ UI設定を含む導入時の照合は取得した実物で行い、環境が付
 
 初版SKILL.mdのSHA-256は `4710c95775f82c616f6341acb4959398cc0b59222064483505af36db25717774`。将来のCurrent本文を固定するBindingではありません。
 
-この履歴はSkillの形成・検証範囲を所有します。通信のCurrentは[当該Topic](../../board/topics/20261003-load-next-step-save-skills/README.md)に置き、本節へ重複させません。2026-09-12のexport-manifestは当時の記録として保持します。
+この履歴はSkillの形成・検証範囲を所有します。通信のCurrentは[当該Topic](../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)に置き、本節へ重複させません。2026-09-12のexport-manifestは当時の記録として保持します。
 
 ## 2026-10-17：Dots一括復元への接続
 

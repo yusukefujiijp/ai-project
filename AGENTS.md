@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.20-candidate"
+version: "v004.23-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-11-17"
+updated: "2026-12-15"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -195,7 +195,22 @@ living_review_direction_patch:
   authority: "Current Human adopted option B and authorized four shared source updates on main with remote readback"
   scope: "Section 6.2 heading and the link from a useful improvement opportunity to Next Step and Next Query"
   validation_boundary: "Shared text and remote persistence only. Account and Project settings, registered Skills, other runtimes and behavioral effects are separate."
+q_keybindings_retirement_patch:
+  date: "2026-12-05"
+  base_commit: "54d16512fc2ca8314eed22f5ff6987af45c33a97"
+  change_record: "control-center/changes/STR-027-q-keybindings-retirement.md"
+  authority: "Current Human adopted the q-keybindings retirement plan (Decision-chief-20261205-11) and authorized a branch PR; merge remains Human"
+  scope: "Replace the living shorthand read route with a one-line retirement notice, remove the Role Map row and the shorthand adoption sentence, and keep the ark-keybindings anchor plus prior patch records"
+decision_answers_convention_patch:
+  date: "2026-12-05"
+  base_commit: "5a412ae47e854307b39fad4d57975c4871af8fce"
+  change_record: "control-center/changes/STR-028-decision-answers-convention.md"
+  authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
+  scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-15: Add one non-boot pointer in section 6.2 to the shared improve-table convention, next to the decision-answers pointer (Improve-chief-20261215-7 #1). Not a startup read; no other AGENTS text changes."
+  - "2026-12-05: Point section 6.2 at the shared decision-answers convention only when a Yes/No table is issued or read (STR-028). Not a startup read."
+  - "2026-12-05: Retire the q shorthand convention (STR-027). Startup no longer requires keybindings/README.md. Preserve prior patch records, full Next Query presentation, and Human choice."
   - "2026-11-17: Direct ordinary continuation reviews toward evidence-based improvement opportunities. Preserve Human choice, valid delegation, None and dedicated output conditions."
   - "2026-11-07: Make Source leading-heart removal and displayed-result verification a scoped transition completion step in section 6.3; preserve independent and parallel Threads, already-completed operations, transferred work, historical bindings and current Human authority."
   - "2026-11-07: Add source-relative recipient expressions in section 6.2 and preserve direct-recipient, portable-query, copying, history and authority boundaries; connect GCI and the shared handoff contract without changing registrations or settings."
@@ -245,16 +260,13 @@ updated_reason:
 
 <a id="ark-keybindings"></a>
 
-Ark協働を開始・文脈復元する時は、[共通キーバインディング原本](keybindings/README.md)の適用と読解状況を確認する。未確認なら、短縮入力の有無や意味の認識を待たず、先頭Metadataから本文末尾まで読む。既存の必須Source・読取順・Identity・Binding・Exact EOFを保持し、通常の協働へ入るまでに共通入力の解釈を成立させる。同一性と適用条件を確認できる自身の読解は第4節に従って再利用する。
-
-原本が取得できない、または適用関係が解決できない場合は、第2.1節に従い、影響する短縮入力の解釈・実行と最小の回復方法を示す。影響しない明確な依頼まで一律に停止しない。補助のexamples.mdは理解確認・改訂時に用い、毎回の必須読込にはしない。
+q 短縮入力規約は 2026-12-05 に引退した（[STR-027](control-center/changes/STR-027-q-keybindings-retirement.md)）。起動・文脈復元時の必読ではない。
 
 ## 1. Role Map / 文書の身分を混ぜない
 
 - [README.md](README.md): Ark全体の意味と入口、Repositoryの案内を所有する。AIを主読者とし、Humanが理解・訂正できる形を保つ。局所READMEはDomain入口やRuntimeも担うため、その宣言を確認する。
 - [ARK.md](ARK.md): 既存の明示Sourceとして本文・Identity・EOFを保持する。現在の説明所有と旧Sourceの適用関係は[§4.2](#home-b-source-compatibility)へ。
 - [AGENTS.md](AGENTS.md): Repository共通のAgent判断・権限・読取・実行契約。
-- [keybindings/README.md](keybindings/README.md): Ark共通の短縮入力の意味・対象・Mode継承・不足時の扱い。各Threadの具体的な対象Queryや作業状態は、そのThreadと担当記録が所有する。
 - [ark-project/README.md](ark-project/README.md): 番号付きArk領域の現在の入口・担当・Topologyを所有する。Ark全体やRepository全体と同一視しない。
 - Nearest README / Handoff / Manifest: Current Domain、Thread Identity、Mission、Binding、Required Read。
 - Applicable Project INSTRUCTIONS.md: Project固有の協働・表示・運用指示。適用範囲を確認して読む。
@@ -431,7 +443,7 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 
 他AI・Future AI・Dots・Bots・Agents等へ渡す場合も、Humanへ導入状況別のQuery選択やリンクの後付けを戻さない。受け手の仕事に必要なSkillと資料を含め、生成側が内部で使った全Skillを列挙しない。
 
-本節は共通条件を所有する。本文を組み立てる判断は[Text Writer](https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md)、接続選択はnext-step、現在地との整合はmap-current-positionが担う。本文提示、原本の取得・読解、導入、受け手の理解・実利用、実行承認を区別する。
+本節は共通条件を所有する。本文を組み立てる判断は[Text Writer](https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-text/SKILL.md)、接続選択はnext-step、現在地との整合は対象に応じてmap-threadまたはmap-arkが担う。本文提示、原本の取得・読解、導入、受け手の理解・実利用、実行承認を区別する。
 
 <a id="next-query"></a>
 
@@ -455,7 +467,7 @@ Thread宛てのQuery・Prompt・返信・起動文では、確認済みの正式
 
 通常のNext Queryでは、本文外の宛先、コピー本文内の宛先、本文が仕事を依頼する相手、Next Stepが示す入力先を照合する。引用・過去に送達した本文・固定Bindingを一括置換せず、再利用して新しく提示するQueryには現在の宛先関係を適用する。
 
-既存の宛先は、取得済み原本や現在の会話で確認できたサービス・Project・Thread・AI等の正式名から、場所と受け手を一意に特定するために必要なものを使う。確認済みURLがあれば添え、名称・URLを推測しない。新規Threadは作る場所・受け手の役割・必要な条件を示し、未作成と作成状態未確認を区別する。宛先が特定できなければ、不足と最小の回復方法をNext Stepまでに示し、必要なら宛先を解決する同Thread向けの依頼へつなぐ。未確定の転送本文は草案として保留し、そのまま送れるNext Queryにはしない。表示の有無だけで既存の委任や短縮入力の意味を変えず、権限と採用条件は各所有原本に従う。
+既存の宛先は、取得済み原本や現在の会話で確認できたサービス・Project・Thread・AI等の正式名から、場所と受け手を一意に特定するために必要なものを使う。確認済みURLがあれば添え、名称・URLを推測しない。新規Threadは作る場所・受け手の役割・必要な条件を示し、未作成と作成状態未確認を区別する。宛先が特定できなければ、不足と最小の回復方法をNext Stepまでに示し、必要なら宛先を解決する同Thread向けの依頼へつなぐ。未確定の転送本文は草案として保留し、そのまま送れるNext Queryにはしない。表示の有無だけで既存の委任の意味を変えず、権限と採用条件は各所有原本に従う。
 
 三節でGoal・対象・必要な方法・完了条件・Modeを一致させる。同じThreadの既知文脈は活かし、別AI・Future AIへ渡す場合は必要な前提・資料・権限境界を本文内に含める。必要な原本の取得先と読解を示し、Skillを使うQueryの共有原本URLと全文読解は[第6.1節の共通条件](#skill-query-portability)に従う。短さのために意味を削ったり、省略記号や未記入欄で組立をHumanへ戻したりしない。通常は一件とし、必要な選択肢だけ用途を明示して分ける。
 
@@ -465,11 +477,13 @@ Noneは今回提示するNext Queryの不在だけを表す。全体の残作業
 
 HumanはNext Queryを使う・修正する・保留する・使わないことを選べる。未使用だけを理由に新しい未完了Taskや追催を作らず、有効な依頼・承認の取消しとも推定しない。Humanの訂正を三節の見立て・判断・依頼文へ反映する。最新Correctionで議題を切り替えた場合は、有効な再開先を保持し、保留した議題や別のGoalを自動開始しない。Modeを変える接続を提案する場合は、その変更を三節へ反映して明示し、現在の実行承認と同一視しない。表示・引用・称賛から権限を作らず、実際の現在の依頼から解決する。有効な委任で遂行可能な工程は完了まで進め、追加のContinue待ちとしてHumanへ送り返さない。
 
-Next Queryを短縮入力で採用する場合は、[キーバインディング原本](keybindings/README.md)を適用する。本節が所有する依頼全文の提示・コピー境界・Humanの選択権を保持し、キーの意味をここへ重複定義しない。原本への初回・復元時の読取経路は[第0節](#ark-keybindings)に従う。
-
 将来AI間の受渡しへ利用する場合も、依頼文そのものから送信・実行・再委任の権限を作らず、その時点で有効な対象・相手・情報・操作の承認範囲に従う。この可能性の記載を、自動実行の採用や開始にしない。
 
 提示前に、三節の見立て・選んだ接続・依頼文のGoal・対象・宛先・必要な方法・完了条件・Mode、見出し・最終配置・本文全体のコピー境界・fenceの閉じを確認する。依頼本文を提示する場合は、宛先の内外表示と、本文が仕事を依頼している相手の一致も確かめる。必要な表示の欠落や不一致があれば、現在の指示と確認済み資料から解決し、解決できない時は第2.1節に従い、片方を勝手に選んだり、未確定の転送本文をそのまま送れるNext Queryにしたりしない。形成の出来事とHuman評価は[成功事例](references/success-cases/next-query-as-continuation-interface.md)を参照する。共通規定の運用原本は本節であり、事例を第二の指示原本にしない。
+
+判断表（Yes/No表）を出す・読む時だけ、[conventions/decision-answers.md](ai/agents/ai-to-ai-communication/conventions/decision-answers.md)を参照する。起動時の必読ではない。
+
+改善表（実際につまずいた事実から「何を直すか」を決める表）を出す・読む時だけ、[conventions/improve-table.md](ai/agents/ai-to-ai-communication/conventions/improve-table.md)を参照する。判断表は何を許すか、改善表は何を直すか。起動時の必読ではない。
 
 <a id="thread-title"></a>
 

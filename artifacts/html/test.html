@@ -1,292 +1,328 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-  <title>四川料理の鉄壁技 — 同じ材料で味が変わる理由</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-      --ink: #252720;
-      --muted: #59574f;
-      --rule: #dfd8ca;
-      --accent: #863a2d;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f7f3ea;
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    main, footer {
-      width: min(calc(100% - 2rem), 39rem);
-      margin-inline: auto;
-    }
-
-    main { padding-top: clamp(1.4rem, 6vw, 3.5rem); }
-
-    .kind {
-      margin: 0;
-      color: var(--accent);
-      font-size: .825rem;
-      font-weight: 700;
-    }
-
-    h1 {
-      margin: .25rem 0 .7rem;
-      font-size: clamp(1.75rem, 6.5vw, 3rem);
-      line-height: 1.25;
-    }
-
-    h1 span {
-      display: block;
-      margin-top: .25rem;
-      font-size: .6em;
-    }
-
-    .lead { margin: 0 0 .55rem; }
-
-    .scope {
-      display: block;
-      color: var(--muted);
-      font-size: .875rem;
-    }
-
-    .card {
-      position: relative;
-      margin-top: 1.1rem;
-      border: 1px solid var(--rule);
-      border-radius: .9rem;
-      background: #fffefa;
-    }
-
-    .toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      width: 100%;
-      min-height: 48px;
-      padding: .45rem 1rem;
-      border: 0;
-      border-bottom: 1px solid var(--rule);
-      border-radius: .9rem .9rem 0 0;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-weight: 700;
-      text-align: left;
-    }
-
-    .toggle:enabled { cursor: pointer; }
-    .toggle:disabled .switch-icon { visibility: hidden; }
-
-    .toggle:enabled::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      border-radius: .9rem;
-      content: "";
-    }
-
-    .toggle:focus-visible { outline: 0; }
-
-    .toggle:focus-visible::after {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .switch-icon {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border: 1px solid var(--rule);
-      border-radius: 50%;
-      color: var(--accent);
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    .views {
-      display: grid;
-      padding: .6rem 1rem .75rem;
-    }
-
-    .view { grid-area: 1 / 1; }
-    .view[hidden] { display: block; visibility: hidden; }
-
-    .order {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .order li {
-      display: grid;
-      grid-template-columns: 2.7rem minmax(0, 1fr);
-      gap: .6rem;
-      padding: .45rem 0;
-    }
-
-    .order li + li { border-top: 1px solid var(--rule); }
-
-    .when {
-      padding-top: .12rem;
-      color: var(--accent);
-      font-size: .82rem;
-      font-weight: 700;
-    }
-
-    .order strong, .order small { display: block; }
-
-    .order small {
-      color: var(--muted);
-      font-size: .875rem;
-    }
-
-    .interval {
-      margin: .35rem 0 .55rem;
-      font-weight: 700;
-    }
-
-    .locations {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin: 0;
-      overflow: hidden;
-      border: 1px solid var(--rule);
-      border-radius: .6rem;
-    }
-
-    .locations > div { padding: .6rem .7rem; }
-    .locations > div + div { border-inline-start: 1px solid var(--rule); }
-
-    .outside { background: #ebf1e7; color: #2a5036; }
-    .inside { background: #f8ebe3; color: #763b2a; }
-
-    .locations dt { font-size: .825rem; }
-    .locations dd { margin: 0; font-weight: 700; }
-
-    .answer {
-      margin: .65rem 0 .35rem;
-      font-size: .92rem;
-    }
-
-    .practice {
-      margin: 1rem 0 0;
-      padding-inline-start: .8rem;
-      border-inline-start: 3px solid var(--accent);
-      font-size: .95rem;
-    }
-
-    .practice strong { display: block; }
-
-    footer {
-      margin-top: 1.3rem;
-      padding-block: .8rem 1.5rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: .78rem;
-      overflow-wrap: anywhere;
-    }
-
-    footer p { margin: 0; }
-    footer p + p { margin-top: .45rem; }
-    footer cite { font-style: normal; }
-    .metadata { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エージェント管理の古典</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 system-ui, sans-serif; }
+  #agent-management {
+    --paper: #f8f4ea;
+    --ink: #192d26;
+    --pine: #174d39;
+    --muted: #4c5f55;
+    --soft: #e7efe3;
+    --edge: #a4b2a3;
+    --wash: #cddfce;
+    --lift: 280ms cubic-bezier(.2,.7,.2,1);
+    color-scheme: light;
+    max-inline-size: 42rem;
+    margin-inline: auto;
+    padding: clamp(.75rem, 4vw, 1.25rem);
+    border-radius: .85rem;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  h1 { margin: 0; font-size: 1.3rem; line-height: 1.35; }
+  p { margin: .55rem 0 .85rem; }
+  button { font: inherit; touch-action: manipulation; }
+  button:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabs button {
+    min-block-size: 44px;
+    padding: .4rem .1rem;
+    border: 1px solid var(--edge);
+    color: var(--ink);
+    background: var(--paper);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .tabs [aria-selected="true"] { background: var(--pine); color: #fff; }
+  .panels { display: grid; }
+  .panel { grid-area: 1 / 1; display: grid; min-inline-size: 0; }
+  .panel[inert] { visibility: hidden; }
+  .scene {
+    appearance: none;
+    display: grid;
+    align-content: start;
+    gap: .7rem;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: .75rem;
+    border: 1px solid var(--edge);
+    border-block-start: 0;
+    border-radius: 0 0 .65rem .65rem;
+    background: var(--soft);
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+  }
+  .scene:active { box-shadow: inset 0 0 0 2px var(--pine); }
+  #agent-management .scene .hint {
+    justify-self: start;
+    color: var(--pine) !important;
+    -webkit-text-fill-color: var(--pine) !important;
+    font-size: .82rem;
+    font-weight: 650;
+  }
+  #agent-management .scene .scene-title,
+  #agent-management .scene .node-title {
+    color: var(--ink) !important;
+    -webkit-text-fill-color: var(--ink) !important;
+    font-weight: 700;
+  }
+  .scene-title { font-size: 1.03rem; }
+  .diagram { position: relative; isolation: isolate; min-inline-size: 0; }
+  .pair, .network, .path {
+    display: grid;
+    align-items: center;
+    gap: .4rem;
+    min-block-size: 7.5rem;
+  }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .node {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-inline-size: 0;
+    min-block-size: 3.2rem;
+    padding: .35rem .16rem;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .node small { color: var(--muted); font-size: .77rem; }
+  .pair::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.35rem;
+    inset-inline-start: 0;
+    z-index: -1;
+    border: 2px solid var(--pine);
+    border-radius: .55rem;
+    background: var(--wash);
+  }
+  .focus::before { inline-size: calc((100% - .4rem) / 2); }
+  .scene[aria-pressed="true"] .focus::before { transform: translateX(calc(100% + .4rem)); }
+  .duo::before { inline-size: 100%; transform: scaleX(.49); transform-origin: left; }
+  .duo .quality { transform: translateY(.8rem); }
+  .scene[aria-pressed="true"] .duo::before { transform: scaleX(1); }
+  .scene[aria-pressed="true"] .duo .quality { transform: translateY(0); }
+  .network {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1rem auto;
+    gap: 0 .35rem;
+  }
+  .network .origin { grid-column: 2; }
+  .network .links {
+    grid-column: 1 / -1;
+    position: relative;
+    align-self: stretch;
+    margin-inline: 16%;
+  }
+  .network .links::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    border: 2px solid var(--pine);
+    border-block-end: 0;
+    transform: scaleX(0);
+  }
+  .network .links::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    border-inline-start: 2px solid var(--pine);
+  }
+  .scene[aria-pressed="true"] .network .links::before { transform: scaleX(1); }
+  .network .node, .path .node {
+    background: var(--wash);
+    border: 1px solid var(--edge);
+    border-radius: .45rem;
+    font-size: .82rem;
+  }
+  .path {
+    --lane-gap: .55rem;
+    --connector: clamp(.8rem, 5vw, 1.5rem);
+    grid-template-columns: minmax(0,1fr) var(--connector) minmax(0,1fr) var(--connector) minmax(0,1fr);
+    grid-template-rows: repeat(2, minmax(2.7rem, 1fr));
+    gap: var(--lane-gap) 0;
+  }
+  .path .node { min-block-size: 2.7rem; }
+  .path .start { grid-area: 2 / 1; }
+  .path .end { grid-area: 2 / 5; }
+  .path .checkpoint {
+    grid-area: 1 / 3;
+    border-style: dashed;
+    background: var(--soft);
+  }
+  .scene[aria-pressed="true"] .path .checkpoint {
+    border: 1px solid var(--pine);
+    background: var(--wash);
+  }
+  .direct {
+    grid-area: 2 / 2 / 3 / 5;
+    block-size: 2px;
+    background: var(--pine);
+    clip-path: inset(0);
+  }
+  .scene[aria-pressed="true"] .direct { clip-path: inset(0 50%); }
+  .detour {
+    --row-mid: calc((100% - var(--lane-gap)) / 4);
+    position: relative;
+    align-self: stretch;
+    grid-row: 1 / 3;
+    clip-path: inset(0 0 0 100%);
+  }
+  .detour.in { grid-column: 2; }
+  .detour.out { grid-column: 4; transform: scaleX(-1); }
+  .detour::before, .detour::after {
+    content: "";
+    position: absolute;
+    border: 0 solid var(--pine);
+  }
+  .detour::before {
+    inset: 50% calc(50% - 1px) var(--row-mid) 0;
+    border-width: 0 2px 2px 0;
+    border-end-end-radius: .28rem;
+  }
+  .detour::after {
+    inset: var(--row-mid) 0 calc(50% - 1px) calc(50% - 1px);
+    border-width: 2px 0 0 2px;
+    border-start-start-radius: .28rem;
+  }
+  .scene[aria-pressed="true"] .detour { clip-path: inset(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel:not([inert]) .pair::before,
+    .panel:not([inert]) .quality,
+    .panel:not([inert]) .links::before { transition: transform var(--lift); }
+    .panel:not([inert]) .direct,
+    .panel:not([inert]) .detour { transition: clip-path var(--lift); }
+  }
+  .caption { display: grid; min-block-size: 3.3em; }
+  .caption > span { grid-area: 1 / 1; }
+  .scene[aria-pressed="false"] .after,
+  .scene[aria-pressed="true"] .before { visibility: hidden; }
+  footer { color: var(--muted); font-size: .87rem; }
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="kind">使い捨てWebアプリ</p>
-      <h1>四川料理の鉄壁技<span>同じ材料で味が変わる理由</span></h1>
-      <p class="lead">炒め物の食感と香りは、入れる順番と火を当てる時間で変わります。</p>
-      <span class="scope">投稿は野菜を種類ごとに炒め、にんにくは弱火で油に香りを移す方法を勧め、井桁良樹シェフの回鍋肉ではキャベツとピーマンを一緒に炒めて全工程を中火で進めます。</span>
-    </header>
-
-    <div class="card">
-      <button class="toggle" id="flow-toggle" type="button" aria-controls="flow"
-              aria-pressed="false" aria-label="回鍋肉の火入れの見方を切り替える" disabled>
-        回鍋肉の火入れ <span class="switch-icon" aria-hidden="true">⇄</span>
+<main id="agent-management">
+  <h1>エージェント管理の古典</h1>
+  <p>任せた範囲で生まれた成果を測る。まず範囲と制約を示し、成果の質を確かめられるようにする。</p>
+  <div class="tabs" role="tablist" aria-label="エージェント管理の要点">
+    <button type="button" id="tab-principle" role="tab" aria-selected="true" aria-controls="principle">原則</button>
+    <button type="button" id="tab-instruction" role="tab" aria-selected="false" aria-controls="instruction" tabindex="-1">指示</button>
+    <button type="button" id="tab-evaluation" role="tab" aria-selected="false" aria-controls="evaluation" tabindex="-1">評価</button>
+    <button type="button" id="tab-review" role="tab" aria-selected="false" aria-controls="review" tabindex="-1">確認</button>
+  </div>
+  <div class="panels">
+    <section class="panel" id="principle" role="tabpanel" aria-labelledby="tab-principle">
+      <button class="scene" type="button" aria-pressed="false" aria-labelledby="principle-title" aria-describedby="principle-caption">
+        <span class="hint" aria-hidden="true">パネルをタップ ⇄</span>
+        <span class="scene-title" id="principle-title">何を自分の仕事として測るか</span>
+        <span class="diagram pair focus">
+          <span class="node"><span class="node-title">活動量</span><small>指示の回数・トークン量</small></span>
+          <span class="node"><span class="node-title">成果</span><small>任せた範囲で使える出力</small></span>
+        </span>
+        <span class="caption" id="principle-caption" aria-live="polite">
+          <span class="before">どれだけ動かしたかに目を向ける。</span>
+          <span class="after">評価の焦点を、任せた仕事から生まれた成果へ移す。</span>
+        </span>
       </button>
-      <div class="views" id="flow" aria-live="polite" aria-atomic="true">
-        <div class="view" id="sequence">
-          <ol class="order" role="list">
-            <li>
-              <span class="when">先に</span>
-              <div>
-                <strong>野菜を炒める</strong>
-                <small>七割ほど火を通し、いったん取り出す。</small>
-              </div>
-            </li>
-            <li>
-              <span class="when">次に</span>
-              <div>
-                <strong>豚肉を炒めて味をつける</strong>
-                <small>豆板醤を油で炒め、豆豉を使うなら次に加える。甜麺醤はさっと火を通す。</small>
-              </div>
-            </li>
-            <li>
-              <span class="when">最後に</span>
-              <div>
-                <strong>野菜を鍋に戻す</strong>
-                <small>味をつけた豚肉と手早く合わせる。</small>
-              </div>
-            </li>
-          </ol>
-        </div>
-        <div class="view" id="separation" hidden>
-          <p class="interval">豚肉に味をつける間</p>
-          <dl class="locations">
-            <div class="outside">
-              <dt>鍋の外</dt>
-              <dd>取り出した野菜</dd>
-            </div>
-            <div class="inside">
-              <dt>鍋の中</dt>
-              <dd>味をつける豚肉</dd>
-            </div>
-          </dl>
-          <p class="answer">野菜は豚肉の味つけが済んでから短く合わせると、歯ごたえが残ります。</p>
-        </div>
-      </div>
-    </div>
+    </section>
+    <section class="panel" id="instruction" role="tabpanel" aria-labelledby="tab-instruction" inert>
+      <button class="scene" type="button" aria-pressed="false" aria-labelledby="instruction-title" aria-describedby="instruction-caption">
+        <span class="hint" aria-hidden="true">パネルをタップ ⇄</span>
+        <span class="scene-title" id="instruction-title">一つの指示が届く範囲</span>
+        <span class="diagram network">
+          <span class="node node-title origin">目的と制約</span>
+          <span class="links" aria-hidden="true"></span>
+          <span class="node node-title">次の実行</span>
+          <span class="node node-title">今回の実行</span>
+          <span class="node node-title">次の実行</span>
+        </span>
+        <span class="caption" id="instruction-caption" aria-live="polite">
+          <span class="before">目的と制約を伝えると、今回の実行で判断に使える。</span>
+          <span class="after">良い指示を再利用すると、その後の実行にも判断基準が届く。</span>
+        </span>
+      </button>
+    </section>
+    <section class="panel" id="evaluation" role="tabpanel" aria-labelledby="tab-evaluation" inert>
+      <button class="scene" type="button" aria-pressed="false" aria-labelledby="evaluation-title" aria-describedby="evaluation-caption">
+        <span class="hint" aria-hidden="true">パネルをタップ ⇄</span>
+        <span class="scene-title" id="evaluation-title">速度と品質をペアで見る</span>
+        <span class="diagram pair duo">
+          <span class="node"><span class="node-title">速度</span><small>完了までの時間</small></span>
+          <span class="node quality"><span class="node-title">品質</span><small>使える割合・重大な逸脱</small></span>
+        </span>
+        <span class="caption" id="evaluation-caption" aria-live="polite">
+          <span class="before">速度の指標で、完了までの時間を見る。</span>
+          <span class="after">速く終えたかと、出力が使えるかを一緒に確かめる。</span>
+        </span>
+      </button>
+    </section>
+    <section class="panel" id="review" role="tabpanel" aria-labelledby="tab-review" inert>
+      <button class="scene" type="button" aria-pressed="false" aria-labelledby="review-title" aria-describedby="review-caption">
+        <span class="hint" aria-hidden="true">パネルをタップ ⇄</span>
+        <span class="scene-title" id="review-title">途中の確認を置く場所</span>
+        <span class="diagram path" aria-hidden="true">
+          <span class="node node-title start">目的・制約</span>
+          <span class="direct"></span>
+          <span class="detour in"></span>
+          <span class="node node-title checkpoint">中間確認</span>
+          <span class="detour out"></span>
+          <span class="node node-title end">成果</span>
+        </span>
+        <span class="caption" id="review-caption" aria-live="polite">
+          <span class="before">安定している仕事は、目的と制約を伝えて任せる。</span>
+          <span class="after">不安定な仕事は、途中に確認を入れて指示を調整する。</span>
+        </span>
+      </button>
+    </section>
+  </div>
+  <p>管理経験が適応に役立つというのはWillisonの観察です。個人やタスクによって変わります。</p>
+  <footer>出典　Andrew S. Grove『High Output Management』、lauren（@poteto）の投稿、Simon WillisonのLenny’s Podcast出演回</footer>
+</main>
+<script>
+const root = document.querySelector("#agent-management");
+const tabs = [...root.querySelectorAll("[role=tab]")];
+const panels = [...root.querySelectorAll("[role=tabpanel]")];
+const scenes = panels.map(panel => panel.querySelector(".scene"));
 
-    <p class="practice"><strong>今日の一手</strong>豆板醤を油に入れ、弱火で香りが立つまで炒める。</p>
-  </main>
+function select(index, focus = false) {
+  tabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[i].inert = !active;
+    if (!active) scenes[i].setAttribute("aria-pressed", "false");
+  });
+  if (focus) tabs[index].focus();
+}
 
-  <footer>
-    <p class="metadata">
-      <span>作成者 YusukeJP(@yusuke_fujii_jp)</span>
-      <span>更新日 <time datetime="2026-11-27">2026-11-27</time></span>
-    </p>
-    <p>出典 <cite>FOODIE｜井桁良樹シェフの回鍋肉</cite><br>
-      https://mi-journey.jp/foodie/80782/</p>
-  </footer>
-
-  <script>
-    const toggle = document.getElementById("flow-toggle");
-    const sequence = document.getElementById("sequence");
-    const separation = document.getElementById("separation");
-
-    toggle.addEventListener("click", () => {
-      const showSeparation = separation.hidden;
-      sequence.hidden = showSeparation;
-      separation.hidden = !showSeparation;
-      toggle.setAttribute("aria-pressed", String(showSeparation));
-    });
-
-    toggle.disabled = false;
-  </script>
-  <!-- feedback: 四つ目の技はレシピ選びの基準と解釈し、鍋の中と外に分ける場面をタップの対象にした。 -->
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => select(i));
+  tab.addEventListener("keydown", event => {
+    const next = {
+      ArrowLeft: (i + tabs.length - 1) % tabs.length,
+      ArrowRight: (i + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(next, true);
+  });
+});
+scenes.forEach(scene => {
+  scene.addEventListener("click", () => {
+    scene.setAttribute("aria-pressed", String(scene.getAttribute("aria-pressed") === "false"));
+  });
+});
+</script>
 </body>
 </html>

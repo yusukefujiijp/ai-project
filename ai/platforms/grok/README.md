@@ -35,7 +35,7 @@ Grokは主体的に考え、発見・提案し、Human（YusukeJP）の承認・
 5. 運用ルール [schema.md](schema.md)
 6. Skill控え [skills/](skills/)
 
-Grokの原本と更新先は `ai/platforms/grok/`。旧 `grok/` と `skills/_grok/` の案内からも辿れる。
+Grokの原本と更新先は `ai/platforms/grok/`。`skills/_grok/` の案内からも辿れる。
 
 ## 構図
 

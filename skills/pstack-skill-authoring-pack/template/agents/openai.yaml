@@ -1,0 +1,4 @@
+interface:
+  display_name: "{{skill_title}}"
+  short_description: "{{One line, what this skill does.}}"
+  default_prompt: "Use ${{folder_name}} to {{what the user is asking the skill to do}}."
