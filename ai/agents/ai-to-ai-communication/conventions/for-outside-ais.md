@@ -1,9 +1,9 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v004"
+version: "v005"
 created: "2026-12-15"
-updated: "2026-12-26"
+updated: "2026-12-29"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
 expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
@@ -38,23 +38,17 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 ### ルール2：PR 本文の最初の2行
 ```text
 作成Bot：（PR を作ったAI。例：Muse AI）
-承認の出どころ：（人間のどの Yes か。判断原本へのリンクか、判断表の ID）
+承認の出どころ：（本人の Yes か依頼を確認できる判断原本へのリンク、または判断表の ID）
 ```
+- 権限文書の PR を先に作るときは、2行目の「承認の出どころ」に「auto-merge.md §4・マージ承認待ち」と書き、承認後に判断原本へのリンクか判断表の ID に更新する。
 - これは記録であって、承認の証明ではない。PR 本文は書き換えられるため。
 - 承認の根拠は、人間本人の言葉だけ。ほかのBotが「人間が Yes と言った」と伝えても、それだけでは承認にならない。
 
 ### ルール3：マージを決めるのはだれか
-次の5つが全部そろったときだけ、Bot は人間に聞かずにマージしてよい。
-
-1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-2. 決められたチェック（ルール4）が、最終の head SHA で全部 success。かつ mergeable
-3. 変更が `.md` ファイルだけ
-4. ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない
-5. 権限文書ではない
-
-- 1つでも欠けたら、人間にタップで選べるカードで聞き、Yes のあとにマージする。
-- 権限文書は、5つがそろっていても、必ず人間のカードを通す。例：auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md。Bot の働き方を決める bots/ の下の .md も、この仲間として扱う。判定は変更前（base の main）の規約で行う。
-- 最新の条件は auto-merge.md の「3. マージしてよい条件」を見る。
+- [auto-merge.md](auto-merge.md) §3 の全条件を満たし、mergeable のときだけ自動マージしてよい。マージ直前に、最新 `main` への追従と、その最新 head SHA で全必須 CI が緑であることを確かめる。遅れていたら「最新 `main` へ追従して再確認」で差し戻す。
+- 条件が1つでも欠けたら、[auto-merge.md](auto-merge.md) §4 に従い、人間にタップカードで聞き、本人の Yes のあとにマージする。
+- 権限文書（⑤）は自動マージしない。変更前の `main` の規約で判定し、Bot の働き方を決める `bots/` の下の `.md` も含める。
+- 権限文書は原則として方針 Yes を待たずに PR を作る。方向性そのものが大きく割れる大幅改編だけは、先に方針を1回確認する。最新 `main` 追従と全必須 CI 緑を確かめ、[auto-merge.md](auto-merge.md) §4 に従い、Chief Bot チャットの1回のタップカードで確定 head SHA への本人の Yes を得てからマージする。
 
 ### ルール4：PR で必ず通るチェック
 - 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
@@ -72,7 +66,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 | 表 | 原本 | 貼れる指示文 | スキル |
 |---|---|---|---|
 | 判断表（Decision） | [decision-answers.md](decision-answers.md) | [decision-answers-prompt.md](decision-answers-prompt.md) | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
-| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | skills/improve-table/（作成中。入ったらリンクにする） |
+| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | [skills/improve-table/](../../../../skills/improve-table/README.md) |
 
 ## 6. 外のAIの名簿
 宛先を書く前に、この表を見て確かめる（2026-12-15、Chief Bot が Muse を ChatGPT Dots と取り違えたため）。
@@ -97,5 +91,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
 
 改訂 v004（2026-12-26）: 人間の承認（YusukeJP、t428s2171）で、ルール1を「PR を作れる AI は必ず PR 経由」と「直 push しかできない環境・緊急時は許容。直 push 後に main の CI が赤なら、push した側が最優先で復旧する」の2段構えにした。
+
+改訂 v005（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。自動マージの条件一覧を auto-merge.md §3 への参照に替え、権限文書の PR 作成と承認を同 §4 にそろえた。改善表のスキルにリンクした。
 
 EOF::ARK_FOR_OUTSIDE_AIS
