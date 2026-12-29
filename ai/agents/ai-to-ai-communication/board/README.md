@@ -1,17 +1,18 @@
 ---
 title: "Board — HumanとAIの協働通信"
 canonical_path: "ai/agents/ai-to-ai-communication/board/README.md"
-version: "v005"
+version: "v006"
 created: "2026-10-01"
-updated: "2026-12-05"
+updated: "2026-12-29"
 updated_reason:
+  - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。日付から日報の原本へ進めるよう、Topicの入口と並べて日報の案内を追加。"
   - "2026-10-20: Route shared AI-to-AI method and selected experience originals to agents while retaining Topic-owned communication Current and historical observations."
   - "2026-12-05: Moved into ai/agents/ai-to-ai-communication/board/ (STR-026); relative links recomputed for the new depth; role and ownership unchanged."
   - "2026-10-03: Add the Human-approved four-skill creation Topic while preserving the existing communication contract and prior Topic."
 change_record: "control-center/changes/STR-020-ai-to-ai-communication-foundation.md"
 role: "Addressed reports, questions, replies and observed feedback between collaborators"
 status: "initial practical trial / reception evidence recorded per topic"
-expected_eof: "EOF::BOARD_HOME::v005"
+expected_eof: "EOF::BOARD_HOME::v006"
 ---
 
 # Board — HumanとAIの協働通信
@@ -19,6 +20,8 @@ expected_eof: "EOF::BOARD_HOME::v005"
 Human、Dots、Work、他AI・Future AIが、誰から誰への何の話かを理解し、報告・質問・返答をつなぐ場所。最初は実際の一件を使い、届き方・理解・行き違いのFeedbackから柔軟に育てる。
 
 AI間で対話する双方の共通の進め方は[ai-to-ai-communication](../README.md)を読む。Boardは宛先・通知・受信観測とTopicのCurrentを所有し、共通マニュアルや過去経験の第二原本にはしない。
+
+日付から報告を探すときや日報を追加するときは、[日報（HTML）](report/daily-report/README.md)へ。宛先ごとの依頼・返信・受信状況は、以下の各Topicで確認する。
 
 ## 1. Topicへの入口
 
@@ -63,4 +66,4 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah。Human
 
 Board初期形成の理由と保存証拠は[STR-006](../../../../control-center/changes/STR-006-board-communication-foundation.md)へ。将来の形は、実利用で得た根拠とHumanの判断から改められる。
 
-EOF::BOARD_HOME::v005
+EOF::BOARD_HOME::v006
