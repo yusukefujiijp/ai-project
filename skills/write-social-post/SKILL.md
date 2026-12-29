@@ -13,6 +13,15 @@ description: >-
 
 Turn the user's current conversation and material into a standalone public post. Preserve the meaning developed together, accurate attribution, and useful explanation for readers who did not see the conversation. Make the actual human–AI collaboration visible using the audience-facing AI name defined by the shared writing source.
 
+For design rationale, progressive disclosure principles, role separation between this skill and the external writing source, and notes for other/Future AIs, see the "設計意図と他AIへの注意（メタ層）" section in [README.md](README.md).
+
+Short skill-specific supplements (loaded only when needed):
+- Collaboration statement rule: [references/collaboration-statement.md](references/collaboration-statement.md)
+- Term format guidance: [references/term-format.md](references/term-format.md)
+- Misuse prevention guards: [references/misuse-guards.md](references/misuse-guards.md)
+
+The shared external prompt remains the single source of detailed writing conditions.
+
 ## Bind the current assignment
 
 Resolve the topic, intended audience, accepted draft, latest corrections, and requested changes from the available conversation. Reuse supplied information instead of requiring a new form. Keep the public article focused on the selected topic rather than exporting unrelated conversation details.
@@ -41,14 +50,28 @@ When a linked social post supplies essential material and its full text is missi
 
 Resolve the narrator from the actual collaboration, then apply the shared source's public-facing naming policy and the user's latest correction. Do not substitute a technical runtime name for the familiar public name selected for the intended audience. The ChatGPT, Grok, and Claude examples are not a closed list or a choice of persona. Keep an AI mentioned in source material distinct from the current author, and describe the human collaboration according to what actually occurred. Do not guess a model generation or attribute human lived experience to the AI.
 
+For this user's public posts, refer to the human collaborator as 投稿者YusukeJP(@yusuke_fujii_jp) in the collaboration statement (§0), following the shared prompt. This makes credit and responsibility clear. See also [references/collaboration-statement.md](references/collaboration-statement.md) for the short skill-specific rule.
+
 Choose the angle, explanation, examples, and amount of research to fit the topic. Use relational analysis or Graph Mode when it helps; do not require a diagram or fixed reasoning template. Do not manufacture novelty, urgency, or certainty to make the article more engaging.
+
+## Reproducibility patterns
+
+When generating sections that explain principles or metaphors (typically §4 equivalent):
+- Apply **比喻・原則の現場翻訳と方向付け**: Immediately after presenting a metaphor or principle, state the real-world meaning and the consequence in one clear sentence so that the reader understands the direction of what to check next.
+- Maintain format consistency across sections (prefer bullets where used in adjacent sections) to reduce cognitive load.
+
+For the final section (§5 equivalent):
+- Provide a context-specific Call to Action: prompt a concrete next action that fits the topic, using bullets for examples or steps when it improves clarity. Do not title the section with "CTA" or equivalent meta terms; the title should describe the action itself.
+- The action should be directional and low-friction.
+
+These patterns support reproducibility across future posts without hardcoding topic-specific terms.
 
 ## Review, then refine readability
 
 For a new post or a substantive revision, carry out distinct editorial passes rather than treating a one-shot draft as their completion:
 
 1. Establish a coherent draft with its claims, reasons, and evidence. Reuse the latest accepted or human-praised draft when it fits the current request, preserving what works instead of rebuilding it needlessly. Initial drafting may already use lists; human approval of a draft is not evidence of audience reach or engagement.
-2. Apply Living Review to that draft: assess its working value, problems, and useful possibilities against the current purpose, readers, evidence, and corrections, then make the warranted content changes. Use the living-review skill when available and applicable; the review purpose here remains usable without a particular skill system.
+2. Apply Living Review to that draft: assess its working value, problems, and useful possibilities against the current purpose, readers, evidence, and corrections, then make the warranted content changes. Use the living-review skill when available and applicable; the review purpose here remains usable without a particular skill system. 最終節の一手が、読者の多くが持つリソースや文脈とずれていないか（例：本の所有を前提にしていないか、特別な実験環境を必要としていないか）を確認する。
 3. Make a separate readability pass over the reviewed content. Improve the flow, sectioning, paragraphs, and selective use of lists. Actively consider bullets where readers can locate and understand points more accurately, following the shared prompt's detailed guidance. Compare the result with the reviewed draft for both readability and preservation of meaning, qualifications, attribution, and reasoning connections.
 
 Continue to the final checks and exact length measurement below. If shortening or reformatting changes a claim or its conditions, revisit the affected content before recounting. For a narrow correction, reuse completed work and check the affected scope instead of restarting every pass. Do not require intermediate files, reports, or approval at each pass; honor the user's requested checkpoints and STOP, and keep the default delivery post-only.

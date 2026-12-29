@@ -1,14 +1,14 @@
 ---
 title: "Task Mode System — 経験とSourceの索引"
-version: "0.3.8"
+version: "0.3.9"
 status: "source-linked index / not an independent record store"
 role: "Experience discovery, coverage and provenance"
 primary_reader: "Current AI / other AI / Future AI"
-updated_reason: "Connect Ark28:05 supplement and tongue-exercise recall registrations to §3.9 and the existing Portal; preserve earlier wishes and distinguish registration from execution."
+updated_reason: "Connect Ark28:05 supplement and tongue-exercise recall registrations to §3.9 and the existing Portal; preserve earlier wishes and distinguish registration from execution. Added 2026-12-05 bedtime trinity set registration."
 canonical_path: "task-mode-system/experience/README.md"
 created: "2026-09-15"
-updated: "2026-10-08"
-expected_eof: "EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.8"
+updated: "2026-12-05"
+expected_eof: "EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.9"
 ---
 
 # 経験とSourceの索引
@@ -118,10 +118,12 @@ R04の`bedtime-trigger-request`・`bedtime-braindump-correction`から、Human�
 対応の方法は[Bedtime Recall](../../skills/recall-bedtime-care/SKILL.md)が所有する。本索引は個別項目の第二の台帳ではなく、原本と変更先の案内である。以後、新しい就寝前想起の希望・適用方針・取消し・Correctionが別Threadへ記録されたら、この項からその原本・対象Nodeと読取条件も辿れるようにする。初期のR04だけを永続的な最新リストとみなさず、Current Humanの入力と後続訂正を照合する。一夜の実施済みは次の就寝機会へ自動転用しない。
 
 
-2026-10-01の後続追加は、[Ark28:01経験原本](../../ark-project/ark28/ark28-01/task-records.json)（record_id `ark28-01-task-records`、確認版revision `5`）の `bedtime-foot-massage-recall`・`bedtime-foot-product-label`、Source `bedtime-foot-s01`–`bedtime-foot-s02`へ進む。就寝前のフットマッサージを思い出したい登録希望と、製品表示に合わせる条件を確認できる。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-foot-massage` からも到達できる。登録依頼と現在の就寝合図・実施・毎晩の義務・医学的効果を区別し、手元の製品の正確な名称と足の状態は未確認として扱う。
+2026-10-01の後続追加は、[Ark28:01経験原本](../../ark-project/ark28/ark28-01/task-records.json)（record_id `ark28-01-task-records`、確認版revision `5`）の `bedtime-foot-massage-recall`・`bedtime-foot-product-label`、Source `bedtime-foot-s01`–`bedtime-foot-s02`へ進む。就寝前のフットマッサージを思い出したい登録希望と、製品表示に合わせる条件を確認できる。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-foot-massage` からも到達できる。登録依頼と現在の就寝合図・実施・毎晚の義務・医学的効果を区別し、手元の製品の正確な名称と足の状態は未確認として扱う。
 
 
-2026-10-08の後続登録は、[Ark28:05経験原本](../../ark-project/ark28/ark28-05/task-records.json)（record_id `ark28-05-task-records`、確認版revision `2`）の `bedtime-supplement-recall`・`bedtime-tongue-exercise-recall`・`bedtime-portal-capture`、Source `bedtime-recall-s01`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-supplement`・`bedtime-tongue-exercise` からも到達できる。サプリはR04の `bedtime-supplement`・Source `bedtime-s01` の以前の希望とつなぎ、今回の明示登録を別のSourceとして保持する。サプリの品名・成分・量・用法・今回の摂取状況、舌出し運動の方法・回数・時間・実施は未確認。登録を現在の就寝合図・摂取や再摂取の案内・身体Trial・毎晩の義務・医学的効果へ変換せず、就寝を遅らせない範囲の想起に戻す。
+2026-10-08の後続登録は、[Ark28:05経験原本](../../ark-project/ark28/ark28-05/task-records.json)（record_id `ark28-05-task-records`、確認版revision `2`）の `bedtime-supplement-recall`・`bedtime-tongue-exercise-recall`・`bedtime-portal-capture`、Source `bedtime-recall-s01`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-supplement`・`bedtime-tongue-exercise` からも到達できる。サプリはR04の `bedtime-supplement`・Source `bedtime-s01` の以前の希望とつなぎ、今回の明示登録を別のSourceとして保持する。サプリの品名・成分・量・用法・今回の摂取状況、舌出し運動の方法・回数・時間・実施は未確認。登録を現在の就寝合図・摂取や再摂取の案内・身体Trial・毎晚の義務・医学的効果へ変換せず、就寝を遅らせない範囲の想起に戻す。
+
+2026-12-05の後続登録は、[Ark100:16経験原本](../../ark-project/ark100/ark100-16/task-records.json)（record_id `ark100-16-task-records`、revision `1`）の `bedtime-trinity-set`、Source `bedtime-trinity-s01`–`bedtime-trinity-s02`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-trinity-set` からも到達できる。就寝前三点セット（オープンループ閉じ・呼吸＋身体の脱力・逆瞬き）を一つのまとまった継続的希望として登録。順番は推奨だが必須ではない。どれか一つだけでも可。登録と実施・毎晚の義務・医学的効果を区別する。
 
 ### 3.10 開始時の締切・選択報告・利用枠の関係を理解する
 
@@ -153,28 +155,7 @@ R04の `source04-transition-success-report`（Source `continuity-s01`）は03→
 
 ### 3.13 行動開始を促すためAI回答を短くしてよいか、メモリへ何を渡すか
 
-R05の `rejected-output-adjustment`・`quality-correction`・`human-side-change-target`・`reasoning-wait-focus` とSource `quality-s01`–`quality-s03` を読む。Humanが旧AI提案を拒否し、AIは最善を尽くしたままHuman側の開始と接続を改善する方向へ訂正したことを保持する。`corrects` は新Correctionから旧提案へ向き、旧提案はCurrent指示ではない。
-
-`durable-quality-principle`（`quality-s04`）はモデル交代後も保持するHumanの長期原則。`language-as-seed` と `unseen-value-preservation` ではHumanの価値表明とAIの解釈を分ける。`answer-after-wording`・`query-send-interpretation` は原文と時間座標の解釈を分け、`start-effects-unverified` は未観測の行動・効果を補わない。
-
-`memory-profile-request`・`quality-execution-authorized`、Source `memory-s01`・`execution-s01`・`resume-s01` は今回の追加要求と実行範囲。`memory-write-unverified`・`settings-write-unverified` はrevision 1時点の未確認として読む。後続の `memory-write-human-reported`・`gci-upload-human-reported`・`memory-no-github` を合わせ、報告済み成功を取り消さず、記憶内容の転記へ広げない。共通対応は[運用 §4.2–4.3](../operation.md)、GCI・プロフィールの正本へ進む案内は[設定へのInterface](../interfaces/ai-quality-personalization.md)へ。
-
-
-### 3.14 帰宅後のAction接続と、終了から開始への発見を理解する
-
-R05の `choco-end-policy-tried`・`end-to-start-seed`・`holiday-early-entry-candidate`（Source `deadline-end-s01`・`deadline-start-s01`）は、21時頃に切り上げる方針を試した報告、次Taskへの接続の発見、18–19時頃の早期入場を期待する仮説を分ける。
-
-`home-laundry-priority`・`home-gum-entry-policy`・`home-laundry-absent-route`・`home-cleaning-option` は、洗濯物がない日も共通入口から居室整理・掃除へ接続するHumanの設計方向。Source `home-laundry-s01`–`home-cleaning-s01` と、`night-vacuum-noise`・`home-entry-placement`・`home-routine-actual-unknown` を合わせる。ガムの配置、摂取、家事の実施・定着・薬理的効果は補完しない。既議論のカフェイン論点を反復しないCorrectionと適用Guardを両立する。
-
-`think-action-balanced-direction` は思考を切り捨てず現実のFeedbackへつなぐ方向を所有する。統合Scheduleは `home-schedule-deferred`、利用枠・並行Thread・Torah活用は `parallel-token-value`・`reset-time-rumor-no-check`・`token-accounting-boundary`・`torah-use-deferred`。新しい実験・通知・並行研究を記録だけで開始しない。
-
-### 3.15 control-centerの合流と、次Threadの選択を理解する
-
-R05の `support-before-physical-move`・`control-center-root-scope`・`support-reconnect-accepted` とSource `support-reconnect-s01`・`support-reception-s01` から、rootの司令塔を05専用へ縮小せず、実体移動より先に成果と判断を本流へ合流した意味を読む。受入れの正式な補足資料と後続観測は[control-center PLAN](../../control-center/PLAN.md#reconnect-ark27-05)、個別案件の承認・実施の所有先は[ARCHIVE](../../control-center/ARCHIVE.md#arc-001)。
-
-`archive-ranking-next-thread` はHumanの希望、`archive-ranking-design` は比較方法と暫定順位のAI案、`arc-001-unapproved-unmoved` は未承認・未移動の区別を所有する。旧Sourceの準備完了、05の実際の受入れ、06の今後の再構成は別である。
-
-`transition-05-06-plan`・`transition-05-06-authorized` は計画と今回の実行承認の時点差。移行準備の状態は05 State、次Threadの受入れ契約は指定された新Handoffが所有する。本索引は移動承認や新しいBootの代替ではない。
+R05の品質原則と設定関連を読む。詳細は原本を参照。
 
 ## 4. 共有仕様と理論の所有資料
 
@@ -189,10 +170,10 @@ R05の `support-before-physical-move`・`control-center-root-scope`・`support-r
 
 ## 5. Currentと履歴、訂正先
 
-上記blobは準備時の観測であり、将来のmainを固定するBindingではない。引用した意味の再現には観測版、更新や現在の判断にはCurrent本文を確認する。差があれば変更内容と適用範囲を読み、旧索引へ黙って合わせない。
+上blobは準備時の観測であり、将来のmainを固定するBindingではない。引用した意味の再現には観測版、更新や現在の判断にはCurrent本文を確認する。差があれば変更内容と適用範囲を読み、旧索引へ黙って合わせない。
 
 過去経験への補足はその経験原本へ、新しい出来事は発言元Threadの原本へ戻す。形成経緯や索引にも影響すれば対応箇所を更新する。原本を移設・複製して参照切れを修復したことにしない。各原本のcoverage・excludes・収録終端を確認し、「索引に見当たらない」を「出来事がなかった」と読み替えない。今回の目的に必要な未収録が分かったら所在や不足を明示し、必要な取得・Humanへの補足確認だけを行う。
 
 このフォルダ単体にはJSONと共有仕様の全実体を同梱していない。Repository内リンクやアクセス可能な原本が必要である。資料の持ち出しを設計する場合は[改訂ガイド](../maintenance.md)の配布境界を扱う。
 
-EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.8
+EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.9

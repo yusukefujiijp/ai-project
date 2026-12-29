@@ -1,16 +1,17 @@
 ---
 title: chocoZAP 継続サポート
 canonical_path: schedules/chocozap-support/README.md
-version: v003
+version: v004
 created: 2026-10-13
-updated: 2026-11-13
-updated_reason: First Move改訂候補v001の採用により表示名・定義の参照を整合。旧称・履歴・既存パスを保持し、Runtime設定・配信時刻・配信先・有効状態・自動実行範囲は変更しない
+updated: 2026-12-28
+updated_reason: 日次案内でも【現在のFirst Move】の表を先頭に置く。配信設定は維持
+expected_eof: "EOF::CHOCOZAP_SUPPORT_SCHEDULE"
 status: active
 ---
 
 # chocoZAP 継続サポート
 
-既存のchocoZAP会話へ、現在の本人の状況に合う支援を届ける日次タスク。開始前メモと現在のFirst Moveを毎回同じ入口から確認し、必要な補足を続ける。
+既存のchocoZAP会話へ、現在の本人の状況に合う支援を届ける日次タスク。毎回【現在のFirst Move】の重量表を先頭に置き、開始前メモ全体、必要な補足の順に続ける。
 
 | 項目 | 現行の関係 |
 | --- | --- |
@@ -32,8 +33,8 @@ Runtimeには、yusukefujiijp/ai-projectのmain / schedules/chocozap-support/PRO
 
 ## 【開始前に読むこととの関係】
 
-毎日17:00は既存の日次案内の時刻であり、Workout開始の自動検知ではない。朝の利用や別時刻の開始前相談でも、同じchocozap原本からメモと現在値を提示する。読了返信・新しい日次報告は要求しない。
+毎日17:00は既存の日次案内の時刻であり、Workout開始の自動検知ではない。朝の利用や別時刻の開始前相談でも、同じ領域README §5の表示順で現在値とメモを提示する。読了返信・新しい日次報告は要求しない。
 
 2026-10-13の本人承認を受け、既存タスクの指示をGitHubの原本へ接続する構成を導入。タスク設定の確認と、次の実配信・本人が思い出せた結果は分けて観測する。
 
-EOF::CHOCOZAP_SUPPORT_SCHEDULE::v003
+EOF::CHOCOZAP_SUPPORT_SCHEDULE

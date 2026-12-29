@@ -1,6 +1,6 @@
 ---
 title: "Success Cases — Ark Projectの成功から学ぶ入口"
-version: "0.17.0"
+version: "0.18.0"
 status: "human-authorized first collection / evolving"
 canonical_path: "references/success-cases/README.md"
 location_patch:
@@ -12,9 +12,10 @@ row_schema_version: 1
 format_change_record: "control-center/changes/STR-023-shared-references-three-pillars.md"
 primary_reader: "Current AI / other AI / Future AI"
 created: "2026-09-18"
-updated: "2026-11-29"
+updated: "2026-12-05"
 last_reality_reviewed: "2026-10-21"
 updated_reason:
+  - "2026-12-05: Grok Bot家の想定内化を同一IDで共有JSONLへ登録し、家の原本を出典で指す。失敗を先に言う事例は家の棚に追加（STR-029）。"
   - "2026-11-29: Ark100:13で本人が評価した、聖なる血潮の注ぎ所をめぐるゴールデンクロスを一覧へ追加。"
   - "2026-11-24: 寝床への応用案を記録した事例に起床時の実地効果と翌日の継続報告が加わったため、一覧の案内を更新。"
   - "2026-11-22: トイレで機能したスマホ利用の境界を寝床へ応用する案を記録し、就寝前・起床直後の相談から先読み提案へつなぐ入口を追加。実地効果と他AIでの再利用は未確認。"
@@ -25,7 +26,7 @@ updated_reason:
   - "2026-10-20: Add the Human-adopted puzzle metaphor case, preserving active direction or vector as its core and distinguishing appraisal from unmeasured effects."
   - "2026-10-20: Move the collection into References and connect the complementary lessons entry; preserve the seven cases and their evidence boundaries."
   - "2026-10-19: Add the Human-valued leading response status marker case; preserve historical success and separate current rules from observed reception."
-expected_eof: "EOF::SUCCESS_CASES_README::v0.17.0"
+expected_eof: "EOF::SUCCESS_CASES_README::v0.18.0"
 ---
 
 # Success Cases — 成功の意味を、次の協働へ
@@ -44,6 +45,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah。Human
 
 | 事例 | 何が大きく変わったか | 読むと役立つ場面 |
 |---|---|---|
+| [想定内化 — 使用量切れを先に見込み、動き方まで先に決めておく](success-cases.jsonl#L13)（ID `ccad05fc-4905-4df6-8ef9-d7bdad05180f`） | 使用量切れを先に見込み、動き方（モード・上限・合図）まで先に決めた。ユーザーが成功の分水嶺と位置づけた（2026-12-05）。Grok Bot家の原本と同一ID | 起こりそうな困りごとを前もって手当てしたいとき |
 | [天を仰ぐ祈りが、御座にいます王御自身へ収束した — 聖なる血潮の注ぎ所をめぐるゴールデンクロス](success-cases.jsonl#L12)（ID `d37d7bbb-2509-4882-85fa-1e8f760719e5`） | 本人の訂正を通じて、天へ向かう祈りと王なる主イェシュア御自身への礼拝が、聖なる血潮をめぐる一つの祈りに結びついた | 祈りの向かう先を探る時。場所とそこにおられる方の関係を捉え直し、複数の問いを結ぶ時 |
 | [ベッド上スマホ禁止が起床時に効いた — 場所の境界を応用した成功](success-cases.jsonl#L11)（ID `409383f4-a822-4255-8e15-2c3053cea516`） | トイレで機能した場所の境界を寝床へ応用し、起床時に効果があったと本人が報告。翌日も成功が続き、起床時の次の課題に進めたと本人が評価した | 起床時のスマホ利用を減らしたい時。別の場所で成功した工夫を持ち込み、その効果と次に扱うべき課題を見極める時 |
 | [Codexからログイン済みChatGPTへ — 成功経路の再利用](success-cases.jsonl)（ID `16ce6cbe-9b5e-48b5-9e76-8c57e86ab1c4`） | HumanがiPhoneで認証・保存したTinyFishプロフィールをCodexから利用し、本人アカウントとの一致を確認した | 毎回の認証・再説明を減らす時。状態の再利用と方法の継承、記録とSkill導入を分けて考える時 |
@@ -142,4 +144,4 @@ UTF-8のJSON Linesとし、一つの物理行に一つのcase objectを置く。
 
 今回の対応表・参照確認・保存後検証は[STR-023](../../control-center/changes/STR-023-shared-references-three-pillars.md)が所有する。STR-019の移設完了は保持し、今回の形式移行を当時に実施したことにはしない。
 
-EOF::SUCCESS_CASES_README::v0.17.0
+EOF::SUCCESS_CASES_README::v0.18.0

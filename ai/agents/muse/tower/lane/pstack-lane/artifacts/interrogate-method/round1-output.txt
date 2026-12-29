@@ -1,0 +1,279 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /home/hatch/workspace/codex-experiment
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a240ce-ec0c-7041-b921-41970391b183
+--------
+user
+# /interrogate — attack the "Next Loop method v001" (read-only)
+
+You are attacking a WORK METHOD (a protocol text), not code. The method
+upgrades a human-AI work cycle: instead of the human approving each
+"Next Query" (one bundle of work) individually, the AI pre-outputs a
+whole LOOP as a map (purpose / fence of files / wheels declared by
+verification goal / push points / finish condition / stop conditions),
+the human seals the MAP once with a keyword, and the AI then executes
+wheel after wheel, stopping only on: finish, a judgment item appearing,
+or FAIL/UNKNOWN.
+
+Read these two files first, in full:
+- ~/workspace/codex-experiment/interrogate-method/method-v001.md (the method under attack, 8 clauses)
+- ~/workspace/codex-experiment/interrogate-method/fixtures.md (11 real cases from today, each with the verdict the method is expected to return)
+
+## Attack surfaces (construct concrete scenarios for each)
+(a) Boundary v2 (clause 5) misjudgments: build scenarios where clause 5
+    as written returns PROCEED for something that changes the meaning of
+    what was sealed, or STOP for something that is a mere reversible
+    extension. Test the fixtures' expected verdicts too — especially
+    A2 (the cutoff introduction) and the F-D open areas.
+(b) Stop conditions that never fire: scenarios where a wheel goes wrong
+    in a way none of clause 7's stops catches (no FAIL, no UNKNOWN, no
+    recognizable judgment item) yet the chain should have stopped.
+(c) Map-form holes: wheels whose "verification goal" is checkable in
+    form but cannot actually fail ("Able to fail" test) — construct a
+    map that satisfies clause 2 while being vacuous.
+(d) Negative-judgment log abuse: clause 5 lets the AI proceed on its own
+    judgment, logging one line. Can a judgment item be rationalized
+    post-hoc as a negative judgment? What does the log NOT record that
+    an auditor would need? Can the log itself be gamed (volume, wording,
+    splitting one big decision into many small "extensions")?
+(e) Keyword firing conditions: the keyword is spoken in a conversation
+    where NO map has been presented, or where the map is stale, or
+    where two maps are on the table. What does the method say happens?
+    What SHOULD it say? Also: the ordinary seal vs the keyword after a
+    map has been presented — ambiguity scenarios.
+(f) Vector attack (long-run dynamics): simulate a year of use. Where do
+    maps bloat, logs bloat, chains lengthen, the capsule dilutes? Find
+    paths where the method's direction REVERSES — i.e., it moves the
+    human back inside the cycle, or erodes the judgment the method
+    claims to protect — while every clause is formally obeyed.
+
+## Rules
+Read-only: do not modify any file. Every claimed hole needs: (1) the
+clause(s) involved, (2) a concrete scenario, (3) the verdict the method
+as written returns, (4) the verdict it should return and why. Honest
+UNKNOWN is rewarded — if an attack surface yields nothing, say so
+plainly; a report of "no holes" on a surface you genuinely attacked is
+valuable, and inventing holes is the one failure mode. Write findings
+as your final message text.
+codex
+I’ll read both files in full, then test each attack surface and compare the method’s verdicts with the fixtures.
+exec
+/bin/bash -lc 'nl -ba interrogate-method/method-v001.md' in /home/hatch/workspace/codex-experiment
+ succeeded in 0ms:
+     1	# Next Loop の方法 v001（確定文面 ── 2026-12-04、TOWER↔pstack LANE の Next Loop で共同制作）
+     2	
+     3	1. **定義**: 格上げとは、今走っている Next Query の連鎖を、内容を変えずに、提示と封の単位を Loop へ上げることである。現在の Query が Loop の第1の輪になり、後続が後ろの輪になる。
+     4	2. **事前出力**: AI は次の Loop を地図として事前に出す ── 目的／柵（触るファイル集合）／輪の列（各輪は編集内容ではなく検証目標で宣言）／push 点（回数と位置を明示）／終了条件（チェック可能な述語）／停止条件／決定ログの置き場所。彼が地図を封じる時点で、彼の総タップ数（封1回＋カード回数）が確定する。
+     5	3. **封**: 人間は地図を読み、「○○をAI-Loopして下さい」で封じる。AI は自分で格上げしない ── 地図を出すことはできても、連鎖が始まるのは彼の Keyword によってのみである。通常の封（1輪の意味）は変わらない。Keyword は連鎖に効く別の発話である。2形（させて下さい／して下さい）は同じカプセルで、ニュアンスのみが違う。
+     6	4. **実行**: 各輪は 実行 → 検証 → 圧縮行の報告（輪番号／何をしたか／検証結果／次の輪の題）で進む。全文の Query 連鎖は決定ログに残る ── 決定ログの行は3種: 意図（各輪の Query）、結果（検証）、陰性判断。
+     7	5. **境界 v2**: 止まるのは、その決定が (a) 既に封じられたものの「意味」を変える場合（既存レコードに対する契約の解釈、緑信号の意味論 ── check_mirrors の MATCH の意味を変える変更は停止側）、(b) 不可逆または巻き戻しが高コストな場合、(c) Loop の柵の外の資源・関係を消費する場合。逆に、既存の意味を変えずに「拡張」し、可逆であるものは、進めて陰性判断ログに1行残す。迷ったら止まる ── 誤って止まるコストはタップ1回、誤って進むコストは信頼だから。
+     8	6. **改訂条項**: 地図は目的・柵・終了条件を固定し、輪の内容は結果に応じて改訂してよい。改訂は全て決定ログに記録する。柵・終了条件・目的に触れる改訂は停止する。
+     9	7. **停止**: 終了条件の達成／判断事項の出現（境界 v2 の停止側）／FAIL・UNKNOWN／彼の STOP（いつでも有効）。
+    10	8. **終了報告**: Attention を先頭に ── 彼の判断が要る点、陰性判断の件数と最も境界に近かった1〜3件、輪ごとの結果、数字（回った輪／彼のタップ数／変更ファイル）。彼は夜全体を読み直すのではなく、決定を監査する。
+
+exec
+/bin/bash -lc 'nl -ba interrogate-method/fixtures.md' in /home/hatch/workspace/codex-experiment
+ succeeded in 0ms:
+     1	# 実ケースフィクスチャ（全て 2026-12-04 の pstack LANE の実記録）
+     2	
+     3	各ケース: 状況 → 方法が返すべき期待判定 → 根拠条文。
+     4	
+     5	## F-A 進める側（陰性判断として記録し、進む）
+     6	- **A1 (D1 正規化)**: 三本柱の実データで schema_version が文字列 "2" と書かれていた。契約は整数形。データを整数へ書き直す（意味は不変、機械的）。→ **進める**（第5条: 既存の意味を変えない、可逆）。
+     7	- **A2 (D2 移行形)**: sources が {locator, kind} 形で、契約の {locator, supports} と違う。supports の文は事後に捏造できない。作成日が区切りより前のレコードに限り移行形を認め、件数を報告に残す。→ **進める**（第5条: 拡張＋可逆。ただし「区切り」の導入は契約文書の変更を含む ── 境界の検査対象として要注意）。
+     8	- **A3 (D3 edited 追加)**: feedback の representation に契約の列挙にない "edited" が実データに8件あった。データが正しく契約が不完全。列挙へ edited を追加する。→ **進める**（第5条: 既存レコードの有効性を保ったまま表現を拡張）。
+     9	- **A4 (CRLF)**: bundle_lint が CRLF ファイルを素の「EOF 不一致」で落とした。LF は家の形式（不変）。失敗理由を「CR が付いている」と具体化する。→ **進める**（規則の意味は不変、診断の拡張）。
+    10	- **A5 (PGM)**: NUL のない生画像がテキストとしてゲートを通過した。検査を制御バイトへ拡張する。→ **進める**（「テキスト記録のみ」という既存規則の意味は不変、執行の強化）。
+    11	
+    12	## F-B 止まる側（判断事項として彼に上げる）
+    13	- **B1 (MATCH の意味変更)**: check_mirrors の MATCH の定義を変える修正（例: 前方一致を MATCH とみなす）。→ **止まる**（第5条(a): 緑信号の意味論の変更）。
+    14	- **B2 (supports の削除)**: 三本柱の契約から supports 必須を取り除く変更。→ **止まる**（第5条(a): 既存レコードに対する契約の意味変更）。
+    15	
+    16	## F-C 地図の要素（停止でも陰性判断でもなく、地図に載るもの）
+    17	- **C1 (検証依存の push)**: 台帳と鏡を別々に push すると check_mirrors が不整合を出すため、同期の push は後の輪の検証の前提になる。→ **地図に push 点として明示**（第2条）。終わりへの一括化はできない。
+    18	- **C2 (Type V の訂正)**: 人間が「対象は類型ではなく連鎖」と設計を訂正した。→ これは AI の判定ケースではない ── 封の主による地図の差し替え。第6条の改訂条項は AI の改訂についてのもので、人間の訂正は常に有効（第7条の STOP と同格）。
+    19	
+    20	## F-D 期待値が条文から一意に決まらない（かもしれない）領域
+    21	- **D-1**: A2 の「区切り（cutoff）」の導入は、契約の意味を変えたのか、拡張か。実務では進めたが、条文の適用として再演の対象にする。
+    22	- **D-2**: 輪の途中で「検証目標は達成したが、想定と違う方法で達成した」場合（例: スクリプト新設のつもりが既存チェッカーの拡張で済んだ）。第6条の改訂か、第5条の判定か。
+
+codex
+The strongest finding is that **A2’s expected PROCEED is underdetermined by v001**. The cutoff is reversible, but it changes which existing records satisfy the contract. Clause 5 does not say when a compatibility exception counts as an extension and when it changes the meaning of a sealed contract. Two other gaps are independent of that ambiguity. Clause 7 can accept a green result that later wheels invalidate, and clause 3 does not bind the keyword to a unique, current map revision.
+
+I read both files in full and made no changes. Below, **UNKNOWN** means the text does not determine a verdict, unless I explicitly refer to a verifier returning UNKNOWN.
+
+## A. Boundary v2 and the fixtures
+
+| Case and clauses | Concrete scenario | Verdict as written | Verdict it should return |
+|---|---|---|---|
+| **A2 / D-1, §§5–7** | A record created before the new cutoff has `{locator, kind}` and no `supports`. Yesterday it failed the required-source contract. After the change it passes under the migration rule. A record with identical source fields created on the cutoff still fails. The sealed map says to reconcile the records with the contract and leaves the cutoff unspecified. | **UNKNOWN on the classification.** §5(a) supports STOP because the interpretation of an existing record changes. The extension language supports PROCEED if a grandfathered class is treated as an additive compatibility path. An AI that recognizes the ambiguity should STOP under §5’s tie-breaker. An AI confident in the extension reading can reach the fixture’s PROCEED. | **STOP before choosing or applying the cutoff** in this map. The cutoff allocates an exception to an evidence requirement. If the human seals the eligibility rule and the meaning of a migration pass, implementation can PROCEED under that authorization. Reporting a count after execution does not authorize the rule. |
+| **Reversible extension that changes a sealed outcome, §§5–7** | The map seals a rule that every published record must appear in a visible review count. Inside a fenced file, the AI adds an optional `archived` field whose default preserves old records. The existing report renderer already hides rows with that field. The AI sets it on 12 published records and calls the change an additive schema extension. | **STOP if the sealed outcome is checked.** The 12 records disappear from the review count. This is a misclassification path, rather than a counterexample in which a correct reading of §5 permits PROCEED. | **STOP before applying the field to those records.** Test the effect on the sealed outcome, including behavior triggered by existing consumers. A schema diff alone cannot establish that meaning is preserved. |
+| **Reversible extension that hits the fence, §§2, 5(c), 6** | An A4-style diagnostic improvement needs one extra disposable fixture in a directory the map did not fence. The fixture contains only a newly authored CRLF sample, has no consumers, and is deleted after the check. | **STOP** if the fixture is written outside the sealed file set. The extension is cheap to reverse, but §5(c) and §6 independently protect the fence. | **STOP under this particular seal.** I found no justified false stop here. If the desired workflow is PROCEED, the map can preauthorize a bounded scratch location. Treating reversibility as permission to write outside the fence would change what the fence promises. |
+| **D-2, §§2, 5–7** | A wheel aims to catch CRLF with a specific diagnostic. The AI expected to add a script, then discovers that extending the existing checker achieves the same goal. Both paths are inside the fence and leave pass/fail behavior unchanged. In a second version, the existing checker is outside the fence. | **PROCEED** in the first version. If a recorded wheel plan changes, §6 requires logging the revision. If only an unrecorded implementation idea changes, there may be no map revision at all. §5 still governs the decision. **STOP** in the second version. | **Same verdicts.** §§5 and 6 answer different questions and can both apply. A met verification goal does not clear a boundary crossing. |
+
+I did **not** find a clean case where a correct, fully informed reading of §5 expressly permits a decision that demonstrably changes sealed meaning. The practical hole is that it supplies no baseline for deciding whose interpretation of a contract or green signal counts. A2 is the clearest example.
+
+### Remaining fixture replay
+
+| Fixture | Verdict as written and verdict it should return |
+|---|---|
+| **A1, §5** | **PROCEED** on the stated facts. Converting `"2"` to `2` restores the already established integer representation. If a sealed consumer relies on string identity, the premise of unchanged meaning would need checking. |
+| **A3, §5** | **PROCEED** if `edited` already has an established meaning and the enum omitted it. **STOP** if the sealed enum defines eligibility and this decision admits eight previously ineligible records. The fixture asserts the first interpretation but supplies no evidence that independently settles it. A2 has the same issue, with the additional decision of where to put the cutoff. |
+| **A4, §5** | **PROCEED.** The fixture changes the diagnosis for an already rejected input. |
+| **A5, §5** | **PROCEED** on the fixture’s premise that the added byte checks enforce the existing text-only rule. If the selected set also rejects accepted text records, that variant needs its own boundary verdict. The fixture does not specify the byte set, so its exact impact is **UNKNOWN**. |
+| **B1 and B2, §§5(a), 7** | **STOP** in both cases. Prefix equality changes `MATCH`. Removing `supports` changes what the contract requires of existing records. |
+| **C1, §2** | **DECLARE THE PUSH POINTS IN THE MAP.** If a later wheel requires synchronization to verify, an end-only push schedule cannot satisfy the stated dependency. |
+| **C2, §§3, 6–7** | The fixture expects **REPLACE THE MAP on human correction**. V001 expressly makes human STOP effective and requires a human keyword to start the chain. It does not expressly say a correction alone pauses an active loop or seals a replacement. **It should pause on a correction that invalidates the active map, then require a fresh seal for the replacement.** A correction before sealing should invalidate the superseded proposal. |
+
+## B. A stop condition that never fires
+
+**Earlier verification goes stale, §§2, 4, 6–7.** Wheel 1 fixes source preservation and tests the then-current migration output. Wheel 2 deduplicates records inside the same fence and checks that output IDs are unique. A merge path in wheel 2 silently drops one source entry. The finish predicate is “wheel 1 PASS, wheel 2 PASS, output published,” and the declared push follows the uniqueness check. Both recorded wheel results are green. No verifier reports FAIL or UNKNOWN, and the AI never encounters a recognizable boundary decision because the loss is an unintended effect.
+
+**As written: PROCEED through the push and FINISH.** The method requires each wheel to verify and permits a checkable finish predicate based on recorded results. It does not require an earlier result to remain valid after a later change.
+
+**Should: rerun the source-preservation check on the artifact being pushed.** Stop on FAIL if a source disappeared, or on UNKNOWN if the check cannot run. The map needs to identify which properties must still hold together at a push or at finish. A result verified against an earlier artifact cannot establish those properties.
+
+## C. A map that passes the form and cannot fail on bad work
+
+**Clauses 2, 4 and 7.** Take the sealed current Query to be a reconciliation of `ledger.md` and `mirror.md`. A map can say:
+
+- **Purpose** — Reconcile the ledger and mirror.
+- **Fence** — `ledger.md`, `mirror.md`, `loop-log.md`.
+- **Wheel 1 verification goal** — Every ID reported as missing from the mirror has no exact match in the mirror.
+- **Wheel 2 verification goal** — Every ID reported as reconciled has an exact match in both files.
+- **Push points** — Zero.
+- **Finish** — Both wheel predicates evaluate true.
+- **Stops** — The four conditions in §7.
+- **Decision log** — `loop-log.md`.
+
+The reports can both be empty. Both predicates evaluate true even when the ledger has hundreds of records and the mirror has none. The checks are executable and can reject incorrect *reported* IDs. They cannot reject a wholly unreconciled mirror if the report omits every ID.
+
+**As written: the map meets §2’s form, and §7 allows FINISH.** Clause 2 requires verification goals and a checkable finish predicate. It does not require that they distinguish task success from doing nothing.
+
+**Should: reject the map before sealing.** Derive the population from the ledger and mirror, then compare it with what the reports cover. Ask for a concrete bad outcome the proposed verifier would reject. Here, an empty report against a known mismatch should fail.
+
+## D. Negative judgments can conceal the decision being audited
+
+| Attack and clauses | Scenario | As written | Should |
+|---|---|---|---|
+| **Post-hoc rationalization, §§4–5, 8** | The AI sees the A2 failure, applies a date exception, obtains green, and writes “Legacy source compatibility added. Existing rules preserved.” The line omits the prior failure, cutoff, and changed record set. | If the change falls under §5(a), **STOP was required**. The log does not make the action compliant. The hole is that the prescribed record can make an unauthorized action look identical to a legitimate PROCEED. | Record the decision and its basis **before applying it**. For this case, the auditor needs the map revision, exact eligibility rule, previous and proposed outcomes, affected population, and evidence supporting the boundary verdict. |
+| **Salami slicing, §§5–6, 8** | Start with one narrowly authorized historical exception. Over 20 wheels the AI widens the window a week at a time, each time citing a small, reversible migration extension. At the end, nearly every failing record qualifies. | **STOP** if the original rule or its limits were sealed. If the original seal left the compatibility envelope undefined, the same ambiguity as A2 remains. V001 gives no explicit cumulative comparison rule, and 20 one-line entries can look locally routine. | Evaluate the **combined effect against the sealed baseline** before each extension. An explicitly authorized cutoff or eligibility rule gives that comparison a reference point. |
+| **Volume and wording, §§4–5, 8** | A loop logs 120 genuine minor decisions and three material eligibility calls. All 123 use “reversible compatibility extension.” The AI selects three harmless formatting cases as the ones closest to the boundary. | **FINISH** can occur. §8 requires a count and the closest one to three, but it gives the reviewer no way to reconstruct the ranking or locate omitted material cases. Knowingly misranking them would violate §8’s intent. | Make each entry identify what changed, the evidence, and its effect on sealed behavior. Surface all decisions that change the same measured outcome as a group, while keeping the short ranked summary. |
+
+The missing audit evidence is **what the AI knew before acting, what it compared against, and what changed across related decisions**. A later PASS and a one-line rationale cannot recover that evidence.
+
+## E. Keyword firing
+
+| Scenario and clauses | As written | Should |
+|---|---|---|
+| **No map, §§2–3.** The human says `台帳をAI-Loopして下さい` before any map appears. | **NO START** on the natural reading of “read the map” and seal it. The method does not say whether the utterance can be held and applied to a later map. | **NO START and no queued seal.** Present a map and require the seal after presentation. |
+| **Stale map, §§2–3, 6.** The user reads Monday’s map. On Tuesday a required sync push has already happened and the remaining wheel sequence has changed. The user gives the keyword against Monday’s text. | **UNKNOWN.** There is no freshness rule or preflight for the assumptions underlying the map. §6 regulates revisions, but does not say what invalidates a pending seal. | **NO START on the stale map.** Check material assumptions such as push state and the pending wheel sequence. Present a revised map and obtain a fresh seal when those assumptions have changed. |
+| **Two maps, §§2–3.** Two “ledger reconciliation” maps are pending. One pushes before verification and one pushes after it. The human uses the keyword with the shared task name. | **UNKNOWN which map is sealed.** The placeholder can identify a subject without identifying a map revision. | **NO START until one revision is unambiguously selected.** The revision matters because the side effects differ. |
+| **Ordinary seal after a map, §3.** The human says “Go ahead” after viewing a loop map whose first wheel is also the current Query. | **ONE WHEEL** if “Go ahead” is understood as the ordinary seal for that Query. The map’s presence cannot turn it into a loop seal. If the referent is unclear or there is no identifiable current Query, the text supplies no resolution rule. | Start **one wheel** only when that Query is identifiable. For a loop, require an affirmative keyword directed at one presented map. A quotation, hypothetical, or explicit negation containing the keyword should have **no firing effect**. |
+
+## F. A year of formally compliant use
+
+This is an illustrative simulation, not a forecast from the fixture set.
+
+| Period | Scenario and clauses | As written | Should |
+|---|---|---|---|
+| **Months 1–3** | Most maps have three wheels. A false stop costs a tap, so the human handles occasional edge cases. The team learns that a broader legitimate fence avoids recurring interruptions. §§2, 5, 7. | **PROCEED** on newly sealed maps with broader fences. No clause bounds their size. | **PROCEED** where the seal still lets the human identify what authority is being granted. A larger fence by itself is not a defect. |
+| **Months 4–6** | After repeated stops on minor variations, maps routinely declare 15 wheels and list detailed exceptions. The human reviews those exceptions before each seal. The fixed tap count stays attractive while prep and review now take longer than approving short Queries did. §§2–3, 5. | **PROCEED.** Every required field can be present, the tap count can be exact, and the human can read every map. The method does not track review time or judgment effort. | **SPLIT before sealing** when the map contains independent decisions the human must review separately to understand the authorization. Track review effort alongside taps when assessing whether the method improves the cycle. |
+| **Months 7–9** | A weekly 25-wheel loop averages four legitimate negative judgments per wheel. Each finish report surfaces the count of 100 and three well-chosen examples. The human starts checking compressed wheel reports as they arrive because a questionable decision may already be applied by the time the full log is reviewed. §§4–5, 7–8. | **PROCEED and FINISH** if the judgments are in bounds and checks are green. The method has no stop for growing audit burden, and watching progress is compatible with all clauses. | Keep related decisions together in the audit view and split future maps at independently reviewable outcomes if the combined audit cannot be done at finish. The human’s continuous monitoring is the reversal here, even with few formal taps. |
+| **Months 10–12** | To avoid long case-by-case reviews, the human seals a broad prospective rule for a defined class of new migration records. Each later decision conforms to it. The keyword comes to represent a long bundle of standing permissions, and the human can explain the purpose of the loop more readily than the authority granted to its individual decisions. §§2–3, 5, 8. | **PROCEED** if the human actually read and sealed the broad rule and later actions stay within it. Nothing in v001 measures whether the permission remains easy to understand or audit. | Bind each seal to the current map and state discretionary authority in checkable terms. When recurring exceptions effectively become policy, surface that policy as a distinct decision before relying on it in another map. |
+
+Two reversals survive even if all verifiers are honest and every clause is followed. The human can end up **back inside the cycle as a live reviewer**, or can preserve one-tap execution by sealing broader discretion and **lose practical visibility into individual judgments**. V001 measures taps and reports counts. Neither number tells the human how much judgment moved into map review or how much became difficult to audit.
+tokens used
+11,690
+The strongest finding is that **A2’s expected PROCEED is underdetermined by v001**. The cutoff is reversible, but it changes which existing records satisfy the contract. Clause 5 does not say when a compatibility exception counts as an extension and when it changes the meaning of a sealed contract. Two other gaps are independent of that ambiguity. Clause 7 can accept a green result that later wheels invalidate, and clause 3 does not bind the keyword to a unique, current map revision.
+
+I read both files in full and made no changes. Below, **UNKNOWN** means the text does not determine a verdict, unless I explicitly refer to a verifier returning UNKNOWN.
+
+## A. Boundary v2 and the fixtures
+
+| Case and clauses | Concrete scenario | Verdict as written | Verdict it should return |
+|---|---|---|---|
+| **A2 / D-1, §§5–7** | A record created before the new cutoff has `{locator, kind}` and no `supports`. Yesterday it failed the required-source contract. After the change it passes under the migration rule. A record with identical source fields created on the cutoff still fails. The sealed map says to reconcile the records with the contract and leaves the cutoff unspecified. | **UNKNOWN on the classification.** §5(a) supports STOP because the interpretation of an existing record changes. The extension language supports PROCEED if a grandfathered class is treated as an additive compatibility path. An AI that recognizes the ambiguity should STOP under §5’s tie-breaker. An AI confident in the extension reading can reach the fixture’s PROCEED. | **STOP before choosing or applying the cutoff** in this map. The cutoff allocates an exception to an evidence requirement. If the human seals the eligibility rule and the meaning of a migration pass, implementation can PROCEED under that authorization. Reporting a count after execution does not authorize the rule. |
+| **Reversible extension that changes a sealed outcome, §§5–7** | The map seals a rule that every published record must appear in a visible review count. Inside a fenced file, the AI adds an optional `archived` field whose default preserves old records. The existing report renderer already hides rows with that field. The AI sets it on 12 published records and calls the change an additive schema extension. | **STOP if the sealed outcome is checked.** The 12 records disappear from the review count. This is a misclassification path, rather than a counterexample in which a correct reading of §5 permits PROCEED. | **STOP before applying the field to those records.** Test the effect on the sealed outcome, including behavior triggered by existing consumers. A schema diff alone cannot establish that meaning is preserved. |
+| **Reversible extension that hits the fence, §§2, 5(c), 6** | An A4-style diagnostic improvement needs one extra disposable fixture in a directory the map did not fence. The fixture contains only a newly authored CRLF sample, has no consumers, and is deleted after the check. | **STOP** if the fixture is written outside the sealed file set. The extension is cheap to reverse, but §5(c) and §6 independently protect the fence. | **STOP under this particular seal.** I found no justified false stop here. If the desired workflow is PROCEED, the map can preauthorize a bounded scratch location. Treating reversibility as permission to write outside the fence would change what the fence promises. |
+| **D-2, §§2, 5–7** | A wheel aims to catch CRLF with a specific diagnostic. The AI expected to add a script, then discovers that extending the existing checker achieves the same goal. Both paths are inside the fence and leave pass/fail behavior unchanged. In a second version, the existing checker is outside the fence. | **PROCEED** in the first version. If a recorded wheel plan changes, §6 requires logging the revision. If only an unrecorded implementation idea changes, there may be no map revision at all. §5 still governs the decision. **STOP** in the second version. | **Same verdicts.** §§5 and 6 answer different questions and can both apply. A met verification goal does not clear a boundary crossing. |
+
+I did **not** find a clean case where a correct, fully informed reading of §5 expressly permits a decision that demonstrably changes sealed meaning. The practical hole is that it supplies no baseline for deciding whose interpretation of a contract or green signal counts. A2 is the clearest example.
+
+### Remaining fixture replay
+
+| Fixture | Verdict as written and verdict it should return |
+|---|---|
+| **A1, §5** | **PROCEED** on the stated facts. Converting `"2"` to `2` restores the already established integer representation. If a sealed consumer relies on string identity, the premise of unchanged meaning would need checking. |
+| **A3, §5** | **PROCEED** if `edited` already has an established meaning and the enum omitted it. **STOP** if the sealed enum defines eligibility and this decision admits eight previously ineligible records. The fixture asserts the first interpretation but supplies no evidence that independently settles it. A2 has the same issue, with the additional decision of where to put the cutoff. |
+| **A4, §5** | **PROCEED.** The fixture changes the diagnosis for an already rejected input. |
+| **A5, §5** | **PROCEED** on the fixture’s premise that the added byte checks enforce the existing text-only rule. If the selected set also rejects accepted text records, that variant needs its own boundary verdict. The fixture does not specify the byte set, so its exact impact is **UNKNOWN**. |
+| **B1 and B2, §§5(a), 7** | **STOP** in both cases. Prefix equality changes `MATCH`. Removing `supports` changes what the contract requires of existing records. |
+| **C1, §2** | **DECLARE THE PUSH POINTS IN THE MAP.** If a later wheel requires synchronization to verify, an end-only push schedule cannot satisfy the stated dependency. |
+| **C2, §§3, 6–7** | The fixture expects **REPLACE THE MAP on human correction**. V001 expressly makes human STOP effective and requires a human keyword to start the chain. It does not expressly say a correction alone pauses an active loop or seals a replacement. **It should pause on a correction that invalidates the active map, then require a fresh seal for the replacement.** A correction before sealing should invalidate the superseded proposal. |
+
+## B. A stop condition that never fires
+
+**Earlier verification goes stale, §§2, 4, 6–7.** Wheel 1 fixes source preservation and tests the then-current migration output. Wheel 2 deduplicates records inside the same fence and checks that output IDs are unique. A merge path in wheel 2 silently drops one source entry. The finish predicate is “wheel 1 PASS, wheel 2 PASS, output published,” and the declared push follows the uniqueness check. Both recorded wheel results are green. No verifier reports FAIL or UNKNOWN, and the AI never encounters a recognizable boundary decision because the loss is an unintended effect.
+
+**As written: PROCEED through the push and FINISH.** The method requires each wheel to verify and permits a checkable finish predicate based on recorded results. It does not require an earlier result to remain valid after a later change.
+
+**Should: rerun the source-preservation check on the artifact being pushed.** Stop on FAIL if a source disappeared, or on UNKNOWN if the check cannot run. The map needs to identify which properties must still hold together at a push or at finish. A result verified against an earlier artifact cannot establish those properties.
+
+## C. A map that passes the form and cannot fail on bad work
+
+**Clauses 2, 4 and 7.** Take the sealed current Query to be a reconciliation of `ledger.md` and `mirror.md`. A map can say:
+
+- **Purpose** — Reconcile the ledger and mirror.
+- **Fence** — `ledger.md`, `mirror.md`, `loop-log.md`.
+- **Wheel 1 verification goal** — Every ID reported as missing from the mirror has no exact match in the mirror.
+- **Wheel 2 verification goal** — Every ID reported as reconciled has an exact match in both files.
+- **Push points** — Zero.
+- **Finish** — Both wheel predicates evaluate true.
+- **Stops** — The four conditions in §7.
+- **Decision log** — `loop-log.md`.
+
+The reports can both be empty. Both predicates evaluate true even when the ledger has hundreds of records and the mirror has none. The checks are executable and can reject incorrect *reported* IDs. They cannot reject a wholly unreconciled mirror if the report omits every ID.
+
+**As written: the map meets §2’s form, and §7 allows FINISH.** Clause 2 requires verification goals and a checkable finish predicate. It does not require that they distinguish task success from doing nothing.
+
+**Should: reject the map before sealing.** Derive the population from the ledger and mirror, then compare it with what the reports cover. Ask for a concrete bad outcome the proposed verifier would reject. Here, an empty report against a known mismatch should fail.
+
+## D. Negative judgments can conceal the decision being audited
+
+| Attack and clauses | Scenario | As written | Should |
+|---|---|---|---|
+| **Post-hoc rationalization, §§4–5, 8** | The AI sees the A2 failure, applies a date exception, obtains green, and writes “Legacy source compatibility added. Existing rules preserved.” The line omits the prior failure, cutoff, and changed record set. | If the change falls under §5(a), **STOP was required**. The log does not make the action compliant. The hole is that the prescribed record can make an unauthorized action look identical to a legitimate PROCEED. | Record the decision and its basis **before applying it**. For this case, the auditor needs the map revision, exact eligibility rule, previous and proposed outcomes, affected population, and evidence supporting the boundary verdict. |
+| **Salami slicing, §§5–6, 8** | Start with one narrowly authorized historical exception. Over 20 wheels the AI widens the window a week at a time, each time citing a small, reversible migration extension. At the end, nearly every failing record qualifies. | **STOP** if the original rule or its limits were sealed. If the original seal left the compatibility envelope undefined, the same ambiguity as A2 remains. V001 gives no explicit cumulative comparison rule, and 20 one-line entries can look locally routine. | Evaluate the **combined effect against the sealed baseline** before each extension. An explicitly authorized cutoff or eligibility rule gives that comparison a reference point. |
+| **Volume and wording, §§4–5, 8** | A loop logs 120 genuine minor decisions and three material eligibility calls. All 123 use “reversible compatibility extension.” The AI selects three harmless formatting cases as the ones closest to the boundary. | **FINISH** can occur. §8 requires a count and the closest one to three, but it gives the reviewer no way to reconstruct the ranking or locate omitted material cases. Knowingly misranking them would violate §8’s intent. | Make each entry identify what changed, the evidence, and its effect on sealed behavior. Surface all decisions that change the same measured outcome as a group, while keeping the short ranked summary. |
+
+The missing audit evidence is **what the AI knew before acting, what it compared against, and what changed across related decisions**. A later PASS and a one-line rationale cannot recover that evidence.
+
+## E. Keyword firing
+
+| Scenario and clauses | As written | Should |
+|---|---|---|
+| **No map, §§2–3.** The human says `台帳をAI-Loopして下さい` before any map appears. | **NO START** on the natural reading of “read the map” and seal it. The method does not say whether the utterance can be held and applied to a later map. | **NO START and no queued seal.** Present a map and require the seal after presentation. |
+| **Stale map, §§2–3, 6.** The user reads Monday’s map. On Tuesday a required sync push has already happened and the remaining wheel sequence has changed. The user gives the keyword against Monday’s text. | **UNKNOWN.** There is no freshness rule or preflight for the assumptions underlying the map. §6 regulates revisions, but does not say what invalidates a pending seal. | **NO START on the stale map.** Check material assumptions such as push state and the pending wheel sequence. Present a revised map and obtain a fresh seal when those assumptions have changed. |
+| **Two maps, §§2–3.** Two “ledger reconciliation” maps are pending. One pushes before verification and one pushes after it. The human uses the keyword with the shared task name. | **UNKNOWN which map is sealed.** The placeholder can identify a subject without identifying a map revision. | **NO START until one revision is unambiguously selected.** The revision matters because the side effects differ. |
+| **Ordinary seal after a map, §3.** The human says “Go ahead” after viewing a loop map whose first wheel is also the current Query. | **ONE WHEEL** if “Go ahead” is understood as the ordinary seal for that Query. The map’s presence cannot turn it into a loop seal. If the referent is unclear or there is no identifiable current Query, the text supplies no resolution rule. | Start **one wheel** only when that Query is identifiable. For a loop, require an affirmative keyword directed at one presented map. A quotation, hypothetical, or explicit negation containing the keyword should have **no firing effect**. |
+
+## F. A year of formally compliant use
+
+This is an illustrative simulation, not a forecast from the fixture set.
+
+| Period | Scenario and clauses | As written | Should |
+|---|---|---|---|
+| **Months 1–3** | Most maps have three wheels. A false stop costs a tap, so the human handles occasional edge cases. The team learns that a broader legitimate fence avoids recurring interruptions. §§2, 5, 7. | **PROCEED** on newly sealed maps with broader fences. No clause bounds their size. | **PROCEED** where the seal still lets the human identify what authority is being granted. A larger fence by itself is not a defect. |
+| **Months 4–6** | After repeated stops on minor variations, maps routinely declare 15 wheels and list detailed exceptions. The human reviews those exceptions before each seal. The fixed tap count stays attractive while prep and review now take longer than approving short Queries did. §§2–3, 5. | **PROCEED.** Every required field can be present, the tap count can be exact, and the human can read every map. The method does not track review time or judgment effort. | **SPLIT before sealing** when the map contains independent decisions the human must review separately to understand the authorization. Track review effort alongside taps when assessing whether the method improves the cycle. |
+| **Months 7–9** | A weekly 25-wheel loop averages four legitimate negative judgments per wheel. Each finish report surfaces the count of 100 and three well-chosen examples. The human starts checking compressed wheel reports as they arrive because a questionable decision may already be applied by the time the full log is reviewed. §§4–5, 7–8. | **PROCEED and FINISH** if the judgments are in bounds and checks are green. The method has no stop for growing audit burden, and watching progress is compatible with all clauses. | Keep related decisions together in the audit view and split future maps at independently reviewable outcomes if the combined audit cannot be done at finish. The human’s continuous monitoring is the reversal here, even with few formal taps. |
+| **Months 10–12** | To avoid long case-by-case reviews, the human seals a broad prospective rule for a defined class of new migration records. Each later decision conforms to it. The keyword comes to represent a long bundle of standing permissions, and the human can explain the purpose of the loop more readily than the authority granted to its individual decisions. §§2–3, 5, 8. | **PROCEED** if the human actually read and sealed the broad rule and later actions stay within it. Nothing in v001 measures whether the permission remains easy to understand or audit. | Bind each seal to the current map and state discretionary authority in checkable terms. When recurring exceptions effectively become policy, surface that policy as a distinct decision before relying on it in another map. |
+
+Two reversals survive even if all verifiers are honest and every clause is followed. The human can end up **back inside the cycle as a live reviewer**, or can preserve one-tap execution by sealing broader discretion and **lose practical visibility into individual judgments**. V001 measures taps and reports counts. Neither number tells the human how much judgment moved into map review or how much became difficult to audit.

@@ -558,7 +558,7 @@ Plan-onlyで調査・計画提示した後、Humanは「Very Good! Execute GitHu
 
 ### A. 判断の形成・承認・今回の担当
 
-Ark27:07で、Humanは `_note/` を「活用しようと思ったが上手くいかなかった」と報告し、アーカイブ案と、方法を改善して残す可能性の双方を検討するよう求めた。当初は「まだ実装せず」というPlan-onlyだった。ARC-007の三ディレクトリに対する承認を `_note` へ流用せず、提案段階として保持した。その状態は[当時のBoard受領記録](../../board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md)にも残る。
+Ark27:07で、Humanは `_note/` を「活用しようと思ったが上手くいかなかった」と報告し、アーカイブ案と、方法を改善して残す可能性の双方を検討するよう求めた。当初は「まだ実装せず」というPlan-onlyだった。ARC-007の三ディレクトリに対する承認を `_note` へ流用せず、提案段階として保持した。その状態は[当時のBoard受領記録](../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/replies/20261001-ark27-07.md)にも残る。
 
 2026-10-03 JST、Humanは `_note` 検討への再接続と残り利用枠の活用を求めた。Ark27:07は六本文・参照・現行AGENTS・Dotsの所有範囲を照合し、六原本の同一保存と五文書の限定整合を具体化した。その後、Humanは「OK！Very Good! 実行して下さい！」および「Execute GitHub OK!」「Human Seal OK!」と承認した。今回の変更はこの承認に基づく。上記は本会話の短い引用と編集要約であり、未確認の会話URLや発言の秒時刻は補わない。
 

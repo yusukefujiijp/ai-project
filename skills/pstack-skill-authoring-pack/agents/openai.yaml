@@ -1,0 +1,4 @@
+interface:
+  display_name: "pstack スキル作成パック"
+  short_description: "スキル作成前に読む pstack 原本の索引（順序と理由つき）"
+  default_prompt: "Use $pstack_skill_authoring_pack before authoring a skill: read the pstack originals it indexes, in order, then create the skill in the house form."

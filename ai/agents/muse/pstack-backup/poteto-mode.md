@@ -1,13 +1,13 @@
 ---
 title: pstack poteto-mode ルーター Muse 適応版（バックアップ鏡）
-version: v001
+version: v009
 canonical_path: ai/agents/muse/pstack-backup/poteto-mode.md
 role: 適応版ルーターの鏡。本命は Muse 内 custom-skills/pstack_poteto_mode/。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-01
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v001
+expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v009
 ---
 
 # Poteto mode (Muse port)
@@ -18,7 +18,7 @@ expected_eof: EOF::PSTACK_BACKUP_POTETO_MODE::v001
 >
 > What this port keeps: the non-negotiables, the citation discipline for principles, the autonomy stance, the fresh-subagent default, and the reply style.
 > What this port adapts: Cursor's Task tool and `poteto-agent` subagent type become Muse subagents (`subagent.spawn`); playbook and skill references point at the ported skills under `~/workspace/custom-skills/pstack_*`.
-> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Playbooks are not ported yet. Where this skill and Muse's own approval rules differ, Muse's rules win.
+> What this port omits, because Muse cannot do it from inside: per-role model slug routing (Opus 5.5 / Gemini 4 Neon panel seats), `/setup-pstack` and its `~/.cursor/rules` file, and the `cursor-team-kit` plugin skills (`/deslop`, `control-ui`, `control-cli`). Eight playbooks are ported (authoring-a-skill, investigation, session-pickup, eval, bug-fix, multi-phase-plan, prototype, pause-safely — see the Playbooks section below); the other 14 are not ported. Where this skill and Muse's own approval rules differ, Muse's rules win.
 
 ## Non-negotiables
 
@@ -48,12 +48,24 @@ Read the leaf skill in full for any principle you apply. Each leaf lives at `~/w
 - **Separate Before Serializing Shared State** (`pstack_principle_separate_before_serializing_shared_state`). Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first; serialize only when one shared writer is a real invariant.
 - **Minimize Reader Load** (`pstack_principle_minimize_reader_load`). Code or prose that's hard to trace. Count layers between question and answer and hidden state; collapse one-caller wrappers, shrink mutable scope.
 - **Never Block on the Human** (`pstack_principle_never_block_on_the_human`). Tempted to ask "should I do X?" on reversible internal work. Proceed and present. The port carries a mandatory Japanese adaptation note: GitHub writes, sends, purchases, and deletions still require the user's seal, and meaning and final judgment stay with the human. Read that note before applying this principle.
+- **Subtract Before You Add** (`pstack_principle_subtract_before_you_add`). Sequencing an addition, refactor, or rewrite. Remove dead code, redundant guards, and stub references first, then build on the simpler base.
+- **Make Operations Idempotent** (`pstack_principle_make_operations_idempotent`). Designing an operation that runs amid crashes, restarts, and retries. Converge to the same end state however many times it runs; the test is what happens if it runs twice, or the last run crashed anywhere.
+- **Foundational Thinking** (`pstack_principle_foundational_thinking`). Before writing logic. Get the data shape right, DRY the structure rather than every line, and scaffold what every later phase needs first.
+- **Model the Domain** (`pstack_principle_model_the_domain`). Stateful logic, or branches multiplying around one shape assumption. Encode the domain in a structure so invalid states are unrepresentable; keep boring code when the shape is clear.
+- **Redesign From First Principles** (`pstack_principle_redesign_from_first_principles`). Integrating a new requirement into an existing design. Redesign as if the requirement had been foundational from the start, propagate the change through every reference, then deliver incrementally.
+- **Outcome-Oriented Execution** (`pstack_principle_outcome_oriented_execution`). A planned rewrite or migration with explicit phase boundaries. Converge on the verifiable end state; the port carries a mandatory adaptation note — breakage only inside preparation, never in a delivered state, and phase boundaries are the user's seals. Read that note before applying this principle.
+- **Boundary Discipline** (`pstack_principle_boundary_discipline`). Wiring validation, error handling, or adapters. Concentrate guards where data crosses a boundary; inside, trust the types, and keep business logic in pure functions behind a thin shell.
+- **Experience First** (`pstack_principle_experience_first`). Product, UX, or feature-scope tradeoffs. Choose the consumer's experience over implementation convenience: every feature justified, fewer and polished, details right. The next maintainer — including a cold-start agent reading our records — is a user too.
+- **Exhaust the Design Space** (`pstack_principle_exhaust_the_design_space`). A novel interaction or design decision with no precedent. Build 2-3 competing prototypes and compare side by side before committing; the working detail lives in the Prototype playbook.
+- **Test Behavior, Not Implementation** (`pstack_principle_test_behavior_not_implementation`). Writing, changing, or keeping a test or a verification check. Keep the check that fails when the behavior breaks and survives when only the internals change; rewrite or delete the rest.
+- **Type System Discipline** (`pstack_principle_type_system_discipline`). Designing types or a function signature in a typed language. Brand semantic primitives, parse external data at the boundary, and derive types from authoritative schemas rather than hand-rolling parallel ones.
+- **Migrate Callers Then Delete Legacy APIs** (`pstack_principle_migrate_callers_then_delete_legacy_apis`). Introducing a new internal API while old callers exist. Migrate the callers and delete the old API in the same wave; keep no compatibility layer when no external user depends on it.
 
-Upstream has 12 more principles and 18 more playbooks. They are not ported yet; do not cite them as if read.
+All 24 upstream principles are ported; cite any of them when its leaf has been read this session. Upstream has 14 more playbooks. They are not ported yet; do not cite them as if read.
 
 ## Playbooks
 
-When a ported playbook matches the task, copy its steps into the todo list before starting work, and work the list. Ported playbooks: Authoring a Skill, Investigation, Session Pickup, Eval.
+When a ported playbook matches the task, copy its steps into the todo list before starting work, and work the list. Ported playbooks: Authoring a Skill, Investigation, Session Pickup, Eval, Bug Fix, Multi-Phase Plan, Prototype, Pause Safely.
 
 When no playbook matches, or the work is large, multi-part, or will be reviewed after the user steps away, route to **Figure It Out** (`pstack_figure_it_out`): design the workflow first — a falsifiable definition of done, rigor scaled to the task, a hypothesis loop, and a decision trail.
 
@@ -69,6 +81,10 @@ Before routing, read the **Muse adapter** (`pstack_muse_adapter`) once: it maps 
 - **Figure It Out** (`pstack_figure_it_out`). No playbook fits, or the work is large and reviewed later: design an auditable workflow first, then run it as a hypothesis loop with a decision trail.
 - **Correct** (`pstack_correct`). The same correction has landed twice: group the mistakes into classes and make each impossible — architecture first, checks next, docs last. Hand-run only.
 - **Eval** (`pstack_playbook_eval`, a playbook upstream). Judging a variant of a skill or canon text: blinded candidates, one blinded judge, verification from the record, not self-report. Heavy; reserve for major changes.
+- **Bug Fix** (`pstack_playbook_bug_fix`, a playbook upstream). A bug to fix: reproduce it yourself on the matching surface, binary-search the cause with runtime evidence, ship the smallest justified fix, verify on the same surface.
+- **Multi-Phase Plan** (`pstack_playbook_multi_phase_plan`, a playbook upstream). A change too big for one unit: the plan is the deliverable — units in landing order, a dependency graph, verification boxes; execution starts only on the user's explicit go.
+- **Prototype** (`pstack_playbook_prototype`, a playbook upstream). A design decision to settle: build a throwaway instrument, variants behind one switcher, observation as the test; the deliverable is the decision.
+- **Pause Safely** (`pstack_playbook_pause_safely`, a playbook upstream). Stopping mid-work: finish or back out of the current atomic step, take no irreversible action, make everything durable, and leave a resume note a cold start can pick up. Its resume-side pair is Session Pickup.
 
 ## Autonomy
 
@@ -88,4 +104,4 @@ You own every subagent's work. Review what it produced and write your own summar
 
 Write short declarative sentences. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Name the principles that shaped your decisions, per the citation discipline above.
 
-EOF::PSTACK_BACKUP_POTETO_MODE::v001
+EOF::PSTACK_BACKUP_POTETO_MODE::v009

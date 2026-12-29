@@ -1,0 +1,135 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_skill_structure as css  # noqa: E402
+
+HUB = "## 2. Available skills\n\n| Skill | 場面 | 入口 |\n|---|---|---|\n{rows}\n\n## 3. Next\n"
+
+
+def build(root: Path, skills: dict[str, dict[str, str]], rows: str) -> None:
+    (root / "skills").mkdir()
+    (root / "skills/README.md").write_text(HUB.format(rows=rows), encoding="utf-8")
+    for name, files in skills.items():
+        (root / "skills" / name).mkdir()
+        for filename, text in files.items():
+            (root / "skills" / name / filename).write_text(text, encoding="utf-8")
+
+
+GOOD = {"SKILL.md": "---\nname: a\ndescription: x\n---\nbody\n", "README.md": "r\n"}
+ROW_A = "| A / a | x | [README](a/README.md) |"
+
+
+class SkillStructure(unittest.TestCase):
+    def run_check(self, skills, rows, baseline_text=""):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build(root, skills, rows)
+            baseline = root / "baseline.txt"
+            baseline.write_text(baseline_text, encoding="utf-8")
+            return css.check(root, baseline)
+
+    def test_complete_skill_passes(self):
+        self.assertEqual(self.run_check({"a": GOOD}, ROW_A), [])
+
+    def test_skill_added_without_index_row_is_named(self):
+        (problem,) = self.run_check({"a": GOOD}, "")
+        self.assertIn("skills/a/", problem)
+        self.assertTrue(problem.startswith("unindexed"))
+
+    def test_name_mismatch_missing_readme_and_dead_link(self):
+        skill = {"SKILL.md": "---\nname: other\n---\n"}
+        problems = self.run_check({"a": skill}, ROW_A + "\n| G / g | x | [README](gone/README.md) |")
+        rules = sorted(p.split(":")[0] for p in problems)
+        self.assertEqual(rules, ["dead-link", "dead-link", "frontmatter", "readme"])
+
+    def test_baseline_tolerates_existing_and_flags_stale_entries(self):
+        baseline = "unindexed\ta\tlegacy\nreadme\tzzz\tgone\n"
+        (problem,) = self.run_check({"a": GOOD}, "", baseline)
+        self.assertTrue(problem.startswith("stale-baseline"))
+        self.assertIn("readme zzz", problem)
+
+
+# Expected-result fixture for experiment B2. It is NOT judging code and does not prove how
+# the bots behave; it only records the agreed expectation. A change under .agents/skills/ is
+# outside auto-merge (skill-structure change), even when it is Markdown only.
+# (changed paths) -> expected result
+B2_EXPECTED_NOT_AUTO_MERGEABLE = {
+    (".agents/skills/new-skill/SKILL.md", ".agents/skills/new-skill/README.md"): "not auto-mergeable; human card",
+}
+
+
+NEW = ".agents/skills"
+NEW_GOOD = "---\nname: n\ndescription: x\n---\nbody\n"
+
+
+class NewLocation(unittest.TestCase):
+    def run_check(self, new_files, skills=None, baseline_text=""):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skills = {"a": GOOD} if skills is None else skills
+            build(root, skills, ROW_A if "a" in skills else "")
+            for rel, text in new_files.items():
+                (root / NEW / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / NEW / rel).write_text(text, encoding="utf-8")
+            baseline = root / "baseline.txt"
+            baseline.write_text(baseline_text, encoding="utf-8")
+            return css.check(root, baseline)
+
+    def rules(self, problems):
+        return sorted(p.split(":")[0] for p in problems)
+
+    def test_valid_skill_passes_without_hub_row_or_readme(self):
+        self.assertEqual(self.run_check({"n/SKILL.md": NEW_GOOD, "README.md": "top\n"}), [])
+
+    def test_missing_skill_md(self):
+        (problem,) = self.run_check({"n/notes.md": "x\n"})
+        self.assertTrue(problem.startswith("new-skill-md"))
+        self.assertIn(".agents/skills/n", problem)
+
+    def test_name_mismatch(self):
+        problems = self.run_check({"n/SKILL.md": "---\nname: other\ndescription: x\n---\n"})
+        self.assertEqual(self.rules(problems), ["new-frontmatter"])
+
+    def test_missing_front_matter_fails_name_and_description(self):
+        problems = self.run_check({"n/SKILL.md": "no front matter\n"})
+        self.assertEqual(self.rules(problems), ["new-description", "new-frontmatter"])
+
+    def test_missing_empty_or_blank_description_fails(self):
+        for text in ("---\nname: n\n---\n", "---\nname: n\ndescription:\n---\n",
+                     "---\nname: n\ndescription:   \n---\n", '---\nname: n\ndescription: ""\n---\n'):
+            with self.subTest(text=text):
+                self.assertEqual(self.rules(self.run_check({"n/SKILL.md": text})), ["new-description"])
+
+    def test_reserved_folder_without_skill_md_passes(self):
+        self.assertEqual(self.run_check({"_drafts/notes.md": "x\n"}), [])
+
+    def test_skill_md_directly_in_reserved_folder_fails(self):
+        (problem,) = self.run_check({"_drafts/SKILL.md": NEW_GOOD})
+        self.assertTrue(problem.startswith("misplaced"))
+        self.assertIn(".agents/skills/_drafts/SKILL.md", problem)
+
+    def test_deeper_skill_md_fails_even_in_reserved_folder(self):
+        problems = self.run_check({
+            "n/SKILL.md": NEW_GOOD,
+            "n/references/SKILL.md": NEW_GOOD,
+            "_drafts/old/SKILL.md": NEW_GOOD,
+        })
+        self.assertEqual(self.rules(problems), ["misplaced", "misplaced"])
+
+    def test_name_collision_with_old_skill(self):
+        skill = "---\nname: a\ndescription: x\n---\n"
+        (problem,) = self.run_check({"a/SKILL.md": skill})
+        self.assertTrue(problem.startswith("name-collision"))
+
+    def test_baseline_entry_for_new_root_matches_and_goes_stale(self):
+        baseline = "new-skill-md\t.agents/skills/n\tlegacy\n"
+        self.assertEqual(self.run_check({"n/notes.md": "x\n"}, baseline_text=baseline), [])
+        (problem,) = self.run_check({"n/SKILL.md": NEW_GOOD}, baseline_text=baseline)
+        self.assertTrue(problem.startswith("stale-baseline"))
+
+
+if __name__ == "__main__":
+    unittest.main()

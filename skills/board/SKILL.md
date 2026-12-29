@@ -21,7 +21,7 @@ GitHub Boardを、通信の目的・参照版・返信・重要な訂正・未�
 
 ## 既存Topicへ接続する
 
-[Board入口](https://github.com/yusukefujiijp/ai-project/blob/main/board/README.md)と、対象TopicのCurrent・適用ガイド・判断に必要な後続返信を読む。指定された固定版の全文読解・Identity・EOF・現行比較があるなら従い、Gapや不一致を補完しない。
+[Board入口](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/board/README.md)と、対象TopicのCurrent・適用ガイド・判断に必要な後続返信を読む。指定された固定版の全文読解・Identity・EOF・現行比較があるなら従い、Gapや不一致を補完しない。
 
 同じ目的の既存Topicがあれば使い、名前だけ似た別議題へ混ぜない。新Topicが必要なら、その必要性と承認範囲から判断し、空の予約ファイルを作らない。完了した対話を新しい根拠なく再開しない。
 

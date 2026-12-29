@@ -1,6 +1,6 @@
 ---
 title: "GitHub整理 — ai-projectの構造を理解し、改善を継承する"
-version: "0.2.10"
+version: "0.2.14"
 canonical_path: "control-center/github/README.md"
 role: "GitHub organization entry / route to the single plan, case records and originals"
 status: "human-authorized domain entry and owner placement; actual reader and field effects separate"
@@ -8,7 +8,7 @@ repository: "yusukefujiijp/ai-project"
 scope: "ai-project全体。ark-project/内だけに限定せず、他Repositoryへ自動拡張しない"
 primary_reader: "Current AI / other AI / Future AI"
 created: "2026-10-06"
-updated: "2026-10-31"
+updated: "2026-12-05"
 lesson_index_patch: "Link STR-015; existing domain ownership and prior cases retained"
 problem_solving_index_patch: "Link STR-016 foundation and STR-017 naming and skill connection; problem-level judgment remains with problem-solving"
 references_index_patch: "STR-018/019: flexible README principle and complementary learning memory; implementation evidence remains with each record"
@@ -19,7 +19,13 @@ change_record: "../changes/STR-014-super-special-prompt-modernization.md"
 harness_index_patch: "STR-024: seventeen-file Harness foundation, fixed-version focused trial and bounded entry adoption; no Root consolidation or Actor takeover"
 shared_references_triad_patch: "STR-023: shared Feedback, nine complete case narratives in JSONL, domain contract links and legacy routes"
 codex_home_index_patch: "STR-025: Codex home and local references; shared connection method and success case retained"
-expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.10"
+board_consolidation_index_patch: "STR-026: board consolidated into ai/agents/ai-to-ai-communication as the single window; living references re-pointed, historical records untouched"
+q_keybindings_retirement_index_patch: "STR-027: q shorthand convention retired; living read routes removed, historical records untouched, stub kept at keybindings/README.md"
+decision_answers_convention_index_patch: "STR-028: shared Yes/No decision-table format under ai-to-ai-communication/conventions; not a startup read; notice to the other house is still outstanding"
+success_cases_failure_first_index_patch: "STR-029: record 失敗を先に言う in the Grok Bot house shelf, and register 想定内化 in the shared success-cases JSONL under the same ID"
+decision_answers_prompt_index_patch: "STR-030: paste-ready instruction for the shared decision-answers convention v002, placed beside the original; the original is unchanged"
+decision_answers_skill_index_patch: "STR-031: portable Agent Skills entrance for issuing and reading Yes/No decision tables; rules stay in the instruction and format original"
+expected_eof: "EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.14"
 ---
 
 # GitHub整理
@@ -127,6 +133,18 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 - [STR-025: Codexの入口・実行条件・References三本柱](../changes/STR-025-codex-home-and-reference-pillars.md)：HumanのSeedと初期構成への希望、共有原本を保ったCodex固有のFeedback・lesson、入口の接続と限定した確認。
 
+- [STR-026: board の ai-to-ai-communication への一括化](../changes/STR-026-board-consolidation-into-ai-to-ai-communication.md)：窓口の一括化、参照68件の棚卸しと分類、付け替え16件・移転9件・旧住所の案内、Dots 経路の扱いと確認範囲。
+
+- [STR-027: q 短縮入力規約の引退](../changes/STR-027-q-keybindings-retirement.md)：生きている読取経路の削除、旧住所の引退案内、判定例の削除、歴史的参照は凍結。
+
+- [STR-028: 判断表（Yes/No表）の共通書式](../changes/STR-028-decision-answers-convention.md)：conventions/ に全AI共通の書式を新設し、Grok Bot の家の層だけを別に置く。v002 は読解の4点をはっきりさせた。起動時の必読ではない。
+
+- [STR-029: 成功事例2件（失敗を先に言う／想定内化の共有登録）](../changes/STR-029-success-cases-failure-first-and-soteinaika.md)：Grok Bot家の事例集へ「失敗を先に言う、それを仕組みに変える」を追加し、想定内化を同一IDで共有JSONLへ登録する。
+
+- [STR-030: 判断表の指示文（どのAIにも貼れる）](../changes/STR-030-decision-answers-prompt.md)：共通書式 v002 の原本は変えず、どの AI にも貼れる指示文を conventions/ の隣へ置く。
+
+- [STR-031: 判断表スキル（decision-answers）の共有入口](../changes/STR-031-decision-answers-skill.md)：共有Skillsへ薄い入口を置く。手順は複製せず、指示文と書式原本を読みに行く。
+
 [ARCHIVE](ARCHIVE.md)はARC案件の提案・承認・実施・確認・復元を所有し、[__archives](../../__archives/README.md)は保管実体を案内する。両者の役割を通常変更記録へ重複させない。通信のCurrentは該当Board Topic、Actorの出来事はActorログ、再利用する学びは適用されるlesson契約など、実対象のOwnerを保つ。
 
 ## 3. 変更と確認を次のAIへ渡す
@@ -139,4 +157,4 @@ Player系で育った[control-centerの保存時点](https://github.com/yusukefu
 
 Root・Teshuvah・Human Foreground One・HumanのCorrection／STOP／Final SealとGuardを保持する。AI・GitHub・この入口はKeliであり、Rootや王座ではない。
 
-EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.10
+EOF::AI_PROJECT_GITHUB_CONTROL_CENTER::v0.2.14

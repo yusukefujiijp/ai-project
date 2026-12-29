@@ -152,7 +152,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 - [ARCHIVE](ARCHIVE.md)：各案件の保存・実施・復元。今回の直接実施はARC-009。
 - [STR-002](changes/STR-002-single-prompt-consolidation.md)：通常六組統合、旧Planの目的変更、Graph／One-Tableの残点。
 - [STR-003](changes/STR-003-persistent-collaboration-foundation.md)：基盤の明示版移行と12対象の公開・検証。現在のTarget理解・UI・実効果は別。
-- [STR-006](changes/STR-006-board-communication-foundation.md)・[Board Topic](../board/topics/20261001-dots-work-reconnection/README.md)：通信の現在Ownerと、別Workによる後続修正。
+- [STR-006](changes/STR-006-board-communication-foundation.md)・[Board Topic](../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md)：通信の現在Ownerと、別Workによる後続修正。
 - [STR-007](changes/STR-007-dots-lessons-foundation.md)・[STR-008](changes/STR-008-actor-logs-and-preserved-history.md)・[Dots入口](../ai/agents/dots/README.md)：学び・出来事・形成史の所有先。
 - [JSON／JSONL実験](../ai/agents/dots/lessons/experiments/json-vs-jsonl/README.md)：候補と限定検証の記録。現在の正本変更とは別。
 - [AGENTS](../AGENTS.md)・[prompts入口](../prompts/README.md)：次に照合する現役の指示。

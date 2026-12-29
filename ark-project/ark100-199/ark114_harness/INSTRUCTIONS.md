@@ -59,7 +59,7 @@ https://github.com/yusukefujiijp/ai-project/blob/main/wiki/references/README.md
 共通の判断・権限：
 https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md
 
-明示Handoffがある時はその読取順・範囲・Identity・Binding・Exact EOFに従います。取得・表示切れは回収し、同一性と適用条件を確認できる自身の全文読解だけを再利用します。記憶・要約・別AIの読了は必須Sourceの代用にしません。初回・文脈復元時にはAGENTSから共通キーバインディング原本へ進みます。
+明示Handoffがある時はその読取順・範囲・Identity・Binding・Exact EOFに従います。取得・表示切れは回収し、同一性と適用条件を確認できる自身の全文読解だけを再利用します。記憶・要約・別AIの読了は必須Sourceの代用にしません。
 
 現在の進捗は各ThreadのState、履歴の固定版と現行の研究本文はそれぞれの所有原本から確認します。Project指示へ変動するTask一覧・旧Boot・過去承認を固定しません。
 

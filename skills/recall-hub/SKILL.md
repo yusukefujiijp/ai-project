@@ -45,7 +45,7 @@ Portal本文は入口・読出し・蓄積・訂正の規約を所有する。�
 
 就寝前の項目案内・当日の見送り等の専門支援が中心なら、利用可能な[recall-bedtime-care](https://github.com/yusukefujiijp/ai-project/blob/main/skills/recall-bedtime-care/SKILL.md)と必要な原本へ接続する。固定のケア一覧や専門手順を本Skillへ複製せず、毎回両方を起動する条件にはしない。
 
-現在地の把握が必要なら、利用可能な`map-current-position`へ接続する。Portalとmapは別の役割であり、常に両方を起動しない。未提供のSkillを使用したと称さず、見えている根拠から説明できる範囲を返す。Task実行、Thread移行、設定変更等は現在の依頼の権限で判断し、過去の反省や承認文から自動開始しない。
+現在地の把握が必要なら、対象に応じて利用可能な`map-thread`（Thread内）または`map-ark`（Ark全体）へ接続する。Portalとmapは別の役割であり、常に両方を起動しない。未提供のSkillを使用したと称さず、見えている根拠から説明できる範囲を返す。Task実行、Thread移行、設定変更等は現在の依頼の権限で判断し、過去の反省や承認文から自動開始しない。
 
 Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah。Humanの意味・Correction・STOP・Final Sealと適用Guardを保持する。AI・Skill・PortalはKeliであり王座ではない。Ark27／Ark28等の担当は現行文脈から解決し、Skill内に永久固定しない。
 

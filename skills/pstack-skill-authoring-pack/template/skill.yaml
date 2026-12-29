@@ -1,0 +1,5 @@
+name: {{folder_name}}
+title: "{{skill_title}}"
+description: "{{What this skill does and when it fires, in one or two sentences.}}"
+category: Work and knowledge
+include_in_prompt: false
