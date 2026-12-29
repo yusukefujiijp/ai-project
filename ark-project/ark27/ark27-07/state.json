@@ -1,13 +1,15 @@
 {
   "meta": {
     "state_id": "ARK27_07_CURRENT_STATE",
-    "revision": 5,
+    "revision": 6,
     "owner": "Ark27:07",
     "schema_version": "v002",
-    "updated_at": "2026-10-03",
-    "update_reason": "承認済み07→08準備の公開・Remote全文一致を記録。Source側準備完了とTarget08自身の再構成・Human UIを分け、元の観測履歴を保持する。",
+    "updated_at": "2026-12-30",
+    "update_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
     "authority": "YusukeJP approved the presented Ark27:07→08 THREAD_CONTINUE plan, proposed title and five-path GitHub preparation at 2026-10-03 07:51:16 JST. Source harvest, target triad, Domain route and required verification are in scope; actual Target/UI outcomes remain separate.",
-    "date_scope": "Asia/Tokyo preparation date; not Human UI creation or an observed Token Reset."
+    "date_scope": "Asia/Tokyo preparation date; not Human UI creation or an observed Token Reset.",
+    "previous_update_reason": "承認済み07→08準備の公開・Remote全文一致を記録。Source側準備完了とTarget08自身の再構成・Human UIを分け、元の観測履歴を保持する。",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "chapter": "Ark27",
@@ -197,8 +199,8 @@
       "policy": "Reuse chapter; no new support thread per Main thread, automatic ownership transfer or hidden synchronization."
     },
     "personalization": {
-      "gci": "_system/chatgpt/global-custom-instructions.md",
-      "profile": "_system/chatgpt/user-profile.md",
+      "gci": "ai/platforms/chatgpt/global-custom-instructions.md",
+      "profile": "ai/platforms/chatgpt/user-profile.md",
       "policy": "Authorized portable settings owners are separate from account UI. Never export ChatGPT memory contents/readback/save response."
     },
     "self_sha_policy": "DO_NOT_EMBED",

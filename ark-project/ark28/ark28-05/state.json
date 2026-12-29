@@ -2,12 +2,14 @@
   "meta": {
     "state_id": "ARK28_05_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 3,
+    "revision": 4,
     "created": "2026-10-06",
-    "updated": "2026-10-14",
+    "updated": "2026-12-30",
     "canonical_path": "ark-project/ark28/ark28-05/state.json",
     "date_scope": "Asia/Tokyo revision; historical preparation observations retain their original dates",
-    "change_reason": "Finalize05→06 source receipt after source snapshot and coherent Target/router publication, candidate checks and direct main reread; preserve05 origin and completed collaboration."
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "previous_change_reason": "Finalize05→06 source receipt after source snapshot and coherent Target/router publication, candidate checks and direct main reread; preserve05 origin and completed collaboration.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:04",
@@ -88,14 +90,14 @@
     "runtime": {
       "path": "ark-project/ark28/ark28-05/README.md",
       "id": "ARK28_05_SUPPORT_FIELD",
-      "version": "v001-human-authorized",
-      "blob_sha": "b368b227e4870ccedbd5038082011e760f70c528"
+      "version": "v001.1-human-authorized",
+      "blob_sha": "0d3199827c9ff0e79f6a17074ab2f41f1556c7f5"
     },
     "handoff": {
       "path": "ark-project/ark28/ark28-05/handoff.md",
       "id": "ARK28_04_TO_ARK28_05_CONTINUE",
-      "version": "v001-human-authorized",
-      "blob_sha": "567ebaa411d8831ea30e4899a56b7f86cb117f11"
+      "version": "v001.1-human-authorized",
+      "blob_sha": "46f627573e1764654d330ccf7551a83c21c3186a"
     },
     "source_harvest": {
       "path": "ark-project/ark28/ark28-04/harvest.md",
@@ -145,9 +147,9 @@
       "policy": "Current owners; purpose and00 metadata/EOF, instructions actual end; preparation versions v003/v002 are observations rather than permanent pins"
     },
     "communication": {
-      "direction": "dots/README.md",
-      "board": "board/README.md",
-      "current_owner": "board/topics/20261001-dots-work-reconnection/README.md",
+      "direction": "ai/agents/dots/README.md",
+      "board": "ai/agents/ai-to-ai-communication/board/README.md",
+      "current_owner": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md",
       "section": "6 Current",
       "minimum_communication_revision": 3,
       "policy": "Current communication observations; initial recipients and prior records are historical"

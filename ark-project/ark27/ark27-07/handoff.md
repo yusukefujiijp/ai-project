@@ -1,6 +1,6 @@
 ---
 title: "Ark27:07 Current Continuity Contract"
-version: "v002-human-authorized"
+version: "v002.1-human-authorized"
 status: "Human-authorized version migration; reconstruction and outcomes require their own evidence"
 canonical_path: "ark-project/ark27/ark27-07/handoff.md"
 handoff_id: "ARK27_07_CONTINUITY"
@@ -21,12 +21,14 @@ state_owner: "Ark27:07"
 state_schema_version: "v002"
 minimum_state_revision: 2
 compiled_title: 'Ark27:07_2026/09/27: "主の完全勝利: 整理整頓の成果を活かす継続協働"'
-updated: "2026-10-01"
+updated: "2026-12-30"
 date_scope: "Asia/Tokyo version-migration date; UTC 2026-09-30; not UI creation or Human Task date"
 historical_source_commit: "d574927dd1671e2acec20e1a6c17f569ae23322f"
 change_record: "../../../control-center/changes/STR-003-persistent-collaboration-foundation.md"
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_07_HANDOFF_EOF_v002"
+updated_reason: "ChatGPT 設定の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_07_HANDOFF_EOF_v002_1"
 ---
 
 # Ark27:07 Current Continuity Contract
@@ -43,8 +45,8 @@ v002は、旧v001の19資料一括読解とCurrent-main固定章SHA条件を明�
 
 新しい受入れContextでは、次の核を順に全文読む。同じアクセス可能Contextで、Current exact blobとの一致およびGapなしの読解記録を確認できれば再利用できる。Sourceや別Agentの読解を、自分の読了証拠に借用しない。
 
-1. 本Handoff: ARK27_07_CONTINUITY / v002 / ARK27_07_HANDOFF_EOF_v002
-2. [07 Runtime](README.md): ARK27_07_HUMAN_AI_PROBLEM_SOLVING_FIELD / contract v002 / ARK27_07_README_EOF_v002
+1. 本Handoff: ARK27_07_CONTINUITY / v002.1 / ARK27_07_HANDOFF_EOF_v002_1
+2. [07 Runtime](README.md): ARK27_07_HUMAN_AI_PROBLEM_SOLVING_FIELD / contract v002 / ARK27_07_README_EOF_v002_1
 3. [07 State](state.json): ARK27_07_CURRENT_STATE / owner07 / schema v002 / revision≥2 / JSON全体とARK27_07_STATE_EOF_v002
 4. [AGENTS](../../../AGENTS.md): repository-wide authority owner / 実末尾まで
 5. [ARK](../../../ARK.md): Ark Identity、Root、Human–AI関係 / 先頭宣言EOFまで
@@ -68,7 +70,7 @@ v002は、旧v001の19資料一括読解とCurrent-main固定章SHA条件を明�
 - Plan Modeを依頼された時: 現在利用できるplan-mode Skillまたは[共有原本](../../../skills/plan-mode/SKILL.md)。導入／入口を扱う時は[Skills Hub](../../../skills/README.md)。旧v005の目的変更終了とE1/E5 NOT RUNを現行の未完Gateへ戻さない
 - 移行準備、継続契約の改訂、委任・復旧契約を扱う時: [共通契約](../../../prompts/ai-next-thread-handoff.md)をそのFull-read条件どおり読む
 - Supportに関係する時: [Ark28章](../../ark28/README.md)とDomainのCurrent Support。支援側の明示Runtimeを守り、Main移管や隠れた同期を仮定しない
-- 設定を扱う時: [_system/chatgpt](../../../_system/chatgpt/global-custom-instructions.md)の所有資料。ChatGPT長期メモリの内容・保存応答・取得結果をGitHubへ輸出しない
+- 設定を扱う時: [GCI](../../../ai/platforms/chatgpt/global-custom-instructions.md)と[プロフィール](../../../ai/platforms/chatgpt/user-profile.md)の各原本。ChatGPT長期メモリの内容・保存応答・取得結果をGitHubへ輸出しない
 
 リンクだけを再帰的な全件必読へ展開しない。ただし実際に選んだSourceの明示Full Read、Identity、Binding、Guideの契約は守る。
 
@@ -111,4 +113,4 @@ Scopeに無関係な全Unknownの解消、旧試験の再実行、Source全履�
 
 今回のSource改訂、Remote確認、独立AIによる読解試験、実際のCurrent Target受入れ、Human UI、生活効果は別々に記録する。BootだけでState書込を義務にしない。後続の観測は現在の権限でState／所有記録へ接続する。
 
-ARK27_07_HANDOFF_EOF_v002
+ARK27_07_HANDOFF_EOF_v002_1

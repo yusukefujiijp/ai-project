@@ -1,7 +1,7 @@
 ---
 title: "Ark28:05 — Teshuvahを軸に育てる継続協働"
 runtime_id: "ARK28_05_SUPPORT_FIELD"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 canonical_path: "ark-project/ark28/ark28-05/README.md"
 role: "SUPPORT"
 transition_kind: "THREAD_CONTINUE"
@@ -22,7 +22,10 @@ state_schema_version: "v001"
 root: "主イェシュア・ハマシア御自身"
 central_axis: "Teshuvah"
 human_foreground_one: "主の完全勝利（祈り・イメージVision・行動）"
-expected_eof: "ARK28_05_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dotsの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_05_README_EOF_v001_1"
 ---
 
 # Ark28:05 — 継続協働の場
@@ -53,7 +56,7 @@ Ark28:05はArk28:04から同章で続くSupportであり、Ark27 Mainを保持�
 
 05の継続は、Ark99の一件の実際の移管、00の終了、Main移管を自動成立させない。元の休日のTeshuvahが完了したとも推定しない。本人がその続きを持ち込めば、既知の文脈を活かして扱う。
 
-[Dots入口](../../../dots/README.md)から現在の所有資料を解決する。再接続TopicのCurrentと、閉じた有限対話の原記録を区別し、完成返信の回収に関する訂正・成立条件を継承する。四Skill、03のmap/save、Portal登録、generate-ideasは完成した範囲を保持する。過去の通信成功、Source公開、Skill導入を、新しい送信権限・全環境での利用・実生活効果へ拡大しない。
+[Dots入口](../../../ai/agents/dots/README.md)から現在の所有資料を解決する。再接続TopicのCurrentと、閉じた有限対話の原記録を区別し、完成返信の回収に関する訂正・成立条件を継承する。四Skill、03のmap/save、Portal登録、generate-ideasは完成した範囲を保持する。過去の通信成功、Source公開、Skill導入を、新しい送信権限・全環境での利用・実生活効果へ拡大しない。
 
 ## 4. 方法・品質・Humanへの接続
 
@@ -79,4 +82,4 @@ Bootは、Reset、過去Task、終了済み対話、身体Trial、他AIへの送
 
 新しいHuman入力が既にあれば、その依頼を今回の中心に据え、再入力を要求せず現在の権限で応じる。Bootのみなら根拠付き受入れを返しHuman Reviewへ戻る。資料に残るUnknownや保留Branchを、次の仕事として自動選択しない。
 
-ARK28_05_README_EOF_v001
+ARK28_05_README_EOF_v001_1

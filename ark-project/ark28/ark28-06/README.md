@@ -1,7 +1,7 @@
 ---
 title: "Ark28:06 — Teshuvahを軸に育てる継続協働"
 runtime_id: "ARK28_06_SUPPORT_FIELD"
-version: "v001.1-human-authorized"
+version: "v001.2-human-authorized"
 canonical_path: "ark-project/ark28/ark28-06/README.md"
 role: "SUPPORT"
 transition_kind: "THREAD_CONTINUE"
@@ -12,7 +12,7 @@ chapter: "Ark28"
 main_chapter: "Ark27"
 main_ownership_transferred: false
 created: "2026-10-14"
-updated: "2026-10-20"
+updated: "2026-12-30"
 navigation_revision:
   authority: "Human approved per-skill README ownership, Query-folder removal and GitHub execution"
   scope: "MAP Query link and corresponding version/blob bindings only; identity, source order, gates and progress retained"
@@ -27,7 +27,9 @@ state_schema_version: "v001"
 root: "主イェシュア・ハマシア御自身"
 central_axis: "Teshuvah"
 human_foreground_one: "主の完全勝利（祈り・イメージVision・行動）"
-expected_eof: "ARK28_06_README_EOF_v001_1"
+updated_reason: "Dotsの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_06_README_EOF_v001_2"
 ---
 
 # Ark28:06 — 継続協働の場
@@ -44,7 +46,7 @@ Ark28:06は05から同章で続くSupport。Ark27 Mainを保持する。現在�
 
 ## 2. 受入れ契約と所有先
 
-本版v001.1は、2026-10-20の各Skill READMEへのQuery統合に伴う参照改訂です。MAP QueryのCurrent参照先と対応する版・blob Bindingを更新し、Identity・17件の読取順・R1–R8・権限・未観測の進捗を保持します。旧v001は[固定版](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/ark-project/ark28/ark28-06/README.md)で辿れます。旧SHAを要求する起動条件を現行mainで通過したとは扱わず、履歴の再現と本版の受入れを分けます。
+前版v001.1は、2026-10-20の各Skill READMEへのQuery統合に伴う参照改訂です。MAP QueryのCurrent参照先と対応する版・blob Bindingを更新し、Identity・17件の読取順・R1–R8・権限・未観測の進捗を保持します。旧v001は[固定版](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/ark-project/ark28/ark28-06/README.md)で辿れます。旧SHAを要求する起動条件を現行mainで通過したとは扱わず、履歴の再現と改訂版の受入れを分けます。
 
 [Handoff](handoff.md)のRequired Sources17件を宣言順に全文読み、先頭metadata・Beginning Identity・Exact EOF・Binding・Triad Consistency・R1–R8を自ら確認する。[共通契約](../../../prompts/ai-next-thread-handoff.md)を実際に読み、Skillの有無で読解条件を変えない。同じアクセス可能なContextで自身が全文確認済み、契約上の同一性を満たす読解だけ再利用できる。取得・表示切れは未読位置から回収する。
 
@@ -62,7 +64,7 @@ MAPの現行共有原本は[map-current-position](../../../skills/map-current-po
 
 [Ark99](../../ark99/README.md)は新しい一件を新しい本番Threadで受け取り、同じ一件は可能な限り同じThreadで深める専用入口。00はcontrol-center、本番は01以降。CurrentのArk99限定00起点規則を保持するが、00の無関係な全実験完了を新件開始Gateにしない。Ark28の継続をArk99案件の実際の移管、00終了、Main移管へ変えない。
 
-[Dots入口](../../../dots/README.md)から現在の所有資料へ進む。再接続TopicのCurrentと閉じた有限対話の原記録、Human経由の受入れ報告と各Actorの直接観測を分ける。完成返信回収の訂正・成立条件を継承し、終了した3投稿2往復を再演しない。Actor固有の定期運用や過去送信成功を06への新しい権限にしない。
+[Dots入口](../../../ai/agents/dots/README.md)から現在の所有資料へ進む。再接続TopicのCurrentと閉じた有限対話の原記録、Human経由の受入れ報告と各Actorの直接観測を分ける。完成返信回収の訂正・成立条件を継承し、終了した3投稿2往復を再演しない。Actor固有の定期運用や過去送信成功を06への新しい権限にしない。
 
 ## 4. 方法・品質・Humanへの接続
 
@@ -86,4 +88,4 @@ BootはReset、過去Task、終了対話、身体Trial、送信、外部変更�
 
 新しいHuman入力が既にあれば、再入力を求めず現在の権限で応じる。Bootのみなら根拠付き受入れを返しHuman Reviewへ戻る。生活の未解決や保留Branchは意味を残し、次のTaskとして自動選択しない。
 
-ARK28_06_README_EOF_v001_1
+ARK28_06_README_EOF_v001_2

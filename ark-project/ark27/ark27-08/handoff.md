@@ -1,6 +1,6 @@
 ---
 title: "Ark27:08 Continuity Handoff"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 status: "Human-authorized Source preparation; Target reconstruction and Human UI separately observed"
 canonical_path: "ark-project/ark27/ark27-08/handoff.md"
@@ -29,7 +29,10 @@ source_harvest_blob: "ddd5b3ef456487c9288def0bdcc87cffcb1bd7d3"
 shared_contract: "prompts/ai-next-thread-handoff.md / v003-human-authorized"
 shared_contract_observed_blob: "95ba8491d893580336fdb702ba9d036c24e7706a"
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_08_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dotsの移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_08_HANDOFF_EOF_v001_1"
 ---
 
 # Ark27:08 Continuity Handoff
@@ -48,8 +51,8 @@ Humanは07でGitHub整理を継続し、ARC-009と再開指針の完了後、移
 
 新しい受入れContextでは、次の1–10を宣言された範囲まで**順に全文読む**。先頭metadata／Beginning Identityと期待EOFまたは実末尾を確認し、中間を省かない。取得・表示切れは未読位置から続ける。取得成功・EOF検出・要約を全文読了としない。
 
-1. **本Handoff**：ARK27_08_CONTINUITY、本文v001／契約系v002、末尾 `ARK27_08_HANDOFF_EOF_v001`
-2. **[08 Runtime](README.md)**：ARK27_08_HUMAN_AI_PROBLEM_SOLVING_FIELD、contract v002、末尾 `ARK27_08_README_EOF_v001`
+1. **本Handoff**：ARK27_08_CONTINUITY、本文v001.1／契約系v002、末尾 `ARK27_08_HANDOFF_EOF_v001_1`
+2. **[08 Runtime](README.md)**：ARK27_08_HUMAN_AI_PROBLEM_SOLVING_FIELD、contract v002、末尾 `ARK27_08_README_EOF_v001_1`
 3. **[08 State](state.json)**：ARK27_08_CURRENT_STATE、owner Ark27:08、schema v002、revision≥1。JSON全体と `ARK27_08_STATE_EOF_v002`
 4. **[AGENTS](../../../AGENTS.md)**：Repository全体の権限・読取・継続の所有先。先頭から§9を含む実末尾まで
 5. **[ARK](../../../ARK.md)**：Ark Identity・Root・Human–AI関係。先頭から宣言EOFまで
@@ -79,7 +82,7 @@ Owner・契約系・schemaの非互換、必要な意味の損失、権限競合
 
 - **追加の整理判断・実装**：[control-center入口](../../../control-center/README.md)→[PLAN](../../../control-center/PLAN.md)→該当[ARCHIVE](../../../control-center/ARCHIVE.md)／changesと実対象。ARC-009は完了、ARC-002元パス除去とGraph／One-Tableは別の残点。[STR-002](../../../control-center/changes/STR-002-single-prompt-consolidation.md)が旧Plan目的変更と固定参照の残点を所有する
 - **prompts入口候補**：[prompts/README](../../../prompts/README.md)の現役§0・§4・§5・関連§7をAGENTSと照合。本文差を欠陥確定にせず、意図的な固有例外の可能性を検討する。下位Prompt契約を棚の一行で解除しない
-- **Dots／Board**：[Dots入口](../../../dots/README.md)、該当TopicのCurrent、実返信と[STR-006](../../../control-center/changes/STR-006-board-communication-foundation.md)へ。lessonを扱う時は[専用契約](../../../dots/lessons/README.md)と現行JSONL、Actor logはその専用契約へ。四Skill構想Topicを読むだけで08への割当てにしない
+- **Dots／Board**：[Dots入口](../../../ai/agents/dots/README.md)、該当TopicのCurrent、実返信と[STR-006](../../../control-center/changes/STR-006-board-communication-foundation.md)へ。lessonを扱う時は[専用契約](../../../ai/agents/dots/lessons/README.md)と現行JSONL、Actor logはその専用契約へ。四Skill構想Topicを読むだけで08への割当てにしない
 - **Task支援・継続委任**：[TMS入口](../../../task-mode-system/README.md)、[共通運用](../../../task-mode-system/operation.md)、[保守](../../../task-mode-system/maintenance.md)。経験を読む・編集するなら[Task Records Guide](../../../formats/task-records/README.md)と対象原本、構造検証時はSchema
 - **Plan Mode／現在地map**：実際の依頼に応じて現行Skillを使う。利用できなければ[共有Skills](../../../skills/README.md)から該当原本へ。存在と導入・発動・実効果を区別し、格納された例文で自動起動しない
 - **移行・契約改訂・委任復旧の設計**：[共通移行契約](../../../prompts/ai-next-thread-handoff.md)のCurrent全文を、そのIdentity・Exact EOF条件に従って読む
@@ -117,4 +120,4 @@ First Legal Moveは **RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER**。既�
 
 本Handoffは保存後の新観測を毎回継ぎ足す台帳にしない。08の後続観測はCurrent権限でStateと該当Ownerへ、07の準備receiptは07 Stateへ置く。必須条件の変更は対象と承認を明示した改訂で扱い、履歴を黙って塗り替えない。
 
-ARK27_08_HANDOFF_EOF_v001
+ARK27_08_HANDOFF_EOF_v001_1

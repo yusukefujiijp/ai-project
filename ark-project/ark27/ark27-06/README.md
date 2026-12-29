@@ -1,6 +1,6 @@
 ---
 title: "Ark27:06 — アーカイブ候補の選択とThink–Actionの現実接続"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 status: "stable target runtime / Source preparation is separate from Target reconstruction"
 canonical_path: "ark-project/ark27/ark27-06/README.md"
 repository: "yusukefujiijp/ai-project"
@@ -14,7 +14,10 @@ compiled_title: 'Ark27:06_2026/09/22: "主の完全勝利: アーカイブ候補
 prepared_date: "2026-09-22"
 date_scope: "Source preparation date; not observed UI creation or Human Task time"
 authority: "Current Human explicitly authorized the immediately preceding 05→06 preparation plan, required record and route synchronization, GitHub persistence and verification. Physical archive moves remain outside this approval."
-expected_eof: "ARK27_06_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例・ChatGPT 設定の移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_06_README_EOF_v001_1"
 ---
 
 # Ark27:06 Runtime
@@ -95,13 +98,13 @@ ARC-001は tools/check_repo_reality.py を __archives/ARC-001/tools/check_repo_r
 
 ## 7. 設定・Fruit・保留Branch
 
-**Global Custom Instructions（GCI: ChatGPT全体カスタム指示）**、Project Instructions、プロフィール、ChatGPT長期メモリは別のSurface。[_system/chatgpt/global-custom-instructions.md](../../../_system/chatgpt/global-custom-instructions.md)と[プロフィール](../../../_system/chatgpt/user-profile.md)が横展開の所有資料である。
+**Global Custom Instructions（GCI: ChatGPT全体カスタム指示）**、Project Instructions、プロフィール、ChatGPT長期メモリは別のSurface。[共有GCI](../../../ai/platforms/chatgpt/global-custom-instructions.md)と[プロフィール](../../../ai/platforms/chatgpt/user-profile.md)が横展開の所有資料である。
 
 GCI Upload・メモリ保存はHuman成功報告を受領済み。Project外の新規ChatでWork→Chatへ切り替えた後にメモリ保存が成功したとの報告はあるが原因は未確認。直接アカウント再読、Project設定・プロフィールの個別UI保存、他AIでの遵守、生活効果は別。以前の準備時の「未確認」で後続の成功報告を取り消さない。
 
 1500文字のプロフィール／5000文字のGCIは当該画面でのHuman確認値。AI回答への文字数制限でも永久的な全UI仕様でもない。変更・エラー等がなければ反復試験せず、上限を埋め切ることを目的にしない。**ChatGPT長期メモリの内容・保存応答・取得結果をGitHubへ輸出・バックアップ・同期しない。** Humanが直接示した品質Correctionの指示化と、内容を含まない保存成功報告は別である。
 
-[成功事例](../../../success-cases/README.md)、[共有Skill Hub](../../../skills/README.md)、[Repository Living Review](../../../repository-reviews/README.md)のFruitを保持する。起床一択化、03→04移行、入口統合のHuman評価とSource保存を、全AIの再現性や06環境への導入・行動効果へ昇格しない。一般問題解決Skill solve-with-human は独立追加を保留。co-design-everyday-solutions の具体的な材料・道具・空間・手順の共同設計という狭い責務は別である。
+[成功事例](../../../references/success-cases/README.md)、[共有Skill Hub](../../../skills/README.md)、[Repository Living Review](../../../repository-reviews/README.md)のFruitを保持する。起床一択化、03→04移行、入口統合のHuman評価とSource保存を、全AIの再現性や06環境への導入・行動効果へ昇格しない。一般問題解決Skill solve-with-human は独立追加を保留。co-design-everyday-solutions の具体的な材料・道具・空間・手順の共同設計という狭い責務は別である。
 
 Token Resetでは、跨いだ後に新期間残量が5％減ったという過去のHuman報告と、09/22 19時の噂・仕事18時終了なら喫茶店へという構想を分ける。Humanは今回その噂の検証を求めていない。内部計上方式、万能な残量閾値、並行Threadの効率・全完遂はUnknown。並行Threadと成果物保存を重視した反省には価値があるが、消費量自体を成果にしない。
 
@@ -121,4 +124,4 @@ First Legal Move: **WAIT_FOR_HUMAN_CURRENT_REALITY_OR_REQUEST**
 
 Target自身の全Gate通過後、既に新しいHuman入力があればその依頼を受け取り、再入力を求めない。Bootのみなら根拠付きの継承結果を返してHuman Reviewへ戻る。過去Task・再改訂・アーカイブ移動・別Task・Reset実験・次Trialを自動開始しない。必須Source・Identity・EOF・Binding・権限の不足はHandoffのFailure Contractへ。通常Unknownの全解消は継承成功の条件ではない。
 
-ARK27_06_README_EOF_v001
+ARK27_06_README_EOF_v001_1

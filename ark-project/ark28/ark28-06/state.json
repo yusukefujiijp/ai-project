@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK28_06_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 6,
+    "revision": 7,
     "created": "2026-10-14",
-    "updated": "2026-10-20",
+    "updated": "2026-12-30",
     "canonical_path": "ark-project/ark28/ark28-06/state.json",
     "date_scope": "Asia/Tokyo: retain 2026-10-14 preparation and 2026-10-20 navigation history; current-position observations are separately attributed.",
-    "change_reason": "Close06→07 terminal receipt after actual receiver reconstruction and receiver-confirmed Current receipt/Domain repair. Retain original provenance/bindings, exact initial Title setting and later observed heart-prefix UI change; final save/reread remains externally observed.",
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
     "navigation_revision": {
       "previous_snapshot": "369b5f1f287d212848def6121a2ad374aa3e2d77",
       "authority": "Current Human approved per-skill README consolidation, Query-folder removal and GitHub execution.",
@@ -21,7 +21,9 @@
       "authority": "Current Human request in Ark28:06 on2026-10-20: save only the current position into the existing State, preserve initial provenance and fixed Binding, and reread after saving; no actual transition or physical trial.",
       "scope": "This State only. Existing owner artifacts and visible same-thread operation receipts are sources; no ChatGPT long-term-memory export, new Thread, UI operation, communication or body trial.",
       "verification_boundary": "This revision contains no self blob or claim of its own future remote reread. The publishing commit and the save response carry the actual persistence/reread result."
-    }
+    },
+    "previous_change_reason": "Close06→07 terminal receipt after actual receiver reconstruction and receiver-confirmed Current receipt/Domain repair. Retain original provenance/bindings, exact initial Title setting and later observed heart-prefix UI change; final save/reread remains externally observed.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:05",
@@ -102,14 +104,14 @@
     "runtime": {
       "path": "ark-project/ark28/ark28-06/README.md",
       "id": "ARK28_06_SUPPORT_FIELD",
-      "version": "v001.1-human-authorized",
-      "blob_sha": "ab38a25f9b029eafa3e539b433e7bf6bfbb9a22f"
+      "version": "v001.2-human-authorized",
+      "blob_sha": "0a1cdde0ab05506d05ba14a03b435da074550314"
     },
     "handoff": {
       "path": "ark-project/ark28/ark28-06/handoff.md",
       "id": "ARK28_05_TO_ARK28_06_CONTINUE",
-      "version": "v001.1-human-authorized",
-      "blob_sha": "5dc5ccaa9766fb6a25b9532838fc791685f4de9a"
+      "version": "v001.2-human-authorized",
+      "blob_sha": "1fcf0d026714109f5166b58a11a5544ca3dc0f4a"
     },
     "source_harvest": {
       "path": "ark-project/ark28/ark28-05/harvest.md",
@@ -162,9 +164,9 @@
       "policy": "Current owners; identity/declared EOF or natural end; preserve Ark99-only00 startup correction. Preparation versions v004/v003 are observations, not immutable pins."
     },
     "communication": {
-      "direction": "dots/README.md",
-      "board": "board/README.md",
-      "current_owner": "board/topics/20261001-dots-work-reconnection/README.md",
+      "direction": "ai/agents/dots/README.md",
+      "board": "ai/agents/ai-to-ai-communication/board/README.md",
+      "current_owner": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md",
       "section": "6 Current",
       "minimum_communication_revision": 3,
       "policy": "Current communication observations; initial recipients and prior records are historical"

@@ -1,12 +1,12 @@
 {
   "meta": {
     "state_id": "ARK27_11_CURRENT_STATE",
-    "revision": 5,
+    "revision": 6,
     "owner": "Ark27:11",
     "schema_version": "v002",
-    "updated_at": "2026-10-27",
+    "updated_at": "2026-12-30",
     "date_scope": "Asia/Tokyo; Source11 harvest before12 publication/delivery",
-    "update_reason": "Terminal Source11 receipt: six-path main reread, one persistent12, startup/send and exact UI Title, own receiver reconstruction observed. Fixed11 revision3 unchanged.",
+    "update_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
     "authority": "Latest direct Human execution approval in Ark27:11; exact Target Title and existing Project confirmed.",
     "navigation_revision": {
       "date": "2026-10-20",
@@ -15,7 +15,9 @@
       "scope": "Five current bindings.dots paths only. Initial preparation metadata, mission, fixed evidence and reception state retained.",
       "change_record": "control-center/changes/STR-022-dots-agent-location.md",
       "base_commit": "2dc05496b555638a47a3de2f058c7f632aca773f"
-    }
+    },
+    "previous_update_reason": "Terminal Source11 receipt: six-path main reread, one persistent12, startup/send and exact UI Title, own receiver reconstruction observed. Fixed11 revision3 unchanged.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "chapter": "Ark27",
@@ -82,14 +84,14 @@
     "readme": {
       "path": "ark-project/ark27/ark27-11/README.md",
       "runtime_id": "ARK27_11_HUMAN_AI_PROBLEM_SOLVING_FIELD",
-      "document_version": "v001-human-authorized",
+      "document_version": "v001.1-human-authorized",
       "contract_version": "v002",
       "policy": "Current compatible11 contract; observed blob is not a permanent live pin."
     },
     "handoff": {
       "path": "ark-project/ark27/ark27-11/handoff.md",
       "id": "ARK27_11_CONTINUITY",
-      "document_version": "v001-human-authorized",
+      "document_version": "v001.1-human-authorized",
       "contract_version": "v002",
       "policy": "Owns ordered scopes, Identity/Triad, R1–R6, Success/Failure and First Legal Move."
     },
@@ -222,9 +224,9 @@
       "lesson_contract": "ai/agents/dots/lessons/README.md",
       "current_lessons": "ai/agents/dots/lessons/lessons.jsonl",
       "actor_log_contract": "ai/agents/dots/logs/README.md",
-      "board_contract": "board/README.md",
-      "reconnection_topic": "board/topics/20261001-dots-work-reconnection/README.md#current",
-      "four_skill_topic": "board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
+      "board_contract": "ai/agents/ai-to-ai-communication/board/README.md",
+      "reconnection_topic": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current",
+      "four_skill_topic": "ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
       "policy": "Eachowner has its ownCurrent; Work is notdot-0000. No duplicatecommunicationledger or implicitdelivery."
     },
     "task_mode_system": {
@@ -243,7 +245,7 @@
         "skills/board/SKILL.md"
       ],
       "evidence": "skills/README.md#35-loadnext-stepsaveboardの独立入口",
-      "communication": "board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
+      "communication": "ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
       "policy": "作成済み・一件ずつ登録した四つの独立入口。同じ登録物をWork/Dotsで共用できる時は重複させず、環境ごとの取得・呼出しは別観測。"
     },
     "self_improvement_loop": {

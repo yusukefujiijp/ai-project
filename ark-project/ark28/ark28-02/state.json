@@ -2,12 +2,14 @@
   "meta": {
     "state_id": "ARK28_02_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 3,
+    "revision": 4,
     "created": "2026-09-29",
-    "updated": "2026-10-03",
+    "updated": "2026-12-30",
     "canonical_path": "ark-project/ark28/ark28-02/state.json",
     "date_scope": "Preparation date in Asia/Tokyo; not actual UI creation or a Human Task time",
-    "change_reason": "Record actual candidate verification and main reread of the authorized Ark28:02→03 preparation; preserve Target reconstruction and Human UI as unobserved."
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "previous_change_reason": "Record actual candidate verification and main reread of the authorized Ark28:02→03 preparation; preserve Target reconstruction and Human UI as unobserved.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:01",
@@ -72,19 +74,26 @@
     "runtime": {
       "path": "ark-project/ark28/ark28-02/README.md",
       "id": "ARK28_02_SUPPORT_FIELD",
-      "blob_sha": "e28a1ac9673c10f27d284bce1e0773d86d66802d",
-      "verified_commit": "4892ca6467d8ecba400f1e9679bb0e5cc27aa67f"
+      "blob_sha": "ad51b56d805389e19531cabbabcb11961e0fe2df",
+      "initial_verification": {
+        "commit": "4892ca6467d8ecba400f1e9679bb0e5cc27aa67f",
+        "blob_sha": "e28a1ac9673c10f27d284bce1e0773d86d66802d"
+      }
     },
     "handoff": {
       "path": "ark-project/ark28/ark28-02/handoff.md",
       "id": "ARK28_01_TO_ARK28_02_CONTINUE",
-      "blob_sha": "4fb17d3e50b4a424e83ee64939134b126a20a213",
-      "verified_commit": "358afc3f0acf9f72281bbc266ba5e0aaaff24d28"
+      "blob_sha": "3b9e70abf2ae87cdc6240a7aa708cfd34bd5836d",
+      "initial_verification": {
+        "commit": "358afc3f0acf9f72281bbc266ba5e0aaaff24d28",
+        "blob_sha": "4fb17d3e50b4a424e83ee64939134b126a20a213"
+      }
     },
     "source_harvest": {
       "path": "ark-project/ark28/ark28-01/harvest.md",
       "id": "ARK28_01_MATERIAL_HARVEST",
-      "blob_sha": "5b2715f85a5766a1f529c433412fde7eaceab1d4"
+      "blob_sha": "5b2715f85a5766a1f529c433412fde7eaceab1d4",
+      "commit": "a9d842846bbc2bcb419b9c2e69bd0b9c91126ab3"
     },
     "source_terminal_receipt": {
       "path": "ark-project/ark28/ark28-01/state.json",

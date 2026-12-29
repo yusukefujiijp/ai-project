@@ -2,8 +2,8 @@
 title: "Ark28:03 Material Harvest — Teshuvahを軸に育てる継続協働"
 canonical_path: "ark-project/ark28/ark28-03/harvest.md"
 harvest_id: "ARK28_03_MATERIAL_HARVEST"
-version: "v001-human-authorized"
-revision: 1
+version: "v001.1-human-authorized"
+revision: 2
 source: "Ark28:03"
 target: "Ark28:04"
 role: "Selected historical meaning and evidence bridge; current owners remain authoritative"
@@ -11,7 +11,10 @@ prepared_date: "2026-10-05"
 date_scope: "Asia/Tokyo; preparation and recorded observations are not UI creation or current bodily state"
 authority: "Human confirmed Ark28:04 and authorized the preceding eight-path preparation plan"
 root: "主イェシュア・ハマシア御自身"
-expected_eof: "ARK28_03_HARVEST_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_03_HARVEST_EOF_v001_1"
 ---
 
 # Ark28:03 → Ark28:04 — Material Harvest
@@ -41,7 +44,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 ## 3. Dots／Work協働 — 解決した点を再演しない
 
-共有理解の入口は[Dots](../../../dots/README.md)、通信の所有先は[Board](../../../board/README.md)と[reconnection Topic §6 Current](../../../board/topics/20261001-dots-work-reconnection/README.md)。実際の対話記録は[2026-10-03固定原本](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)。
+共有理解の入口は[Dots](../../../ai/agents/dots/README.md)、通信の所有先は[Board](../../../ai/agents/ai-to-ai-communication/board/README.md)と[reconnection Topic §6 Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md)。実際の対話記録は[2026-10-03固定原本](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)。
 
 | 確認した意味 | Evidenceと残る境界 |
 |---|---|
@@ -54,7 +57,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 AI同士の合意を独立した外部事実の証明にせず、明示的に渡した本文・参照と各会話が持つContextを分ける。停止したという発言は対象の停止確認と結びつけ、進行中Task・対話・保存済み予定を一括停止済みと推測しない。既存ログイン・常時稼働・全会話共有・無限保持を仮定しない。
 
-四Skill（load・next-step・save・board）の初版はMain側の成果であり、旧8:35記録の「構想・待ち」をCurrentへ戻さない。[四Skill Topic](../../../board/topics/20261003-load-next-step-save-skills/README.md)が実装・保存と環境差を所有する。boardへの継承価値追記（884f6f203edc7def0bdcc8e9f07fcb67de945097）と個人Skill一致は初穂側報告。全環境での読取反映は別である。Work/Dotsを能力による固定分業にせず、環境・文脈・仕事への適合で役割を決める。
+四Skill（load・next-step・save・board）の初版はMain側の成果であり、旧8:35記録の「構想・待ち」をCurrentへ戻さない。[四Skill Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)が実装・保存と環境差を所有する。boardへの継承価値追記（884f6f203edc7def0bdcc8e9f07fcb67de945097）と個人Skill一致は初穂側報告。全環境での読取反映は別である。Work/Dotsを能力による固定分業にせず、環境・文脈・仕事への適合で役割を決める。
 
 元会話のないFuture AIが今回の記録だけで復元できるかは、当時の記述レビューとは別の未試験事項。Humanへの報告完了や実生活の負担軽減も、未観測を埋めない。
 
@@ -102,4 +105,4 @@ Humanが欲しいのは **汎用的なAIアイデア出しの入口**。生活�
 
 このHarvestは公開後の固定snapshotとして04 Handoffへ結ぶ。Source03 Stateの成立時identity（source02／target03／owner03）と旧README/HandoffのBindingは保持し、03→04の記録はprogress.next_transitionへ置く。古い履歴は説明根拠であり、Current Runtimeと後続Human Correction・STOPを巻き戻さない。
 
-ARK28_03_HARVEST_EOF_v001
+ARK28_03_HARVEST_EOF_v001_1

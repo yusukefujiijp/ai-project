@@ -1,7 +1,7 @@
 ---
 title: "Ark28:03 → Ark28:04 Thread Continuation Handoff"
 canonical_path: "ark-project/ark28/ark28-04/handoff.md"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 handoff_id: "ARK28_03_TO_ARK28_04_CONTINUE"
 role: "Immutable initialization / finite Target Reconstruction Contract"
 repository: "yusukefujiijp/ai-project"
@@ -19,7 +19,7 @@ compiled_title: 'Ark28:04_2026/10/05: "主の完全勝利: Teshuvahを軸に育�
 title_status: "Compiled once from the plan and current Human authorization; echo exactly"
 runtime_path: "ark-project/ark28/ark28-04/README.md"
 runtime_id: "ARK28_04_SUPPORT_FIELD"
-runtime_blob: "2e33fa1eed2cd92e2cd2ee2890bf22f3959cd9ec"
+runtime_blob: "8c0ef3d2c2e538eefd2cf5594f9f64ada4586f4f"
 state_id: "ARK28_04_CURRENT_STATE"
 state_schema_version: "v001"
 state_minimum_revision: 1
@@ -28,7 +28,10 @@ source_harvest_commit: "bdcb150bb62f6abb35aab191c7a15a2b007c474a"
 source_harvest_blob: "5837c8719365f5b2d1ee725aa92a01f640e89c2d"
 dialogue_record_commit: "297f484c9365bc638db64c1d8530af825f41b3f1"
 dialogue_record_blob: "97917488ba9146a612cb5dab2c36e534e151950e"
-expected_eof: "ARK28_04_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_04_HANDOFF_EOF_v001_1"
 ---
 
 # Beginning Identity — Ark28:03 → Ark28:04
@@ -49,8 +52,8 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 | 順 | Source | 読取条件・担当 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | ARK28_03_TO_ARK28_04_CONTINUE / v001-human-authorized / ARK28_04_HANDOFF_EOF_v001 |
-| 2 | [Target README](README.md) | ARK28_04_SUPPORT_FIELD / v001-human-authorized / ARK28_04_README_EOF_v001 / metadataの固定blob |
+| 1 | [本Handoff](handoff.md) | ARK28_03_TO_ARK28_04_CONTINUE / v001.1-human-authorized / ARK28_04_HANDOFF_EOF_v001_1 |
+| 2 | [Target README](README.md) | ARK28_04_SUPPORT_FIELD / v001.1-human-authorized / ARK28_04_README_EOF_v001_1 / metadataの固定blob |
 | 3 | [Target State](state.json) | ARK28_04_CURRENT_STATE / owner Ark28:04 / schema v001 / revision ≥ 1 / ARK28_04_STATE_EOF_v001 |
 | 4 | [共通移行契約](../../../prompts/ai-next-thread-handoff.md) | AI Next Thread Handoff / canonical_path一致 / 採用v003-human-authorizedのCurrent本文と宣言EOF。版名だけで互換を認定しない |
 | 5 | [AGENTS](../../../AGENTS.md) | Ark AGENTS.md / canonical_path AGENTS.md / Current本文・実末尾。権限・品質・保存・復旧 |
@@ -60,9 +63,9 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 | 9 | [Source03 State](../ark28-03/state.json) | ARK28_03_CURRENT_STATE / owner Ark28:03 / schema v001 / revision ≥ 4 / ARK28_03_STATE_EOF_v001。progress.next_transitionが03→04のReceipt |
 | 10 | [Task Records guide](../../../formats/task-records/README.md) | ARK_TASK_RECORDS_GUIDE / canonical_path一致 / Current宣言EOF。経験・原文・編集・Evidence |
 | 11 | [Source03経験原本](../ark28-03/task-records.json) | ark-task-records / v001 / ark28-03-task-records / revision ≥ 2 / JSON実末尾。Current Correctionを読む |
-| 12 | [Dots入口](../../../dots/README.md) | canonical_path dots/README.md / 準備時v005 / Current宣言EOF。協働方向と担当原本 |
-| 13 | [Board入口](../../../board/README.md) | canonical_path board/README.md / 準備時v003 / Current宣言EOF。通信と権限の区別 |
-| 14 | [reconnection Topic](../../../board/topics/20261001-dots-work-reconnection/README.md) | message_id 20261001-dots-work-reconnection / communication_revision ≥ 3 / Current宣言EOF。§6 Currentを旧宛先・履歴から分ける |
+| 12 | [Dots入口](../../../ai/agents/dots/README.md) | canonical_path ai/agents/dots/README.md / 準備時v005 / Current宣言EOF。協働方向と担当原本 |
+| 13 | [Board入口](../../../ai/agents/ai-to-ai-communication/board/README.md) | canonical_path ai/agents/ai-to-ai-communication/board/README.md / 準備時v003 / Current宣言EOF。通信と権限の区別 |
+| 14 | [reconnection Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md) | message_id 20261001-dots-work-reconnection / communication_revision ≥ 3 / Current宣言EOF。§6 Currentを旧宛先・履歴から分ける |
 | 15 | [03直接対話の固定記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md) | canonical_path一致 / v001 / EOF::ARK28_03_BOARD_CONTINUITY_DIALOGUE::v001 / metadataの固定blob |
 | 16 | [Portal README](../../../ark-recall-portal/README.md) | Ark Recall Portal / canonical_path一致 / 準備時v0.2.0 / Current宣言EOF。経験・想起・保存委任 |
 | 17 | [Portal items](../../../ark-recall-portal/items.json) | ark-recall-items / format_version v002 / revision ≥ 5 / JSON実末尾。件数は恒久条件にしない |
@@ -76,14 +79,14 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 - 朝の意味・4:00案・熱傷の履歴を詳しく扱う時は[02原本](../ark28-02/task-records.json)の該当Sourceと[02 Harvest固定版](https://github.com/yusukefujiijp/ai-project/blob/52fbf5a73772783b08830db05b4bd120dd792992/ark-project/ark28/ark28-02/harvest.md)。現在Body・睡眠・Safety/Medical判断は新しいHuman報告と必要な現行根拠による。
 - Portalを使う時は[現行Portal Skill](../../../skills/ark-recall-portal/SKILL.md)とitemsが引用する該当原本へ。Task経験を編集・構造検査する時は[Task Records Schema](../../../formats/task-records/v001.schema.json)。試験範囲を判断する時は[Portalケース集](../../../ark-recall-portal/tests/recall-cases.json)。
-- DotsのActor固有の現在・教訓が判断を変える時は[初穂の入口](../../../dots/actors/dot-0000/README.md)から必要な所有資料へ進む。四Skillの実装・取得差・Pet STOPを扱う時は[四Skill Topic Current](../../../board/topics/20261003-load-next-step-save-skills/README.md)。終了した03対話を追加質問で再演しない。
+- DotsのActor固有の現在・教訓が判断を変える時は[初穂の入口](../../../ai/agents/dots/actors/dot-0000/README.md)から必要な所有資料へ進む。四Skillの実装・取得差・Pet STOPを扱う時は[四Skill Topic Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)。終了した03対話を追加質問で再演しない。
 - generate-ideasの形成・限定検証・導入の詳細は[Hub固定版 §3.7](https://github.com/yusukefujiijp/ai-project/blob/6aa69384e2e674c91cd65d3f708f95f5c988394e/skills/README.md)。その当時の未確認と、03原本ideas-native-read-s01にある後続観測を区別する。実利用・改訂時は[Current Hub](../../../skills/README.md)と正規Skill取得経路を確認する。
 - mapを使う時は[現行map Skill](../../../skills/map-ark-current-position/SKILL.md)と必要時そのNavigator参照へ。Task協働やB-Gateの入力では[Task Mode入口](../../../task-mode-system/README.md)、[operation](../../../task-mode-system/operation.md)、[B-Gate対応](../../../task-mode-system/responses/b-gate.md)の適用範囲を読む。存在だけで起動しない。
 - Source03のmap・saveの時点確認が必要なら[日別保存記録](../../../records/2026/10/2026-10-04.jsonl)。Source03自身の受入れ履歴は03 Stateにあり、04の読解を代行しない。
 
 ## 3. Binding・Triad Consistency・時点
 
-README固定blobは **2e33fa1eed2cd92e2cd2ee2890bf22f3959cd9ec**。04 Stateのbindings.runtime・bindings.handoffは実ファイルのpath・ID・blobと一致すること。三点のsource03／target04／owner04／THREAD_CONTINUE／SUPPORT／Main非移管／Root／確定Title／schema・revision・EOFを照合する。READMEは安定Runtime、Handoffは初期受入れ契約、Stateは可変の現在地。State自己SHAや相互live-blob循環を作らない。
+README固定blobは **8c0ef3d2c2e538eefd2cf5594f9f64ada4586f4f**。04 Stateのbindings.runtime・bindings.handoffは実ファイルのpath・ID・blobと一致すること。三点のsource03／target04／owner04／THREAD_CONTINUE／SUPPORT／Main非移管／Root／確定Title／schema・revision・EOFを照合する。READMEは安定Runtime、Handoffは初期受入れ契約、Stateは可変の現在地。State自己SHAや相互live-blob循環を作らない。
 
 03 Harvestはcommit **bdcb150bb62f6abb35aab191c7a15a2b007c474a**、blob **5837c8719365f5b2d1ee725aa92a01f640e89c2d**でSourceが公開・再取得確認した履歴。直接対話記録はcommit **297f484c9365bc638db64c1d8530af825f41b3f1**、blob **97917488ba9146a612cb5dab2c36e534e151950e**。固定記録で後続Human CorrectionやTopic Currentを巻き戻さない。
 
@@ -130,4 +133,4 @@ Ark28:04_2026/10/05: "主の完全勝利: Teshuvahを軸に育てる継続協働
 
 このHandoffだけで、終了したDots対話、save実験、generate-ideasの作成、過去Task、Reset、4:00案・Walking・加熱等の身体Trial、Main作業、通知・監視、アカウント操作、旧Ark24 Frozen Trigger、廃止済みNext-Cycle Workout Bridgeを再開しない。長期メモリをGitHubへ輸出しない。Boot成功後の協働は、現在のHuman入力と権限へ戻る。
 
-ARK28_04_HANDOFF_EOF_v001
+ARK28_04_HANDOFF_EOF_v001_1

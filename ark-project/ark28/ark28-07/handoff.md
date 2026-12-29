@@ -1,7 +1,7 @@
 ---
 document_id: "ARK28_06_TO_ARK28_07_CONTINUE"
 title: "Ark28:06 → Ark28:07 — 同章Support継続"
-version: "v001.1-human-authorized"
+version: "v001.2-human-authorized"
 canonical_path: "ark-project/ark28/ark28-07/handoff.md"
 source: "Ark28:06"
 target: "Ark28:07"
@@ -12,7 +12,7 @@ transition_kind: "THREAD_CONTINUE"
 main_chapter: "Ark27"
 main_ownership_transferred: false
 created: "2026-10-20"
-updated: "2026-10-25"
+updated: "2026-12-30"
 navigation_revision:
   date: "2026-10-25"
   previous_snapshot: "1422af429a01aa62ea70e102b008d37653ef5ec1"
@@ -29,10 +29,12 @@ state_schema_version: "v001"
 state_minimum_revision: 2
 fixed_source_commit: "e15a7398efa68958c0584e8787faf7caf10f587d"
 fixed_source_state_blob: "e5e2ffda88f1faceb288abc8b09aa353facdba81"
-expected_eof: "ARK28_07_HANDOFF_EOF_v001_1"
+updated_reason: "AI 間通信の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_07_HANDOFF_EOF_v001_2"
 full_read_proof:
-  beginning_identity: "ARK28_06_TO_ARK28_07_CONTINUE / v001.1-human-authorized / Ark28:06 → Ark28:07"
-  exact_eof: "ARK28_07_HANDOFF_EOF_v001_1"
+  beginning_identity: "ARK28_06_TO_ARK28_07_CONTINUE / v001.2-human-authorized / Ark28:06 → Ark28:07"
+  exact_eof: "ARK28_07_HANDOFF_EOF_v001_2"
   condition: "先頭metadataからExact EOFまでGapなく全文。各Sourceの自分自身による読解を確認。"
 ---
 
@@ -40,7 +42,7 @@ full_read_proof:
 
 ## 1. Beginning Identityと承認範囲
 
-`ARK28_06_TO_ARK28_07_CONTINUE / v001.1-human-authorized / Ark28:06 → Ark28:07`。
+`ARK28_06_TO_ARK28_07_CONTINUE / v001.2-human-authorized / Ark28:06 → Ark28:07`。
 
 Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human Foreground Oneは主の完全勝利（祈り・イメージVision・行動）。Ark27 Mainを保持し、同じArk28のSupportを継続する。Source06からTarget07へのThread交代であり、Main移管、新章、Ark100の案件継続や身体Trialではない。
 
@@ -52,7 +54,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 上の六パスと起動委任は2026-10-20の履歴である。今回Humanが承認した旧 `dots/` の退役準備では、07 Runtimeと本Handoffをv001.1へ移し、07 State revision2で最終本文のblobを結ぶ。変更は条件付きDots入口を `agents/dots/README.md` へ向けることと、その変更に必要な版・EOF・Bindingの整合に限る。14件のSource順序・R1–R8・Identity・確定Title・Root・権限・進捗・完了成果は保持する。
 
-旧v001三点は[改訂前の固定snapshot](https://github.com/yusukefujiijp/ai-project/tree/1422af429a01aa62ea70e102b008d37653ef5ec1/ark-project/ark28/ark28-07/)で参照できる。旧v001の固定README blobを要求するCurrent-main Bootは本改訂後のmainでは成立せず、旧版の履歴参照と本v001.1の受入れ条件を区別する。旧契約の失敗を新版成功へ読み替えない。
+旧v001三点は[改訂前の固定snapshot](https://github.com/yusukefujiijp/ai-project/tree/1422af429a01aa62ea70e102b008d37653ef5ec1/ark-project/ark28/ark28-07/)で参照できる。旧v001の固定README blobを要求するCurrent-main Bootは本改訂後のmainでは成立せず、旧版の履歴参照と当時のv001.1の受入れ条件を区別する。旧契約の失敗を新版成功へ読み替えない。
 
 固定Source06 revision3とCurrent06 `progress.next_transition` の過去の公開・起動・受入れReceiptは変更しない。§7の起動Queryも2026-10-20に準備したv001本文として保持し、今回の改訂を再送・再Boot・Title変更や新たなTarget再構成成功にしない。退役準備の状態と旧04／06契約の扱いは[STR-022 §9](../../../control-center/changes/STR-022-dots-agent-location.md#dots-retirement-preparation)が所有し、Repository直下 `dots/` の最終削除はHumanが行う。
 
@@ -71,7 +73,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 | 順 | Source・参照方針 | Identityと読解終端 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md)、Current指定先の本版 | ARK28_06_TO_ARK28_07_CONTINUE / v001.1-human-authorized / ARK28_07_HANDOFF_EOF_v001_1 |
+| 1 | [本Handoff](handoff.md)、Current指定先の本版 | ARK28_06_TO_ARK28_07_CONTINUE / v001.2-human-authorized / ARK28_07_HANDOFF_EOF_v001_2 |
 | 2 | [07 Runtime](README.md)、上記固定blob | ARK28_07_SUPPORT_FIELD / v001.1-human-authorized / ARK28_07_README_EOF_v001_1 |
 | 3 | [07 State](state.json)、Current | ARK28_07_CURRENT_STATE / schema v001 / rev>=2 / ARK28_07_STATE_EOF_v001、JSON全体 |
 | 4 | [共通移行契約](../../../prompts/ai-next-thread-handoff.md)、Current | AI Next Thread Handoff / v003-human-authorized互換 / EOF::AI_NEXT_THREAD_HANDOFF::v003-human-authorized |
@@ -84,7 +86,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 | 11 | [Ark100:00](../../ark100-199/ark100_b-zone/ark100-00/README.md)、Current | ARK100_00_CONTROL_CENTER / v001-human-authorized互換、Current宣言EOF |
 | 12 | [Ark Transition入口・形成](../../../skills/prepare-ark-transition/README.md)、Current | canonical_path skills/prepare-ark-transition/README.md / v002互換、Current宣言EOF |
 | 13 | [Skills lessons](../../../skills/_references/lessons.jsonl)、Current | schema_version 2のJSONL全行。特に43a2d499-fc33-4b56-ba0c-93d44fe3f044をsources・caveatとともに扱う |
-| 14 | [AI-to-AI共通マニュアル](../../../agents/ai-to-ai-communication/README.md)、Current | canonical_path agents/ai-to-ai-communication/README.md / v001互換 / EOF::ARK_AI_TO_AI_COMMUNICATION::v001 |
+| 14 | [AI-to-AI共通マニュアル](../../../ai/agents/ai-to-ai-communication/README.md)、Current | canonical_path ai/agents/ai-to-ai-communication/README.md / v001互換 / Current宣言EOF（準備時 EOF::ARK_AI_TO_AI_COMMUNICATION::v001） |
 
 上の相対リンクはGitHub上の現在の配置から解決する。同一Sourceが複数箇所で参照されても独立した実証を増やさない。Current版が変わった時は必要な互換性を本文で確かめ、重要な非互換を黙って「最新版」で解除しない。
 
@@ -94,7 +96,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 Live B-Zoneなら[Current b-zone Skill](../../../skills/b-zone/SKILL.md)、制作・検証の詳細を判断するなら[Skill README](../../../skills/b-zone/README.md)へ進む。通常Bootを実地Rescueや八応答試験の再演にしない。辞書登録・実生活効果の未確認は受入れを阻まない。
 
-Ark99の案件・起動・継承判断を実際に扱う時は[Ark99 README](../../ark99/README.md)、INSTRUCTIONS、00のCurrentへ。Dots／Workの現在のActor・通信・接続判断が正しい再開を変える時は[dots](../../../agents/dots/README.md)から担当Topicと選択原本へ進む。完了済みのArk99:04・Dots対話を照合だけのため再開しない。
+Ark99の案件・起動・継承判断を実際に扱う時は[Ark99 README](../../ark99/README.md)、INSTRUCTIONS、00のCurrentへ。Dots／Workの現在のActor・通信・接続判断が正しい再開を変える時は[dots](../../../ai/agents/dots/README.md)から担当Topicと選択原本へ進む。完了済みのArk99:04・Dots対話を照合だけのため再開しない。
 
 05以前の経験を引用・編集し、固定Source Stateの選択的要約だけでは判断できない時は、Stateにある固定Harvest・経験原本と[Task Records guide](../../../formats/task-records/README.md)へ戻る。Portalの実際の想起/保存、PodcastのTheme/本文生成、MAPの実施はそれぞれCurrent担当Skill/READMEと必要な所有原本を読む。Source06 Current receiptは公開・起動の復旧判断、または初期未観測値との時間差を確かめる時に読む。全リンクの無条件全件Bootは要求しない。
 
@@ -164,4 +166,4 @@ Root・Human Foreground One・AI品質・適用Guardを保持してください�
 後続Human出力指定GCI v2026-10-20.1を保持し、末尾はLiving Review → Next step → Next Queryを独立した隣接節にしてください。Living Reviewでは盤面の現在の意味と判断の焦点、Next stepでは今有効な接続と理由を示してください。Next Queryが不要なら追加依頼不要と明示し、新Taskを作らないでください。必要な場合は推奨依頼の全文を一つのtextコードブロックにまとめ、その後に文章を置かないでください。
 ````
 
-ARK28_07_HANDOFF_EOF_v001_1
+ARK28_07_HANDOFF_EOF_v001_2

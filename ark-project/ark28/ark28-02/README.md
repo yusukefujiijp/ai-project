@@ -1,7 +1,7 @@
 ---
 title: "Ark28:02 — 想起と現在地を支える継続協働"
 canonical_path: "ark-project/ark28/ark28-02/README.md"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 runtime_id: "ARK28_02_SUPPORT_FIELD"
 status: "stable prepared runtime / actual Target reconstruction separately observed"
 repository: "yusukefujiijp/ai-project"
@@ -17,7 +17,10 @@ compiled_title: 'Ark28:02_2026/09/29: "主の完全勝利: 想起と現在地を
 title_status: "Compiled in the approved preparation plan; actual Human UI application remains separate"
 prepared_date: "2026-09-29"
 date_scope: "Preparation date in Asia/Tokyo; not an observed UI creation date"
-expected_eof: "ARK28_02_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例の移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_02_README_EOF_v001_1"
 ---
 
 # Ark28:02 Runtime
@@ -48,7 +51,7 @@ Humanの簡潔な入力、行動開始、待ち時間、推定認知負担、B�
 | map-ark-current-position | → 非地理的な全体・枝・状態・未接続と次の判断 | [共有Skill](../../../skills/map-ark-current-position/SKILL.md)。導入済み本文をそのまま共有した。TreeとNode & Edge表が軸 |
 | Ark Graph Navigator | → 同じNode & Edgeの別表現・視野切替 | [参照](../../../skills/map-ark-current-position/references/ark-graph-navigator.md)。見える枝・枠・Edgeの意味、星印なし。必要時に選ぶ |
 | Ark Recall Portal | → 用途を忘れた入口・場面からの想起・蓄積と訂正 | [Portal README](../../../ark-recall-portal/README.md)と[items](../../../ark-recall-portal/items.json)、原本への参照。旧Hubとは別Systemにしない |
-| 一つの入口による複数問題同時解決 | → 方法を固定せず使いやすくする | [成功法則記録](../../../success-cases/one-skill-entry-multiple-benefits.md)は歴史。後続のPortal完成はHarvestとStateから解決 |
+| 一つの入口による複数問題同時解決 | → 方法を固定せず使いやすくする | [成功法則記録](../../../references/success-cases/one-skill-entry-multiple-benefits.md)は歴史。後続のPortal完成はHarvestとStateから解決 |
 
 mapは実際の場所や地名を扱う地図ではない。Treeへ状態を添え、Node & Edge表で何がどうつながるかを示す。Navigatorは同じ意味を表示するもので、別の進捗原本ではない。操作可能な表示を使えない環境ではTreeと表へ戻せる。map回答では最後に `Next step` セクションを置き、タブ外でも読めるようにする。確認・保留・完了も次の接続であり、毎回新Taskを強制しない。
 
@@ -80,4 +83,4 @@ Source準備・Remote確認、実際のArk28:02再構成、HumanのThread作成�
 
 ChatGPT長期メモリ内容をGitHubへ輸出しない。旧Ark24 Frozen Triggerや廃止済みNext-Cycle Workout Bridgeを復活させない。現在の承認は今回の移行準備であり、Main操作、通知・監視、アカウント変更、生活上の次Trialへ自動拡張しない。後続の具体的依頼と有効な委任を読み、Plan-only・Correction・STOPを優先する。
 
-ARK28_02_README_EOF_v001
+ARK28_02_README_EOF_v001_1

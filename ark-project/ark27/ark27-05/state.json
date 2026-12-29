@@ -1,12 +1,14 @@
 {
   "meta": {
     "state_id": "ARK27_05_CURRENT_STATE",
-    "revision": 4,
+    "revision": 5,
     "owner": "Ark27:05",
     "schema_version": "v001",
-    "updated_at": "2026-09-22",
-    "update_reason": "Complete authorized05→06 preparation after remote verification of Target Triad, Domain routing and scoped D03 correction; preserve05 acceptance and all immutable bindings.",
-    "authority": "Current Human explicitly authorized the immediately preceding Ark27:05→Ark27:06 preparation plan with Execute GitHub OK / Human Seal OK. This includes necessary record/state/index/support synchronization, target Triad and route verification, but excludes physical archive moves and life trials."
+    "updated_at": "2026-12-30",
+    "update_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "authority": "Current Human explicitly authorized the immediately preceding Ark27:05→Ark27:06 preparation plan with Execute GitHub OK / Human Seal OK. This includes necessary record/state/index/support synchronization, target Triad and route verification, but excludes physical archive moves and life trials.",
+    "previous_update_reason": "Complete authorized05→06 preparation after remote verification of Target Triad, Domain routing and scoped D03 correction; preserve05 acceptance and all immutable bindings.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "chapter": "Ark27",
@@ -37,7 +39,7 @@
     "readme": {
       "path": "ark-project/ark27/ark27-05/README.md",
       "runtime_id": "ARK27_05_HUMAN_AI_PROBLEM_SOLVING_FIELD",
-      "sha": "0a0b5c891ef2ce04102ae5135e22f8df0632d3aa"
+      "sha": "7028fe606f9327fb1f1acbad3491953573997efa"
     },
     "chapter": {
       "path": "ark-project/ark27/README.md",
@@ -46,7 +48,7 @@
     "handoff": {
       "path": "ark-project/ark27/ark27-05/handoff.md",
       "id": "ARK27_04_TO_ARK27_05",
-      "sha": "e5abc45dc112770a469a8f00087b7dce5389291c"
+      "sha": "93abc031f2c61ee722273049010cff47d9a232b6"
     },
     "task_mode_system": {
       "path": "task-mode-system/README.md",

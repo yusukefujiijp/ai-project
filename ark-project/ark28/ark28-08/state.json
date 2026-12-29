@@ -3,12 +3,14 @@
     "state_id": "ARK28_08_CURRENT_STATE",
     "canonical_path": "ark-project/ark28/ark28-08/state.json",
     "schema_version": "v001",
-    "revision": 1,
+    "revision": 2,
     "created": "2026-10-27",
-    "updated": "2026-10-27",
+    "updated": "2026-12-30",
     "timezone": "Asia/Tokyo",
     "status": "prepared; actual delivery and reception owned by Current Source07 receipt",
-    "change_reason": "Human-approved07→08 same-chapter Support continuation; first mutable08 state, no self hash."
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "previous_change_reason": "Human-approved07→08 same-chapter Support continuation; first mutable08 state, no self hash.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:07",
@@ -80,8 +82,8 @@
     "handoff": {
       "path": "ark-project/ark28/ark28-08/handoff.md",
       "id": "ARK28_07_TO_ARK28_08_CONTINUE",
-      "version": "v001-human-authorized",
-      "blob_sha": "3191d76954af4a5528ab06d0b89f89b7670b19de"
+      "version": "v001.1-human-authorized",
+      "blob_sha": "05097e00a61641f95ad44f9160ed272ecb5161eb"
     },
     "source_snapshot": {
       "path": "ark-project/ark28/ark28-07/state.json",

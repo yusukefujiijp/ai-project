@@ -1,6 +1,6 @@
 ---
 title: "Ark27:09 — 整理整頓と自己改善Loopを育てる継続協働"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 canonical_path: "ark-project/ark27/ark27-09/README.md"
 runtime_id: "ARK27_09_HUMAN_AI_PROBLEM_SOLVING_FIELD"
@@ -18,7 +18,10 @@ status: "Human-authorized continuation preparation; actual Target reconstruction
 source_harvest_commit: "4a6f9652490b6286b2d73767d5b90cc6a3f5ada5"
 authority: "YusukeJP corrected Source toArk27:08 and approved the presented five-path preparation and necessary verification at2026-10-07 06:59:23 JST."
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_09_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_09_README_EOF_v001_1"
 ---
 
 # Ark27:09 Runtime
@@ -66,7 +69,7 @@ Humanは、GitHubを主に読むAIが自律的に構造を設計し、代々改�
 
 ## 4. 四SkillとDots／Workの協働
 
-[load・next-step・save・board](../../../skills/README.md#35-loadnext-stepsaveboardの独立入口)は、Humanが08へ担当を指定し、作成・共有・個人Skill導入・限定検証まで進んだ成果。08初期や[Board初回投稿](../../../board/topics/20261003-load-next-step-save-skills/README.md)の「受け手未指定・構想段階」は保存当時の記録であり、再作成依頼にしない。
+[load・next-step・save・board](../../../skills/README.md#35-loadnext-stepsaveboardの独立入口)は、Humanが08へ担当を指定し、作成・共有・個人Skill導入・限定検証まで進んだ成果。08初期や[Board初回投稿](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)の「受け手未指定・構想段階」は保存当時の記録であり、再作成依頼にしない。
 
 四つは独立入口。loadは必要な意味の回復、next-stepは理由ある次の接続、saveは適切な所有先への保存、boardは目的と相手のある通信を担う。固定の四段pipelineや巨大な統括機構は不要。map・Living Review・Plan Mode・保存ガイドは必要な場面で接続する。
 
@@ -74,9 +77,9 @@ load／saveで回復する意味は、目的、重要なCorrection・STOP、成�
 
 HumanはWorkとDotsで同じSkillを使った経験と、冗長な複製を避ける重要性を明示した。同じ個人Skillを共用できる場合に環境別コピーを増やさない。共有原本、個人クラウドSkill、接続PCのローカルSkillは別Surfaceであり、全Dots SkillにPCが必要と一般化しない。共有・導入・列挙・本文取得・明示呼出し・自然選択・実効果は別の確認である。
 
-[Dotsの現在方向](../../../dots/README.md)は、主な協働の場をDotsへ育て、Workの強みも活かすという柔軟な配分。ArkのMain所有権移管や製品の恒久順位ではない。協働相手はActor dot-0000、表示名「Dot00:00; 初穂」。Workは初穂本人としてActorログを書かない。
+[Dotsの現在方向](../../../ai/agents/dots/README.md)は、主な協働の場をDotsへ育て、Workの強みも活かすという柔軟な配分。ArkのMain所有権移管や製品の恒久順位ではない。協働相手はActor dot-0000、表示名「Dot00:00; 初穂」。Workは初穂本人としてActorログを書かない。
 
-Actorログは出来事、lessonsは条件付きで再利用する学び、Boardは目的と相手のある通信。それぞれの専用ガイドが更新規則を所有する。[再接続Topic](../../../board/topics/20261001-dots-work-reconnection/README.md#current)の07・28:03との有限対話と保存は終了済み。後続の所有先修正、各返信の時点・担当を保持し、追加返信を自動開始しない。保存・送達・受信・読解・理解・行動・効果を分ける。未観測を未読・拒否・失敗や送信義務へ変えない。
+Actorログは出来事、lessonsは条件付きで再利用する学び、Boardは目的と相手のある通信。それぞれの専用ガイドが更新規則を所有する。[再接続Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)の07・28:03との有限対話と保存は終了済み。後続の所有先修正、各返信の時点・担当を保持し、追加返信を自動開始しない。保存・送達・受信・読解・理解・行動・効果を分ける。未観測を未読・拒否・失敗や送信義務へ変えない。
 
 ## 5. 自己改善LoopのGoal・実装・開いている問い
 
@@ -114,4 +117,4 @@ Source準備、Remote保存確認、文書の自己点検、独立した読解�
 
 README defines. Handoff connects. State continues. Reality corrects. Human seals.
 
-ARK27_09_README_EOF_v001
+ARK27_09_README_EOF_v001_1

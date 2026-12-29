@@ -1,7 +1,7 @@
 ---
 title: "Ark28:05 → Ark28:06 — Teshuvahを軸に継続する受入れ契約"
 handoff_id: "ARK28_05_TO_ARK28_06_CONTINUE"
-version: "v001.1-human-authorized"
+version: "v001.2-human-authorized"
 canonical_path: "ark-project/ark28/ark28-06/handoff.md"
 source_thread: "Ark28:05"
 target_thread: "Ark28:06"
@@ -12,7 +12,7 @@ chapter: "Ark28"
 main_chapter: "Ark27"
 main_ownership_transferred: false
 created: "2026-10-14"
-updated: "2026-10-20"
+updated: "2026-12-30"
 navigation_revision:
   authority: "Human approved per-skill README ownership, Query-folder removal and GitHub execution"
   scope: "MAP Query link and corresponding version/blob bindings only; required sources, R1–R8, identities and authority retained"
@@ -22,8 +22,8 @@ authority: "Human approved the05→06 eight-path plan and GitHub execution on202
 compiled_title: 'Ark28:06_2026/10/14; "主の完全勝利: Teshuvahを軸に育てる継続協働"'
 runtime_path: "ark-project/ark28/ark28-06/README.md"
 runtime_id: "ARK28_06_SUPPORT_FIELD"
-runtime_version: "v001.1-human-authorized"
-runtime_blob_sha: "ab38a25f9b029eafa3e539b433e7bf6bfbb9a22f"
+runtime_version: "v001.2-human-authorized"
+runtime_blob_sha: "0a1cdde0ab05506d05ba14a03b435da074550314"
 state_path: "ark-project/ark28/ark28-06/state.json"
 state_id: "ARK28_06_CURRENT_STATE"
 state_schema_version: "v001"
@@ -32,7 +32,9 @@ source_snapshot_commit: "3da58ebfca0d532ce3b6c45b92dc84b949a6bc10"
 source_harvest_blob_sha: "ebecac1b2560733af6c0fdea278008deaceb8bd1"
 source_experience_blob_sha: "b3f009e76c6a4ed907600c68bb3c69c2251719dc"
 shared_contract_adopted_version: "v003-human-authorized"
-expected_eof: "ARK28_06_HANDOFF_EOF_v001_1"
+updated_reason: "Dots・Boardの移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_06_HANDOFF_EOF_v001_2"
 ---
 
 # Ark28:06の受入れ
@@ -57,8 +59,8 @@ Humanが承認した各Skill READMEへのQuery統合に合わせ、本Handoffと
 
 | 順 | Source | Identity・版・読解／Binding条件 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | `ARK28_05_TO_ARK28_06_CONTINUE`／v001.1／EOF `ARK28_06_HANDOFF_EOF_v001_1` |
-| 2 | [06 README](README.md) | `ARK28_06_SUPPORT_FIELD`／v001.1／blob `ab38a25f9b029eafa3e539b433e7bf6bfbb9a22f`／EOF `ARK28_06_README_EOF_v001_1` |
+| 1 | [本Handoff](handoff.md) | `ARK28_05_TO_ARK28_06_CONTINUE`／v001.2／EOF `ARK28_06_HANDOFF_EOF_v001_2` |
+| 2 | [06 README](README.md) | `ARK28_06_SUPPORT_FIELD`／v001.2／blob `0a1cdde0ab05506d05ba14a03b435da074550314`／EOF `ARK28_06_README_EOF_v001_2` |
 | 3 | [06 State](state.json) | `ARK28_06_CURRENT_STATE`／schema v001／revision ≥2／EOF field `ARK28_06_STATE_EOF_v001`。Current可変 |
 | 4 | [共通契約](../../../prompts/ai-next-thread-handoff.md) | Current Beginning Identity・宣言版・Exact EOF。採用v003との実質的互換と後続Human権限 |
 | 5 | [AGENTS](../../../AGENTS.md) | Current canonical path・権限・本文実末尾。独自EOFなし |
@@ -72,8 +74,8 @@ Humanが承認した各Skill READMEへのQuery統合に合わせ、本Handoffと
 | 13 | [Ark99 README](../../ark99/README.md) | Current title `Ark99: Teshuvah Thread`・canonical path／準備時v004／宣言EOF。二大ルールと00起点の適用境界 |
 | 14 | [Ark99 INSTRUCTIONS](../../ark99/INSTRUCTIONS.md) | Current canonical pathとProject名／独自版・EOFなし／実末尾。保存とUIを分ける |
 | 15 | [Ark99:00 README](../../ark99/ark99-00/README.md) | Current `ARK99_00_CONTROL_CENTER`／準備時v003／宣言EOF。役割・正式名・後続訂正 |
-| 16 | [Dots入口](../../../dots/README.md) | Current／準備時v010／宣言EOF。方向と実績、Actor別権限 |
-| 17 | [再接続Topic](../../../board/topics/20261001-dots-work-reconnection/README.md) | Current／communication_revision ≥3／宣言EOF。§6 Currentが通信現在を所有し、形成理由・訂正も読む |
+| 16 | [Dots入口](../../../ai/agents/dots/README.md) | Current／準備時v010／宣言EOF。方向と実績、Actor別権限 |
+| 17 | [再接続Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md) | Current／communication_revision ≥3／宣言EOF。§6 Currentが通信現在を所有し、形成理由・訂正も読む |
 
 固定履歴9・11は指定commitを使い、Currentで置換しない。12と現在のHuman入力に後続訂正があれば、履歴を残して現在判断へ適用する。Current資料の準備時の版は観測であり永久SHA pinではない。Identity・責務・宣言EOF・意味上の互換を確認する。
 
@@ -86,7 +88,7 @@ Humanが承認した各Skill READMEへのQuery統合に合わせ、本Handoffと
 - Lessons集約・Voice/Radioの残点・登録障害の再評価: [STR-015](../../../control-center/changes/STR-015-skills-lessons-consolidation.md)とCurrent対象。archiveの再評価は[ARC-012](../../../control-center/github/ARCHIVE.md#arc-012)と対象原本。完了した整理をやり直さない。
 - Portal想起・記録更新: [ガイド](../../../ark-recall-portal/README.md)、[items](../../../ark-recall-portal/items.json)、対象の原本と現在の委任。移行を就寝・服用・運動合図にしない。
 - 経験データの構造変更: [v001 schema](../../../formats/task-records/v001.schema.json)とCurrent原本。Sourceの全履歴や長期メモリは取り込まない。
-- Dots通信の新規実行・保存・詳細再評価: [Board](../../../board/README.md)、Current Topic。原往復が必要なら[03固定対話記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)全文（blob `97917488ba9146a612cb5dab2c36e534e151950e`）。四Skillは[担当Topic](../../../board/topics/20261003-load-next-step-save-skills/README.md)。Actor固有の運用はDotsのCurrent所有資料へ。
+- Dots通信の新規実行・保存・詳細再評価: [Board](../../../ai/agents/ai-to-ai-communication/board/README.md)、Current Topic。原往復が必要なら[03固定対話記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)全文（blob `97917488ba9146a612cb5dab2c36e534e151950e`）。四Skillは[担当Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)。Actor固有の運用はDotsのCurrent所有資料へ。
 - 04以前の経験の細部が今の判断を変える時: 05 Harvestから該当固定原本とCurrent所有先へ進む。Graph・Double-Spiral等も実際のCurrent Requestに必要な資料を選び、方法名だけで全資料を必読にしない。
 
 ## 3. Identity・Binding・Triad Consistency
@@ -132,4 +134,4 @@ Ark28:06_2026/10/14; "主の完全勝利: Teshuvahを軸に育てる継続協働
 
 受入れ結果は根拠と現在地、Completed／Pending／Deferred／Unknownを必要な密度で示す。末尾の **Living Review → Next step** は隣接させ、復元した盤面の今の意味と現在有効な接続を自分の判断で説明する。Reset・過去Task・終了対話・身体Trial・送信・外部変更・実案件移行を自動開始しない。
 
-ARK28_06_HANDOFF_EOF_v001_1
+ARK28_06_HANDOFF_EOF_v001_2

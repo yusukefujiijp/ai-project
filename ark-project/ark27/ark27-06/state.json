@@ -1,12 +1,14 @@
 {
   "meta": {
     "state_id": "ARK27_06_CURRENT_STATE",
-    "revision": 3,
+    "revision": 4,
     "owner": "Ark27:06",
     "schema_version": "v001",
-    "updated_at": "2026-09-27",
-    "update_reason": "06→07準備の五パスを保存・再取得し、07 TriadのSource側全文再読・整合点検、Domain入口接続、対象外365ファイル保持を確認した終端Receipt。Target受入れ・Human UIは未観測。",
-    "authority": "2026-09-27 JST、Humanが直前の06→07同章継続・基本5パスの準備計画へExecute GitHub OK / Human Seal OK / 実行して下さいと明示承認。Target07の実起動、UI操作、別整理・試験は含めない。"
+    "updated_at": "2026-12-30",
+    "update_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "authority": "2026-09-27 JST、Humanが直前の06→07同章継続・基本5パスの準備計画へExecute GitHub OK / Human Seal OK / 実行して下さいと明示承認。Target07の実起動、UI操作、別整理・試験は含めない。",
+    "previous_update_reason": "06→07準備の五パスを保存・再取得し、07 TriadのSource側全文再読・整合点検、Domain入口接続、対象外365ファイル保持を確認した終端Receipt。Target受入れ・Human UIは未観測。",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "chapter": "Ark27",
@@ -37,12 +39,12 @@
     "readme": {
       "path": "ark-project/ark27/ark27-06/README.md",
       "runtime_id": "ARK27_06_HUMAN_AI_PROBLEM_SOLVING_FIELD",
-      "sha": "ad9a9d9cd8fcfb339c8a182baa62d3e2587adb26"
+      "sha": "583a6b737038d1591ec280dd784ed3e19904c07a"
     },
     "handoff": {
       "path": "ark-project/ark27/ark27-06/handoff.md",
       "id": "ARK27_05_TO_ARK27_06",
-      "sha": "0ff05139c7349c8d79ae5e315c6aa956d2e18b1e"
+      "sha": "73285f4930ba3310262e03024ad09e0d8aa27dcb"
     },
     "chapter": {
       "path": "ark-project/ark27/README.md",
@@ -91,8 +93,8 @@
       "policy": "Current compatible owner revisions. 06初回のRequired読取順はimmutable06 Handoffに保持し、新たな07入口は07自身の宣言に従う。"
     },
     "personalization": {
-      "gci": "_system/chatgpt/global-custom-instructions.md",
-      "profile": "_system/chatgpt/user-profile.md",
+      "gci": "ai/platforms/chatgpt/global-custom-instructions.md",
+      "profile": "ai/platforms/chatgpt/user-profile.md",
       "policy": "GCI/profile are authorized portable owners; ChatGPT memory contents/response/readback must not be exported to GitHub."
     },
     "self_sha_policy": "DO_NOT_EMBED",

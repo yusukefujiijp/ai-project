@@ -1,6 +1,6 @@
 ---
 title: "Ark27:09 Continuity Handoff"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 status: "Human-authorized Source preparation; Target reconstruction and Human UI separately observed"
 canonical_path: "ark-project/ark27/ark27-09/handoff.md"
@@ -30,7 +30,10 @@ source_harvest_blob: "0960680ed23307b2e5d69aef5a59824ce6f7268d"
 shared_contract: "prompts/ai-next-thread-handoff.md / v003-human-authorized"
 shared_contract_observed_blob: "95ba8491d893580336fdb702ba9d036c24e7706a"
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_09_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_09_HANDOFF_EOF_v001_1"
 ---
 
 # Ark27:09 Continuity Handoff
@@ -51,8 +54,8 @@ Humanは08で四Skill、GitHub整理、Artifactを介する自己改善Loopを�
 
 新しい受入れContextの09自身が、次の1–15を**順に、宣言された範囲を中間Gapなく全文読む**。1–14は各ファイル全文、15だけは明示した節の全文である。先頭metadata／Beginning Identity、版、範囲の末尾を確認する。取得・表示切断は未読位置から続け、EOFだけ・要約・Snippetを全文読解としない。
 
-1. **本Handoff**：ARK27_09_CONTINUITY、本文v001／契約系v002、末尾 ARK27_09_HANDOFF_EOF_v001。
-2. **[09 Runtime](README.md)**：ARK27_09_HUMAN_AI_PROBLEM_SOLVING_FIELD、contract v002、末尾 ARK27_09_README_EOF_v001。
+1. **本Handoff**：ARK27_09_CONTINUITY、本文v001.1／契約系v002、末尾 ARK27_09_HANDOFF_EOF_v001_1。
+2. **[09 Runtime](README.md)**：ARK27_09_HUMAN_AI_PROBLEM_SOLVING_FIELD、contract v002、末尾 ARK27_09_README_EOF_v001_1。
 3. **[09 State](state.json)**：ARK27_09_CURRENT_STATE、owner Ark27:09、schema v002、revision≥1。JSON全体と末尾field ARK27_09_STATE_EOF_v002。
 4. **[AGENTS](../../../AGENTS.md)**：Repository全体の権限・読取・継続の所有先。先頭から§9を含む実末尾まで。
 5. **[ARK](../../../ARK.md)**：Ark Identity・Root・Human–AI関係。先頭からCurrent本文が宣言するExact EOFまで。
@@ -63,7 +66,7 @@ Humanは08で四Skill、GitHub整理、Artifactを介する自己改善Loopを�
 10. **[Source08収穫・固定版](https://github.com/yusukefujiijp/ai-project/blob/4a6f9652490b6286b2d73767d5b90cc6a3f5ada5/ark-project/ark27/ark27-08/state.json)**：ARK27_08_CURRENT_STATE、owner08、schema v002、revision3、blob 0960680ed23307b2e5d69aef5a59824ce6f7268d、JSON全体と ARK27_08_STATE_EOF_v002。これは来歴のSourceであり08を再Bootする指示ではない。
 11. **[control-center共通入口](../../../control-center/README.md)**：準備時v0.5.1。共通親の目的・対象別領域。先頭からCurrentの宣言EOFまで。
 12. **[GitHub専門入口](../../../control-center/github/README.md)**：準備時v0.2.1。原本配置・完了成果・残点の入口。先頭からCurrentの宣言EOFまで。
-13. **[Dots入口](../../../dots/README.md)**：準備時v006。協働配分・Actor・仕事の所有先。先頭からCurrentの宣言EOFまで。
+13. **[Dots入口](../../../ai/agents/dots/README.md)**：準備時v006。協働配分・Actor・仕事の所有先。先頭からCurrentの宣言EOFまで。
 14. **[自己改善Loop共通Prompt](../../../prompts/ai-frontier-reader.md)**：準備時v002-candidate、先頭からCurrentの宣言EOFまで。Seed・二つの還流・品質・Evidence・Joint playを回復するために読む。この読解だけで制作・試験・反復を開始しない。
 15. **[Skills Hubの指定範囲](../../../skills/README.md)**：先頭のIdentity／版表示、§3.5「load／next-step／save／boardの独立入口」全文（§3.6直前まで）、§3.10「自己改善Loopの入口」全文（§4直前まで）。準備時Hub v0.24.0、blob 9f1d9a9249648953278210b4d17d2275d49b3a44。Hub全履歴の読了とは称さず、選択範囲の終端を確認する。節の移設等で特定できなければCurrentの正しい所有記録を解決するまで影響する受入れを止める。
 
@@ -86,8 +89,8 @@ Owner・契約系・schemaの非互換、重要な意味の欠落、未解決の
 ## 4. 必要な時に読む所有資料
 
 - **具体的なGitHub整理・残点判断**：[PLAN](../../../control-center/github/PLAN.md)のcurrent → 該当[ARCHIVE](../../../control-center/github/ARCHIVE.md)／changes・実対象。ARC-010、STR-011〜013、ARC-002、Graph／One-Tableの理由・承認・証拠は各案件が所有。旧住所の案内は固定版の読解代替ではない。
-- **Dots／Boardの通信判断**：[Boardガイド](../../../board/README.md) → [再接続Topic Current](../../../board/topics/20261001-dots-work-reconnection/README.md#current)または[四Skill Topic Current](../../../board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地) → 判断を変える実返信。終了した対話を再演しない。投稿・保存と送達を分ける。
-- **Actorログ・共有学びの読書込み**：[logsガイド](../../../dots/logs/README.md)、[lessonsガイド](../../../dots/lessons/README.md)と対象原本。[STR-009](../../../control-center/changes/STR-009-headerless-lessons-adoption.md)は管理行なしJSONL採用の形成・保存証拠。Workはdot-0000として書かない。
+- **Dots／Boardの通信判断**：[Boardガイド](../../../ai/agents/ai-to-ai-communication/board/README.md) → [再接続Topic Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)または[四Skill Topic Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地) → 判断を変える実返信。終了した対話を再演しない。投稿・保存と送達を分ける。
+- **Actorログ・共有学びの読書込み**：[logsガイド](../../../ai/agents/dots/logs/README.md)、[lessonsガイド](../../../ai/agents/dots/lessons/README.md)と対象原本。[STR-009](../../../control-center/changes/STR-009-headerless-lessons-adoption.md)は管理行なしJSONL採用の形成・保存証拠。Workはdot-0000として書かない。
 - **Task支援・継続委任**：[TMS入口](../../../task-mode-system/README.md)、[共通運用](../../../task-mode-system/operation.md)、[保守](../../../task-mode-system/maintenance.md)。経験を読む・編集する時は[Task Records Guide](../../../formats/task-records/README.md)と該当原本、構造検証時はSchema。
 - **Skillの利用・改訂**：現在の依頼に合うSKILL.mdから必要な所有契約へ。四Skill・自己改善Loop等を再作成する必要はない。利用可能性は現在の環境で確認する。Skill作成・導入・改訂の時だけ正規作成標準を適用する。
 - **Supportや別Ark**：Current Domainと該当Handoffへ。支援側の全履歴輸入、Ark99やPickupの役割変更、隠れた同期をしない。Human指定と局所契約を尊重する。
@@ -122,4 +125,4 @@ First Legal Moveは **RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER**。新�
 
 本Handoffは保存後の新観測を毎回追記する台帳にしない。09の後続観測はCurrent権限で09 Stateと該当Ownerへ、08の準備Receiptは08 Stateへ。必須条件の変更は対象と承認を明示した版移行として扱い、履歴を黙って塗り替えない。
 
-ARK27_09_HANDOFF_EOF_v001
+ARK27_09_HANDOFF_EOF_v001_1

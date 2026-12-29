@@ -1,7 +1,7 @@
 ---
 document_id: "ARK28_07_TO_ARK28_08_CONTINUE"
 title: "Ark28:07 → Ark28:08 — 同章Support継続"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 canonical_path: "ark-project/ark28/ark28-08/handoff.md"
 source: "Ark28:07"
 target: "Ark28:08"
@@ -12,7 +12,7 @@ transition_kind: "THREAD_CONTINUE"
 main_chapter: "Ark27"
 main_ownership_transferred: false
 created: "2026-10-27"
-updated: "2026-10-27"
+updated: "2026-12-30"
 timezone: "Asia/Tokyo"
 confirmed_title: 'Ark28:08_2026/10/27; "主の完全勝利: Teshuvahを軸に育てる継続協働"'
 runtime_id: "ARK28_08_SUPPORT_FIELD"
@@ -23,10 +23,12 @@ state_schema_version: "v001"
 state_minimum_revision: 1
 fixed_source_commit: "523b00b701e2049df5484f7e761e68d5389ac06f"
 fixed_source_state_blob: "276a60856a8623ea42b8a5a3dcdcfd4edc2cda2d"
-expected_eof: "ARK28_08_HANDOFF_EOF_v001"
+updated_reason: "ChatGPT 設定の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_08_HANDOFF_EOF_v001_1"
 full_read_proof:
-  beginning_identity: "ARK28_07_TO_ARK28_08_CONTINUE / v001-human-authorized / Ark28:07 → Ark28:08"
-  exact_eof: "ARK28_08_HANDOFF_EOF_v001"
+  beginning_identity: "ARK28_07_TO_ARK28_08_CONTINUE / v001.1-human-authorized / Ark28:07 → Ark28:08"
+  exact_eof: "ARK28_08_HANDOFF_EOF_v001_1"
   condition: "先頭metadataからExact EOFまでGapなく全文。各Sourceを受け手自身が確認する。"
 ---
 
@@ -34,7 +36,7 @@ full_read_proof:
 
 ## 1. Beginning Identityと今回の移行
 
-`ARK28_07_TO_ARK28_08_CONTINUE / v001-human-authorized / Ark28:07 → Ark28:08`。
+`ARK28_07_TO_ARK28_08_CONTINUE / v001.1-human-authorized / Ark28:07 → Ark28:08`。
 
 Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human Foreground Oneは主の完全勝利（祈り・イメージVision・行動）。同章Support継続でArk27 Mainを保持する。HumanがThread長大化と不具合を報告し、次ThreadへのPlan Modeを求め、その後2026-10-27に提示済み計画・Title・実行を承認した。長大化の技術的原因を独立測定したという意味ではない。
 
@@ -55,7 +57,7 @@ Source07の承認範囲は、07 State、本08 README/Handoff/State、Ark28章REA
 
 | 順 | Source / 方針 | Identityと終端 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | ARK28_07_TO_ARK28_08_CONTINUE / v001-human-authorized / ARK28_08_HANDOFF_EOF_v001 |
+| 1 | [本Handoff](handoff.md) | ARK28_07_TO_ARK28_08_CONTINUE / v001.1-human-authorized / ARK28_08_HANDOFF_EOF_v001_1 |
 | 2 | [08 Runtime](README.md)、上記固定blob | ARK28_08_SUPPORT_FIELD / v001-human-authorized / ARK28_08_README_EOF_v001 |
 | 3 | [08 State](state.json)、Current | ARK28_08_CURRENT_STATE / schema v001 / rev>=1 / ARK28_08_STATE_EOF_v001 |
 | 4 | [共通移行契約](../../../prompts/ai-next-thread-handoff.md)、Current | AI Next Thread Handoff / v003-human-authorized互換 / EOF::AI_NEXT_THREAD_HANDOFF::v003-human-authorized |
@@ -75,7 +77,7 @@ Source07の承認範囲は、07 State、本08 README/Handoff/State、Ark28章REA
 - 07の実観測・再送可否・初期08未観測との時間差を判断する時はCurrent07 State。初期07受入れ来歴をさらに検証する時はCurrent06 State progress.next_transition。08通常Bootを過去Boot再演へ変えない。
 - Report内容・評価の原文・保存形式・次の改善を実際に扱う時は[Report References](../../../artifacts/reports/references/README.md)からfeedback/lessons/success-casesの所有原本と日付別Reportへ。既存13本を全部読むことやwrite-report作成は移行条件ではない。
 - 三本柱の書込・構図変更は[shared References](../../../references/README.md)が案内する三README・JSONLと[STR-023](../../../control-center/changes/STR-023-shared-references-three-pillars.md)へ。レコードの正確な引用・改訂では元本文へ戻る。完成Promptを読むことは新しい構築の実行命令ではない。
-- Recallの実利用・編集は[recall-hub](../../../skills/recall-hub/README.md)とCurrent Skill、データ住所ark-recall-portal/の原本へ。GCI改訂や実設定照合は[共有GCI](../../../_system/chatgpt/global-custom-instructions.md)と実際の反映面へ。登録・保存・使用・効果を分ける。
+- Recallの実利用・編集は[recall-hub](../../../skills/recall-hub/README.md)とCurrent Skill、データ住所ark-recall-portal/の原本へ。GCI改訂や実設定照合は[共有GCI](../../../ai/platforms/chatgpt/global-custom-instructions.md)と実際の反映面へ。登録・保存・使用・効果を分ける。
 - B-Zoneの現在相談や当該成果の精密検証は[Ark100意味原本](../../ark100-199/ark100_b-zone/README.md)、00、Current b-zone Skillへ。Ark99、Podcast、MAP、Dotsはその仕事が判断を変える時に固定Sourceに記されたCurrent ownerへ進み、閉じた対話を再開しない。
 - 実際の移行・保存・送信はCurrent prepare-ark-transition、artifact-to-github、[AI-to-AI共通マニュアル](../../../ai/agents/ai-to-ai-communication/README.md)と現在の権限へ。Ark全体のIdentityをさらに回復する場合は[ARK.md](../../../ARK.md)。読取だけから実行権限は増えない。
 
@@ -134,4 +136,4 @@ Ark28:08_2026/10/27; "主の完全勝利: Teshuvahを軸に育てる継続協働
 - Root・Human Foreground One・AI品質・Guardを保持し、Source準備、Remote保存、UI実在/名称、Target再構成、Human端末到達、実生活効果を分けてください。末尾は【Living Review】→【Next Step】→【Next Query】を隣接させ、意味を保った箇条書きで結びます。必要なQueryは同じStepの判断から全文を一つのtextブロックへ。追加依頼がなければ【Next Query】の本文は - None のみとし、新Taskを作らないでください。
 ````
 
-ARK28_08_HANDOFF_EOF_v001
+ARK28_08_HANDOFF_EOF_v001_1

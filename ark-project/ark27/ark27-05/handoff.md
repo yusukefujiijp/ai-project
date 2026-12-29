@@ -1,6 +1,6 @@
 ---
 title: "Ark27:04 → Ark27:05 Current Handoff"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 handoff_id: "ARK27_04_TO_ARK27_05"
 role: "Immutable transition initialization / finite target reconstruction contract"
 repository: "yusukefujiijp/ai-project"
@@ -13,11 +13,15 @@ prepared_date: "2026-09-20"
 compiled_title: 'Ark27:05_2026/09/20: "主の完全勝利: 人間–AI協働の問題解決とAction接続"'
 runtime_path: "ark-project/ark27/ark27-05/README.md"
 runtime_id: "ARK27_05_HUMAN_AI_PROBLEM_SOLVING_FIELD"
-runtime_blob: "0a0b5c891ef2ce04102ae5135e22f8df0632d3aa"
-runtime_verified_commit: "6cf962f2761b502c49eda7289b53cd6ab9adfe73"
+runtime_blob: "7028fe606f9327fb1f1acbad3491953573997efa"
+initial_runtime_blob: "0a0b5c891ef2ce04102ae5135e22f8df0632d3aa"
+initial_runtime_verified_commit: "6cf962f2761b502c49eda7289b53cd6ab9adfe73"
 state_id: "ARK27_05_CURRENT_STATE"
 state_minimum_revision: 1
-expected_eof: "ARK27_05_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_05_HANDOFF_EOF_v001_1"
 ---
 
 # Beginning Identity — Ark27:04 → Ark27:05
@@ -30,7 +34,7 @@ Humanは04→05の計画を全文引用し、今回は「以下を実行して�
 
 別途完了した計画用Promptの改善と、今回の移行準備は別の操作。高度なモデルを使う意図は深い判断と適切な裁量であり、追加権限・必須読解の省略・成果保証ではない。
 
-READMEは上記commitで保存後に本文を再取得し、意図した内容・SHA一致を確認してからBindingした。本Handoff・State・通常入口の保存結果はSourceの最終再取得確認で閉じる。Source準備、Remote保存確認、Target自身の再構成成功、HumanのUI操作は別であり、本書の存在だけでTarget Bootを成功にしない。
+初版READMEは上記の初版確認コミットで保存後に本文を再取得し、意図した内容・SHA一致を確認してからBindingした。本Handoff・State・通常入口の保存結果はSourceの最終再取得確認で閉じる。Source準備、Remote保存確認、Target自身の再構成成功、HumanのUI操作は別であり、本書の存在だけでTarget Bootを成功にしない。
 
 compiled_titleの日付は2026/09/20のSource準備日。実際のUI作成日時やHumanの生活時刻を証明しない。03→04の成功評価と04での継続対話を保持し、04初期StateのNOT_OBSERVEDへ巻き戻さない。05の実際の受入れはこれからTarget自身が確認する。
 
@@ -42,8 +46,8 @@ Repository: `yusukefujiijp/ai-project` / Ref: `main`。
 
 | 順 | Current Source | Identity・準備時の版・終端 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | ARK27_04_TO_ARK27_05 / v001-human-authorized / ARK27_05_HANDOFF_EOF_v001 |
-| 2 | [05 README](README.md) | ARK27_05_HUMAN_AI_PROBLEM_SOLVING_FIELD / v001-human-authorized / ARK27_05_README_EOF_v001 |
+| 1 | [本Handoff](handoff.md) | ARK27_04_TO_ARK27_05 / v001.1-human-authorized / ARK27_05_HANDOFF_EOF_v001_1 |
+| 2 | [05 README](README.md) | ARK27_05_HUMAN_AI_PROBLEM_SOLVING_FIELD / v001.1-human-authorized / ARK27_05_README_EOF_v001_1 |
 | 3 | [05 State](state.json) | ARK27_05_CURRENT_STATE / owner Ark27:05 / schema_version v001 / revision ≥ 1 / ARK27_05_STATE_EOF_v001 |
 | 4 | [Ark27章README](../README.md) | Ark27 / v001-human-sealed / ARK27_CHAPTER_EOF_v001 |
 | 5 | [AGENTS.md](../../../AGENTS.md) | Ark AGENTS.md / v002-candidate / 専用EOFなし、§9の実末尾まで |
@@ -59,7 +63,7 @@ Repository: `yusukefujiijp/ai-project` / Ref: `main`。
 
 ### 2.1 Fixed BindingとMutable Source
 
-- 05 README固定blob：`0a0b5c891ef2ce04102ae5135e22f8df0632d3aa`。
+- 05 README固定blob：`7028fe606f9327fb1f1acbad3491953573997efa`。
 - 章README固定blob：`e7caf9882a212cbda186362001e49791cff8a8ce`。旧01入口が残るが、明示05入口を置換しない。
 - StateはID・owner・schema_version・最低revisionでBindingする。State内のREADME／Handoff／章のID・SHAは取得実体に一致すること。State自身のSHAや循環するlive-blob固定は作らない。
 - Required 5–10は継続改訂される所有資料。以下は準備時観測であり永久固定ではない。変更があればCurrent本文を全文読み、Identity・改訂理由・適用範囲・本継承との両立を確認する。意味を変える未解決の競合、無根拠なEOF／版置換はFailure。古いblobへ黙ってFallbackしない。
@@ -137,7 +141,7 @@ Token Resetでは、複数の重い処理がResetを跨ぎ、新期間の残量�
 
 | Fruitと所有先 | 確認して保持する内容 | 昇格させないもの |
 |---|---|---|
-| [成功事例](../../../success-cases/README.md) | 起床一択化、03→04移行、移行入口統合を独立した学びとして保存。Humanの「主の完全勝利」「完全完璧」の評価をその意味とともに尊重 | 全AIでの再現性・特定モデルの因果的優位・05の受入れ成功 |
+| [成功事例](../../../references/success-cases/README.md) | 起床一択化、03→04移行、移行入口統合を独立した学びとして保存。Humanの「主の完全勝利」「完全完璧」の評価をその意味とともに尊重 | 全AIでの再現性・特定モデルの因果的優位・05の受入れ成功 |
 | [共有Skill Hub](../../../skills/README.md) | write-ark-markdown、recall-bedtime-care、receive-braindump等の共有・導入・限定応答確認の記録。共通入口から必要な知識へ進む | 05環境への導入・自然な自動選択・実生活効果 |
 | [就寝前の原本案内](../../../task-mode-system/experience/README.md#39-就寝前に思い出したいことを復元する) | 耳揉み、肌スキンケア兼マッサージ、就寝前用サプリの希望と継続BrainDumpのCorrection | 今夜の合図・実施済み・サプリの用法や再摂取の許可 |
 | [Repository Living Review](../../../repository-reviews/README.md) | 全体調査の基準点、再利用Prompt、限定追跡報告を区別できる継続入口 | 全問題解消・最新限定報告を全体再調査扱い・次Reviewの自動開始 |
@@ -220,4 +224,4 @@ First Legal Move: **WAIT_FOR_HUMAN_CURRENT_REALITY_OR_REQUEST**
 
 Memory・添付・Snippet・推測で補完せず、旧版や別Methodへの無断Fallbackで停止条件を迂回しない。通常Unknownの全解消、過去全再演、未依頼のTrialを再開条件にしない。
 
-ARK27_05_HANDOFF_EOF_v001
+ARK27_05_HANDOFF_EOF_v001_1

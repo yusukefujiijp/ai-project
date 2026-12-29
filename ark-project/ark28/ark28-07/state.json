@@ -2,12 +2,12 @@
   "meta": {
     "state_id": "ARK28_07_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 6,
+    "revision": 7,
     "created": "2026-10-20",
-    "updated": "2026-10-27",
+    "updated": "2026-12-30",
     "canonical_path": "ark-project/ark28/ark28-07/state.json",
     "date_scope": "Asia/Tokyo preparation date; UI/reception observations are separately attributed.",
-    "change_reason": "Close terminal receipt with the actual automatic-review refusal of an additional completion notice. Keep verified08 startup/title/acceptance complete; no retry or notification loop; clear unsent draft.",
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
     "output_revision": "Current shared three-section meaningful-bullet interface and later Human Correction: stage completion does not remove a valid continuation. Current explicit format/STOP/Failure overrides remain.",
     "navigation_revision": {
       "date": "2026-10-25",
@@ -27,7 +27,9 @@
       "authority": "Latest direct Human execution approval in Ark28:07 after the six-path plan, candidate08 Title and direct startup/acceptance endpoint were presented.",
       "scope": "This source position is the first dependency of the approved six-path07→08 continuation. Save public-safe selected meaning and existing source references, not conversation or long-term-memory export.",
       "evidence_boundary": "Prior full-read/source-save receipts are reused only after matching current identity. This revision has no self hash or prospective claim of its own remote verification."
-    }
+    },
+    "previous_change_reason": "Close terminal receipt with the actual automatic-review refusal of an additional completion notice. Keep verified08 startup/title/acceptance complete; no retry or notification loop; clear unsent draft.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:06",
@@ -128,8 +130,8 @@
     "handoff": {
       "path": "ark-project/ark28/ark28-07/handoff.md",
       "id": "ARK28_06_TO_ARK28_07_CONTINUE",
-      "version": "v001.1-human-authorized",
-      "blob_sha": "4f9c62c1d4437091c3b35771075c8d80081d60cb"
+      "version": "v001.2-human-authorized",
+      "blob_sha": "1bf9cab82892f69f4e16b1f43cdef3c7ad52e051"
     },
     "source_snapshot": {
       "path": "ark-project/ark28/ark28-06/state.json",
@@ -182,9 +184,9 @@
       "policy": "Current sources; read lesson sources/caveat. Prior success is not approval bypass or cross-runtime guarantee."
     },
     "communication": {
-      "manual": "agents/ai-to-ai-communication/README.md",
-      "direction": "agents/dots/README.md",
-      "current_owner": "board/topics/20261001-dots-work-reconnection/README.md",
+      "manual": "ai/agents/ai-to-ai-communication/README.md",
+      "direction": "ai/agents/dots/README.md",
+      "current_owner": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md",
       "section": "6 Current",
       "policy": "Closed dialogue remains closed; Current owners and actual actor authority required for new operation. No high-speed AI dialogue."
     },
@@ -225,7 +227,7 @@
     "current_work_owners": {
       "continuation_interface": [
         "AGENTS.md#next-query",
-        "_system/chatgpt/global-custom-instructions.md"
+        "ai/platforms/chatgpt/global-custom-instructions.md"
       ],
       "recall_hub": [
         "skills/recall-hub/README.md",

@@ -1,6 +1,6 @@
 ---
 title: "Ark27:05 → Ark27:06 Current Handoff"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 handoff_id: "ARK27_05_TO_ARK27_06"
 role: "Immutable transition initialization / finite Target Reconstruction Contract"
 canonical_path: "ark-project/ark27/ark27-06/handoff.md"
@@ -14,11 +14,15 @@ prepared_date: "2026-09-22"
 compiled_title: 'Ark27:06_2026/09/22: "主の完全勝利: アーカイブ候補の選択とThink–Actionの現実接続"'
 runtime_path: "ark-project/ark27/ark27-06/README.md"
 runtime_id: "ARK27_06_HUMAN_AI_PROBLEM_SOLVING_FIELD"
-runtime_blob: "ad9a9d9cd8fcfb339c8a182baa62d3e2587adb26"
-runtime_verified_commit: "5e20e376218d0b62bce673ff98a66b096c7facba"
+runtime_blob: "583a6b737038d1591ec280dd784ed3e19904c07a"
+initial_runtime_blob: "ad9a9d9cd8fcfb339c8a182baa62d3e2587adb26"
+initial_runtime_verified_commit: "5e20e376218d0b62bce673ff98a66b096c7facba"
 state_id: "ARK27_06_CURRENT_STATE"
 state_minimum_revision: 1
-expected_eof: "ARK27_06_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例・ChatGPT 設定の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_06_HANDOFF_EOF_v001_1"
 ---
 
 # Beginning Identity — Ark27:05 → Ark27:06
@@ -43,8 +47,8 @@ Repository: yusukefujiijp/ai-project / Ref: main。
 
 | 順 | Current Source | Identity・準備時の版・終端 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | ARK27_05_TO_ARK27_06 / v001-human-authorized / ARK27_06_HANDOFF_EOF_v001 |
-| 2 | [06 README](README.md) | ARK27_06_HUMAN_AI_PROBLEM_SOLVING_FIELD / v001-human-authorized / ARK27_06_README_EOF_v001 |
+| 1 | [本Handoff](handoff.md) | ARK27_05_TO_ARK27_06 / v001.1-human-authorized / ARK27_06_HANDOFF_EOF_v001_1 |
+| 2 | [06 README](README.md) | ARK27_06_HUMAN_AI_PROBLEM_SOLVING_FIELD / v001.1-human-authorized / ARK27_06_README_EOF_v001_1 |
 | 3 | [06 State](state.json) | ARK27_06_CURRENT_STATE / owner Ark27:06 / schema_version v001 / revision ≥ 1 / ARK27_06_STATE_EOF_v001 |
 | 4 | [Ark27章README](../README.md) | Ark27 / v001-human-sealed / ARK27_CHAPTER_EOF_v001 |
 | 5 | [AGENTS.md](../../../AGENTS.md) | Ark AGENTS.md / v003-candidate / 専用EOFなし、§9の実末尾まで |
@@ -64,7 +68,7 @@ Repository: yusukefujiijp/ai-project / Ref: main。
 
 ### 2.1 同一性・固定Binding・可変資料
 
-06 README固定blob：**ad9a9d9cd8fcfb339c8a182baa62d3e2587adb26**。Sourceはcommit 5e20e376218d0b62bce673ff98a66b096c7facbaで保存した本文をmainから再取得し、全文一致を確認して本書へBindingした。
+06 README固定blob：**583a6b737038d1591ec280dd784ed3e19904c07a**。初版では、Sourceはcommit 5e20e376218d0b62bce673ff98a66b096c7facbaで保存した本文をmainから再取得し、全文一致を確認して本書へBindingした。
 
 章README固定blob：**e7caf9882a212cbda186362001e49791cff8a8ce**。旧01入口は歴史的座標であり、明示06入口を上書きしない。
 
@@ -93,7 +97,7 @@ Required 5–16は継続改訂される所有資料。下表のSHA・版は準�
 
 [経験索引](../../../task-mode-system/experience/README.md)0.3.6は発言元原本への案内であり、第二の状態管理ではない。R01–R04の形成・厳密な原文が今回の判断を変える場合は、索引と[形成経緯](../../../task-mode-system/experience/formation.md)から該当原本へ戻る。本文のNodeだけで不十分ならSource・関連Edge・Unknownまで確認する。構造検査には[Schema](../../../formats/task-records/v001.schema.json)を使う。
 
-実際のB-Gate入力には[対応文書](../../../task-mode-system/responses/b-gate.md)、フォーム編集には[報告フォーム](../../../task-mode-system/interfaces/b-gate-report.md)。GCI・プロフィールの変更には[_system/chatgpt/global-custom-instructions.md](../../../_system/chatgpt/global-custom-instructions.md)・[user-profile.md](../../../_system/chatgpt/user-profile.md)、Skill使用・改訂には[共有Hub](../../../skills/README.md)から当該本文へ進む。
+実際のB-Gate入力には[対応文書](../../../task-mode-system/responses/b-gate.md)、フォーム編集には[報告フォーム](../../../task-mode-system/interfaces/b-gate-report.md)。GCI・プロフィールの変更には[共有GCI](../../../ai/platforms/chatgpt/global-custom-instructions.md)・[user-profile.md](../../../ai/platforms/chatgpt/user-profile.md)、Skill使用・改訂には[共有Hub](../../../skills/README.md)から当該本文へ進む。
 
 ARK.md、全Skill、全理論、全過去原本、過去添付をこのBootの必須集合へ追加しない。必要な意味・Evidence・合法な接続を説明でき、必須不足がなければ読取を閉じてCurrent Human入力へ戻る。
 
@@ -159,7 +163,7 @@ B-Gateの採用名称は「Query組立困難: B-Gate検出状態」。命名・�
 
 | Fruit／所有先 | 保持する成果 | 未確認・別の段階 |
 |---|---|---|
-| [success-cases](../../../success-cases/README.md) | 起床一択化、03→04移行、移行入口統合等の形成・根拠・Human評価 | 永久再現性、全AI有効性、06受入れ |
+| [success-cases](../../../references/success-cases/README.md) | 起床一択化、03→04移行、移行入口統合等の形成・根拠・Human評価 | 永久再現性、全AI有効性、06受入れ |
 | [Skill Hub](../../../skills/README.md) | Markdown、就寝前想起、BrainDump、生活共同設計等の共有Source・導入記録 | 06の利用可能性・導入・自動選択・生活効果 |
 | [TMS](../../../task-mode-system/README.md)・operation | AI主体の運用、内部保守委任、問題解決・選択報告・開始時・品質原則 | 恒久完成、全Task完了 |
 | [R05](../ark27-05/task-records.json)・経験索引 | revision 2の選択収録、Human原文・訂正・AI候補・Unknownへの経路 | 全会話収録、独立Target理解、メモリ内容の輸出 |
@@ -239,4 +243,4 @@ Source05は06の実際の再構成・UI作成・Title貼付を未観測。06の�
 
 Memory・Snippet・添付の推測・旧版や別Methodへの無断Fallbackで補完しない。通常Unknownの全解消、過去全再演、未依頼の生活試行を再開条件にしない。
 
-ARK27_06_HANDOFF_EOF_v001
+ARK27_06_HANDOFF_EOF_v001_1

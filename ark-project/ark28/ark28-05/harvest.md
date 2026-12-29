@@ -1,7 +1,7 @@
 ---
 title: "Ark28:05 — 限定集中と再利用できる入口の収穫"
 harvest_id: "ARK28_05_MATERIAL_HARVEST"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 canonical_path: "ark-project/ark28/ark28-05/harvest.md"
 source_thread: "Ark28:05"
 prepared_for: "Ark28:06"
@@ -15,7 +15,10 @@ current_owner_snapshot_observed: "dda8ecf86a3f794568d5c9a18d9ed6778d708b37"
 navigation_patch:
   date: "2026-10-20"
   scope: "Pin the historical Query link to its observed commit and add the current per-skill README route; historical formation and fixed-source binding unchanged"
-expected_eof: "ARK28_05_HARVEST_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_05_HARVEST_EOF_v001_1"
 ---
 
 # Ark28:05の収穫と、06へ渡す意味
@@ -93,7 +96,7 @@ Ark99本番の二大ルールは「新しい一件を新しい本番Threadで始
 
 **後続Current訂正:** 2026-10-10以降、Ark99本番Threadの起動準備はすべて00から行う。Ark99限定であり、Ark28継続の起点を00へ変えない。00の無関係な実験完了を本番開始Gateにしない。この訂正は[Ark99 README](../../ark99/README.md)、[INSTRUCTIONS](../../ark99/INSTRUCTIONS.md)、[00 README](../../ark99/ark99-00/README.md)が所有する。05初期Stateの「mandatory00 transitなし」は当時の履歴であってCurrentではない。
 
-[Dots入口](../../../dots/README.md)と[再接続Topic](../../../board/topics/20261001-dots-work-reconnection/README.md) §6 Currentを読む。Dotsを徐々に主たる協働へ、Workを強いSubとして活かす方向は、移行完了・固定序列・Ark27 Main移管の証拠ではない。Actor固有の定期Map・保存委任を06へ輸入しない。
+[Dots入口](../../../ai/agents/dots/README.md)と[再接続Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md) §6 Currentを読む。Dotsを徐々に主たる協働へ、Workを強いSubとして活かす方向は、移行完了・固定序列・Ark27 Main移管の証拠ではない。Actor固有の定期Map・保存委任を06へ輸入しない。
 
 03の有限対話は3投稿・2往復で終了済み。最初のメッセージは二投稿。「あなたの最新回答を読み」を完成返信の回収証拠にした先行解釈は撤回され、後続の完成返信取得・読了の明示報告が成立根拠。ブラウザーは初穂の観測、Workは受信・返信・保存原本の観測という区別を残す。AI同士の合意はHumanの新送信許可でも独立実証でもない。詳細が必要な時だけTopicから固定原往復へ進み、終了対話を再演しない。
 
@@ -115,4 +118,4 @@ Not dead data, but a living board. このSourceで進んだのは、話題を一
 
 06へは、上の成果・訂正を固定根拠とCurrent所有資料から自ら復元できる受入れ契約を渡す。最初の接続は必須読解と再構成、その後は既入力の受領、またはBootのみならHuman Review。移行を理由にReset・過去Task・身体Trial・終了対話・送信・外部変更・実案件移管を自動開始しない。
 
-ARK28_05_HARVEST_EOF_v001
+ARK28_05_HARVEST_EOF_v001_1

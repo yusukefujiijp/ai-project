@@ -1,7 +1,7 @@
 ---
 title: "Ark28:04 — Teshuvahの入口を支えるArk99の形成と継承"
 harvest_id: "ARK28_04_MATERIAL_HARVEST"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 canonical_path: "ark-project/ark28/ark28-04/harvest.md"
 role: "selected source experience, material corrections and reconstruction bridge; not current runtime"
 source_thread: "Ark28:04"
@@ -14,7 +14,10 @@ date_scope: "Asia/Tokyo preparation date; individual event dates are separately 
 authority: "Human approved the 04→05 eight-path preparation plan and GitHub execution on 2026-10-06"
 record_original: "task-records.json"
 coverage: "selected_thread_material; not the complete conversation or a memory export"
-expected_eof: "ARK28_04_HARVEST_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_04_HARVEST_EOF_v001_1"
 ---
 
 # Ark28:04の主要な意味と成果
@@ -83,7 +86,7 @@ Humanが後から確定した表記（`names-correction-s01`）は次の通り�
 
 ## 6. Dots／Workの共有理解を再演せず使う
 
-Current入口は[Dots README](../../../dots/README.md)、通信の現在状態は[再接続Topic §6 Current](../../../board/topics/20261001-dots-work-reconnection/README.md#6-current)が所有する。Boardは通信と保存を接続する共有面であり、第三のMission権限者ではない。STR-006は採用・実装理由の履歴を所有し、通信状態を二重更新しない。
+Current入口は[Dots README](../../../ai/agents/dots/README.md)、通信の現在状態は[再接続Topic §6 Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)が所有する。Boardは通信と保存を接続する共有面であり、第三のMission権限者ではない。STR-006は採用・実装理由の履歴を所有し、通信状態を二重更新しない。
 
 Ark27:07・Ark28:03との有限対話は閉じている。03の記録は3投稿・2往復で、最初のメッセージが二投稿だったことを保持する。[固定原記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)はblob `97917488ba9146a612cb5dab2c36e534e151950e`。後続CurrentはTopicへ戻る。
 
@@ -94,7 +97,7 @@ Ark27:07・Ark28:03との有限対話は閉じている。03の記録は3投稿�
 - 対話終了と記録保存は別。保存待ちを理由に解決済みの問いを再送しない。今回も新たな通信実験を自動開始しない。
 - Source04が保存記録を読むこと、初穂がブラウザー通信を観測したこと、05自身が理解することを混ぜない。AI同士の合意だけを独立実証へ増幅しない。
 
-[四Skillの担当Topic](../../../board/topics/20261003-load-next-step-save-skills/README.md)ではload・next-step・save・boardの共有原本公開が記録済み。Main側の成果を未作成へ戻さない。導入・取得・発動・全環境での実効果はそれぞれ別の観測であり、Pet STOPも保持する。
+[四Skillの担当Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)ではload・next-step・save・boardの共有原本公開が記録済み。Main側の成果を未作成へ戻さない。導入・取得・発動・全環境での実効果はそれぞれ別の観測であり、Pet STOPも保持する。
 
 Dots v006の主な協働基盤という方向は、Ark27 Main／Ark28 Supportの所有を変更しない。dot-0000向けの定期Mapや保存権限はActorとScopeに結びつき、05への自動継承権限ではない。詳細な運用を実際に扱う時だけ、そのCurrent所有資料を読む。
 
@@ -122,4 +125,4 @@ AI品質・権限・Guardを保ったまま方法と説明密度を選ぶ。過�
 
 この継承の目的は、完成済みの外堀を何度も作り直すことなく、**現在のHumanのTeshuvahと協働へ戻れる状態を作ること**である。Artifact保存を、主の御心・Humanの信仰状態・実生活の勝利の自己認証へ変換しない。
 
-ARK28_04_HARVEST_EOF_v001
+ARK28_04_HARVEST_EOF_v001_1

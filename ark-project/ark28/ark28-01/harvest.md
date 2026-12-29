@@ -2,14 +2,17 @@
 title: "Ark28:01 — 想起と現在地を支える協働のHarvest"
 canonical_path: "ark-project/ark28/ark28-01/harvest.md"
 harvest_id: "ARK28_01_MATERIAL_HARVEST"
-version: "v001-human-authorized"
-revision: 1
+version: "v001.1-human-authorized"
+revision: 2
 role: "Selective material harvest / provenance bridge / not current runtime"
 source_thread: "Ark28:01"
 prepared_date: "2026-09-29"
 date_scope: "Preparation date in Asia/Tokyo; individual statement times belong to their sources"
 record_owner: "task-records.json"
-expected_eof: "ARK28_01_HARVEST_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例の移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_01_HARVEST_EOF_v001_1"
 ---
 
 # Ark28:01 Material Harvest
@@ -52,7 +55,7 @@ Ark28:01は、Ark27の良い流れを保持する補助の場として始まり�
 | Recall HubからRecall Portalへ | 現行名・配置はArk Recall Portal / ark-recall-portal。旧Hubは形成過程の名称で、別Systemを再設置しない | recall-s11 |
 | 忘却と想起を補助し、徐々に育てる | 忘却を人格・信仰の欠陥にしない。初版を使い、実際のFeedbackが判断を変える時に改善する | portal-incremental-growth |
 | 呼出しQueryはHumanのユーザー辞書へ | 移行のためだけに別_queryファイルや同じ入口文の第二原本を増やさない | Source会話の明示指定、既存共有Skill入口 |
-| 一つの入口で複数問題を解決する | 入口の集約と、AIの思考方法・全Skillの一律固定を区別する | [成功法則記録](../../../success-cases/one-skill-entry-multiple-benefits.md)、transition-s14 |
+| 一つの入口で複数問題を解決する | 入口の集約と、AIの思考方法・全Skillの一律固定を区別する | [成功法則記録](../../../references/success-cases/one-skill-entry-multiple-benefits.md)、transition-s14 |
 
 Humanの「確率から確定へ」は、記録・Source・検索・照合・未確認の明示によって再現性を高めたいという目標として扱う。未記録の記憶を完全復元できる、全ての場面で忘却が解消する、と保証しない。
 
@@ -76,7 +79,7 @@ Treeと表を基本とし、Navigatorは必要時に同じ意味を表示する�
 
 開始支援とAI品質の共通原則は[Task Mode operation §4.1–4.2](../../../task-mode-system/operation.md)が所有する。「回答を必要としない初手を先に決め、AIへの送信を開始の合図にする」は候補であり、具体的な現場への適合・採用・実行・効果を確認していない。終了時の締切を今回の焦点から外した判断を保持し、外部のElon Musk理論の実証や本人への帰属をこの記録から作らない。
 
-[一つの入口による成功法則](../../../success-cases/one-skill-entry-multiple-benefits.md) v0.2.0は09/27時点の記録で、当時のHub未実装という境界を持つ。後続でPortal初版が完成したため、歴史的な未実装記述をCurrentの未完了Gateにしない。Humanの「三回目」の発見と、後続でmapも含めた訂正を両方保持する。
+[一つの入口による成功法則](../../../references/success-cases/one-skill-entry-multiple-benefits.md) v0.2.0は09/27時点の記録で、当時のHub未実装という境界を持つ。後続でPortal初版が完成したため、歴史的な未実装記述をCurrentの未完了Gateにしない。Humanの「三回目」の発見と、後続でmapも含めた訂正を両方保持する。
 
 ## 5. 現在地・保留・最初の合法手
 
@@ -88,4 +91,4 @@ Source01の固定READMEとHandoffは09/25の成立条件を保持する。古い
 
 Ark28:02の最初の合法手は `WAIT_FOR_HUMAN_CURRENT_REALITY_OR_REQUEST`。既に新入力があれば受け取り、Bootだけなら根拠付き受入れ結果を返してHuman Reviewへ戻る。Root、HumanのMeaning・身体Reality・Correction・STOP・Final Seal、適用Guardを保持する。
 
-ARK28_01_HARVEST_EOF_v001
+ARK28_01_HARVEST_EOF_v001_1

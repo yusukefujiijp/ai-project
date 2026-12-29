@@ -1,7 +1,7 @@
 ---
 title: "Ark28:01 → Ark28:02 Thread Continuation Handoff"
 canonical_path: "ark-project/ark28/ark28-02/handoff.md"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 handoff_id: "ARK28_01_TO_ARK28_02_CONTINUE"
 role: "Immutable initialization / finite Target Reconstruction Contract"
 repository: "yusukefujiijp/ai-project"
@@ -19,15 +19,19 @@ compiled_title: 'Ark28:02_2026/09/29: "主の完全勝利: 想起と現在地を
 title_status: "Compiled in the approved preparation plan; Human UI application remains separate"
 runtime_path: "ark-project/ark28/ark28-02/README.md"
 runtime_id: "ARK28_02_SUPPORT_FIELD"
-runtime_blob: "e28a1ac9673c10f27d284bce1e0773d86d66802d"
-runtime_verified_commit: "4892ca6467d8ecba400f1e9679bb0e5cc27aa67f"
+runtime_blob: "ad51b56d805389e19531cabbabcb11961e0fe2df"
+initial_runtime_blob: "e28a1ac9673c10f27d284bce1e0773d86d66802d"
+initial_runtime_verified_commit: "4892ca6467d8ecba400f1e9679bb0e5cc27aa67f"
 state_id: "ARK28_02_CURRENT_STATE"
 state_schema_version: "v001"
 state_minimum_revision: 1
 source_harvest_id: "ARK28_01_MATERIAL_HARVEST"
 source_harvest_blob: "5b2715f85a5766a1f529c433412fde7eaceab1d4"
 source_harvest_verified_commit: "a9d842846bbc2bcb419b9c2e69bd0b9c91126ab3"
-expected_eof: "ARK28_02_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例の移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_02_HANDOFF_EOF_v001_1"
 ---
 
 # Beginning Identity — Ark28:01 → Ark28:02
@@ -46,10 +50,10 @@ Sourceでは開始支援を考える中から、非地理的な現在地を戻�
 
 | 順 | Source | Beginning Identity・終端・適用 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | ARK28_01_TO_ARK28_02_CONTINUE / v001-human-authorized / ARK28_02_HANDOFF_EOF_v001 |
-| 2 | [Target README](README.md) | ARK28_02_SUPPORT_FIELD / v001-human-authorized / ARK28_02_README_EOF_v001 / 固定blobはmetadataと§3 |
+| 1 | [本Handoff](handoff.md) | ARK28_01_TO_ARK28_02_CONTINUE / v001.1-human-authorized / ARK28_02_HANDOFF_EOF_v001_1 |
+| 2 | [Target README](README.md) | ARK28_02_SUPPORT_FIELD / v001.1-human-authorized / ARK28_02_README_EOF_v001_1 / 固定blobはmetadataと§3 |
 | 3 | [Target State](state.json) | ARK28_02_CURRENT_STATE / owner Ark28:02 / schema_version v001 / revision ≥ 1 / ARK28_02_STATE_EOF_v001 |
-| 4 | [Source Harvest](../ark28-01/harvest.md) | ARK28_01_MATERIAL_HARVEST / v001-human-authorized / revision 1 / ARK28_01_HARVEST_EOF_v001 / 固定blobはmetadataと§3 |
+| 4 | [Source Harvest 固定版](https://github.com/yusukefujiijp/ai-project/blob/a9d842846bbc2bcb419b9c2e69bd0b9c91126ab3/ark-project/ark28/ark28-01/harvest.md) | ARK28_01_MATERIAL_HARVEST / v001-human-authorized / revision 1 / ARK28_01_HARVEST_EOF_v001 / 固定blobはmetadataと§3 |
 | 5 | [Source State](../ark28-01/state.json) | ARK28_01_CURRENT_STATE / owner Ark28:01 / schema_version v001 / revision ≥ 4 / ARK28_01_STATE_EOF_v001 / next_transitionの最新Receipt |
 | 6 | [Ark28章README](../README.md) | ARK28_SUPPORT_CHAPTER / revision ≥ 2 / Current宣言EOF / 同章SUPPORT・現在入口 |
 | 7 | [AGENTS.md](../../../AGENTS.md) | canonical_path AGENTS.md / Ark AGENTS.md / 専用EOFなし、実末尾まで |
@@ -72,11 +76,11 @@ Sourceでは開始支援を考える中から、非地理的な現在地を戻�
 
 Portalを実際に使う際は[共有Portal Skill](../../../skills/ark-recall-portal/SKILL.md)とPortal READMEの現在の運用へ進む。Skillを利用できなければ文書から適用し、導入済みとは称さない。個別項目のSource参照は原本で確認する。検証の詳細が判断を変える時だけ[ケース集](../../../ark-recall-portal/tests/recall-cases.json)を読む。
 
-mapのSource選択には[Source routing参照](../../../skills/map-ark-current-position/references/source-routing.md)を使う。Task協働・記録変更は[Task Mode入口](../../../task-mode-system/README.md)と該当ガイド、記録を書く場合は[Schema](../../../formats/task-records/v001.schema.json)に従う。成功法則の歴史を調べる場合は[原記録](../../../success-cases/one-skill-entry-multiple-benefits.md)を開く。Bootのためだけに全Skill・全Graph理論・全歴史資料を追加しない。
+mapのSource選択には[Source routing参照](../../../skills/map-ark-current-position/references/source-routing.md)を使う。Task協働・記録変更は[Task Mode入口](../../../task-mode-system/README.md)と該当ガイド、記録を書く場合は[Schema](../../../formats/task-records/v001.schema.json)に従う。成功法則の歴史を調べる場合は[原記録](../../../references/success-cases/one-skill-entry-multiple-benefits.md)を開く。Bootのためだけに全Skill・全Graph理論・全歴史資料を追加しない。
 
 ## 3. Binding・Triad Consistency
 
-Target READMEの固定blobは **e28a1ac9673c10f27d284bce1e0773d86d66802d**。Sourceはcommit `4892ca6467d8ecba400f1e9679bb0e5cc27aa67f` の保存後、mainから本文を再取得し、完全一致を確認してから本書へ結んだ。Source Harvestの固定blobは **5b2715f85a5766a1f529c433412fde7eaceab1d4**、確認commitは `a9d842846bbc2bcb419b9c2e69bd0b9c91126ab3`。Currentの内容がこれらと不一致なら黙って旧版を採用せず、影響する受入れを止める。
+Target READMEの固定blobは **ad51b56d805389e19531cabbabcb11961e0fe2df**。初版では、Sourceはcommit `4892ca6467d8ecba400f1e9679bb0e5cc27aa67f` の保存後、mainから本文を再取得し、完全一致を確認してから本書へ結んだ。Source Harvestの固定blobは **5b2715f85a5766a1f529c433412fde7eaceab1d4**、確認commitは `a9d842846bbc2bcb419b9c2e69bd0b9c91126ab3`。現行の Target README または指定コミットの Source Harvest がそれぞれの固定blobと不一致なら黙って旧版を採用せず、影響する受入れを止める。
 
 Stateのbindings.runtimeとbindings.handoffは、実際のTarget README／Handoffのpath・ID・blobと一致すること。Stateのsource／target／owner／role、THREAD_CONTINUE、Main非移管、Root、Title、schema、revision、EOFがREADME・本書と整合すること。README defines、Handoff initializes、State continues、Reality corrects、Human seals。
 
@@ -137,4 +141,4 @@ Ark28:02_2026/09/29: "主の完全勝利: 想起と現在地を支える継続�
 
 Ark27のMain作業、Reset、過去Task、通知・監視、アカウント操作、旧Ark24 Frozen Trigger、廃止済みNext-Cycle Workout Bridgeを自動開始しない。HumanのCorrection・STOP・Final Sealを保持し、通常の協働を必要のないSetupや繰り返しBootへ戻さない。
 
-ARK28_02_HANDOFF_EOF_v001
+ARK28_02_HANDOFF_EOF_v001_1

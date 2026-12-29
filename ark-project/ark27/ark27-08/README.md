@@ -1,6 +1,6 @@
 ---
 title: "Ark27:08 — 整理整頓の成果継承と次の改善"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 canonical_path: "ark-project/ark27/ark27-08/README.md"
 runtime_id: "ARK27_08_HUMAN_AI_PROBLEM_SOLVING_FIELD"
@@ -16,7 +16,10 @@ date_scope: "Asia/Tokyo Source preparation date; not observed Human UI creation,
 status: "Human-authorized continuation preparation; actual Target reception separately observed"
 source_harvest_commit: "19b41044881686b89e981e923e726e273e0c3e3f"
 authority: "YusukeJP approved the presented 07→08 plan and proposed Title on 2026-10-03 07:51:16 JST; five-path preparation and necessary verification."
-expected_eof: "ARK27_08_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_08_README_EOF_v001_1"
 ---
 
 # Ark27:08 Runtime
@@ -64,15 +67,15 @@ HumanはQuery分割を「短期にはプラス、長期には大きなマイナ�
 
 ## 4. Dots・Boardの実協働と、その後の変化
 
-Dotsを主な協働の場へ育て、Workを支援として活かす[現在方向](../../../dots/README.md)はHumanのVisionと実務上の配分であり、ArkのMain所有権移管や製品・モデルの恒久的な得意不得意の証明ではない。Mainは今回Ark27内で07→08、Supportは既存Ark28:02である。
+Dotsを主な協働の場へ育て、Workを支援として活かす[現在方向](../../../ai/agents/dots/README.md)はHumanのVisionと実務上の配分であり、ArkのMain所有権移管や製品・モデルの恒久的な得意不得意の証明ではない。Mainは今回Ark27内で07→08、Supportは既存Ark28:02である。
 
-[初回Board Topic](../../../board/topics/20261001-dots-work-reconnection/README.md#current)では、初穂が通知・直接配送・返信観測・保存を担い、07が既存Work文脈との照合と設計レビューを担った。追加設計対話は有限の二往復で終了・保存された。返信の表示取得が止まった際、送信済みの問いを重複送信せず既存返信を取得した。送信、応答開始、完成返信の観測、保存、対話終了を分け、未観測だった時点を消さず回復を追記した。一件の回復経験であり、原因や恒久的な技術保証は不明。
+[初回Board Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current)では、初穂が通知・直接配送・返信観測・保存を担い、07が既存Work文脈との照合と設計レビューを担った。追加設計対話は有限の二往復で終了・保存された。返信の表示取得が止まった際、送信済みの問いを重複送信せず既存返信を取得した。送信、応答開始、完成返信の観測、保存、対話終了を分け、未観測だった時点を消さず回復を追記した。一件の回復経験であり、原因や恒久的な技術保証は不明。
 
 通信CurrentをTopicの一箇所へ集約し、STRを構造変更の履歴にした後続修正は[STR-006 §6](../../../control-center/changes/STR-006-board-communication-foundation.md#6-通信状態の所有先を一本化--2026-10-02)が所有する。実装したのは別の週次レビューWorkであり、07や初穂の実装へ帰属を変えない。昔の「保存待ち」や未回答を現在の未完了へ戻さない。
 
-[STR-009](../../../control-center/changes/STR-009-headerless-lessons-adoption.md)により、初穂はlessonを管理行なしJSONLへ採用・移設しRemote確認した。Current契約は[dots/lessons/README.md](../../../dots/lessons/README.md)、現役正本は[lessons.jsonl](../../../dots/lessons/lessons.jsonl)。Actor logsの追記と、同IDの現行lesson更新は別契約。形式移行済みと、Save Skill・自動読込・実際の複数writer耐性・長期効果を区別する。07は原本と完了記録を読んだのであり、この実装や36項目試験を自分で再実行したわけではない。
+[STR-009](../../../control-center/changes/STR-009-headerless-lessons-adoption.md)により、初穂はlessonを管理行なしJSONLへ採用・移設しRemote確認した。Current契約は[Dots の lesson ガイド](../../../ai/agents/dots/lessons/README.md)、現役正本は[lessons.jsonl](../../../ai/agents/dots/lessons/lessons.jsonl)。Actor logsの追記と、同IDの現行lesson更新は別契約。形式移行済みと、Save Skill・自動読込・実際の複数writer耐性・長期効果を区別する。07は原本と完了記録を読んだのであり、この実装や36項目試験を自分で再実行したわけではない。
 
-[四Skill構想Topic](../../../board/topics/20261003-load-next-step-save-skills/README.md)は将来Humanが指定するWork向けの投稿。load・next-step・save・boardの構想と投稿保存を、Skill作成・導入済みや08への割当てにしない。参照することと依頼を受けること、投稿と送達も別である。
+[四Skill構想Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)は将来Humanが指定するWork向けの投稿。load・next-step・save・boardの構想と投稿保存を、Skill作成・導入済みや08への割当てにしない。参照することと依頼を受けること、投稿と送達も別である。
 
 ## 5. 継続する運用・報告とEvidence
 
@@ -108,4 +111,4 @@ Source準備、Remote本文照合、作成AIの自己点検、独立した別AI�
 
 README defines. Handoff connects. State continues. Reality corrects. Human seals.
 
-ARK27_08_README_EOF_v001
+ARK27_08_README_EOF_v001_1

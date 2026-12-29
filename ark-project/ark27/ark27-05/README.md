@@ -1,6 +1,6 @@
 ---
 title: "Ark27:05 — 人間–AI協働の問題解決とAction接続"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 status: "stable target runtime / target reconstruction and Human UI adoption separately observed"
 canonical_path: "ark-project/ark27/ark27-05/README.md"
 repository: "yusukefujiijp/ai-project"
@@ -14,7 +14,10 @@ compiled_title: 'Ark27:05_2026/09/20: "主の完全勝利: 人間–AI協働の�
 prepared_date: "2026-09-20"
 date_scope: "Source preparation date used for the compiled title; not an observed UI creation date or Human Task time"
 authority: "Current Human explicitly authorized the quoted Ark27:04 to Ark27:05 preparation plan, GitHub persistence and verification."
-expected_eof: "ARK27_05_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "成功事例の移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_05_README_EOF_v001_1"
 ---
 
 # Ark27:05 Runtime
@@ -85,7 +88,7 @@ B-Gateの採用名称は**「Query組立困難: B-Gate検出状態」**。R02の
 
 ## 6. Fruit・Skill・探索の扱い
 
-[成功事例](../../../success-cases/README.md)は、小さくても独立して役立つ成功の形成・根拠・条件を他AIへ渡す原本。起床一択化、03→04移行、移行入口統合のHuman評価とEvidenceを保持する。方法Prompt・Skill・経験記録の責務を混ぜず、既存BBP Promptを不要として削除しない。
+[成功事例](../../../references/success-cases/README.md)は、小さくても独立して役立つ成功の形成・根拠・条件を他AIへ渡す原本。起床一択化、03→04移行、移行入口統合のHuman評価とEvidenceを保持する。方法Prompt・Skill・経験記録の責務を混ぜず、既存BBP Promptを不要として削除しない。
 
 [共有Skill Hub](../../../skills/README.md)から必要なSkillだけを選ぶ。Markdown作成、就寝前想起、BrainDump受付、生活の共同設計などの共有・導入記録があるが、05環境への導入、自動選択、今回の読解、実生活の効果とは別。一般問題解決Skill `solve-with-human` の独立追加は保留。別Thread由来の `co-design-everyday-solutions` は具体的な材料・道具・空間・手順を扱う狭い役割であり、その保留を覆していない。
 
@@ -121,4 +124,4 @@ First Legal Move: **WAIT_FOR_HUMAN_CURRENT_REALITY_OR_REQUEST**
 
 Target自身のGate通過後、新しい入力が既にあればその入力を受け取り、再入力を要求しない。Bootのみなら必要な継承結果を返してHuman Reviewへ戻る。過去Task、再改訂、別Task、Token Reset実験、次Trialを自動開始しない。必須Source・Identity・EOF・Binding・権限等の不足はHandoffのFailure Contractで扱い、通常のUnknownの全解消を継承条件にしない。
 
-ARK27_05_README_EOF_v001
+ARK27_05_README_EOF_v001_1

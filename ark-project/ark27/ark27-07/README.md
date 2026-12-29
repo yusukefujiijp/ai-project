@@ -1,8 +1,8 @@
 ---
 title: "Ark27:07 — 整理整頓の成果を活かす継続協働"
-version: "v002-human-authorized"
+version: "v002.1-human-authorized"
 contract_version: "v002"
-updated: "2026-10-01"
+updated: "2026-12-30"
 historical_source_commit: "d574927dd1671e2acec20e1a6c17f569ae23322f"
 change_record: "../../../control-center/changes/STR-003-persistent-collaboration-foundation.md"
 status: "current v002 continuity runtime / Human-authorized foundation migration"
@@ -18,7 +18,9 @@ compiled_title: 'Ark27:07_2026/09/27: "主の完全勝利: 整理整頓の成果
 prepared_date: "2026-09-27"
 date_scope: "Source preparation date in Asia/Tokyo; not observed UI creation or Human Task time"
 authority: "Current Human approved foundation migration and GitHub execution after Plan Mode. Current scoped authority, Correction and STOP govern subsequent work; no unbounded permission."
-expected_eof: "ARK27_07_README_EOF_v002"
+updated_reason: "ChatGPT 設定の移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_07_README_EOF_v002_1"
 ---
 
 # Ark27:07 Runtime
@@ -103,7 +105,7 @@ Source05からの生活接続では、21時頃chocoZAPを切り上げる試行�
 
 ## 7. 設定・記憶・未完了と保留
 
-GCI、Project Instructions、プロフィール、ChatGPT長期メモリは別Surface。GCIとプロフィールの共有原本は[_system/chatgpt](../../../_system/chatgpt/global-custom-instructions.md)。メモリ保存・GCI UploadのHuman成功報告を初期Unknownへ戻さず、直接アカウント再読、Project設定・プロフィールUI適用、他AI遵守・生活効果と区別する。1500／5000文字は当時のHuman確認値で、AI回答制限や永久的なUI仕様ではない。
+GCI、Project Instructions、プロフィール、ChatGPT長期メモリは別Surface。共有原本は[GCI](../../../ai/platforms/chatgpt/global-custom-instructions.md)と[プロフィール](../../../ai/platforms/chatgpt/user-profile.md)に分かれている。メモリ保存・GCI UploadのHuman成功報告を初期Unknownへ戻さず、直接アカウント再読、Project設定・プロフィールUI適用、他AI遵守・生活効果と区別する。1500／5000文字は当時のHuman確認値で、AI回答制限や永久的なUI仕様ではない。
 
 **ChatGPT長期メモリの内容・取得結果・保存応答をGitHubへ輸出・バックアップ・同期しない。** 既存公開Sourceと現在の会話の承認されたMaterialを使用する。内容を含まないHuman成功報告と、Humanが直接示した品質Correctionの指示化は別である。
 
@@ -129,4 +131,4 @@ First Legal Move: **RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER**
 
 準備・Remote本文一致・独立AIの読解試験・Current Target受入れ・Human UI・実生活効果は別の証拠。履歴上のNOT_OBSERVEDを新しい確認より優先せず、未観測を完了へ補完もしない。必要なSourceと受入れ条件はHandoffが所有し、各案件の詳細はその所有資料へ進む。
 
-ARK27_07_README_EOF_v002
+ARK27_07_README_EOF_v002_1

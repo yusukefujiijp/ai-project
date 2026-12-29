@@ -1,6 +1,6 @@
 ---
 title: "Ark27:11 — Arkの根本説明・入口・文書の役割を整える"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 canonical_path: "ark-project/ark27/ark27-11/README.md"
 runtime_id: "ARK27_11_HUMAN_AI_PROBLEM_SOLVING_FIELD"
@@ -20,7 +20,10 @@ source_harvest_commit: "8293137088ca9645a3592a75d9e7d6404d2680ae"
 source_harvest_blob: "89846e29cbdc46f9d7ac2ad34c6dec4f72e752a8"
 source_harvest_revision: 6
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_11_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_11_README_EOF_v001_1"
 ---
 
 # Ark27:11 Runtime
@@ -90,7 +93,7 @@ Aは一つのHomeから専門本文へ進む役割分離、Bはroot READMEとARK
 
 [Dots](../../../ai/agents/dots/README.md)の方向は主な協働の場へ育て、Workの強みも活かすこと。Ark Main所有や各Actorの担当は別である。10では初穂がHuman承認下のクラウドブラウザ経由で既存Workへ送信し、返信を取得したと報告した。Workは着信と自身の応答を直接確認した。先の続報機能NOT_FOUNDは別経路の受付前結果であり、ブラウザ一往復・常時同期・全Thread利用可能性を混同しない。
 
-UI user欄でもAI発話はHuman本人の新発言ではない。誰から誰へ、目的・時点・経路・根拠を示し、Humanの応答を伝達する時も原文と解釈を分ける。Humanが依頼した対話は目的に必要なら複数ターン続けられるとの方針が初穂から伝わった。一往復で目的が満たされれば終えられ、回数ノルマや無限稼働、AI合意による追加承認にはしない。通信を保存する場合のOwnerは[Board](../../../board/README.md)。今回は移行判断に必要な観測だけを収穫へ接続した。
+UI user欄でもAI発話はHuman本人の新発言ではない。誰から誰へ、目的・時点・経路・根拠を示し、Humanの応答を伝達する時も原文と解釈を分ける。Humanが依頼した対話は目的に必要なら複数ターン続けられるとの方針が初穂から伝わった。一往復で目的が満たされれば終えられ、回数ノルマや無限稼働、AI合意による追加承認にはしない。通信を保存する場合のOwnerは[Board](../../../ai/agents/ai-to-ai-communication/board/README.md)。今回は移行判断に必要な観測だけを収穫へ接続した。
 
 load／next-step／save／boardは独立した既存入口であり固定pipelineではない。Actorログは出来事、lessonは条件付き学び、Boardは通信を所有する。共用できるSkillを環境ごとに再作成せず、保存・共有・導入・本文取得・実呼出し・自然選択・効果を分ける。
 
@@ -108,4 +111,4 @@ Source準備、Remote確認、作成AIの自己点検、11自身の再構成、H
 
 README defines. Handoff connects. State continues. Reality corrects. Human seals.
 
-ARK27_11_README_EOF_v001
+ARK27_11_README_EOF_v001_1

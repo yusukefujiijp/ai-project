@@ -2,12 +2,14 @@
   "meta": {
     "state_id": "ARK28_04_CURRENT_STATE",
     "schema_version": "v001",
-    "revision": 3,
+    "revision": 4,
     "created": "2026-10-05",
-    "updated": "2026-10-06",
+    "updated": "2026-12-30",
     "canonical_path": "ark-project/ark28/ark28-04/state.json",
     "date_scope": "Asia/Tokyo preparation; not Human UI creation, actual Target boot or bodily state",
-    "change_reason": "Record completion of approved04→05 source preparation, coherent target publication and direct remote reread; preserve origin03→04 identity and historical bindings."
+    "change_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
+    "previous_change_reason": "Record completion of approved04→05 source preparation, coherent target publication and direct remote reread; preserve origin03→04 identity and historical bindings.",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "source": "Ark28:03",
@@ -105,12 +107,12 @@
     "runtime": {
       "path": "ark-project/ark28/ark28-04/README.md",
       "id": "ARK28_04_SUPPORT_FIELD",
-      "blob_sha": "2e33fa1eed2cd92e2cd2ee2890bf22f3959cd9ec"
+      "blob_sha": "8c0ef3d2c2e538eefd2cf5594f9f64ada4586f4f"
     },
     "handoff": {
       "path": "ark-project/ark28/ark28-04/handoff.md",
       "id": "ARK28_03_TO_ARK28_04_CONTINUE",
-      "blob_sha": "dbcc476173b76f76bbf5f0a28545b71ee9761d4c"
+      "blob_sha": "6cba5f7fed3636bd22b30b832da8e5cc25d0fc1c"
     },
     "source_harvest": {
       "path": "ark-project/ark28/ark28-03/harvest.md",
@@ -152,9 +154,9 @@
       "policy": "Current Main/Support routing; valid latest Human designation takes precedence"
     },
     "communication": {
-      "direction": "dots/README.md",
-      "board": "board/README.md",
-      "current_owner": "board/topics/20261001-dots-work-reconnection/README.md",
+      "direction": "ai/agents/dots/README.md",
+      "board": "ai/agents/ai-to-ai-communication/board/README.md",
+      "current_owner": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md",
       "section": "6 Current",
       "minimum_communication_revision": 3,
       "policy": "Current communication observations; initial recipients and prior records are historical"
@@ -189,7 +191,7 @@
     "local_harvest": {
       "path": "ark-project/ark28/ark28-04/harvest.md",
       "id": "ARK28_04_MATERIAL_HARVEST",
-      "version": "v001-human-authorized",
+      "version": "v001.1-human-authorized",
       "policy": "Formation and corrections;05 handoff fixes the publication snapshot"
     }
   },

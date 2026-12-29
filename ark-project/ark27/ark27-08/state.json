@@ -1,13 +1,15 @@
 {
   "meta": {
     "state_id": "ARK27_08_CURRENT_STATE",
-    "revision": 4,
+    "revision": 5,
     "owner": "Ark27:08",
     "schema_version": "v002",
-    "updated_at": "2026-10-07",
-    "update_reason": "09三点セットとDomainの公開・Remote全文一致・対象外保持を確認したSource terminal receipt。固定収穫revision3とその証拠は不変。Target09再構成とHuman UIは未観測。",
+    "updated_at": "2026-12-30",
+    "update_reason": "リンク修正に伴い参照情報を同期。移行時の判断・進捗・検証記録は維持。",
     "authority": "2026-10-07 06:59:23 JST、YusukeJPは移行元表記をArk27:08へ明示訂正し、直前の五パスの移行準備計画にExecute GitHub OK / Human Seal OKと継続実行を承認した。",
-    "date_scope": "Asia/Tokyo harvest/preparation date; approval time is the current Human message submission time, not UI creation or Target09 reconstruction."
+    "date_scope": "Asia/Tokyo harvest/preparation date; approval time is the current Human message submission time, not UI creation or Target09 reconstruction.",
+    "previous_update_reason": "09三点セットとDomainの公開・Remote全文一致・対象外保持を確認したSource terminal receipt。固定収穫revision3とその証拠は不変。Target09再構成とHuman UIは未観測。",
+    "previous_snapshot": "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
   },
   "identity": {
     "chapter": "Ark27",
@@ -46,14 +48,14 @@
     "readme": {
       "path": "ark-project/ark27/ark27-08/README.md",
       "runtime_id": "ARK27_08_HUMAN_AI_PROBLEM_SOLVING_FIELD",
-      "document_version": "v001-human-authorized",
+      "document_version": "v001.1-human-authorized",
       "contract_version": "v002",
       "policy": "Current compatible08 contract; do not pin a live body to a preparation observation."
     },
     "handoff": {
       "path": "ark-project/ark27/ark27-08/handoff.md",
       "id": "ARK27_08_CONTINUITY",
-      "document_version": "v001-human-authorized",
+      "document_version": "v001.1-human-authorized",
       "contract_version": "v002",
       "policy": "Owns required read order, compatibility, R1–R6, Success/Failure and First Legal Move."
     },
@@ -145,14 +147,14 @@
       "current_route_owner": "ark-project/README.md"
     },
     "dots": {
-      "entry": "dots/README.md",
-      "lesson_contract": "dots/lessons/README.md",
-      "current_lessons": "dots/lessons/lessons.jsonl",
+      "entry": "ai/agents/dots/README.md",
+      "lesson_contract": "ai/agents/dots/lessons/README.md",
+      "current_lessons": "ai/agents/dots/lessons/lessons.jsonl",
       "adoption_record": "control-center/changes/STR-009-headerless-lessons-adoption.md",
-      "actor_logs": "dots/logs/README.md",
-      "board": "board/README.md",
-      "prior_topic": "board/topics/20261001-dots-work-reconnection/README.md#current",
-      "four_skill_topic": "board/topics/20261003-load-next-step-save-skills/README.md",
+      "actor_logs": "ai/agents/dots/logs/README.md",
+      "board": "ai/agents/ai-to-ai-communication/board/README.md",
+      "prior_topic": "ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md#current",
+      "four_skill_topic": "ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md",
       "policy": "Dots collaboration vision is distinct fromArk Main ownership. Posts/receipts do not grant08 new work. Use current owning contracts when operating."
     },
     "shared_transition": {
@@ -176,7 +178,7 @@
         "skills/board/SKILL.md"
       ],
       "evidence": "skills/README.md#35-loadnext-stepsaveboardの独立入口",
-      "communication": "board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
+      "communication": "ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md#1-current--このtopicの通信現在地",
       "policy": "作成済み・一件ずつ登録した四つの独立入口。同じ登録物をWork/Dotsで共用できる時は重複させず、環境ごとの取得・呼出しは別観測。"
     }
   },

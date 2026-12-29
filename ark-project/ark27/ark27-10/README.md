@@ -1,6 +1,6 @@
 ---
 title: "Ark27:10 — 整理整頓の成果を継ぎ、次の改善を見極める"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 contract_version: "v002"
 canonical_path: "ark-project/ark27/ark27-10/README.md"
 runtime_id: "ARK27_10_HUMAN_AI_PROBLEM_SOLVING_FIELD"
@@ -19,7 +19,10 @@ status: "Human-authorized continuation preparation; actual Target reconstruction
 source_harvest_commit: "bfc57d28cda36acb4ea03ea2585beb24ae607127"
 source_harvest_blob: "7afb1f42c46a5f448559cf719542ccecaf97a5b9"
 first_legal_move: "RESOLVE_CURRENT_REQUEST_AND_AUTHORIZED_REMAINDER"
-expected_eof: "ARK27_10_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dotsの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK27_10_README_EOF_v001_1"
 ---
 
 # Ark27:10 Runtime
@@ -71,7 +74,7 @@ Radioの耳で聞きやすい文章へのHumanの高評価を、主観的な良�
 
 現行の[現在地MAP](../../../skills/map-current-position/SKILL.md)は、残作業をGoal・根拠・完了条件へ結び、Living ReviewとNext stepで判断する。Query backupはHumanがArk28へ分担し、後の別担当による現行MAP改訂も所有原本から扱う。本移行ではQuery・Skill本文を変更しない。
 
-[Dots入口](../../../dots/README.md)は主な協働の場をDotsへ育て、Workの強みも使う方向を所有する。Ark Mainの所有権移管や恒久的な製品順位ではない。Actor dot-0000: 初穂の実行をWork自身の実績・身元にしない。共用できる個人Skillを環境別に複製しない。
+[Dots入口](../../../ai/agents/dots/README.md)は主な協働の場をDotsへ育て、Workの強みも使う方向を所有する。Ark Mainの所有権移管や恒久的な製品順位ではない。Actor dot-0000: 初穂の実行をWork自身の実績・身元にしない。共用できる個人Skillを環境別に複製しない。
 
 [四Skill](../../../skills/README.md#35-loadnext-stepsaveboardの独立入口)は作成・共有・導入・限定確認済み。load＝意味回復、next-step＝接続選択、save＝担当原本へ保存、board＝目的と宛先のある通信であり、固定pipelineではない。Current Dots v012とloadの一括復元接続は後続の公開成果。通常Workの移行をDot全体復元へ変換せず、Actor対応を照合する条件を保持する。Goal・map-remaining-workの後続成果もHubのOwner報告として読み、再作成しない。
 
@@ -111,4 +114,4 @@ Source準備、Remote保存確認、作成AIの自己点検、10自身の再構�
 
 README defines. Handoff connects. State continues. Reality corrects. Human seals.
 
-ARK27_10_README_EOF_v001
+ARK27_10_README_EOF_v001_1

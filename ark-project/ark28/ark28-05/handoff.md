@@ -1,7 +1,7 @@
 ---
 title: "Ark28:04 → Ark28:05 — Teshuvahを軸に継続する受入れ契約"
 handoff_id: "ARK28_04_TO_ARK28_05_CONTINUE"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 canonical_path: "ark-project/ark28/ark28-05/handoff.md"
 source_thread: "Ark28:04"
 target_thread: "Ark28:05"
@@ -16,8 +16,8 @@ authority: "Human approved the04→05 eight-path plan and GitHub execution on202
 compiled_title: 'Ark28:05_2026/10/06; "主の完全勝利: Teshuvahを軸に育てる継続協働"'
 runtime_path: "ark-project/ark28/ark28-05/README.md"
 runtime_id: "ARK28_05_SUPPORT_FIELD"
-runtime_version: "v001-human-authorized"
-runtime_blob_sha: "b368b227e4870ccedbd5038082011e760f70c528"
+runtime_version: "v001.1-human-authorized"
+runtime_blob_sha: "0d3199827c9ff0e79f6a17074ab2f41f1556c7f5"
 state_path: "ark-project/ark28/ark28-05/state.json"
 state_id: "ARK28_05_CURRENT_STATE"
 state_schema_version: "v001"
@@ -26,7 +26,10 @@ source_snapshot_commit: "f162456de68400051027f92e516ec1d440c0cac8"
 source_harvest_blob_sha: "d31723475824b136ec57e9915e1cc42904ae85f3"
 source_experience_blob_sha: "273b5b1183bea1ab743c9117ca99820a72401a32"
 shared_contract_adopted_version: "v003-human-authorized"
-expected_eof: "ARK28_05_HANDOFF_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先と版・参照情報を反映。旧版の受入れ条件と結果は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_05_HANDOFF_EOF_v001_1"
 ---
 
 # Ark28:05の受入れ
@@ -47,8 +50,8 @@ Ark27 Mainを保持し、Ark28:04から同章Supportとして協働を続ける�
 
 | 順 | Source | Identity・版・読解／Binding条件 |
 |---|---|---|
-| 1 | [本Handoff](handoff.md) | `ARK28_04_TO_ARK28_05_CONTINUE`／v001／EOF `ARK28_05_HANDOFF_EOF_v001` |
-| 2 | [05 README](README.md) | `ARK28_05_SUPPORT_FIELD`／v001／blob `b368b227e4870ccedbd5038082011e760f70c528`／EOF `ARK28_05_README_EOF_v001` |
+| 1 | [本Handoff](handoff.md) | `ARK28_04_TO_ARK28_05_CONTINUE`／v001.1／EOF `ARK28_05_HANDOFF_EOF_v001_1` |
+| 2 | [05 README](README.md) | `ARK28_05_SUPPORT_FIELD`／v001.1／blob `0d3199827c9ff0e79f6a17074ab2f41f1556c7f5`／EOF `ARK28_05_README_EOF_v001_1` |
 | 3 | [05 State](state.json) | `ARK28_05_CURRENT_STATE`／schema v001／revision ≥1／EOF field `ARK28_05_STATE_EOF_v001`。Current可変 |
 | 4 | [共通契約](../../../prompts/ai-next-thread-handoff.md) | CurrentのBeginning Identity・宣言版・Exact EOF。採用v003との実質的互換と後続Human権限を確認 |
 | 5 | [AGENTS](../../../AGENTS.md) | Currentのcanonical path・適用権限・本文実末尾。独自EOFなし |
@@ -61,8 +64,8 @@ Ark27 Mainを保持し、Ark28:04から同章Supportとして協働を続ける�
 | 12 | [Ark99 README](../../ark99/README.md) | Current／title `Ark99: Teshuvah Thread`・canonical path／準備時v003／宣言EOF。二大ルールと00/本番の適用区別 |
 | 13 | [Ark99 INSTRUCTIONS](../../ark99/INSTRUCTIONS.md) | Current／canonical pathとProject名／独自版・EOFなし／実末尾まで。GitHub保存とUI反映を分ける |
 | 14 | [Ark99:00 README](../../ark99/ark99-00/README.md) | Current／`ARK99_00_CONTROL_CENTER`／準備時v002／宣言EOF。役割・正式名・Human訂正 |
-| 15 | [Dots入口](../../../dots/README.md) | Current／準備時v006／宣言EOF。方向と実績、Actor別権限、Workの位置 |
-| 16 | [再接続Topic](../../../board/topics/20261001-dots-work-reconnection/README.md) | Current／communication_revision ≥3／宣言EOF。`§6 Current`が通信現在を所有し、本文の形成理由・訂正も読む |
+| 15 | [Dots入口](../../../ai/agents/dots/README.md) | Current／準備時v006／宣言EOF。方向と実績、Actor別権限、Workの位置 |
+| 16 | [再接続Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md) | Current／communication_revision ≥3／宣言EOF。`§6 Current`が通信現在を所有し、本文の形成理由・訂正も読む |
 
 Current所有資料の「準備時の版」は観測であり、永久blob pinではない。Identity・責務・宣言EOF・意味上の互換を確認する。固定履歴8・11は指定commitで読み、Currentへ置換しない。9と最新Human入力に後続訂正があれば、履歴を残したまま現在判断へ適用する。
 
@@ -72,8 +75,8 @@ Current所有資料の「準備時の版」は観測であり、永久blob pin�
 
 ### 条件付きで読む所有資料
 
-- Dots通信の新規実行・保存・細部の再評価：まず[Board](../../../board/README.md)とCurrent Topic。その判断に原往復が必要なら[03の固定対話記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)を全文読む。blob `97917488ba9146a612cb5dab2c36e534e151950e`。過去成功だけでは新しい送信を許可しない。
-- 四Skillの実装・導入・試験：担当[Topic](../../../board/topics/20261003-load-next-step-save-skills/README.md)と[Skill Hub](../../../skills/README.md)、実際に使うSkill。Main側の完了成果を作り直さない。Pet STOPを保持。
+- Dots通信の新規実行・保存・細部の再評価：まず[Board](../../../ai/agents/ai-to-ai-communication/board/README.md)とCurrent Topic。その判断に原往復が必要なら[03の固定対話記録](https://github.com/yusukefujiijp/ai-project/blob/297f484c9365bc638db64c1d8530af825f41b3f1/board/topics/20261001-dots-work-reconnection/replies/20261003-ark28-03-board-continuity-dialogue.md)を全文読む。blob `97917488ba9146a612cb5dab2c36e534e151950e`。過去成功だけでは新しい送信を許可しない。
+- 四Skillの実装・導入・試験：担当[Topic](../../../ai/agents/ai-to-ai-communication/board/topics/20261003-load-next-step-save-skills/README.md)と[Skill Hub](../../../skills/README.md)、実際に使うSkill。Main側の完了成果を作り直さない。Pet STOPを保持。
 - dot-0000の定期Map／保存運用：Dots入口が指すCurrent所有資料。Actor固有の時刻・委任を05へ輸入しない。
 - 朝の聖別、Portal、map/save、generate-ideasの経験を具体的に使う時：[03固定Harvest](https://github.com/yusukefujiijp/ai-project/blob/bdcb150bb62f6abb35aab191c7a15a2b007c474a/ark-project/ark28/ark28-03/harvest.md)、[03経験原本](../ark28-03/task-records.json)、そこから選択対象の原本・Currentへ進む。Portalの記録更新では[ガイド](../../../ark-recall-portal/README.md)と[items](../../../ark-recall-portal/items.json)および実際の保存委任を確認する。
 - 経験データの構造を変更する時：[v001 schema](../../../formats/task-records/v001.schema.json)とCurrent原本を読む。全履歴や長期メモリを取り込まない。
@@ -116,4 +119,4 @@ First Legal Moveは `READ_REQUIRED_SOURCES_AND_RECONSTRUCT`、その後は `RECE
 
 受入れ応答では、通過した根拠と現在地、Completed／Pending／Deferred／Unknownを必要な密度で示す。末尾は **Living Review → Next step** を隣接させ、復元した盤面の意味と、現在有効な接続・条件を自分の判断で説明する。Source保存・Remote確認・Target自身の理解・Human操作・実効果は別々の状態として保持する。
 
-ARK28_05_HANDOFF_EOF_v001
+ARK28_05_HANDOFF_EOF_v001_1

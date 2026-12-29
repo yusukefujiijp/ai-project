@@ -1,7 +1,7 @@
 ---
 title: "Ark28:04 — Teshuvahを軸に育てる継続協働"
 canonical_path: "ark-project/ark28/ark28-04/README.md"
-version: "v001-human-authorized"
+version: "v001.1-human-authorized"
 runtime_id: "ARK28_04_SUPPORT_FIELD"
 status: "stable continuation runtime / actual Target reconstruction separately observed"
 repository: "yusukefujiijp/ai-project"
@@ -17,7 +17,10 @@ compiled_title: 'Ark28:04_2026/10/05: "主の完全勝利: Teshuvahを軸に育�
 title_status: "Compiled once from the approved plan and 2026-10-05 preparation authorization; Human UI application not observed"
 prepared_date: "2026-10-05"
 date_scope: "Asia/Tokyo preparation and title date; not certification of UI creation"
-expected_eof: "ARK28_04_README_EOF_v001"
+updated: "2026-12-30"
+updated_reason: "Dots・Boardの移転先にリンクを更新。旧版は previous_snapshot に保持。"
+previous_snapshot: "5528fdd24ff0c426b9b8cc60d29db5c834ed1282"
+expected_eof: "ARK28_04_README_EOF_v001_1"
 ---
 
 # Ark28:04 Runtime
@@ -43,7 +46,7 @@ HumanはMeaning・目的・Priority・身体Reality・Correction・Interrupt・S
 | 意味・成果 | 再開時に保つ区別 | 所有先 |
 |---|---|---|
 | Teshuvahと朝の聖別 | 朝の優先はAI禁止ではない。10/01の祈り・休息の好評価と、Walkingや4:00案の結果未報告を分ける | [03 Harvest](../ark28-03/harvest.md) §1–2、必要時[02原本](../ark28-02/task-records.json) |
-| Dots／Workの直接対話 | 有限な対話は終了・保存済み。AI連絡とHuman承認、受信・返信回収・保存・独立実証を区別する | [Dots入口](../../../dots/README.md)、[Board Topic Current](../../../board/topics/20261001-dots-work-reconnection/README.md) |
+| Dots／Workの直接対話 | 有限な対話は終了・保存済み。AI連絡とHuman承認、受信・返信回収・保存・独立実証を区別する | [Dots入口](../../../ai/agents/dots/README.md)、[Board Topic Current](../../../ai/agents/ai-to-ai-communication/board/topics/20261001-dots-work-reconnection/README.md) |
 | 現在地map・実験的save | 回答と保存は実施済み。旧current_requestから未実施に戻さない | [03 State](../ark28-03/state.json)、[03 Harvest](../ark28-03/harvest.md) §4 |
 | Ark Recall Portal | 原本は経験、itemsは想起View、Skillは受付・想起。納豆のactive項目は購入済みや未完了Taskを意味しない | [Portal](../../../ark-recall-portal/README.md)、[items](../../../ark-recall-portal/items.json)、[03原本](../ark28-03/task-records.json) |
 | generate-ideas | 汎用アイデア出しの入口は作成・共有・導入済み。方法を開くHuman Correctionを保持。共有・導入・本文取得・自然な選択・効果は別 | [共有本文](../../../skills/generate-ideas/SKILL.md)、[03原本](../ark28-03/task-records.json)、[03 Harvest](../ark28-03/harvest.md) §5 |
@@ -68,4 +71,4 @@ Dots／Workを能力による固定分業にしない。直接対話は疑問を
 
 Targetの最初の合法手はREAD_REQUIRED_SOURCES_AND_RECONSTRUCT。Gate後はRECEIVE_CURRENT_INPUT_OR_RETURN_HUMAN_REVIEW。Sourceの最後の話題を自動Taskにせず、受領済み新入力を再入力させない。
 
-ARK28_04_README_EOF_v001
+ARK28_04_README_EOF_v001_1
