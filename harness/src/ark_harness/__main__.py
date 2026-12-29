@@ -8,11 +8,11 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-from .checks import reference_checks
 from .contracts import ReadMark, Request, Result, Snapshot, SourceInput, json_loads
-from .review import (active, add_tree, bundle, code_digest, event, finish, ingest, load_run,
-                     mark_read, pause, resume, snapshots, start, verified_sources)
+from .review import (active, add_tree, bundle, check_link, code_digest, event, finish, ingest, load_run,
+                     mark_read, pause, resume, start, verified_sources)
 from .sources import local_path, read_coverage
+from .review import ingest_many
 
 
 def incoming(name: str, model):
@@ -56,7 +56,10 @@ def parser():
     for name in ("ingest", "mark-read", "add-tree", "finish"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--run", type=Path, required=True)
-        cmd.add_argument("--input", default="-", help="JSON filename or - for stdin")
+        if name == "ingest":
+            cmd.add_argument("--input", action="append", help="one source JSON file per --input, or - for stdin")
+        else:
+            cmd.add_argument("--input", default="-", help="JSON filename or - for stdin")
     for name in ("status", "pause", "resume", "bundle", "show", "check-link", "note"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--run", type=Path, required=True)
@@ -99,7 +102,14 @@ def main(argv=None):
             return 0
         with exclusive(args.run):
             if args.command == "ingest":
-                emit({"source_id": ingest(args.run, incoming(args.input, SourceInput))})
+                names = args.input or ["-"]
+                if names.count("-") > 1:
+                    raise ValueError("stdin can only supply one source")
+                if len(names) == 1:
+                    emit({"source_id": ingest(args.run, incoming(names[0], SourceInput))})
+                else:
+                    ids = ingest_many(args.run, (incoming(name, SourceInput) for name in names))
+                    emit({"source_ids": ids})
             elif args.command == "mark-read":
                 mark_read(args.run, incoming(args.input, ReadMark))
                 emit({"reading": "host declaration recorded; comprehension not machine-proven"})
@@ -124,18 +134,16 @@ def main(argv=None):
                 return 0 if validation.passed else 1
             elif args.command == "bundle":
                 emit(bundle(args.run, args.out))
+            elif args.command == "check-link":
+                checks = check_link(args.run, args.source_id, args.href)
+                emit([c.to_dict() for c in checks])
+                return 1 if any(c.status == "fail" for c in checks) else 0
             else:
                 run = load_run(args.run)
                 sources = verified_sources(args.run, run)
                 if args.command == "status":
                     emit({"run": run.to_dict(), "sources": [{"source_id": s.source_id,
                           "lines": s.line_count, "reading": read_coverage(s)} for s in sources.sources]})
-                elif args.command == "check-link":
-                    if not any(s.source_id == args.source_id for s in sources.sources):
-                        raise ValueError("origin must be a verified source")
-                    checks = reference_checks(args.href, args.source_id, snapshots(args.run, run))
-                    emit([c.to_dict() for c in checks])
-                    return 1 if any(c.status == "fail" for c in checks) else 0
                 elif args.command == "show":
                     source = next((s for s in sources.sources if s.source_id == args.source_id), None)
                     if source is None:
