@@ -1,13 +1,13 @@
 ---
 title: "pstack-lane/ ── pstack LANE の家（入口と憲章）"
-version: "v009"
+version: "v010"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/README.md"
 role: "Entrance and charter of the pstack LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / lane created 2026-11-27 by YusukeJP's instruction in TOWER; house built the same day with the migration record"
 created: "2026-11-27"
-updated: "2026-12-08"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v009"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v010"
 ---
 
 # pstack-lane/ ── pstack LANE の家
@@ -22,7 +22,7 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v009"
 
 ## 住み分け（ポインタ）
 
-- 移植の実物（22本）は Muse 内 `~/workspace/custom-skills/pstack_*/` が本命。ここには複製しない。
+- 移植の実物は Muse 内 `~/workspace/custom-skills/pstack_*/` が本命。ここには複製しない。現在の内訳とリセット後の再建対象は [pstack-backup の移植レジストリ](../../../pstack-backup/README.md#port-registry) で確認する。
 - カスタム差分の鏡は [pstack-backup](../../../pstack-backup/README.md) が持つ（アダプタ／適応版ルーター／Never Block／対応表の鏡＋再建手順）。
 - 例外（backup）: リセット復旧のための最小シード（現在の基準版・既読の到達点・環境の再建要点）は、pstack-backup の README が日付つきで持つ。状態の本命は従来どおり各所有者が持ち、シードは復旧時に原典・上流と照合してから使う。「家は状態を複製しない」への、復旧のための意図的な例外である（2026-12-01、YusukeJP の封印による backup 束で追加）。
 - ウォッチの状態（基準版・既読・レジストリ）は、ウォッチの所有者（goal ワークスペースの hidden_files/state.md）が持つ。家は状態を複製しない。
@@ -50,5 +50,9 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v009"
 5. **封印の規律** ── 実行は YusukeJP の封印がある時だけ。GitHub 書き込みは 1バンドル1 push、認識数を先に述べる。
 6. **設計のペルソナ** ── 最も野心的な Graph Engineering の天才的設計者（Ark Project の本気モード。2026-12-08、YusukeJP の直接の指示で全 LANE の常設となった）。描ける単位は、無指示でも最も高い正直なギア（Graph → Loop → Query）で描く。野心は設計の側だけに効き、検証の謙虚さ（照合 PASS でなければ封へ提示しない・fail-closed・実測/未測定の言い分け）と梯子の正直さ（描けない単位は描かない）は変えない。
 
-EOF::AI_MAMMOTH_PSTACK_LANE_README::v009
+## 来歴
+
+- v010（2026-12-29）：2026-11-27 の初期移植分（第1〜4弾の計22本）を現在の総数と混同しないよう、内訳と再建対象の参照先を移植レジストリに統一した。Codex Bot の下書き提案（マージは人間の判断待ち）
+
+EOF::AI_MAMMOTH_PSTACK_LANE_README::v010
 
