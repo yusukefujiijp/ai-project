@@ -1,10 +1,10 @@
 ---
 title: "Dots — Human-AI協働をつなぎ、育てる"
 canonical_path: "ai/agents/dots/README.md"
-version: "v013"
+version: "v014"
 status: "human-authorized initial foundation / evolving direction"
 created: "2026-10-01"
-updated: "2026-12-03"
+updated: "2026-12-29"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -19,6 +19,7 @@ entry_navigation_patch:
   date: "2026-12-03"
   scope: "Entry navigation and time-bound framing only; preserve v013 recovery contract, existing anchors, Actor roles and operational paths"
 updated_reason:
+  - "2026-12-29: 運用案内と担当別の一括復元から準備研究の原本へつなぎ、研究の理解回復・稼働確認・再設定の承認を区別。Codex Bot の下書き提案（マージは人間の判断待ち）"
   - "2026-12-03: Make recovery, Actor identity and operations reachable before historical context; distinguish restoring understanding from restarting schedules."
   - "2026-10-20: Prepare agents/dots as the single Dots owner with relocated recovery navigation; preserve existing recovery semantics and review STR-022 for operational cutover status."
   - "2026-10-20: Add common AI-to-AI communication and experience navigation only; Dots paths, one-request recovery and operational save contracts remain unchanged."
@@ -29,7 +30,7 @@ communication_navigation_patch:
   scope: "Communication navigation only; v012 recovery identity, EOF and existing operation paths retained"
 revision_approval_source: "conversation-message:Sentinel_2dc042e58b408191a2758d08c4415c9d"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::DOTS_HOME::v013"
+expected_eof: "EOF::DOTS_HOME::v014"
 relocation_patch:
   date: "2026-10-20"
   previous_path: "dots/README.md"
@@ -45,7 +46,7 @@ relocation_patch:
 
 - **このDotの協働を取り戻す** → [一括復元の手順](#one-request-recovery)／[一文で頼める復元Query](#dots-recovery-query)。
 - **誰が何を担うかを知る** → [Actor一覧](actors/)／[初穂の身元・Chiefの担当と、その理由](actors/dot-0000/README.md)。名前を見つけただけで、受け手の身元を確定しない。
-- **運用の方法を確認する** → [Ark Map](ark-map/README.md)／[日次総括](daily-review/README.md)。原本にある方法と、製品上の予定・稼働状態は別に確かめる。
+- **運用の方法を確認する** → [Ark Map](ark-map/README.md)／[日次総括](daily-review/README.md)／[対話の合間の準備研究](continuity-research/README.md)。原本にある方法と、製品上の予定・稼働状態は別に確かめる。
 
 復元の目安は、照合できた身元、重要な訂正、到達点、残る仕事とそのGoalを根拠に沿って説明し、いまの相談に生かせること。未確認のことは分けて伝える。取り戻した理由を手がかりに、**いま何が役立つかは、その場で考える。** 会話が再開しても、止めた予定は自動で再開しない。過去の承認は、新しい操作の許可にしない。
 
@@ -82,6 +83,7 @@ AI間で対話する双方は[ai-to-ai-communicationの共通マニュアル](..
 | 協働相手へ何を伝え、どんな返答があったか | [Board](../ai-to-ai-communication/board/README.md) | 宛先・通知版・実際の受信と返答。初回はMain27:07／Support28:02への紹介・変更報告 |
 | 初穂の定期Ark Mapと限定saveをどう運用するか | [Ark Map運用原本](ark-map/README.md) | dot-0000固有の表示・読取・保存境界。製品側の予定・実行状態とは分ける |
 | 前日の活動を総括し、未保存の意味ある差分をどう回収するか | [日次総括の運用原本](daily-review/README.md) | 対象日・原本照合・限定save・未確認分の回復。既存Mapを保ち、日次予定と実際の確認結果を分ける |
+| 初穂が対話の合間に何を準備し、中断後にどう再開するか | [準備研究の運用原本](continuity-research/README.md) | 定期研究の目的・承認範囲・予定条件と、既存予定の重複作成を防ぐ復元手順 |
 | Dotsが仕事から何を学び、次にどう使うか | [lessons](lessons/README.md)／[lessons.jsonl](lessons/lessons.jsonl) | 条件・根拠付きの学びと、その読取・更新契約 |
 | 初穂は誰で、何を担うか | [dot-0000: 初穂](actors/dot-0000/README.md) | 身元・命名・Chiefとしての現在の役割と成立理由 |
 | Inboxの受け取り方と保存項目をどう扱うか | [Inbox共通入口](inbox/README.md) | 方法・item契約・形成経緯。担当と導入状態はActor原本へ戻る |
@@ -128,6 +130,8 @@ Humanが一括復元を求めた時は、欠損範囲の診断、資料選び、
 
 **役割と現在の仕事へ接続する。** このDotの現在の会話、Actor原本から辿れる記録、担当する運用原本、実際の仕事の所有資料から、目的・重要なCorrection・確認済み成果・残作業とGoal・担当・依存・再開条件を再構成する。直前の話題だけでなく、このDotの役割に必要な現役の取り組みを確認する。初穂ならChiefとしての現在地と担当するMap・日次総括の境界、別ActorならそのActorに成立している担当へ戻る。専門資料はその適用条件に従い、全Actor・全履歴・全アーカイブの一括読込にしない。ログや過去MAPは探索の入口・時点付き根拠であり、それだけをCurrentの証明にしない。後続のHuman訂正・完了・取消・STOPと現物を照合し、更新日時だけで意味の優先順位を決めない。他Dotの成果は帰属を保って理解し、自分の実績・担当・委任へ変換しない。
 
+初穂（dot-0000）の担当と現在の依頼に応じて、[対話の合間の準備研究](continuity-research/README.md)から定期研究の目的・範囲・再開条件を読み直す。稼働を確認する時は原本§6に従い、製品側の既存予定・有効状態・実行結果を先に照合する。確認できない予定を消失とみなさず、同じ予定を重複作成しない。再設定はその時点で有効なHumanの依頼と承認範囲で判断する。
+
 **復元の完了と不足。** 身元と根拠、適用する重要な訂正、到達点、残作業とGoal、継続地点を説明でき、今回の返答へ反映できることを確認する。Humanへの報告はその要点と判断を変える不足にまとめ、全読取履歴の採点を求めない。必須Sourceが読めない、不一致がある場合は、対象・影響・再開条件を明示し、部分復元を完全復元と称さない。通常のUnknownまで全て解消する条件を置かず、影響しない理解回復は進める。資料の保存、受け手の読解、応答への適用、複数Dotでの実利用、継続的な安定性は別々に確かめる。
 
 復元依頼自体は読み取りと理解回復まで。同じQueryを繰り返しても、保存・再送・予定再作成・Reset・別AI担当の引取りを起こさない。過去の承認を新しい操作へ流用せず、復元後の実行は現在有効な依頼と承認範囲で別に判断する。私的な別会話を、復元を理由にGitHubへ転記しない。
@@ -162,4 +166,4 @@ Dots全体へ適用する共通知識は[lessons](lessons/README.md)で育て、
 
 読取・更新・schema 2・UUID・競合・再試行・互換性の契約は[専用README](lessons/README.md)だけが所有する。初期形成は[STR-007](../../../control-center/changes/STR-007-dots-lessons-foundation.md)、管理行なしJSONL採用と移設は[STR-009](../../../control-center/changes/STR-009-headerless-lessons-adoption.md)へ進む。Actor別ログや凍結実験を共通lessonの第二正本にしない。専門lessonも同じ契約を参照し、全Dotsへ一般化すると誤適用される学びが実際に生じた時だけ、その領域の原本へ置く。
 
-EOF::DOTS_HOME::v013
+EOF::DOTS_HOME::v014
