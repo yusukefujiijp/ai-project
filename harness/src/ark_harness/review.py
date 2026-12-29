@@ -3,16 +3,20 @@
 from __future__ import annotations
 
 import platform
+import shutil
+import time
 import tomllib
 import uuid
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
+from .contracts import SourceRecord
 from . import __version__
-from .checks import validate_result
-from .contracts import Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
+from .checks import reference_checks, validate_result
+from .contracts import Check, Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
 from .sources import (atomic_bytes, build_source, check_mark, json_bytes, local_path, now,
-                      read_model, sha256, verify_source, write_json)
+                      file_sha256, read_model, sha256, verify_source, write_json)
 
 
 def code_digest() -> str:
@@ -58,7 +62,7 @@ def load_run(root: Path) -> Run:
     if code_digest() != run.tool_code_sha256:
         raise ValueError("harness code differs from this run; use its recorded version")
     for path, expected in run.immutable_files.items():
-        if sha256(local_path(root, path).read_bytes()) != expected:
+        if file_sha256(local_path(root, path)) != expected:
             raise ValueError(f"immutable run file changed: {path}")
     return run
 
@@ -77,15 +81,27 @@ def snapshots(root: Path, run: Run) -> dict[str, Snapshot]:
 
 
 def verified_sources(root: Path, run: Run) -> SourceIndex:
+    return _verified_sources(root, snapshots(root, run))
+
+
+def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
+    """Share parsed trees within one command, rechecking every stored source."""
     sources = read_model(root, "sources.json", SourceIndex)
     if len({s.source_id for s in sources.sources}) != len(sources.sources):
         raise ValueError("duplicate source identity")
-    trees = snapshots(root, run)
     for source in sources.sources:
         if source.commit not in trees:
             raise ValueError("source snapshot is not registered")
         verify_source(root, trees[source.commit], source)
     return sources
+
+
+def check_link(root: Path, source_id: str, href: str) -> list[Check]:
+    trees = snapshots(root, load_run(root))
+    sources = _verified_sources(root, trees)
+    if not any(s.source_id == source_id for s in sources.sources):
+        raise ValueError("origin must be a verified source")
+    return reference_checks(href, source_id, trees)
 
 
 def active(root: Path) -> Run:
@@ -118,17 +134,47 @@ def ingest(root: Path, incoming: SourceInput) -> str:
     if incoming.commit not in trees:
         raise ValueError("register this commit's complete tree before ingesting sources")
     record, data = build_source(trees[incoming.commit], incoming)
-    sources = verified_sources(root, run)
+    sources = _verified_sources(root, trees)
     previous = next((s for s in sources.sources if s.source_id == record.source_id), None)
     if previous:
         if previous.sha256 != record.sha256:
             raise ValueError("conflicting source content")
         return previous.source_id
-    atomic_bytes(local_path(root, f"objects/{record.blob_sha}"), data)
-    sources.sources.append(record)
-    write_json(root, "sources.json", sources)
-    event(root, "ingest", record.source_id)
+    _store_sources(root, sources, [(record, data)])
     return record.source_id
+
+
+def ingest_many(root: Path, inputs: Iterable[SourceInput]) -> list[str]:
+    """Validate the whole batch under the caller's run lock before writing new sources."""
+    trees = snapshots(root, active(root))
+    sources = _verified_sources(root, trees)
+    known = {s.source_id: s for s in sources.sources}
+    ids = []
+    pending = []
+    for incoming in inputs:
+        if incoming.commit not in trees:
+            raise ValueError("register this commit's complete tree before ingesting sources")
+        record, data = build_source(trees[incoming.commit], incoming)
+        ids.append(record.source_id)
+        previous = known.get(record.source_id)
+        if previous:
+            if previous.sha256 != record.sha256:
+                raise ValueError("conflicting source content")
+            continue
+        known[record.source_id] = record
+        pending.append((record, data))
+    if pending:
+        _store_sources(root, sources, pending)
+    return ids
+
+
+def _store_sources(root: Path, sources: SourceIndex, pending: list[tuple[SourceRecord, bytes]]) -> None:
+    for record, data in pending:
+        atomic_bytes(local_path(root, f"objects/{record.blob_sha}"), data)
+        sources.sources.append(record)
+    write_json(root, "sources.json", sources)
+    for record, _ in pending:
+        event(root, "ingest", record.source_id)
 
 
 def mark_read(root: Path, mark: ReadMark) -> None:
@@ -180,6 +226,27 @@ def finish(root: Path, result: Result) -> Validation:
     return validation
 
 
+BUNDLE_CHUNK = 256 * 1024
+
+
+def _verify_bundle(destination: Path, root: Path, names: list[str]) -> None:
+    # Reading each member to EOF also verifies its CRC, so no separate testzip pass.
+    try:
+        with zipfile.ZipFile(destination) as archive:
+            if sorted(archive.namelist()) != names:
+                raise ValueError("bundle readback failed")
+            for name in names:
+                with archive.open(name) as member, local_path(root, name).open("rb") as original:
+                    while True:
+                        chunk = member.read(BUNDLE_CHUNK)
+                        if chunk != original.read(BUNDLE_CHUNK):
+                            raise ValueError(f"bundle member differs: {name}")
+                        if not chunk:
+                            break
+    except zipfile.BadZipFile as exc:
+        raise ValueError("bundle readback failed") from exc
+
+
 def bundle(root: Path, destination: Path) -> dict:
     run = load_run(root)
     if run.state not in ("complete", "partial"):
@@ -204,12 +271,13 @@ def bundle(root: Path, destination: Path) -> dict:
     with destination.open("xb") as stream:
         with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name in names:
-                archive.writestr(name, local_path(root, name).read_bytes())
-    with zipfile.ZipFile(destination) as archive:
-        if archive.testzip() is not None or sorted(archive.namelist()) != names:
-            raise ValueError("bundle readback failed")
-        for name in names:
-            if archive.read(name) != local_path(root, name).read_bytes():
-                raise ValueError(f"bundle member differs: {name}")
-    return {"path": str(destination), "sha256": sha256(destination.read_bytes()),
+                path = local_path(root, name)
+                # Keep writestr's private permissions and timestamp, without copying host metadata.
+                info = zipfile.ZipInfo(name, time.localtime()[:6])
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.file_size = path.stat().st_size
+                with path.open("rb") as original, archive.open(info, "w") as member:
+                    shutil.copyfileobj(original, member, BUNDLE_CHUNK)
+    _verify_bundle(destination, root, names)
+    return {"path": str(destination), "sha256": file_sha256(destination),
             "members": len(names), "readback_verified": True, "durable_save": "not-performed-by-python"}
