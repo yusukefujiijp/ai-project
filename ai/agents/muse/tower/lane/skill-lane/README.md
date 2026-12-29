@@ -1,13 +1,13 @@
 ---
 title: "skill-lane/ ── Skill LANE の家（入口と憲章）"
-version: "v009"
+version: "v010"
 canonical_path: "ai/agents/muse/tower/lane/skill-lane/README.md"
 role: "Entrance and charter of the Skill LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
-status: "active / house created 2026-11-15 with charter (LANE.md) and model case 001; this README was created the same day under Standards 001–002, absorbing the charter, and the separate LANE.md was deleted; Case 002 (canon defects repair) executed on 2026-11-15 (v002); Case 003 (question-count fossil) executed on 2026-11-15 (v003); Case 004 (skills living-reference audit, record only) recorded on 2026-11-27 (v004); Case 005 (correction of the audit count in the Case 004 record) executed on 2026-11-27 (v005); room temporarily closed on 2026-12-04 (v006); room reopened on 2026-12-08 by the Ops LANE on YusukeJP's word, and Case 006 ($save skill revision for the AI-Agent / AI-Graph era) executed the same day (v007); Case 007 (renaming of the save startup-Query forms for context-free readability) executed on 2026-12-08 (v008); Case 008 (bundle_lint skills zone and the Skills Hub reflection of the save revision) executed on 2026-12-08 (v009)"
+status: "active / house created 2026-11-15 with charter (LANE.md) and model case 001; this README was created the same day under Standards 001–002, absorbing the charter, and the separate LANE.md was deleted; Case 002 (canon defects repair) executed on 2026-11-15 (v002); Case 003 (question-count fossil) executed on 2026-11-15 (v003); Case 004 (skills living-reference audit, record only) recorded on 2026-11-27 (v004); Case 005 (correction of the audit count in the Case 004 record) executed on 2026-11-27 (v005); room temporarily closed on 2026-12-04 (v006); room reopened on 2026-12-08 by the Ops LANE on YusukeJP's word, and Case 006 ($save skill revision for the AI-Agent / AI-Graph era) executed the same day (v007); Case 007 (renaming of the save startup-Query forms for context-free readability) executed on 2026-12-08 (v008); Case 008 (bundle_lint skills zone and the Skills Hub reflection of the save revision) executed on 2026-12-08 (v009); room suspended on 2026-12-29 on YusukeJP's instruction — house and records kept, reopening when a new skill revision/improvement case stands (v010)"
 created: "2026-11-15"
-updated: "2026-12-08"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v009"
+expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README"
 ---
 
 # skill-lane/ ── Skill LANE の家
@@ -83,9 +83,9 @@ expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v009"
 - Case 007（$save の起動Query 二形の改名）は、2026-12-08 に実行済みである ── 元の名前（家内形／他家形）が、文脈を持たない読み手（他のAI・新しいAI・将来のAI）に意味を伝えなかったため、YusukeJP の指摘を受けて、「同じRepositoryを読める受け手への形（パスと版だけを渡す）」と「同じRepositoryを読めない受け手への形（必要な文脈を全て転送本文に含める）」へ改名し、導入文も文脈なしで理解できる書き方へ改めた。記録は [cases/007_save-query-form-names.md](cases/007_save-query-form-names.md) が保持する。
 - Case 008（bundle_lint の skills 圏拡張と Skills Hub への反映）は、2026-12-08 に実行済みである ── 束の検査器 bundle_lint は skills/ 配下のファイルをスキルの形式の規則で検査するようになり、Case 006 の停止点は仕組みとして解消した。あわせて Skills Hub（skills/README.md）へ、Case 006・007 の $save 改訂を更新記録として反映した。記録は [cases/008_lint-skills-zone-and-hub-reflection.md](cases/008_lint-skills-zone-and-hub-reflection.md) が保持する。
 
-## 現在の状態 ── 部屋は再開中（2026-12-08）
+## 現在の状態 ── 部屋は休止中（2026-12-29）
 
-2026-12-04 に一旦閉じた部屋は、再開条件（新しいスキルの修正・改善の Case の到来）の成就により、2026-12-08 に復活した。家と記録は閉鎖の間も保持されていた。最初の案件 Case 006 は同日に実行済みであり、この線に未完の仕事はない。
+2026-12-08 に復活した部屋は、2026-12-29、YusukeJP の指示により休止した。家と記録は保持され、部屋の会話は休止状態（アーカイブ）に置かれる。再開条件は前回と同じ ── 新しいスキルの修正・改善の Case が立った時、または YusukeJP の言葉があった時。Case 001〜008 は全て完走済みであり、この線に未完の仕事はない。
 
 ## 来歴
 
@@ -99,5 +99,6 @@ expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v009"
 - v007（2026-12-08）: 部屋の復活と Case 006 の実行にあわせ、cases の一覧へ 006 を追加し、憲章5「現在地」へ Case 006 の実行済みを追記し、現在の状態を再開中へ現行化した。あわせて憲章1へ設計ペルソナ（本気モード）の常設を反映した。
 - v008（2026-12-08）: Case 007 の実行にあわせ、cases の一覧へ 007 を追加し、憲章5「現在地」へ Case 007 の実行済みを追記した。あわせて現在地の Case 006 の行の二形の名前に、改名済みである旨を注記した。
 - v009（2026-12-08）: Case 008 の実行にあわせ、cases の一覧へ 008 を追加し、憲章5「現在地」へ Case 008 の実行済みを追記した。
+- v010（2026-12-29）: YusukeJP の指示による部屋の休止を記録し、現在の状態を休止中へ現行化した。あわせて EOF 標を版数なしの形へ移した（2026-12-21 の EOF 記法）。
 
-EOF::AI_MAMMOTH_SKILL_LANE_README::v009
+EOF::AI_MAMMOTH_SKILL_LANE_README

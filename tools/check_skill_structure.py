@@ -11,7 +11,7 @@ The new location .agents/skills/ gets a smaller set (no Hub row, count or README
 needed). Its names in the baseline and in messages start with ".agents/skills/":
   new-skill-md     a direct child folder (not starting with _) has no SKILL.md
   new-frontmatter  its SKILL.md does not open with a front matter block whose `name:` is the folder name
-  new-description  its front matter `description:` is missing, empty or whitespace only
+  new-description  its front matter `description:` is missing, null, empty or whitespace only
   misplaced        a SKILL.md sits anywhere but directly in a non-reserved child folder
                    (inside a _reserved folder, or at any deeper depth)
   name-collision   the name is also a live skill under skills/
@@ -47,6 +47,55 @@ def front_matter(skill_md: Path) -> str | None:
     return head.group(1) if head else None
 
 
+def description_escape(match: re.Match[str]) -> str:
+    """Only the whitespace distinction matters for double-quoted YAML escapes."""
+    escape = match.group(1)
+    if len(escape) == 1:
+        return " " if escape in " \t\ntrnvfN_LP" else escape
+    point = int(escape[1:], 16)
+    return chr(point) if point <= sys.maxunicode else ""
+
+
+def has_description(head: str) -> bool:
+    """Check the common YAML scalar forms used in skill front matter without a YAML dependency."""
+    field = re.search(r"^description:(?=[ \t]|$)", head, re.M)
+    if not field:
+        return False
+
+    value = ""
+    continuation = []
+    for index, line in enumerate(head[field.end():].split("\n")):
+        if not line.strip():
+            continue
+        if not value and line.lstrip().startswith("#"):
+            continue
+        if index and not line.startswith(" "):
+            break
+        if value:
+            continuation.append(line)
+        else:
+            value = line.strip()
+
+    # A '#' inside quotes or indented block text is part of the description.
+    if value.startswith("'"):
+        quoted = re.match(r"'((?:''|[^'])*)'", "\n".join([value, *continuation]))
+        return bool(quoted and quoted.group(1).strip())
+    if value.startswith('"'):
+        quoted = re.match(r'"((?:\\.|[^"\\])*)"', "\n".join([value, *continuation]), re.S)
+        if not quoted:
+            return False
+        escapes = r"\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.)"
+        return bool(re.sub(escapes, description_escape, quoted.group(1), flags=re.S).strip())
+
+    value = re.split(r"(?:^|[ \t])#", value, maxsplit=1)[0].strip()
+    if re.fullmatch(r"[|>](?:[1-9][+-]?|[+-][1-9]?)?", value):
+        indent = int(value.strip("|>+-") or "1")
+        return bool(continuation and continuation[0].startswith(" " * indent))
+    return value not in ("", "~", "null", "Null", "NULL") or any(
+        not line.lstrip().startswith("#") for line in continuation
+    )
+
+
 def new_root_violations(root: Path, old_names: set[str]) -> set[tuple[str, str]]:
     found: set[tuple[str, str]] = set()
     base = root / NEW_ROOT
@@ -62,8 +111,7 @@ def new_root_violations(root: Path, old_names: set[str]) -> set[tuple[str, str]]
         declared = re.search(r"^name:\s*[\"']?([^\"'\n]+)", head, re.M) if head else None
         if not declared or declared.group(1).strip() != name:
             found.add(("new-frontmatter", label))
-        described = re.search(r"^description:[ \t]*(\S.*)$", head, re.M) if head else None
-        if not described or not described.group(1).strip("\"' \t"):
+        if not head or not has_description(head):
             found.add(("new-description", label))
         if name in old_names:
             found.add(("name-collision", label))
