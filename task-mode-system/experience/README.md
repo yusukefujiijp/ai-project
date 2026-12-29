@@ -1,14 +1,14 @@
 ---
 title: "Task Mode System — 経験とSourceの索引"
-version: "0.3.9"
+version: "0.3.10"
 status: "source-linked index / not an independent record store"
 role: "Experience discovery, coverage and provenance"
 primary_reader: "Current AI / other AI / Future AI"
-updated_reason: "Connect Ark28:05 supplement and tongue-exercise recall registrations to §3.9 and the existing Portal; preserve earlier wishes and distinguish registration from execution. Added 2026-12-05 bedtime trinity set registration."
+updated_reason: "Codex Bot の下書き提案（マージは人間の判断待ち）。§3.9 の就寝前三点セットについて、Ark100:16 経験原本の適用範囲と出典を再照合し、確認版を更新。"
 canonical_path: "task-mode-system/experience/README.md"
 created: "2026-09-15"
-updated: "2026-12-05"
-expected_eof: "EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.9"
+updated: "2026-12-29"
+expected_eof: "EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.10"
 ---
 
 # 経験とSourceの索引
@@ -123,7 +123,7 @@ R04の`bedtime-trigger-request`・`bedtime-braindump-correction`から、Human�
 
 2026-10-08の後続登録は、[Ark28:05経験原本](../../ark-project/ark28/ark28-05/task-records.json)（record_id `ark28-05-task-records`、確認版revision `2`）の `bedtime-supplement-recall`・`bedtime-tongue-exercise-recall`・`bedtime-portal-capture`、Source `bedtime-recall-s01`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-supplement`・`bedtime-tongue-exercise` からも到達できる。サプリはR04の `bedtime-supplement`・Source `bedtime-s01` の以前の希望とつなぎ、今回の明示登録を別のSourceとして保持する。サプリの品名・成分・量・用法・今回の摂取状況、舌出し運動の方法・回数・時間・実施は未確認。登録を現在の就寝合図・摂取や再摂取の案内・身体Trial・毎晚の義務・医学的効果へ変換せず、就寝を遅らせない範囲の想起に戻す。
 
-2026-12-05の後続登録は、[Ark100:16経験原本](../../ark-project/ark100/ark100-16/task-records.json)（record_id `ark100-16-task-records`、revision `1`）の `bedtime-trinity-set`、Source `bedtime-trinity-s01`–`bedtime-trinity-s02`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-trinity-set` からも到達できる。就寝前三点セット（オープンループ閉じ・呼吸＋身体の脱力・逆瞬き）を一つのまとまった継続的希望として登録。順番は推奨だが必須ではない。どれか一つだけでも可。登録と実施・毎晚の義務・医学的効果を区別する。
+2026-12-05の後続登録は、[Ark100:16経験原本](../../ark-project/ark100/ark100-16/task-records.json)（record_id `ark100-16-task-records`、確認版revision `2`）の `bedtime-trinity-set`、Source `bedtime-trinity-s01`–`bedtime-trinity-s02`へ進む。[Portalの項目一覧](../../ark-recall-portal/items.json)の `bedtime-care` → `bedtime-trinity-set` からも到達できる。就寝前三点セット（オープンループ閉じ・呼吸＋身体の脱力・逆瞬き）を一つのまとまった継続的希望として登録。順番は推奨だが必須ではない。どれか一つだけでも可。登録と実施・毎晚の義務・医学的効果を区別する。
 
 ### 3.10 開始時の締切・選択報告・利用枠の関係を理解する
 
@@ -176,4 +176,4 @@ R05の品質原則と設定関連を読む。詳細は原本を参照。
 
 このフォルダ単体にはJSONと共有仕様の全実体を同梱していない。Repository内リンクやアクセス可能な原本が必要である。資料の持ち出しを設計する場合は[改訂ガイド](../maintenance.md)の配布境界を扱う。
 
-EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.9
+EOF::TASK_MODE_SYSTEM_EXPERIENCE_INDEX::v0.3.10
