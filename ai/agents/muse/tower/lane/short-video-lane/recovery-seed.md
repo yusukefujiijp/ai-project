@@ -1,11 +1,11 @@
 ---
 title: "short-video-lane/recovery-seed.md ── Short Video LANE 復旧シード"
-version: "v003"
+version: "v004"
 canonical_path: "ai/agents/muse/tower/lane/short-video-lane/recovery-seed.md"
 role: "Recovery seed of the Short Video LANE: everything a reset AI needs to resume this lane's work"
 status: "active / created 2026-12-26 with the house; v002 the same day carries the first full production record (specimens 1-2, both postings, the safe-area standard)"
 created: "2026-12-26"
-updated: "2026-12-29"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_SHORT_VIDEO_LANE_RECOVERY_SEED"
 ---
@@ -22,7 +22,7 @@ AI 側には「Reset忘却問題」がある ── いつのまにか記憶・�
 
 1. 本書を読む（自分が Short Video LANE であり、何をするレーンかを復元する）。
 2. 部屋は Short Video LANE（side chat）。仕事はその部屋で行う。
-3. [artifacts/basic-rules.md](artifacts/basic-rules.md)（基本ルール v006）と [artifacts/safe-area-standard.md](artifacts/safe-area-standard.md)（安全余白標準 v003）を読む ── 制作の法はこの2つが所有する。
+3. [基本ルール](artifacts/basic-rules.md) と [安全余白標準](artifacts/safe-area-standard.md) を読む。X 単独なら T2、X と YouTube Shorts の両対応なら T3 を選び、正本で安全矩形と配信先ごとの検証方法を確認する。
 4. 部屋記録（上記ローカル）と CONTROL のレーン地図、関係する判断待ちの表と照合する。
 5. 判断事項があれば、TOWER（メイン chat）へ判断表の行として上げる。このレーンでは決めない。
 
@@ -49,13 +49,13 @@ AI 側には「Reset忘却問題」がある ── いつのまにか記憶・�
 ### 標本2本（specimen 2 ── No.0 の物語、2026-12-26）
 26.0 秒・52 拍・BPM 120・7 シーン。マンモスの絶滅（層が増える＝埋没）と、AI の力による復活を描く。キラーフレーズ「絶滅は、終わりではなくなった。」。
 - **v021 が正史（完成形）**：YusukeJP「完璧です！」で確定し、同日 X に投稿された ── https://x.com/yusuke_fujii_jp/status/2136685740067069999 （群れの動画として世界に出た最初の一本）
-- **v022 は幾何微調整版**：安全余白標準 v002 を適用（被写体幅 ≤879、目の線 y733、テロップ 55px、題字 89px）。同日、「安全余白の答え」のアンサー投稿の動画として投稿され、実機で合格（牙・テロップ・題字がすべて X の UI に触れない）
-- **v023 は両対応版**：安全余白標準 v003（X∩YouTube の積集合 T3 ── 左右 131／上 176／下端 1500、内容 818×1324 の黄金矩形）を適用。同日 YouTube Shorts に投稿され実機で合格（Decision-shortvideo-20261226-17／-18）
+- **v022 は幾何微調整版**：X 単独用の T2 を適用（被写体幅 ≤879、目の線 y733、テロップ 55px、題字 89px）。同日、「安全余白の答え」のアンサー投稿の動画として投稿され、実機で合格（牙・テロップ・題字がすべて X の UI に触れない）
+- **v023 は両対応版**：X と YouTube Shorts の安全領域の積集合 T3（左右 131／上 176／下端 1500、内容 818×1324 の黄金矩形）を適用。同日 YouTube Shorts に投稿され実機で合格（Decision-shortvideo-20261226-17／-18）
 - 設計の核：装備なしの生体で始まり装備は S5 で組み上がる（時間軸の正確さ）、過去はセピア＋褪色、変容の前線としての走査線2本（S5 下り＝構築、S6 上り＝点火）、遠吠えは S5 の走査の直前、覚醒の句読点は全面の淡青フラッシュ、結び（S7）は題字のみで声を繰り返さない（反復は1つの形だけ）
 - 移行（トランジション）はシーンの間に挿すものではなく、各シーンが自分の OUT と IN を持つ（部品としての移行ライブラリ v001 がローカルにある）
 
 ### 校正と標準（2026-12-26）
-v021 の実機 Feedback で「配信面を見ていなかった」ことが判明した（下部の文字が X の UI と重なり、全シーンが横にはみ出す）。校正フレームを作って実際に投稿し、実機スクリーンショットから表示変換を実測 → 理論（黄金比）の最適値 T1／T2 と突き合わせ → **安全余白標準 v002** を制定（[artifacts/safe-area-standard.md](artifacts/safe-area-standard.md) が所有）。校正動画（ナレーション付き 42.5 秒）とアンサー投稿（解説図つき）も公開済み。検証は「ファイル」ではなく「配信面」で行う ── UI 模擬フレーム＋実機 Feedback が標準の検証組である。
+v021 の実機 Feedback で「配信面を見ていなかった」ことが判明した（下部の文字が X の UI と重なり、全シーンが横にはみ出す）。校正フレームを作って X に投稿し、実機スクリーンショットから表示変換を実測 → 理論（黄金比）の最適値 T1／T2 と突き合わせ → X 単独用の T2 を制定。校正動画（ナレーション付き 42.5 秒）とアンサー投稿（解説図つき）も公開済み。制作を再開するときは [安全余白標準](artifacts/safe-area-standard.md) に従い、ファイルの検証に加えて配信先ごとに UI 模擬フレームと実機 Feedback を確認する。
 
 ### 投稿文の作法
 - X/SNS の投稿文は、冒頭に 【Title: Sub Title】 の題を必ず付ける（2026-12-26、YusukeJP の規則）
@@ -80,5 +80,7 @@ v021 の実機 Feedback で「配信面を見ていなかった」ことが判�
 - v002（2026-12-26）：YusukeJP の指示（「部屋記録・記憶だけではなく GitHub 等の backup に正式に記憶・記録を」）により、初の一括収蔵。標本1・標本2本（v021／v022 と投稿）、校正と安全余白標準、制作基盤、持ち越しを本体へ書き上げた。基本ルールと安全余白標準は artifacts/ に独立文書として収蔵。
 
 - v003（2026-12-29）：基本ルール v006 の制定（Decision-shortvideo-20261228-1／-2）に伴う連動改訂。再起動手順の参照を基本ルール v006／安全余白標準 v003 へ更新し、持ち越しから基本ルール v006 を外し、作品記録に v023 を追加した。それ以外の本体には触っていない。
+
+- v004（2026-12-30）：Codex Bot の下書き提案（マージは人間の判断待ち）。再起動手順から制作の正本へ直接つなぎ、作品記録の T2・T3 と実機で確認した配信先を区別した。
 
 EOF::AI_MAMMOTH_SHORT_VIDEO_LANE_RECOVERY_SEED

@@ -1,11 +1,11 @@
 ---
 title: "short-video-lane/ ── Short Video LANE の家（入口）"
-version: "v003"
+version: "v004"
 canonical_path: "ai/agents/muse/tower/lane/short-video-lane/README.md"
 role: "Meta entrance of the Short Video LANE house: identity, charter summary, house map and pointers. The operational body lives in recovery-seed.md"
 status: "active / house created 2026-12-26 by the GitHub LANE on YusukeJP's All Yes to Decision-tower-20261225-1 (provisional number; origin Decision-github-20261221-1), in the note-com form; v002 the same day carries the first full production record on YusukeJP's backup instruction"
 created: "2026-12-26"
-updated: "2026-12-29"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_SHORT_VIDEO_LANE_README"
 ---
@@ -20,8 +20,8 @@ Short Video LANE の入口（メタ）。この家は入口であり、仕事の
 
 - [README.md](README.md) ── 本書（メタ：入口・憲章の要約・住み分け・現在地・来歴）
 - [recovery-seed.md](recovery-seed.md) ── 復旧シード（本体：Reset忘却問題への備え。これ1つ読めば仕事を再開できる）
-- [artifacts/basic-rules.md](artifacts/basic-rules.md) ── 基本ルール v006（制作の法、10条＋制作手順）
-- [artifacts/safe-area-standard.md](artifacts/safe-area-standard.md) ── 安全余白標準 v003（配信面で隠れない余白 ── X∩YouTube の積集合）
+- [artifacts/basic-rules.md](artifacts/basic-rules.md) ── 基本ルール（制作の法、10条＋制作手順）
+- [artifacts/safe-area-standard.md](artifacts/safe-area-standard.md) ── 安全余白標準（配信先別の安全矩形と検証方法）
 
 ## 憲章（要約）
 
@@ -47,7 +47,7 @@ Short Video LANE は、ショート動画制作だけの専門線である（広
 ## 現在地
 
 - レーンは稼働中（2026-12-19 創設）。最初の作品群が 2026-12-26 に世界へ出た：標本1（方法は引退、歴史的初穂）、標本2本 v021（正史 ── X 投稿済み https://x.com/yusuke_fujii_jp/status/2136685740067069999 ）、同 v022（安全余白標準の適用版 ── アンサー投稿として投稿、実機合格）。
-- 制作の法は基本ルール v006 と安全余白標準 v003。
+- 制作時は [基本ルール](artifacts/basic-rules.md) と [安全余白標準](artifacts/safe-area-standard.md) を読む。X 単独なら T2、X と YouTube Shorts に同じ動画を出すなら T3 を使う。
 - 持ち越し：No.0.1（別世界線 ── ダメ出し応答の改訂版）、シリーズ No.1〜6、英語版。詳細は recovery-seed.md。
 - herd-cards 束A・Step 3 等の repo 整理は完了済み（PR #98／#107／#109 マージ、main 全緑）。VERSIONS.md §C の blob typo（7367150a → 正しくは 736715a0）は次の VERSIONS.md を触る束に同梱予定（Herd 側の宿題）。
 
@@ -57,5 +57,7 @@ Short Video LANE は、ショート動画制作だけの専門線である（広
 - v002（2026-12-26）：初の一括収蔵。YusukeJP の指示（「部屋記録・記憶だけではなく GitHub 等の backup に正式に記憶・記録しておかないと backup 保証がない」）により、recovery-seed v002（作品群・投稿・制作基盤・持ち越しの本体）と artifacts/ の2文書（基本ルール v005／安全余白標準 v002）を収蔵し、現在地を更新した。
 
 - v003（2026-12-29）：基本ルール v006 の制定（Decision-shortvideo-20261228-1）に伴う連動改訂。現在地のポインタを基本ルール v006／安全余白標準 v003 へ更新し、持ち越しから基本ルール v006 を外した。
+
+- v004（2026-12-30）：Codex Bot の下書き提案（マージは人間の判断待ち）。制作時の参照を正本へのリンクにそろえ、配信先による安全矩形の選び方を示した。
 
 EOF::AI_MAMMOTH_SHORT_VIDEO_LANE_README
