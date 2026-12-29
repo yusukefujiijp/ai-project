@@ -60,6 +60,14 @@ for (const [failure, initialize] of [
   });
 }
 
+test('the definition stays visible when render throws synchronously', async () => {
+  const [fig] = await runReader({
+    initialize() {},
+    render() { throw new Error('render'); }
+  }, 1);
+  assertFallback(fig, /描画できませんでした/);
+});
+
 test('only an inserted SVG closes the definition, even after earlier failures', async () => {
   const results = [{ svg: '' }, { svg: '<p>no diagram</p>' }, null, new Error('render'), { svg: diagram }];
   const figures = await runReader({
