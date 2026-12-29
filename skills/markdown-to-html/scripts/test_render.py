@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end regression checks; requires Python 3 and Pandoc, no network."""
+"""Offline regression checks. Only the end-to-end cases require Pandoc."""
 import base64
 from html.parser import HTMLParser
 import json
@@ -10,6 +10,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+if __package__:
+    from . import render
+else:
+    import render
 
 
 SCRIPT = Path(__file__).with_name('render.py')
@@ -29,6 +35,58 @@ class Document(HTMLParser):
 
     def attributes(self, tag, key):
         return [attrs[key] for name, attrs in self.elements if name == tag and key in attrs]
+
+
+class AnchorTests(unittest.TestCase):
+    def transform(self, blocks):
+        ast = {'pandoc-api-version': [1, 23], 'meta': {}, 'blocks': blocks}
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'source.md'
+            source.write_text('', encoding='utf-8')
+            output = source.with_suffix('.html')
+            with patch.object(sys, 'argv', [str(SCRIPT), str(source), '-o', str(output)]), \
+                    patch.object(shutil, 'which', return_value='pandoc'), \
+                    patch.object(render, 'run_pandoc', side_effect=[json.dumps(ast), '']) as pandoc, \
+                    patch('builtins.print'):
+                render.main()
+            return (json.loads(pandoc.call_args.args[1])['blocks'],
+                    json.loads(output.with_suffix('.report.json').read_text()))
+
+    def test_anchors_share_heading_ids_and_reconnect_forward_links(self):
+        links = [{'t': 'Link', 'c': [['', [], []], [], ['#' + target, '']]}
+                 for target in ('ark-root', 'mdhtml-content', 'source-mdhtml-content', '%E7%AF%80')]
+        blocks, report = self.transform([
+            {'t': 'Para', 'c': links},
+            {'t': 'Para', 'c': [render.raw_inline('<a id="ark-root">'), render.raw_inline('</a>'),
+                                render.raw_inline("<a id='節'></a>")]},
+            render.raw_block('<a id="mdhtml-content"></a>\n'),
+            {'t': 'Header', 'c': [2, ['source-mdhtml-content', [], []], []]},
+            render.raw_block('<a id="ark-root"></a>'),
+        ])
+        self.assertEqual([link['c'][2][0] for link in blocks[0]['c']],
+                         ['#ark-root', '#source-mdhtml-content', '#source-mdhtml-content-2', '#節'])
+        self.assertEqual(blocks[1]['c'], [{'t': 'Span', 'c': [[key, [], []], []]}
+                                          for key in ('ark-root', '節')])
+        self.assertEqual(blocks[2], {'t': 'Div', 'c': [['source-mdhtml-content', [], []], []]})
+        self.assertEqual(blocks[3]['c'][1][0], 'source-mdhtml-content-2')
+        self.assertEqual(blocks[4]['c'][0][0], 'ark-root-2')
+        self.assertEqual(report['heading_count'], 1)
+        self.assertFalse(any('raw HTML' in warning for warning in report['warnings']))
+
+    def test_other_raw_markup_stays_text(self):
+        markup = ['<a id="x" onclick="alert(1)"></a>', '<a href="/" id="x"></a>',
+                  '<a id="x" id="y"></a>', '<a id=""></a>', '<a id="x y"></a>',
+                  '<a id="x">text</a>', '<a name="x"></a>', '<a id="x"/>',
+                  '<a id="x"></a><script>alert(1)</script>', '<a id="x">']
+        blocks, report = self.transform([
+            *map(render.raw_block, markup),
+            {'t': 'Para', 'c': [render.raw_inline('<a id="x">'), {'t': 'Str', 'c': 'body'},
+                                render.raw_inline('</a>'), {'t': 'RawInline', 'c': ['tex', '<a id="y"></a>']}]},
+        ])
+        self.assertEqual([(b['t'], b['c'][1]) for b in blocks[:-1]], [('CodeBlock', m) for m in markup])
+        self.assertEqual(blocks[-1]['c'], [{'t': 'Str', 'c': text}
+                                           for text in ('<a id="x">', 'body', '</a>', '<a id="y"></a>')])
+        self.assertTrue(any('raw HTML' in warning for warning in report['warnings']))
 
 
 @unittest.skipUnless(shutil.which('pandoc'), 'Pandoc is required for conversion checks')
@@ -130,6 +188,37 @@ Third destination.
         self.assertIn('source-mdhtml-example', fragments)
         self.assertIn('source-mdhtml-example-2', fragments)
         self.assertIn('日本語', fragments)
+
+    def test_readme_anchor_targets(self):
+        self.source.write_text('''# Document
+
+| Section | Link |
+|---|---|
+| Introduction | [Root](#ark-root) |
+
+<a id="ark-root"></a>
+
+## 2.2 Root
+
+[Next](#mdhtml-next) [Heading](#source-mdhtml-next)
+
+<a id="mdhtml-next"></a>
+
+## source-mdhtml-next
+
+<a id="unsafe" onclick="alert(1)"></a>
+''', encoding='utf-8')
+        result = self.render()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        doc = Document(self.output.read_text())
+        ids = [attrs['id'] for _, attrs in doc.elements if 'id' in attrs]
+        for identifier in ('ark-root', 'source-mdhtml-next', 'source-mdhtml-next-2'):
+            self.assertEqual(ids.count(identifier), 1)
+            self.assertIn('#' + identifier, doc.attributes('a', 'href'))
+        self.assertIn('source-mdhtml-next-2', doc.attributes('h2', 'id'))
+        self.assertNotIn('unsafe', ids)
+        self.assertIn('<a id="unsafe" onclick="alert(1)"></a>', ''.join(doc.text))
+        self.assertNotIn('<a id="ark-root">', ''.join(doc.text))
 
     def test_unrendered_local_asset_cannot_be_overwritten(self):
         image = self.root / 'drawing.svg'

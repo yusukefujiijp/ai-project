@@ -1,4 +1,4 @@
 interface:
   display_name: "判断表 / decision-answers"
-  short_description: "Yes／Noの判断表を出し、人間の答えを読む"
-  default_prompt: "$decision-answers を使い、判断表を出す・読む場面では、次の指示文を読んで従ってください。直接利用できない場合は、指示文を全文読んで適用してください。読めなければ、内容を推測せず、指示文の本文を貼ってもらってください。\nhttps://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md\nhttps://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md"
+  short_description: "提案ごとに許可の範囲を示す判断表を出し、人間の答えを読む"
+  default_prompt: "$decision-answers を使い、判断表を出すときも答えを読むときも、次の human-decisions.md を全文読み、表の使い分け、タップカード、未回答の扱いに従ってください。正本が読めなければ推測せず、全文を貼ってもらってください。\nhttps://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md\nhttps://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md\nスキルを直接利用できない場合は、次の SKILL.md を全文読んで適用してください。\nhttps://github.com/yusukefujiijp/ai-project/blob/main/skills/decision-answers/SKILL.md"
