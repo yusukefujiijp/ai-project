@@ -3,19 +3,21 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_doc_versions as cdv  # noqa: E402
 
 
-def repo(files: dict[str, str]) -> tempfile.TemporaryDirectory:
+def repo(files: dict[str, str], *, use_git: bool = True) -> tempfile.TemporaryDirectory:
     tmp = tempfile.TemporaryDirectory()
     root = Path(tmp.name)
     for rel, text in files.items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text(text, encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    if use_git:
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
     return tmp
 
 
@@ -24,8 +26,15 @@ def doc(version: str, expected: str, last: str) -> str:
 
 
 class DocVersions(unittest.TestCase):
+    def test_only_tracked_documents_are_checked(self):
+        with repo({"tracked.md": "EOF::X::v001"}) as tmp:
+            root = Path(tmp)
+            (root / "draft.md").write_text("EOF::X::v001", encoding="utf-8")
+            (problem,) = cdv.check(root, root / "none.txt")
+            self.assertIn("tracked.md -> versioned-eof", problem)
+
     def run_check(self, files, baseline_text="", versioned_text=None):
-        with repo(files) as tmp:
+        with repo(files, use_git=False) as tmp, patch.object(cdv, "tracked_files", return_value=sorted(files)):
             baseline = Path(tmp) / "baseline.txt"
             baseline.write_text(baseline_text, encoding="utf-8")
             versioned = Path(tmp) / "versioned.txt"
@@ -152,7 +161,7 @@ HEADER = "# shrink-only\n"
 
 class VersionedEofRatchet(unittest.TestCase):
     def run_check(self, files, versioned_text):
-        with repo(files) as tmp:
+        with repo(files, use_git=False) as tmp, patch.object(cdv, "tracked_files", return_value=sorted(files)):
             versioned = Path(tmp) / "versioned.txt"
             versioned.write_text(versioned_text, encoding="utf-8")
             return cdv.check(Path(tmp), Path(tmp) / "none.txt", versioned)

@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_version_citations as cvc  # noqa: E402
@@ -11,14 +12,15 @@ SCRIPT = Path(__file__).resolve().parents[1] / "check_version_citations.py"
 CITE = "共通の書式は [decision-answers.md](decision-answers.md) v003 が所有する。\n"
 
 
-def repo(files: dict[str, str]) -> tempfile.TemporaryDirectory:
+def repo(files: dict[str, str], *, use_git: bool = True) -> tempfile.TemporaryDirectory:
     tmp = tempfile.TemporaryDirectory()
     root = Path(tmp.name)
     for rel, text in files.items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text(text, encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    if use_git:
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
     return tmp
 
 
@@ -29,7 +31,7 @@ def doc(body: str, version: str | None = None) -> str:
 
 class VersionCitations(unittest.TestCase):
     def run_check(self, files, baseline_text=""):
-        with repo(files) as tmp:
+        with repo(files, use_git=False) as tmp, patch.object(cvc, "tracked_files", return_value=sorted(files)):
             baseline = Path(tmp) / "baseline.txt"
             baseline.write_text(baseline_text, encoding="utf-8")
             return cvc.check(Path(tmp), baseline)
