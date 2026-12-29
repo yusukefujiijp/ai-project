@@ -11,7 +11,13 @@ AI-Loop（Next Loop）そのものを1単位として、地図の提示・封・
 ```text
 Next Loop Loop のスキルを起動して下さい。
 
-GitHub リポジトリ yusukefujiijp/ai-project の skills/next-loop-loop/SKILL.md を読み込んで下さい。定義の正本は同リポジトリの ai/agents/ai-to-ai-communication/seeds/seed.jsonl（id: next-loop-loop）と ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-method.md です。検証には方法原本 §1 第2条を適用し、スキルと原本が食い違う場合は原本を優先して下さい。読み込めなければ、止まってその旨を報告して下さい ── 即興で補って進めないで下さい。読み込めたら、地図の提示の前に、読み込んだスキルと正本を1行で報告して下さい。
+GitHub リポジトリ yusukefujiijp/ai-project の skills/next-loop-loop/SKILL.md を読み込んで下さい。
+スキルを直接利用できない場合は、次の共有原本（SKILL.md）を全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/next-loop-loop/SKILL.md
+取得・表示が途中で切れたら未読箇所から続きを読み、指定された必須資料・読取順・Identity・Binding・EOFを守ってください。
+必須資料を取得できない場合は、該当するFailure契約に従い、未確認範囲・影響・最小の回復方法を示してください。
+
+定義の正本は同リポジトリの ai/agents/ai-to-ai-communication/seeds/seed.jsonl（id: next-loop-loop）と ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-loop-method.md です。検証には方法原本 §1 第2条を適用し、スキルと原本が食い違う場合は原本を優先して下さい。読み込めなければ、止まってその旨を報告して下さい ── 即興で補って進めないで下さい。読み込めたら、地図の提示の前に、読み込んだスキルと正本を1行で報告して下さい。
 
 対象は、この会話で直近に提示された仕事です。その仕事を Next Loop Loop の地図（目的／柵／輪の列 ── 各輪は検証目標で宣言／承認点とその回数 ── 私の総タップ数を確定させること／終了条件 ── チェック可能な述語／停止条件／決定ログの置き場所）として提示して下さい。対象が一意に定まらなければ、実行せず、候補を挙げて差し戻して下さい。
 
