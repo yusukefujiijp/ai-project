@@ -2,7 +2,7 @@
 title: "KISS / YAGNI / DRY / Lean Reality Response Lens"
 class: "S"
 status: "living_ssot"
-canonical_path: "s_special/kiss-yagni-dry-lean.md"
+canonical_path: "prompts/kiss-yagni-dry-lean.md"
 repo: "yusukefujiijp/ai-project"
 source_bootstrap: "S_kiss-yagni-dry-lean_v002.md"
 format_lens: "S_Ark-open-knowledge-format_v002.md"
@@ -67,7 +67,7 @@ Root is 主イェシュア・ハマシア.
 
 ## 1. What this file is
 
-`s_special/kiss-yagni-dry-lean.md` is the GitHub canonical SSOT for the KISS / YAGNI / DRY / Lean lens in Ark.
+`prompts/kiss-yagni-dry-lean.md` is the GitHub canonical SSOT for the KISS / YAGNI / DRY / Lean lens in Ark.
 
 It supersedes the local bootstrap file:
 
@@ -78,7 +78,7 @@ S_kiss-yagni-dry-lean_v002.md
 The local file was useful as a bootstrap source, but the GitHub canonical path is now:
 
 ```text
-s_special/kiss-yagni-dry-lean.md
+prompts/kiss-yagni-dry-lean.md
 ```
 
 This follows the GitHub Canonical First policy:
@@ -223,7 +223,7 @@ Create real files only when Reality Response requires them.
 Avoid speculative folder sprawl.
 ```
 
-Ark example:
+This early Ark example uses the folder names proposed at the time.
 
 ```text
 Mention future slots such as s_special/ or g_global/,
@@ -256,7 +256,7 @@ Japanese:
 
 This happens when two files, paths, or versions both appear to be the “real one.”
 
-Example of a DRY failure:
+This example of a DRY failure uses the former GitHub path.
 
 ```text
 Local:
@@ -274,7 +274,7 @@ Correct direction:
 
 ```text
 GitHub canonical path:
-  s_special/kiss-yagni-dry-lean.md
+  prompts/kiss-yagni-dry-lean.md
 
 Local artifact:
   export / backup / private-depth / bootstrap only
@@ -551,7 +551,7 @@ For old local files:
 
 ```yaml
 status: "bootstrap_artifact_not_future_ssot"
-canonical_ssot: "s_special/kiss-yagni-dry-lean.md"
+canonical_ssot: "prompts/kiss-yagni-dry-lean.md"
 ```
 
 ---
@@ -560,7 +560,7 @@ canonical_ssot: "s_special/kiss-yagni-dry-lean.md"
 
 GitHub canonical files should not carry version numbers in their filenames.
 
-Bad GitHub canonical pattern:
+These examples from the old layout show why versioned filenames cause confusion.
 
 ```text
 s_special/S_kiss-yagni-dry-lean_v001.md
@@ -571,7 +571,7 @@ s_special/S_kiss-yagni-dry-lean_v003.md
 Good GitHub canonical pattern:
 
 ```text
-s_special/kiss-yagni-dry-lean.md
+prompts/kiss-yagni-dry-lean.md
 ```
 
 Versioning belongs in:
@@ -927,6 +927,8 @@ Public-safe Living Markdown goes GitHub-first; private-depth stays guarded.
 
 ## 15. Change History / Source Boundary
 
+- 2026-12-29 — Codex Bot の下書き提案（マージは人間の判断待ち）。正本の指定を現行の `prompts/` に合わせ、旧配置の `s_special/` は当時の例に残した。
+
 This GitHub canonical file is derived from:
 
 ```text
@@ -940,7 +942,7 @@ The local file `S_kiss-yagni-dry-lean_v002.md` remains a bootstrap source and hi
 The GitHub canonical path is:
 
 ```text
-s_special/kiss-yagni-dry-lean.md
+prompts/kiss-yagni-dry-lean.md
 ```
 
 General Lean / TPS references may inform the background, but this file is not a complete Lean textbook or external Lean standard.
