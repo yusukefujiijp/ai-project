@@ -52,6 +52,47 @@ class CountClaims(unittest.TestCase):
         self.assertIn("states 1 skills", problem)
         self.assertIn("links 2", problem)
 
+    def check_hub(self, total=3, active=2, legacy=1, extra_row=""):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build(root, 3, total)
+            (root / "skills/README.md").write_text(
+                "## 2. Available skills\n\n"
+                f"掲載する共有Skillは{total}件（現用{active}件と、後継行から参照する旧版の読取案内{legacy}件）。"
+                "旧名は[案内](alias/README.md)へ。\n\n"
+                "| Skill | 使用場面 | 入口・手順 |\n|---|---|---|\n"
+                "| A / a | x | [README・Query](a/README.md) / [SKILL.md](a/SKILL.md) "
+                " / [旧版の読取案内](old/README.md) |\n"
+                "| B / b | x | [README・Query](b/README.md) / [SKILL.md](b/SKILL.md) |\n"
+                f"{extra_row}\n## 3. Next\n| C | x | [README](other/README.md) |\n",
+                encoding="utf-8",
+            )
+            return cc.check(root, root / "none.txt")
+
+    def test_wrong_breakdown_fails_even_when_the_total_matches(self):
+        problems = self.check_hub(active=1, legacy=2)
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(any("現用1件" in p and "現用2件" in p for p in problems))
+        self.assertTrue(any("旧版の読取案内2件" in p and "旧版の読取案内1件" in p for p in problems))
+
+    def test_new_skill_with_only_total_updated_fails(self):
+        row = "| C / c | x | [README・Query](c/README.md) / [SKILL.md](c/SKILL.md) |\n"
+        (problem,) = self.check_hub(total=4, extra_row=row)
+        self.assertIn("現用2件", problem)
+        self.assertIn("現用3件", problem)
+        self.assertEqual(self.check_hub(total=4, active=3, extra_row=row), [])
+
+    def test_multiple_links_to_each_directory_count_once(self):
+        row = "| See also | x | [SKILL.md](a/SKILL.md) / [旧版の読取案内](old/README.md) |\n"
+        self.assertEqual(self.check_hub(extra_row=row), [])
+
+    def test_another_legacy_guide_only_changes_the_legacy_count(self):
+        row = "| See also | x | [SKILL.md](b/SKILL.md) / [旧版の読取案内](older/README.md) |\n"
+        (problem,) = self.check_hub(total=4, extra_row=row)
+        self.assertIn("旧版の読取案内1件", problem)
+        self.assertIn("旧版の読取案内2件", problem)
+        self.assertEqual(self.check_hub(total=4, legacy=2, extra_row=row), [])
+
     def test_baseline_tolerates_known_stale_claim_and_flags_fixed_one(self):
         known = "ai/agents/muse/CONTROL.md\tsuccess-cases\t2\n"
         self.assertEqual(self.run_check(2, 2, known), [])
