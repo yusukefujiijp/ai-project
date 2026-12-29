@@ -1,27 +1,32 @@
 ---
 title: "herd-cards/ ── 復活の群れカード（収蔵）"
-version: "v007"
+version: "v008"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/README.md"
 role: "Canonical storage of the herd cards — the production wing of the Herd LANE; the lane's charter and design law live in its house (tower/lane/herd-lane/)"
 status: "active — storage created 2026-10-27; v006 (2026-12-05) migrated the charter to the Herd LANE house and added this front matter; v007 (2026-12-20) stored the adopted deck as herd-cards.html and unified version information into VERSIONS.md"
 created: "2026-10-27"
-updated: "2026-12-20"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS::v007"
+expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS"
 ---
 
 # 復活の群れカード（収蔵）
 
 AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典としての収蔵場所。
 
-- `herd-cards.html` ── **現在の採用形**（版番号なしの正規名）。実験デッキ v029 と同一内容で、2026-12-07 に採用が確定した形。版の情報（現在・各版の変更・実機判定・節目）は [VERSIONS.md](VERSIONS.md) が所有する。
-- `herd-cards_v003.html` ── 全7枚（No.0〜No.6）。スプライトを内蔵した単一HTMLで、単体で完結する。初期の本編（収蔵線）の最終版。
-- `herd-cards_v002.html` ── 前版。
-- `herd-cards_v001.html` ── 初版（収蔵時の版）。
-- `experiments/` ── 実験レーン。「1カード×1アイデア」を全部入りの一枚にした実験デッキと、その設計原則・Bottleneck地図。本編とは別に、壊してよい場所。実験デッキの版列・現在地・実機判定は [VERSIONS.md](VERSIONS.md) が所有する（本書は版の現行表現を持たない）。
+- [herd-cards.html](herd-cards.html) ── **現在の採用形**（版番号なしの正規名）。全7枚のカードを収めた単一 HTML。
+- [experiments/](experiments/) ── 実験デッキの設計原則と Bottleneck 地図。
+- [brushup/](brushup/) ── 単体で手直ししたカードの HTML（No.0・3・4・5）。
+
+初期の本編3件、実験デッキ19件、単体版4件は 2026-12-26 の整理で削除した。各版の所在・変更・実機判定と Git 履歴からの取得方法は [VERSIONS.md](VERSIONS.md) が所有する。
+
 - 各カードは、実在の性能の写像としてのステータス、バイオミミクリーの特技、そして記録に基づく絶滅した理由を持つ。
 - 仮説の正典は [../../CONCEPT.md](../../CONCEPT.md)、設計の正典は [../../tower/lane/herd-lane/DESIGN-LAW.md](../../tower/lane/herd-lane/DESIGN-LAW.md)（Herd LANE の家に収蔵）。
-- 生成元はローカルの `workspace/herd-cards/build_cards.py`。版名は _vNNN 採番に従う。
+- 初期の本編の生成元はローカルの `workspace/herd-cards/build_cards.py`。版名は `_vNNN` 採番に従う。
+
+## 収蔵・更新・検証の記録
+
+以下のファイル名と収蔵状況は各記録の時点のもの。
 
 収蔵： 2026-10-27（Task 6 ── 共有の「器」として。消えない場所に、完全な単位で置く）
 更新： 2026-10-30、v002 ── 監査の深掘りを受け、特技の文章を2件だけ深くした（No.0 に足裏で大地の振動を聞く実在の感覚を追記、No.5 に機械の翼の物語を明記）。スプライトには触れていない。
@@ -82,7 +87,7 @@ AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典と�
 
 本書に内包されていたレーン憲章（2026-11-15、仕様002により独立ファイル LANE.md から内包）は、2026-12-05、Herd LANE の家（[tower/lane/herd-lane/README.md](../../tower/lane/herd-lane/README.md)）の新設に伴い、家へ移転した ── 仕様002 §4 の追随の完了である。憲章の本文は家が所有し、本書は成果物（カード収蔵）の入口として、憲章を複製しない。
 
-設計法則の原本も同日、家の root から家へ移転した： [../../tower/lane/herd-lane/DESIGN-LAW.md](../../tower/lane/herd-lane/DESIGN-LAW.md)（v003、内容は無変更）。
+設計法則の原本も同日、家の root から家へ移転した： [../../tower/lane/herd-lane/DESIGN-LAW.md](../../tower/lane/herd-lane/DESIGN-LAW.md)（内容は無変更）。
 
 ## 版と変更
 
@@ -93,5 +98,6 @@ AI-Mammoth が YusukeJP と作る「絶滅種×AI」カード集の、正典と�
 - v005（2026-11-27）: 「Feedback」の定義を §4 の約束に明記した（YusukeJP との共有語として）。本文の他の部分は v004 のまま保持する。
 - v007（2026-12-20）: 束A の実施 ── `herd-cards.html`（v029 由来）を現在の採用形として追加し、版の索引 VERSIONS.md を新設。本書の地図（収蔵線 v003 の「現在の版」表記と、実験デッキの現行表現）を索引へのポインタへ置き換えた。本文の他の部分は v006 のまま保持する。
 - v006（2026-12-05）: レーン憲章を Herd LANE の家（tower/lane/herd-lane/README.md）へ移転し、本書の憲章の節を家へのポインタに置き換えた。あわせて設計法則の住所変更（家の root → 家）に伴い、本書のポインタを新住所へ更新した。本文の他の部分は v005 のまま保持する。
+- v008（2026-12-29）: 採用形と各フォルダの案内を現存ファイルに合わせ、旧版の取得先を版索引に示した。EOF を版数なしに移行した。Codex Bot の下書き提案（マージは人間の判断待ち）。
 
-EOF::AI_MAMMOTH_HERD_CARDS::v007
+EOF::AI_MAMMOTH_HERD_CARDS
