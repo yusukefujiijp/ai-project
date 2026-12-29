@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.23-candidate"
+version: "v004.24-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-12-15"
+updated: "2026-12-29"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-29: 第6.2節に、タップカードが使えるときは Next Query をカードの選択肢（推奨を先頭）で示し、カードが使えないときだけコピー用コードブロックを使う規則を1段落追加（Decision-kaizen-20261229-5）。三節構成とコピー範囲の定義は変えない。"
   - "2026-12-15: Add one non-boot pointer in section 6.2 to the shared improve-table convention, next to the decision-answers pointer (Improve-chief-20261215-7 #1). Not a startup read; no other AGENTS text changes."
   - "2026-12-05: Point section 6.2 at the shared decision-answers convention only when a Yes/No table is issued or read (STR-028). Not a startup read."
   - "2026-12-05: Retire the q shorthand convention (STR-027). Startup no longer requires keybindings/README.md. Preserve prior patch records, full Next Query presentation, and Human choice."
@@ -456,6 +457,8 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 現在のGoalに沿う有効な次の接続がある通常の継続回答では、そのまま使えるNext Queryの提示を原則とする。回答を書き終えたこと、質問がないこと、保存が未承認であることだけを理由にNoneにしない。現在の委任内で遂行できる工程は先に完了し、Humanの判断、意味の擦り合わせ、Mode変更、別の機会への再接続が必要なら、その次の到達点までを依頼全文にする。Next Stepで進行を勧めた接続を、Next Queryで消さない。
 
 継続依頼文は、【Next Query】に、そのまま送れる一件の推奨依頼全文を一つのtextコードブロックで示す。同Thread宛てを含め、通常のNext Queryで依頼本文を提示する時は、見出しとコードブロックの間に、コード化しない独立行で「宛先：」に続けて正式な宛先を記す。コピー本文内にも同じ宛先を含め、内外の対象を一致させる。依頼本文そのものを意味のまとまりで箇条書きにし、本文に属するTitle・宛先・Version等も同じコピー単位に含める。外側のラベルだけを箇条書きにしたり、本文を複数のコピー領域へ分割したりしない。コード・引用・厳密な構文は保持し、必要な囲み方とコピー範囲は第6.1節に従う。説明・根拠・注意・保存報告は先に置き、最後のブロック後に追記しない。既存Queryを再利用する場合も現在のGoal・対象・Modeへ照合し、依頼全文を今回のNext Queryへ再掲する。「前のQueryを使う」等の履歴参照だけで代替しない。
+
+タップカード（タップして答える質問カード）が使えるときは、Next Query をそのカードの選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、コピー用のコードブロックを使う。
 
 ここでいう宛先は、提示した依頼を直接受け取り、その仕事を担う相手である。本文中で言及する別AI、作成するPromptの想定受信者、操作・調査の対象とは区別する。別AI向け本文の作成を依頼する場合、現在のQueryは作成担当へ宛て、成果物の受け手は本文中で別に明示する。同Threadでも、確認できるThread名等を添え、コピー後にも直接の受取人を判別できるようにする。
 
