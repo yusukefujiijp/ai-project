@@ -6,13 +6,15 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 from pathlib import Path
 
+from ark_harness import review
 from ark_harness.__main__ import main as cli_main
 from ark_harness.contracts import Evidence, Finding, LineRange, Output, ReadMark, Request, Result, SourceInput
 from ark_harness.review import add_tree, bundle, finish, ingest, load_run, mark_read, pause, resume, start, verified_sources
-from ark_harness.sources import json_bytes, read_coverage, sha256
+from ark_harness.sources import json_bytes, read_coverage, read_model, sha256
 from test_sources import FIXTURE, snapshot, source
 
 
@@ -38,6 +40,14 @@ execute_target_code = false
         self.run = start(self.run_root, self.profile, self.request, snapshot(), "f" * 40)
 
     def cli(self, *args, input_bytes=None):
+        # State transitions need the real parser, lock and filesystem, but no new interpreter.
+        stdout, stderr = io.StringIO(), io.StringIO()
+        stdin = io.StringIO((input_bytes or b"").decode("utf-8"))
+        with patch("sys.stdin", stdin), redirect_stdout(stdout), redirect_stderr(stderr):
+            code = cli_main(args)
+        return subprocess.CompletedProcess(args, code, stdout.getvalue(), stderr.getvalue())
+
+    def cli_process(self, *args, input_bytes=None):
         env = os.environ.copy()
         env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
         env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -86,9 +96,9 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             with self.subTest(mode=mode):
                 root = self.root / ("transport-" + mode)
                 start(root, self.profile, self.request, snap, "f" * 40)
-                result = self.cli("ingest", "--run", str(root), "--input",
-                                  str(input_path) if mode == "file" else "-",
-                                  input_bytes=payload if mode == "stdin" else None)
+                result = self.cli_process("ingest", "--run", str(root), "--input",
+                                          str(input_path) if mode == "file" else "-",
+                                          input_bytes=payload if mode == "stdin" else None)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 records = verified_sources(root, load_run(root)).sources
                 self.assertEqual(len(records), 1)
@@ -104,12 +114,12 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         request_path.write_bytes(json_bytes(self.request))
         tree_path.write_bytes(json_bytes(snapshot()))
         root = self.root / "cli-start"
-        result = self.cli("start", "--run", str(root), "--profile", str(self.profile),
+        result = self.cli_process("start", "--run", str(root), "--profile", str(self.profile),
             "--request", str(request_path), "--tree", str(tree_path), "--tool-commit", "f" * 40)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(load_run(root).snapshot_commit, FIXTURE["commit"])
         invalid_root = self.root / "double-stdin"
-        rejected = self.cli("start", "--run", str(invalid_root), "--profile", str(self.profile),
+        rejected = self.cli_process("start", "--run", str(invalid_root), "--profile", str(self.profile),
             "--request", "-", "--tree", "-", "--tool-commit", "f" * 40,
             input_bytes=json_bytes(self.request))
         self.assertEqual(rejected.returncode, 2, rejected.stderr)
@@ -122,6 +132,55 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         result = self.cli("ingest", "--run", str(self.run_root), "--input", "-",
                           input_bytes=b'{"schema_version":')
         self.assertEqual(result.returncode, 2)
+        self.assertEqual(self.business_files(), before)
+
+    def test_ingest_batch_loads_snapshots_once_and_matches_individual_ingests(self):
+        other = self.root / "individual"
+        start(other, self.profile, self.request, snapshot(), "f" * 40)
+        inputs = [source(path) for path in FIXTURE["files"]]
+        expected = [ingest(other, item) for item in inputs]
+        with patch.object(review, "snapshots", wraps=review.snapshots) as load:
+            self.assertEqual(review.ingest_many(self.run_root, inputs), expected)
+            load.assert_called_once()
+        self.assertEqual((self.run_root / "sources.json").read_bytes(), (other / "sources.json").read_bytes())
+        verified_sources(self.run_root, load_run(self.run_root))
+
+    def test_ingest_batch_preserves_order_marks_and_idempotence(self):
+        existing = ingest(self.run_root, source())
+        mark_read(self.run_root, ReadMark(source_id=existing, ranges=[LineRange(start=1, end=1)],
+                                         reviewer="test", note="first line"))
+        new = self.root / "new.json"
+        new.write_bytes(json_bytes(source("AGENTS.md")))
+        args = ("ingest", "--run", str(self.run_root), "--input", str(new),
+                "--input", "-", "--input", str(new))
+        result = self.cli(*args, input_bytes=json_bytes(source()))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        added = f"{self.run.snapshot_commit}:AGENTS.md"
+        self.assertEqual(json.loads(result.stdout), {"source_ids": [added, existing, added]})
+        records = verified_sources(self.run_root, load_run(self.run_root)).sources
+        self.assertEqual([s.source_id for s in records], [existing, added])
+        self.assertEqual([read_coverage(s) for s in records], ["partial-declared", "not-declared"])
+        events = [json.loads(line) for line in (self.run_root / "events.jsonl").read_text().splitlines()]
+        self.assertEqual([e["detail"] for e in events if e["kind"] == "ingest"], [existing, added])
+        before = self.business_files()
+        self.assertEqual(self.cli(*args, input_bytes=json_bytes(source())).returncode, 0)
+        self.assertEqual(self.business_files(), before)
+
+    def test_ingest_batch_validates_every_input_before_writing(self):
+        first = self.root / "first.json"
+        first.write_bytes(json_bytes(source()))
+        before = self.business_files()
+        for payload in (b"{", json_bytes(source(content="corrupt duplicate")),
+                        json_bytes(source("AGENTS.md", commit="3" * 40))):
+            with self.subTest(payload=payload):
+                result = self.cli("ingest", "--run", str(self.run_root), "--input", str(first),
+                                  "--input", "-", input_bytes=payload)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(self.business_files(), before)
+        result = self.cli("ingest", "--run", str(self.run_root), "--input", "-", "--input", "-",
+                          input_bytes=json_bytes(source()))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("stdin", json.loads(result.stderr)["detail"])
         self.assertEqual(self.business_files(), before)
 
     def assert_closed_run(self, outcome):
@@ -202,6 +261,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         commands = [
             (("status",), None),
             (("show", "--source-id", record.source_id), None),
+            (("check-link", "--source-id", record.source_id, "--href", "README.md"), None),
             (("ingest", "--input", "-"), json_bytes(source(record.path))),
             (("finish", "--input", "-"), json_bytes(partial)),
         ]
@@ -217,14 +277,15 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
     def test_cli_finish_codes_and_written_results_stay_distinct(self):
         self.populate(read=False)
         proposed = self.result()
-        rejected = self.cli("finish", "--run", str(self.run_root), "--input", "-",
-                            input_bytes=json_bytes(proposed))
+        rejected = self.cli_process("finish", "--run", str(self.run_root), "--input", "-",
+                                    input_bytes=json_bytes(proposed))
         self.assertEqual(rejected.returncode, 1, rejected.stderr)
         self.assertEqual(load_run(self.run_root).state, "active")
         self.assertEqual(json.loads((self.run_root / "result.json").read_bytes()), proposed.to_dict())
         validation = json.loads((self.run_root / "validation.json").read_bytes())
         self.assertEqual(json.loads(rejected.stdout), validation)
-        self.assertTrue(any(check["status"] == "fail" for check in validation["checks"]))
+        self.assertTrue(any(check["code"] == "required-read" and check["status"] == "fail"
+                            for check in validation["checks"]))
         before = self.business_files()
         malformed = self.cli("finish", "--run", str(self.run_root), "--input", "-", input_bytes=b"{")
         self.assertEqual(malformed.returncode, 2)
@@ -258,7 +319,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             code = cli_main(["finish", "--run", str(self.run_root), "--input", str(input_path)])
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(errors.getvalue())["error"], "BrokenPipeError")
-        status = self.cli("status", "--run", str(self.run_root))
+        status = self.cli_process("status", "--run", str(self.run_root))
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertEqual(json.loads(status.stdout)["run"]["state"], "partial")
         self.assertEqual(json.loads((self.run_root / "result.json").read_bytes()), proposed.to_dict())
@@ -292,6 +353,48 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immutable"):
             load_run(self.run_root)
 
+    def test_bundle_streams_large_output_and_returns_zip_digest(self):
+        self.populate()
+        result = self.result()
+        path = self.run_root / result.outputs[0].path
+        data = bytes(range(256)) * 4096 + b"tail"
+        path.write_bytes(data)
+        result.outputs[0].sha256 = sha256(data)
+        destination = self.root / "large.zip"
+        read_bytes = Path.read_bytes
+
+        def guard(file):
+            if file in (path, destination):
+                self.fail(f"whole file read: {file}")
+            return read_bytes(file)
+
+        with patch.object(Path, "read_bytes", guard), patch.object(zipfile.ZipFile, "read",
+                                                                  side_effect=AssertionError("whole member read")):
+            self.assertTrue(finish(self.run_root, result).passed)
+            receipt = bundle(self.run_root, destination)
+        self.assertEqual(receipt["sha256"], sha256(destination.read_bytes()))
+        with zipfile.ZipFile(destination) as archive:
+            self.assertEqual(archive.read(result.outputs[0].path), data)
+
+    def test_bundle_readback_detects_different_lengths_and_corrupt_crc(self):
+        from ark_harness.review import BUNDLE_CHUNK, _verify_bundle
+
+        destination = self.root / "check.zip"
+        name = "deliverables/result"
+        data = b"x" * BUNDLE_CHUNK
+        with zipfile.ZipFile(destination, "w") as archive:
+            archive.writestr(name, data)
+        path = self.run_root / name
+        altered = b"y" + data[1:]
+        for changed in (data[:-1], data + b"x", altered):
+            path.write_bytes(changed)
+            with self.assertRaisesRegex(ValueError, "member differs"):
+                _verify_bundle(destination, self.run_root, [name])
+        # The extracted bytes would now match the original, but the ZIP checksum is stale.
+        destination.write_bytes(destination.read_bytes().replace(data, altered, 1))
+        with self.assertRaisesRegex(ValueError, "readback failed"):
+            _verify_bundle(destination, self.run_root, [name])
+
     def test_complete_html_and_readback_bundle(self):
         self.populate()
         self.assertTrue(finish(self.run_root, self.result()).passed)
@@ -310,6 +413,26 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed"):
             bundle(self.run_root, self.root / "changed.zip")
 
+    def test_ingest_and_check_link_parse_each_tree_once_per_command(self):
+        historical = "a" * 40
+        add_tree(self.run_root, snapshot(commit=historical))
+
+        def assert_trees_read_once(read):
+            files = [call.args[1] for call in read.call_args_list]
+            self.assertEqual(files.count("tree.json"), 1)
+            self.assertEqual(files.count(f"trees/{historical}.json"), 1)
+
+        with patch("ark_harness.review.read_model", wraps=read_model) as read:
+            sid = ingest(self.run_root, source(commit=historical))
+            assert_trees_read_once(read)
+            read.reset_mock()
+            with patch("ark_harness.__main__.emit") as emit:
+                code = cli_main(["check-link", "--run", str(self.run_root),
+                                 "--source-id", sid, "--href", "README.md"])
+            self.assertEqual(code, 0)
+            self.assertEqual(emit.call_args.args[0][0]["detail"], historical + ":README.md")
+            assert_trees_read_once(read)
+
     def test_historical_snapshot_keeps_own_version(self):
         historical = "a" * 40
         add_tree(self.run_root, snapshot(commit=historical))
@@ -320,10 +443,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
     def test_cli_resume_in_fresh_process(self):
         self.populate()
         pause(self.run_root, "process-boundary test")
-        env = os.environ.copy()
-        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
-        result = subprocess.run([sys.executable, "-m", "ark_harness", "resume", "--run", str(self.run_root),
-                                 "--authority", "existing test authority"], env=env, text=True, capture_output=True)
+        result = self.cli_process("resume", "--run", str(self.run_root), "--authority", "existing test authority")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(load_run(self.run_root).state, "active")
 
@@ -342,7 +462,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             for args in (("note", "--kind", "fetch-failed", "--detail", "unavailable source"),
                          ("status",), ("show", "--source-id", source_id)):
                 with self.subTest(command=args[0]):
-                    result = self.cli(args[0], "--run", str(self.run_root), *args[1:])
+                    result = self.cli_process(args[0], "--run", str(self.run_root), *args[1:])
                     self.assertEqual(result.returncode, 2)
                     self.assertIn("another command", json.loads(result.stderr)["detail"])
                     self.assertEqual(self.business_files(), before)
