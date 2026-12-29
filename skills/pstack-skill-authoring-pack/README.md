@@ -8,17 +8,27 @@ Ark Project の AI 側がスキルを新規作成・改訂する前に、pstack�
 
 ## 起動 Query
 
+- 共有版は [SKILL.md](SKILL.md) の `name` と同じハイフン表記で、`$pstack-skill-authoring-pack` と呼び出します。
+- Muse ローカル版の保存先は `~/workspace/custom-skills/pstack_skill_authoring_pack/SKILL.md` です。共有版の利用にこの配置は不要です。
+
 短い形（家の定型）:
 
-```
-スキル作成の前に、pstack スキル作成パックを熟読して下さい。
+```text
+スキル作成の前に、pstack スキル作成パック（$pstack-skill-authoring-pack）を熟読して下さい。
+直接利用できない場合は、次の共有原本を開き、SKILL.md を全文読んで適用して下さい。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/pstack-skill-authoring-pack/SKILL.md
+必須の原本は索引の順に読んで下さい。表示切れは未読箇所から補い、取得できなければ不足箇所と影響、再開に必要な資料を示して下さい。
 ```
 
 対象を指定する形:
 
-```
-スキル作成の前に、pstack スキル作成パック（~/workspace/custom-skills/pstack_skill_authoring_pack/SKILL.md）を熟読し、その順序で原本を読み、家の形（README＋SKILL.md＋skill.yaml＋agents/openai.yaml、雛形はパックの template/）で作成して下さい。
+```text
 対象スキル: （作るスキルの名前と目的をここに）
+作成前に $pstack-skill-authoring-pack を使って下さい。直接利用できない場合は、次の共有原本を開き、SKILL.md を全文読んで適用して下さい。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/pstack-skill-authoring-pack/SKILL.md
+必須の原本は索引の順に読み、各原本が指定する文書の識別情報・適用条件・末尾（EOF）を確認して下さい。
+表示切れは未読箇所から補い、取得できなければ不足箇所と影響、再開に必要な資料を示して下さい。
+読了後、パック同梱の template/ を雛形に、家の形（README.md＋SKILL.md＋skill.yaml＋agents/openai.yaml）で対象スキルを作成して下さい。
 ```
 
 ## 携行形 ── スキルを読めない AI へ渡す形
