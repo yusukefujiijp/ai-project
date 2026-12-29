@@ -1,24 +1,40 @@
 ---
 title: "いまの状態（公開してよい範囲）"
 canonical_path: "ai/agents/grok-bot/state.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
-updated: "2026-12-05"
-expected_eof: "EOF::ARK_GROK_BOT_STATE::v001"
+updated: "2026-12-29"
+expected_eof: "EOF::ARK_GROK_BOT_STATE::v002"
 ---
 
 # いまの状態
 
-更新: 2026-12-05（日本時間）。公開してよいことだけを書く。詳細なメール作業や私的な言葉は載せない。
+更新: 2026-12-29（日本時間）。公開してよいことだけを書く。詳細なメール作業や私的な言葉は載せない。
 
 ## 体制
 
 - Botの名簿は [charter.md](charter.md#体制) が原本
-- 会議は毎日 18:00（日本時間）の1回だけ、1対1（恒久。使用量切れを先に見込む「想定内化」）。印は `👥【会議室: YYYY/MM/DD HH:MM】`。報告の先頭は「あなたが決めること」
+- いまの役割（2026-12-29）
+  - Chief Bot：司令塔。毎日 18:00（日本時間）の定例を進行する
+  - samwise：コードベースの庭番
+  - Egg Bot：Bot設計係
+  - Kaizen Bot：第三者の監査。週1回 月曜 12:00（日本時間）の点検とダッシュボード
+  - PR-Merge Bot：本人の Yes がある PR を、[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)に沿ってマージする
+  - Harvest Bot：週次使用量リセット（金曜 18:14 JST）の前に、木曜 20:00 と金曜 13:00 に使用量を確認し、使用済み 90% 未満なら事前承認済みの読み取り専用メニューを回す
+  - Codex Bot：2026-12-28 に新設。OpenAI Codex CLI（`/home/box/.local/bin/codex`）で ai-project を整える。平日 12:30（日本時間）に3つのメニューをすべて回し、下書き PR を開く（[bots/codex.md](bots/codex.md)）
+  - Mail Bot：休止中
+- 会議は毎日 18:00（日本時間）の1回。Chief Bot が進行する。印は `👥【会議室: YYYY/MM/DD HH:MM】`。報告の先頭は「あなたが決めること」
+- 緊急会議の司会は、議題を出した Bot が務める（Decision-kaizen-20261229-2）。その Bot が各 Bot へ1対1で議題を送り、返事を集めてまとめ、本人へ報告する。毎日 18:00 の定例、承認や PR の扱いは変えない
 - 旧グループチャットは読み取り専用。新しい投稿はしない
-- 判断待ちボードの試行は、2026-12-14ごろまで機能を増やさず使われ方を見る
 - ボードを書き換えるのは Chief Bot。Chief が止まったときだけ Egg Bot（唯一の予備）。Mail Bot は読むだけ
 - Log Bot はまだ作らない（発動条件は [charter.md](charter.md)）
+
+## 最近の決定（2026-12-29）
+
+- マージ済み：#134、#130、#11、#67、#141（初穂の日報10件）、#142、#160
+- #142：CI の実行マシンは ARM（`ubuntu-24.04-arm`）。`main` への push では `test` だけが [tools/run_checks.sh](../../../tools/run_checks.sh) を回す。PR では8つのチェックが走る
+- #160：[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)に、初穂の日報（`daily-report/` の `*_hatsuho.html` を新規1ファイルだけ追加）の例外を足した
+- 緊急会議の司会は、議題を出した Bot が務める（Decision-kaizen-20261229-2）
 
 ## 最近の決定（2026-12-01）
 
@@ -40,13 +56,12 @@ expected_eof: "EOF::ARK_GROK_BOT_STATE::v001"
 
 ## 判断待ち（公開できる範囲）
 
-- なし。メール作業の残りは「保留」（時間が取れるまで。対象の名前や件数はここへ書かない）
+- メール作業の残りは「保留」（時間が取れるまで。対象の名前や件数はここへ書かない）
 - Log Bot は、発動条件が実際に起きるまで作らない
 
 ## 次の一手
 
-- 憲章スキルと会議ルーチンを、この原本と箱でそろえておく
-- 次の会議（18:00）を、モード判定つきで回す。トリガー式のルーチンは試す前（仕様は決めてある。作るのはユーザーの確認後）
 - 会議のあと、このファイルの公開できる部分を更新する
+- Codex Bot の下書き PR の仕分けと、文書の手入れを続ける
 
-EOF::ARK_GROK_BOT_STATE::v001
+EOF::ARK_GROK_BOT_STATE::v002
