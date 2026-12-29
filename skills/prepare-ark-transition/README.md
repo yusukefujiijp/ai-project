@@ -1,13 +1,15 @@
 ---
 title: "Ark Transition — 準備から受入れまでを、現在の権限でつなぐ"
-version: "v003"
+version: "v004"
 status: "active / Human-authorized"
-updated: "2026-10-27"
+updated: "2026-12-29"
 canonical_path: "skills/prepare-ark-transition/README.md"
-expected_eof: "EOF::PREPARE_ARK_TRANSITION_README::v003"
+expected_eof: "EOF::PREPARE_ARK_TRANSITION_README::v004"
 ---
 
 # Ark Transition
+
+**このページは通常の共有版 `$prepare-ark-transition` の入口です。** 元Threadの対話記録と次Threadへの移行を一括で計画する場合は、[Pilot の `$ark-transition`](../../.agents/skills/ark-transition/README.md) を明示的に選びます。
 
 目的は、Humanが移行のたびに資料を探し直し、複数Threadを往復し、同じ承認や説明を繰り返す負担を減らし、別AIが根拠から協働を再開できるようにすることです。計画、Source準備、承認済みの直接受渡し、Target自身の受入れ確認を、今回求められた到達点までつなぎます。
 
@@ -25,7 +27,19 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 ## 2. Copy & Paste — Transition Plan
 
-次の計画用Queryは本節を担当原本とし、Skills Hubから参照します。Current Contextが確定事項を供給し、Humanは現在の目的・変更点・Modeを伝えます。
+| 今回の目的 | 使う計画用Query |
+|---|---|
+| 引継ぎ原本の準備・保存と照合、必要に応じて送達・受入れ確認までを計画する | この節の共有版 `$prepare-ark-transition` |
+| 引継ぎに加え、元Threadの転機や訂正をGoogle Driveに残すか、保存先と閲覧範囲も含めて検討する | [Pilot の計画用Query `$ark-transition`](../../.agents/skills/ark-transition/README.md#2-共有して使う計画用query) |
+
+- **保存と送信**　両版とも計画用Queryだけでは保存・送信しません。引継ぎ原本の保存までの依頼では送信せず、Pilot で元Threadの記録だけを頼んだ場合は移行を始めません。
+- **受入れ確認**　両版とも、次Threadの受け手自身が目的・重要な訂正・次の一手を根拠に沿って説明できたかを応答から確かめます。Pilot での[対話記録](../../.agents/skills/ark-transition/references/thread-record.md)の再取得・検索・復元は、受入れとは別に確認します。
+
+Pilot は[初期設定](../../.agents/skills/ark-transition/agents/openai.yaml)で自動呼出しを無効にしています（`allow_implicit_invocation: false`）。リポジトリへの配置だけでは、各環境への登録、通常利用の切替、旧版の退役は確認できません。
+
+Pilot を選んだら、上表のQueryが指定する同じ固定commitから手順と同梱資料を読みます。共通移行契約は実行時の main で確認し、案件固有の固定参照を保ちます。資料が足りない場合も共有版へ自動で戻りません。
+
+**共有版の計画用Query** は本節を担当原本とし、Skills Hubから参照します。Current Contextが確定事項を供給し、Humanは現在の目的・変更点・Modeを伝えます。
 
 ```text
 - $prepare-ark-transition を使い、現在の文脈と最新のHuman指定・訂正に基づいて、今回の移行をPlan Modeで計画してください。現行Skill・共通契約・適用Runtimeに従い、確定事項・完了成果を活かして、今回求める到達点まで見通してください。
@@ -80,4 +94,8 @@ Skillを登録できないAIも共有本文を実際に読めます。Skill機�
 
 2026-10-10、Ark99:00のHuman Correctionにより、定型の資料選択・再構成計画・出力伝達・確認をSkillへ持たせ、呼出し文は現在の依頼とModeを伝える入口へ整理しました。Thread名のコピー面を準備元・受入れ先の両方に置く成立条件は[共通契約 §8](../../prompts/ai-next-thread-handoff.md#8-human-interface-and-accountable-delegation)が所有し、Skillは受入れ先が実際に読む起動本文への伝達を担います。特定Arkの起動元や現在の番号を汎用Skillへ固定せず、短いHuman入力からも必要な検討品質を保持します。文書と導入内容の確認は、実際の受入れ先の応答・Copy UI・往復負担の改善と区別します。
 
-EOF::PREPARE_ARK_TRANSITION_README::v003
+### 2026-12-29のPilotへの案内
+
+Codex Bot の下書き提案（マージは人間の判断待ち）。同名のArk Transitionを目的に応じて選べるよう、呼出し名と保存・受入れの確認範囲を示し、Pilot の計画用Queryへ案内しました。共有版の計画用Queryと既存の固定参照は保持しています。
+
+EOF::PREPARE_ARK_TRANSITION_README::v004
