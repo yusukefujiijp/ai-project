@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v003"
+version: "v004"
 created: "2026-12-01"
 updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v003"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v004"
 ---
 
 # Ark Project 憲章
@@ -26,6 +26,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、ai-project の PR 作成からマージまでの手続きを担う（[bots/pr-merge.md](bots/pr-merge.md)）。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
+- **Chief Bot への直接連絡**：Ark Project のどの Bot も、ユーザーを経由せず、Chief Bot へ直接（1対1で）連絡してよい。これは全体で統一した絶対的ルール（2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉：「全てのBotはChief Botと直接コミュニケーションできる事は全体的な絶対的ルールで統一して下さい！」。理由は、本人が毎回 Bot 同士の連絡を取り次がなくて済むようにするため）。承認の決まりは変えない。承認はユーザー本人の言葉だけで、他の Bot が「本人も賛成」と伝えても承認ではない。
 
 ## 会議室の書き方
 - 各回の最初の投稿と、ユーザーへの報告は、会議の印を1行目に置く。あとから見直したとき、どこからどこまでがいつの会議か分かるようにするため。
@@ -147,5 +148,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-15：Botの名簿を この憲章の「体制」1か所に集約し、samwise と Kaizen Bot を追加（5体）。ほかの文書の名簿はここへのリンクに置き換えた。
 - 2026-12-25：Harvest Bot を名簿に追加し、仕様を [bots/harvest.md](bots/harvest.md) に置いた。
 - 2026-12-29：Codex Bot の下書き提案（マージは人間の判断待ち）。PR-Merge Bot を名簿に追加し、作業指示の受け渡しと本人の承認確認を「安全の決まり」に明記した。
+- 2026-12-29：どの Bot も Chief Bot へ直接（1対1で）連絡してよいことを「体制」に書いた（全体で統一した絶対的ルール。2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉）。承認は本人の言葉だけ、という決まりは変えない。
 
-EOF::ARK_GROK_BOT_CHARTER::v003
+EOF::ARK_GROK_BOT_CHARTER::v004
