@@ -1,10 +1,10 @@
 ---
 title: "会議ルーチン（毎日18:00）"
 canonical_path: "ai/agents/grok-bot/routines/meeting.md"
-version: "v003"
+version: "v004"
 created: "2026-12-01"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_MEETING::v004"
 ---
 
 # 会議の運び
@@ -35,12 +35,12 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
 - 報告の並び：印 → 「🙋 あなたが決めること」 → 使用量のコードブロック（🧭モード行つき。形は [charter.md](../charter.md)） → 以下
 - 「あなたが決めること」：未決を古い順に番号つき（1件1行、Yes／No）。ほかのBotのチャットで答えるものは行き先つき。なければ「なし」の1行。保留は入れない
 - 末尾に「🅿️ 保留」の1行（保留は件数にも催促にも数えない。再開はユーザーの言葉だけ）
-- 「Grok側の動き」は [bridge](../bridge/README.md) の GitHub だけから書く。先に `from-grok/` のコミット一覧だけ見て、新しい `Ark-Actor: grok` があるときだけ差分を読む（なければ「変化なし」）
+- 「Grok側の動き」は GitHub の main にある `from-grok/` のコミット一覧を先に見て、[Bridge の新着判定](../bridge/README.md#chief-の新着判定)で新着と確認した分だけ差分を読む。判定できない分は「未確認」と報告し、新着も未確認もないときだけ「変化なし」とする
 - Chief Bot がユーザーに表で届ける（決めること、判断待ち、会議、実行・振り返り）
 - 決めることは、未決を古い順に番号つきで載せる。答えの書式は [decision-table.md](../decision-table.md)（Yes／No。All Yes も可）
 - 答えたらすぐ反映し、残りの未決を返す
 - 判断待ちKANBANボードを書き換えるのは Chief Bot（止まったときだけ Egg Bot が予備）
-- 新しいことがなければ「変化なし」の1行で終える
+- 新しいことがなく、Bridge の未確認もなければ「変化なし」の1行で終える
 - 会議のあと（または決定の直後）に、公開してよい範囲で [state.md](../state.md) を更新する
 - Mail Bot のメール作業の確認では、「開始日を一言」と「決めなかったらどうなるか」は省略する
 
@@ -56,4 +56,6 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
 
 改訂 v003（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。定例の送信条件を「始める」にまとめ、Mail Bot の休止と Kaizen Bot の正式参加を反映した。
 
-EOF::ARK_GROK_BOT_MEETING::v003
+改訂 v004（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。Bridge の新着判定に合わせ、main で書き手を確認できない場合は「未確認」と報告する。
+
+EOF::ARK_GROK_BOT_MEETING::v004
