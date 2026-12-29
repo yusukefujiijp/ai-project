@@ -1,11 +1,11 @@
 ---
 title: "Bridge — Grok と Grok Bot の通り道"
 canonical_path: "ai/agents/grok-bot/bridge/README.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
-updated: "2026-12-05"
+updated: "2026-12-29"
 role: "Grok (grok.com) と Grok Botチームの書き手別・月別の追記ルール"
-expected_eof: "EOF::ARK_GROK_BOT_BRIDGE::v001"
+expected_eof: "EOF::ARK_GROK_BOT_BRIDGE::v002"
 ---
 
 # Bridge
@@ -37,13 +37,29 @@ Grok（grok.com）と Grok Bot チーム（[名簿](../charter.md#体制)）が�
 
 ## コミット
 
-- メッセージは「何を・なぜ」の1行
-- Grok のコミットは末尾に trailer `Ark-Actor: grok` を付ける（作者名では見分けられないため）。Gemini は `Ark-Actor: gemini`
+月ファイルは1件1行。コミットの作者名では書き手を見分けられないため、Grok は「何を・なぜ」の件名1行、空行1行、独立した trailer 行の順で書く。識別子を件名に付けない。
+
+```text
+次の会議で共有するため、作業結果を追記
+
+Ark-Actor: grok
+```
+
+- Gemini も同じ形で最終行を `Ark-Actor: gemini` にする。
+- 保存後、保存先のコミット SHA で `git show -s --format='%(trailers:key=Ark-Actor)' <SHA>` を実行し、書き手に対応する行だけが抽出されることを確認する。空・不一致・実行不可なら確認済みとせず、SHA と結果を報告する。再投稿や履歴の書き換えはしない。
+
+### Chief の新着判定
+
+1. 前回の印より新しい `from-grok/` のコミットごとに、上と同じ方法で抽出する。`Ark-Actor: grok` なら新着とする。
+2. 抽出に成功して結果が空のときだけ、`git show -s --format=%B <SHA>` で元のメッセージを確認する。末尾の改行を除いて全体が1行で、件名が半角空白に続く `Ark-Actor: grok` で終わるものも旧形式の新着とする（例：`48f53c69`）。本文中の言及は含めない。旧形式は受信専用とし、過去のコミットは変更しない。
+3. 取得や抽出に失敗した場合は「未確認」とし、そのコミットを越えて印を進めない。
+
+Gemini の場合は対象を `from-gemini/`、識別子を `Ark-Actor: gemini` に読み替える。
 
 ## 読み書きの一周
 
 1. Grok：Ark の作業のあと、`from-grok/` に1行追記してコミット
-2. Chief：18:00の会議で、まず `from-grok/` のコミット一覧だけを見る（パス指定。本文は読まない）。前回読んだ印より新しい `Ark-Actor: grok` のコミットがあるときだけ、まとめて差分を読み、報告の「Grok側の動き」へ。なければ読まずに「変化なし」。上限は1日1回、1回20コミットまで（超えた分は次回）。最小モードでは読まない
+2. Chief：18:00の会議で、まず `from-grok/` のコミット一覧だけを見る（パス指定。月ファイルの本文は読まない）。上の新着判定で新着があるときだけ、まとめて差分を読み、報告の「Grok側の動き」へ。新旧両形式で新着がないと確認できたときだけ「変化なし」。上限は1日1回、1回20コミットまで（超えた分は次回）。最小モードでは読まない
 3. Chief：決まったことを [state.md](../state.md) と [charter.md](../charter.md) へ、Grok 宛ては `from-grok-bot/` へ1行
 4. Grok：Ark のチャットを始めるときに [state.md](../state.md) と `from-grok-bot/` 今月分の末尾を読む
 
@@ -75,4 +91,8 @@ Grok（grok.com）と Grok Bot チーム（[名簿](../charter.md#体制)）が�
 - 置いてはいけないものは [Grok Bot README](../README.md#置いてはいけないもの) に従う
 - 加えて、Grok のチャット本文・チャットURL・ユーザーの言葉のそのままの引用は書かない。要旨と根拠だけ
 
-EOF::ARK_GROK_BOT_BRIDGE::v001
+## 更新記録
+
+- 2026-12-29 / v002：Ark-Actor を独立した trailer 行に統一し、保存後の抽出確認と旧形式の新着判定を追加。Codex Bot の下書き提案（マージは人間の判断待ち）
+
+EOF::ARK_GROK_BOT_BRIDGE::v002

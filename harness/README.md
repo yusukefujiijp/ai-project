@@ -1,10 +1,10 @@
 ---
 title: Ark Harness — Repository Review
-version: 0.1.2
-implementation_version: 0.1.0
+version: 0.1.3
+implementation_version: 0.2.0
 status: initial-implementation
-updated: 2026-11-01
-updated_reason: Harness内を起点とする読者別の利用経路、一件の仕事と既存ファイルの関係、外部原本を参照する段階を明確化。実行実装と既存の所有関係を保持。
+updated: 2026-12-26
+updated_reason: 複数原本の取り込みでCLIの起動と固定treeの再検査が繰り返されるため、ingestに一括入力を追加。
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -14,7 +14,7 @@ home_b_alignment:
 
 # Ark Harness
 
-本書の文書版はv0.1.2、Work Adapterの文書版はv0.1.1、実行実装はv0.1.0、交換schemaは1。本書の利用案内の改訂を、実行コードの更新、新しい能力の導入、検査・試験結果の追加と混同しない。
+本書の文書版はv0.1.3、Work Adapterの文書版はv0.1.2、実行実装はv0.2.0、交換schemaは1。`ingest`で複数の`--input`を指定すると、同じrunで固定treeと既存cacheの照合を一度にまとめられる。[Work Adapter §2.1](adapters/chatgpt-work/README.md#21-原本をデータとして受け渡す)に使用例がある。既存runの再開には、そのrunに記録された実装コードを使う。
 
 依頼、固定した原本、読解範囲、検証、成果物を一件の仕事として接続する実行補助。初版は **ChatGPT Work + GitHub読取Connector + Python 3.12以降のPOSIX環境**を対象にする。レビュー方法の原本は[Repository Review Prompt](../repository-reviews/review-prompt.md)。Harnessはその方法を複製・移動せず、実行時に固定commitから取得する。
 

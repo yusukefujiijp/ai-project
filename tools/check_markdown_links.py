@@ -26,7 +26,9 @@ from pathlib import Path
 
 FROZEN = ("__archives/", "ark-project/")
 PORT_DIR = "ai/agents/muse/pstack-backup/"
-LINK = re.compile(r"(?<!!)\[[^\]\n]*\]\(([^)\s]+)\)")
+# Match the literal "[" first so the regex engine can skip prose in bulk.
+# At this point the two-character lookbehind excludes image openers "![".
+LINK = re.compile(r"\[(?<!!\[)[^\]\n]*\]\(([^)\s]+)\)")
 
 
 def tracked_files(root: Path) -> list[str]:
@@ -50,7 +52,7 @@ def broken_links(root: Path) -> set[str]:
         text = re.sub(r"```.*?```", "", text, flags=re.S)
         text = re.sub(r"`[^`\n]*`", "", text)
         for target in LINK.findall(text):
-            if re.match(r"^(https?:|mailto:|tel:|#)", target):
+            if target.startswith(("http:", "https:", "mailto:", "tel:", "#")):
                 continue
             path = urllib.parse.unquote(re.split(r"[#?]", target, maxsplit=1)[0])
             if not path:
