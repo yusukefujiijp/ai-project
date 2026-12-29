@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v011"
+version: "v012"
 created: "2026-12-15"
-updated: "2026-12-28"
+updated: "2026-12-29"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v011"
+expected_eof: "EOF::ARK_AUTO_MERGE::v012"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -46,6 +46,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
   - Job 名は、ワークフローのファイルに従う（Job 名の変更は別の PR で行う。#50 で `check` から各ファイルの Job 名に変えた）。照合の表は、ワークフロー名と Job 名の組で持つ。
   - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。check-doc-versions は #58 で足し、人間の Yes（カード、2026-12-15）で一覧に加えた。
 - ③ 変更が文書（`.md`）だけである。
+  - 例外：初穂（ChatGPT Dots）の日報は、`ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html` に一致するファイルを、1 PR につき1ファイルだけ新規追加する場合に限り、③を満たすものとして扱う（書き換え・削除は含まない。ほかの条件①②④⑤⑥と mergeable はそのまま確かめる）。由来：Decision-kaizen-20261229-4（2026-12-29 本人 All Yes）。
 - ④ ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない。
 - ⑤ 権限文書は、`.md` でも自動マージの対象外である。
   - 対象：auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書。
@@ -131,4 +132,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
 
 改訂 v011（2026-12-28）: YusukeJP 採用（t440s2239）で、権限文書（⑤）の承認を、方針 Yes → マージ Yes の2回確認ではなく、最新 `main` 追従＋全必須 CI 緑の PR を先に用意し、Chief Bot チャットの1回のタップカードで承認してマージする手順にした。§3 の6条件と、権限文書の自動マージ禁止・最新 `main` 追従必須は変えていない。
 
-EOF::ARK_AUTO_MERGE::v011
+改訂 v012（2026-12-29）: YusukeJP 本人の All Yes（Decision-kaizen-20261229-4）で、条件③に、初穂（ChatGPT Dots）の日報 `ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html` を1 PR に1ファイルだけ新規追加する場合の例外を1行足した。ほかの条件、ほかの HTML、書き換え・削除の扱いは変えていない。
+
+EOF::ARK_AUTO_MERGE::v012
