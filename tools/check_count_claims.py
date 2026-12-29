@@ -22,6 +22,7 @@ from pathlib import Path
 
 PILLARS = ("feedback", "lessons", "success-cases")
 PILLAR_DIR = "ai/agents/muse/references"
+LEGACY_GUIDE = "旧版の読取案内"
 # A row that no longer types the counts is resolved only if it says, in these words, that
 # each .jsonl file owns the counts. A loose mention of .jsonl is not enough.
 POINTER = re.compile(r"件数の原本は各\s*`?\.jsonl`?\s*ファイル")
@@ -31,11 +32,18 @@ def jsonl_records(path: Path) -> int:
     return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
 
 
-def hub_skill_count(root: Path) -> int:
-    hub = (root / "skills/README.md").read_text(encoding="utf-8")
-    section = hub.split("## 2. Available skills", 1)[1].split("\n## ", 1)[0]
-    rows = [r for r in section.splitlines() if r.startswith("| ") and not r.startswith("| Skill")]
-    return len({m for r in rows for m in re.findall(r"\]\(([\w-]+)/(?:README|SKILL)\.md", r)})
+def hub_skill_counts(section: str) -> tuple[int, int]:
+    # A successor row can link both its own files and a legacy guide.
+    directories = set()
+    legacy = set()
+    for row in section.splitlines():
+        if not row.startswith("|"):
+            continue
+        for label, name in re.findall(r"\[([^\]]*)\]\(([\w-]+)/(?:README|SKILL)\.md(?:#[^)]*)?\)", row):
+            directories.add(name)
+            if label == LEGACY_GUIDE:
+                legacy.add(name)
+    return len(directories - legacy), len(legacy)
 
 
 def stale_claims(root: Path) -> dict[tuple[str, str, str], str]:
@@ -58,11 +66,22 @@ def stale_claims(root: Path) -> dict[tuple[str, str, str], str]:
                 problems[(control, pillar, str(said))] = f"{control}: states {pillar} {said} but {PILLAR_DIR}/{pillar}/{pillar}.jsonl has {actual} records; change the number or replace it with a pointer"
 
     hub = "skills/README.md"
-    stated = re.search(r"掲載する共有Skillは(\d+)件", (root / hub).read_text(encoding="utf-8"))
+    text = (root / hub).read_text(encoding="utf-8")
+    section = text.partition("## 2. Available skills")[2].split("\n## ", 1)[0]
+    stated = re.search(r"掲載する共有Skillは(\d+)件([^。\n]*)", section)
     if not stated:
         problems[(hub, "sentence-missing", "")] = f"{hub}: the '掲載する共有Skillは N件' sentence is gone; update tools/check_count_claims.py"
-    elif int(stated.group(1)) != hub_skill_count(root):
-        problems[(hub, "skills", stated.group(1))] = f"{hub}: states {stated.group(1)} skills but the §2 table links {hub_skill_count(root)}; change the number or replace it with a pointer"
+    else:
+        active, legacy = hub_skill_counts(section)
+        total = active + legacy
+        if int(stated.group(1)) != total:
+            problems[(hub, "skills", stated.group(1))] = f"{hub}: states {stated.group(1)} skills but the §2 table links {total}; change the number or replace it with a pointer"
+        for label, actual in (("現用", active), (LEGACY_GUIDE, legacy)):
+            claim = re.search(rf"{label}(\d+)件", stated.group(2))
+            if claim and int(claim.group(1)) != actual:
+                problems[(hub, label, claim.group(1))] = (
+                    f"{hub}: states {claim.group()} but the §2 table has {label}{actual}件"
+                )
 
     return problems
 
