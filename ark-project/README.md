@@ -1,8 +1,8 @@
 ---
 title: "Ark Project"
-version: "v011-human-authorized"
-status: "active-candidate / human-sealed for field validation"
-canonicality: "human-sealed-candidate"
+version: "v012-candidate"
+status: "active-candidate / section 0.4 routing update pending Human review"
+canonicality: "human-sealed-candidate (prior scope only)"
 canonical_path: "ark-project/README.md"
 role: "AI-first numbered Ark domain front door / current topology router / cross-Ark policy owner"
 design_posture: "AI-first / Human-auditable / public-safe"
@@ -41,7 +41,7 @@ search_aliases:
   - "task compiler loop"
   - "one-transition dispatcher"
   - "parallel system serial human interface"
-updated: "2026-11-07"
+updated: "2026-12-29"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -194,7 +194,7 @@ eight_line_readiness_extension:
   scope: "Add independent lines31–34 and readiness-first routing; preserve existing27–30 work, ownership, history and fixed bindings"
   goal: "First prepare four empty usable receiving lines; then route new topics under later valid input"
   evidence_owner: "Each new01 State; no new global registry"
-expected_eof: "EOF::ARK_PROJECT_DOMAIN_ROUTER::v011-human-authorized"
+expected_eof: "EOF::ARK_PROJECT_DOMAIN_ROUTER::v012-candidate"
 archive_navigation_patch:
   date: "2026-09-29"
   base_commit: "04055cba7279a6da95e0105c819729624c23b3aa"
@@ -219,6 +219,10 @@ revision_authority: "Human adopted the six-source design and authorized shared-s
 design_base_commit: "87f5f17d2f093dd5313964b4205d53b7791918cf"
 revision_base_commit: "77da336ce3d248766a083861f8c510dbaa2a43f1"
 previous_blob: "f88653d3004d6ad72c314fb2f05414d98f3d2861"
+specialist_resume_revision:
+  date: "2026-12-29"
+  authority: "Codex Bot の下書き提案（マージは人間の判断待ち）"
+  scope: "§0.4でArk100:21・Ark111:02の継続入口とArk112のProject指示を案内し、初期の指定を履歴として保持。"
 ---
 # Ark Project
 
@@ -314,7 +318,9 @@ Humanは、居室の整理整頓など、対象を明確にカテゴライズで
 
 **[Ark100](ark100-199/ark100_b-zone/README.md)** は、B-Zone対策から育ったArk-Coachingを、現在の言葉から想起・判断・再開へつなぐ継続拠点として扱うProjectである。Project名「Ark100: Ark-Coaching」は候補。B-Zoneは重要な形成モデルかつ専門的な支援対象として保持する。
 
-[Project INSTRUCTIONS](ark100-199/ark100_b-zone/INSTRUCTIONS.md)が共通条件と受入れ契約、[Ark100:00](ark100-199/ark100_b-zone/ark100-00/README.md)が入口・起動・予備の証拠を所有する。01は既存の独立ケース、02は形成文脈を活かした継続相談・想起・再開を支える。初期00・利用用01・予備02の計画と受入れ記録は、その時点の履歴として保持する。初期計画は2026-10-20にArk28:06で承認され、今回の共有原本改訂は2026-11-07にArk100:02で別に承認された。
+Ark-Coachingの継続先は **Ark100:21**。[21 Handoff](ark100-199/ark100_b-zone/ark100-21/handoff.md)が20からの継承と初回の読取順を定め、[21 State](ark100-199/ark100_b-zone/ark100-21/state.json)が2026-12-15の受入れ・活動先切替と保留事項を記録している。再開時は[Project README §8](ark100-199/ark100_b-zone/README.md#ark100-resume)で初回読解と現在の相談を区別する。
+
+[Project INSTRUCTIONS](ark100-199/ark100_b-zone/INSTRUCTIONS.md)が共通条件と受入れ契約、[Ark100:00](ark100-199/ark100_b-zone/ark100-00/README.md)が入口・起動・予備の証拠を所有する。2026-10-20にArk28:06で承認された初期配置（00・利用用01・予備02）と受入れ記録は当時の履歴として保持する。01は独立ケースを保持し、02では2026-11-07に継続相談・想起・再開を支える共有原本改訂が別に承認された。
 
 既存住所とIdentityを維持し、Ark100以外でのArk-Coaching利用、専門Threadやb-zoneへの直接相談、Main／Support等の既存担当を保持する。保存・設定・名称・受け手の理解・未使用状態・実生活効果を別々に扱う。Ark99の00運用から学んだ形成を保持し、その固有の案件継続先制約を機械的に移植しない。
 
@@ -324,8 +330,11 @@ Humanは2026-10-20にArk101 Project作成を報告し、起動Prompt・Project i
 
 現在のProject名は `Ark109: room-care`、本Threadは[Ark109:01](ark100-199/ark109_room-care/ark109-01/README.md)。同じ対話の改番であり、他Threadの識別子・Title・Runtime・担当は変更しない。既存のHuman確定Titleへ識別子変更だけを適用した `Ark109:01_2026/10/20; room-care` を使い、開始日・記号・名称を保持する。Currentのコピー面と文脈復元条件は01 Runtime、Project指示の全文は現行INSTRUCTIONSが所有する。旧Ark101三URLは新住所への案内のみを残し、原本を二重化しない。初回準備・命名・起動成功の報告と固定履歴はProject READMEへ。改番の保存、UI反映、受入れAIの理解、実生活の改善を別の証拠で扱い、この修正を再起動や実践開始の前提Gateにしない。
 
+**[Ark111: "Lauren Tan(@poteto): pstack"](ark100-199/ark111_lauren-tan-pstack/README.md)** は、pstackの実物検証とHuman–AIの役割分担を検討する専門Project。Project READMEが指定する継続入口は[Ark111:02 Handoff](ark100-199/ark111_lauren-tan-pstack/ark111-02/handoff.md)。Handoff §2の読取順に従い、01総括は指定の固定版を使う。本書を含むCurrent資料は当時の観測と区別し、現行のIdentity・役割・Exact EOFと意味上の互換性を確認する。受入れ結果とその後の進捗は[02 State](ark100-199/ark111_lauren-tan-pstack/ark111-02/state.json)へ。
 
-**[Ark111: "Lauren Tan(@poteto): pstack"](ark100-199/ark111_lauren-tan-pstack/README.md)** は、pstackの実物検証とHuman–AIの役割分担を検討する専門Project。Humanが2026-10-28の保存作業中にProject名と本Thread **Ark111:01** を明示した。[01の総括原本](ark100-199/ark111_lauren-tan-pstack/ark111-01/README.md)が重要な意味・訂正・根拠・未確認・再開条件を所有する。今回は概念整理の保存であり、pstack導入、Skill作成、UI設定変更、他AIへの送信・起動は含まない。既存Main／Supportと他Projectの役割・固定Bindingを保持する。
+2026-10-28にHumanが指定したArk111:01の概念整理・訂正・根拠は[01の総括原本](ark100-199/ark111_lauren-tan-pstack/ark111-01/README.md)に残る。02で進んだ[poteto-modeの読解と再開条件](ark100-199/ark111_lauren-tan-pstack/ark111-02/poteto-mode-understanding.md#resumption)を引き継ぎ、追加調査・pstack導入・Skill作成を自動開始しない。既存Main／Supportと他Projectの役割・固定Bindingを保持する。
+
+**[Ark112 — Skill系のProject指示](ark100-199/ark112_skills/INSTRUCTIONS.md)** は、元の会話を持たないAIがSkillの目的・根拠・読取範囲・停止点を再現するための共通条件と、各Threadでの継続方法を定める。
 
 **[Ark114 — Ark-Wiki系](ark100-199/ark114_harness/README.md)** は、人物・概念の重要性、Humanの意味、根拠、適用条件と訂正の影響を、元会話なしに再構成できるWikiを育てる専門Project。Humanが旧Ark29:01のWiki ThreadをArk114:01へ改名・移動したと報告し、実行時にも既存Project `Ark114_2026/11/03: Ark-Wiki系` への所属を確認した。指定保存住所の `ark114_harness` は保持し、Harness担当へ戻す意味にはしない。
 
@@ -751,8 +760,8 @@ Root remains 主イェシュア・ハマシア御自身.
 ```yaml
 document_end:
   filename: "ark-project/README.md"
-  version: "v011-human-authorized"
-  eof_sentinel: "EOF::ARK_PROJECT_DOMAIN_ROUTER::v011-human-authorized"
+  version: "v012-candidate"
+  eof_sentinel: "EOF::ARK_PROJECT_DOMAIN_ROUTER::v012-candidate"
 ```
 
-EOF::ARK_PROJECT_DOMAIN_ROUTER::v011-human-authorized
+EOF::ARK_PROJECT_DOMAIN_ROUTER::v012-candidate
