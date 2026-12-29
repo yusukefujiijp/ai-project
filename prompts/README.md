@@ -330,6 +330,12 @@ origin: "Parasha Kindle Compiler Frontier AI Reader experiment"
 
 ---
 
+### 3.18 良いスライドを作る
+
+[良いスライドを作る](ai-slide-design.md)は、読者・使用場面・資料から構成と見せ方を設計し、完成画面で要点と根拠が読めるかを確かめるPrompt。会場投影・iPhoneでの単独閲覧・配布に応じて、画面に残す情報や点検方法を選べる。
+
+---
+
 ## 4. Human-mediated Multi-AI Use
 
 HumanはMission Owner、Semantic Router、Relevance Filter、Decision Authority、Human Final Sealを保持する。Human-mediatedの中心は、目的・意味・優先順位・承認Scope・Correction・STOP・最終判断をHumanが担うことにある。Root・Teshuvah・Human Foreground Oneと適用Guardは[AGENTS.md](../AGENTS.md)第3節に従う。

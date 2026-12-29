@@ -43,6 +43,8 @@ def stale_payloads(root: Path) -> dict[tuple[str, str, str], str]:
     problems: dict[tuple[str, str, str], str] = {}
     for rel in tracked_markdown(root):
         text = (root / rel).read_text(encoding="utf-8")
+        if "payload_character_count:" not in text:
+            continue
         front, rest = front_and_body(text)
         stated = COUNT.search(front)
         if not stated:
