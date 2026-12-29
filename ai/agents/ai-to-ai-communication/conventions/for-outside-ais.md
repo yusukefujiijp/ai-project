@@ -1,7 +1,7 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v005"
+version: "v006"
 created: "2026-12-15"
 updated: "2026-12-29"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
@@ -61,12 +61,13 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 - マージは、ルール3に従う。
 
 ## 5. 人間に聞くときの2つの表
-- 判断表＝何を許すか。改善表＝何を直すか。どちらも、原本が勝つ。この節は場所を指すだけで、ルールは写さない。
+- どちらの表も、共通の原本 [human-decisions.md](human-decisions.md) に従う。
+- GitHub を読めない AI には、`human-decisions.md` の全文を指示文として貼り付けて渡す。
 
-| 表 | 原本 | 貼れる指示文 | スキル |
-|---|---|---|---|
-| 判断表（Decision） | [decision-answers.md](decision-answers.md) | [decision-answers-prompt.md](decision-answers-prompt.md) | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
-| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | [skills/improve-table/](../../../../skills/improve-table/README.md) |
+| 表 | 人間に決めてもらうこと | スキル |
+|---|---|---|
+| 判断表（Decision） | 提案ごとに何を許すか | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
+| 改善表（Improve） | 実際につまずいた事実から何を直すか | [skills/improve-table/](../../../../skills/improve-table/README.md) |
 
 ## 6. 外のAIの名簿
 宛先を書く前に、この表を見て確かめる（2026-12-15、Chief Bot が Muse を ChatGPT Dots と取り違えたため）。
@@ -93,5 +94,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v004（2026-12-26）: 人間の承認（YusukeJP、t428s2171）で、ルール1を「PR を作れる AI は必ず PR 経由」と「直 push しかできない環境・緊急時は許容。直 push 後に main の CI が赤なら、push した側が最優先で復旧する」の2段構えにした。
 
 改訂 v005（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。自動マージの条件一覧を auto-merge.md §3 への参照に替え、権限文書の PR 作成と承認を同 §4 にそろえた。改善表のスキルにリンクした。
+
+改訂 v006（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。第5節で判断表・改善表の共通原本 human-decisions.md を直接案内し、GitHub を読めない AI にはその全文を渡すと明記した。
 
 EOF::ARK_FOR_OUTSIDE_AIS
