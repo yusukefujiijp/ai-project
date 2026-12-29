@@ -118,29 +118,20 @@ def trailing_index(lines: list[str]) -> int | None:
     return None
 
 
-def versioned_eof(text: str) -> str:
-    """The versioned EOF marker of the document, or "" when it has none."""
+def inspect_doc(text: str) -> tuple[list[str], str]:
+    """Return mismatches and the versioned marker from the same document."""
     block = front_matter(text)
     expected = field(block, "expected_eof") if block is not None else None
-    if expected and version_token(expected):
-        return expected
+    token = version_token(expected) if expected else ""
     lines = text.splitlines()
     i = trailing_index(lines)
     last = lines[i].strip() if i is not None else ""
-    if last and is_eof_marker(last) and version_token(marker_body(last)):
-        return last
-    return ""
-
-
-def doc_problems(text: str) -> list[str]:
-    block = front_matter(text)
-    expected = field(block, "expected_eof") if block is not None else None
+    marker = expected if token else ""
+    if not marker and is_eof_marker(last) and version_token(marker_body(last)):
+        marker = last
     if not expected:
-        return []
+        return [], marker
     problems = []
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    last = lines[-1] if lines else ""
-    token = version_token(expected)
     # The marker name with its separator: "EOF::NAME::" when versioned, else expected itself.
     name = expected[: len(expected) - len(token)] if token else expected
     if last != expected:
@@ -154,7 +145,15 @@ def doc_problems(text: str) -> list[str]:
     version = field(block, "version")
     if version and token and version.removeprefix("v") != token.removeprefix("v"):
         problems.append(f"version-mismatch (version {version}, expected_eof {token})")
-    return problems
+    return problems, marker
+
+
+def doc_problems(text: str) -> list[str]:
+    return inspect_doc(text)[0]
+
+
+def versioned_eof(text: str) -> str:
+    return inspect_doc(text)[1]
 
 
 def hint(problem: str) -> str:
@@ -174,20 +173,15 @@ def read(root: Path, f: str) -> str:
     return (root / f).read_text(encoding="utf-8", errors="replace")
 
 
-def mismatches(root: Path) -> set[str]:
-    found = set()
+def scan(root: Path) -> tuple[set[str], dict[str, str]]:
+    mismatches = set()
+    versioned = {}
     for f in live_docs(root):
-        found.update(f"{f} -> {p}" for p in doc_problems(read(root, f)))
-    return found
-
-
-def versioned_eof_files(root: Path) -> dict[str, str]:
-    found = {}
-    for f in live_docs(root):
-        marker = versioned_eof(read(root, f))
+        problems, marker = inspect_doc(read(root, f))
+        mismatches.update(f"{f} -> {p}" for p in problems)
         if marker:
-            found[f] = marker
-    return found
+            versioned[f] = marker
+    return mismatches, versioned
 
 
 def baseline_lines(path: Path) -> list[str]:
@@ -198,14 +192,14 @@ def baseline_lines(path: Path) -> list[str]:
 
 def check(root: Path, baseline: Path, versioned_baseline: Path | None = None) -> list[str]:
     allowed = set(baseline_lines(baseline))
-    found = mismatches(root)
+    found, versioned = scan(root)
     problems = [f"{m}; {hint(m)}" for m in sorted(found - allowed)]
     problems += [f"stale-baseline: '{b}' is fixed or gone; delete it from {baseline.name}" for b in sorted(allowed - found)]
     if versioned_baseline is None:
         versioned_baseline = root / VERSIONED_BASELINE
     listed = set(baseline_lines(versioned_baseline))
     # Listed files that already migrated are tolerated: the list shrinks later via --prune-baseline.
-    for f, marker in sorted(versioned_eof_files(root).items()):
+    for f, marker in sorted(versioned.items()):
         if f not in listed:
             problems.append(f"{f} -> versioned-eof ({marker}); {FIX_HINT}")
     return problems
@@ -270,10 +264,12 @@ def prune_baseline(root: Path, versioned_baseline: Path) -> int:
     if not versioned_baseline.exists():
         print(f"doc-versions: --prune-baseline: no such file {versioned_baseline}")
         return 1
-    still = versioned_eof_files(root)
     lines = versioned_baseline.read_text(encoding="utf-8").splitlines()
     first_entry = next((i for i, l in enumerate(lines) if l and not l.startswith("#")), len(lines))
     header, entries = lines[:first_entry], [l for l in lines[first_entry:] if l and not l.startswith("#")]
+    # Pruning can only remove listed paths. New violations belong to the full check.
+    candidates = set(entries).intersection(live_docs(root))
+    still = {f for f in candidates if versioned_eof(read(root, f))}
     removed = [l for l in entries if l not in still]
     kept = sorted(l for l in entries if l in still)
     versioned_baseline.write_text("".join(f"{l}\n" for l in header + kept), encoding="utf-8")
