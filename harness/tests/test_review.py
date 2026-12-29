@@ -9,6 +9,7 @@ import zipfile
 from unittest.mock import patch
 from pathlib import Path
 
+from ark_harness import review
 from ark_harness.__main__ import main as cli_main
 from ark_harness.contracts import Evidence, Finding, LineRange, Output, ReadMark, Request, Result, SourceInput
 from ark_harness.review import add_tree, bundle, finish, ingest, load_run, mark_read, pause, resume, start, verified_sources
@@ -122,6 +123,55 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         result = self.cli("ingest", "--run", str(self.run_root), "--input", "-",
                           input_bytes=b'{"schema_version":')
         self.assertEqual(result.returncode, 2)
+        self.assertEqual(self.business_files(), before)
+
+    def test_ingest_batch_loads_snapshots_once_and_matches_individual_ingests(self):
+        other = self.root / "individual"
+        start(other, self.profile, self.request, snapshot(), "f" * 40)
+        inputs = [source(path) for path in FIXTURE["files"]]
+        expected = [ingest(other, item) for item in inputs]
+        with patch.object(review, "snapshots", wraps=review.snapshots) as load:
+            self.assertEqual(review.ingest_many(self.run_root, inputs), expected)
+            load.assert_called_once()
+        self.assertEqual((self.run_root / "sources.json").read_bytes(), (other / "sources.json").read_bytes())
+        verified_sources(self.run_root, load_run(self.run_root))
+
+    def test_ingest_batch_preserves_order_marks_and_idempotence(self):
+        existing = ingest(self.run_root, source())
+        mark_read(self.run_root, ReadMark(source_id=existing, ranges=[LineRange(start=1, end=1)],
+                                         reviewer="test", note="first line"))
+        new = self.root / "new.json"
+        new.write_bytes(json_bytes(source("AGENTS.md")))
+        args = ("ingest", "--run", str(self.run_root), "--input", str(new),
+                "--input", "-", "--input", str(new))
+        result = self.cli(*args, input_bytes=json_bytes(source()))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        added = f"{self.run.snapshot_commit}:AGENTS.md"
+        self.assertEqual(json.loads(result.stdout), {"source_ids": [added, existing, added]})
+        records = verified_sources(self.run_root, load_run(self.run_root)).sources
+        self.assertEqual([s.source_id for s in records], [existing, added])
+        self.assertEqual([read_coverage(s) for s in records], ["partial-declared", "not-declared"])
+        events = [json.loads(line) for line in (self.run_root / "events.jsonl").read_text().splitlines()]
+        self.assertEqual([e["detail"] for e in events if e["kind"] == "ingest"], [existing, added])
+        before = self.business_files()
+        self.assertEqual(self.cli(*args, input_bytes=json_bytes(source())).returncode, 0)
+        self.assertEqual(self.business_files(), before)
+
+    def test_ingest_batch_validates_every_input_before_writing(self):
+        first = self.root / "first.json"
+        first.write_bytes(json_bytes(source()))
+        before = self.business_files()
+        for payload in (b"{", json_bytes(source(content="corrupt duplicate")),
+                        json_bytes(source("AGENTS.md", commit="3" * 40))):
+            with self.subTest(payload=payload):
+                result = self.cli("ingest", "--run", str(self.run_root), "--input", str(first),
+                                  "--input", "-", input_bytes=payload)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(self.business_files(), before)
+        result = self.cli("ingest", "--run", str(self.run_root), "--input", "-", "--input", "-",
+                          input_bytes=json_bytes(source()))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("stdin", json.loads(result.stderr)["detail"])
         self.assertEqual(self.business_files(), before)
 
     def assert_closed_run(self, outcome):
