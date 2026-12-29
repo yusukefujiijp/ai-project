@@ -65,9 +65,8 @@ def in_scope(path: str) -> bool:
     return not any(h in path for h in HISTORICAL) and not DATED.search(path)
 
 
-def body_start(text: str) -> int:
+def body_start(lines: list[str]) -> int:
     """Index of the first line below the leading YAML front matter."""
-    lines = text.split("\n")
     if not lines or lines[0].strip() != "---":
         return 0
     end = next((i for i in range(1, len(lines)) if lines[i].strip() in ("---", "...")), None)
@@ -83,9 +82,9 @@ def citations_in(text: str) -> list[tuple[int, list[str], str]]:
     found = []
     in_history = False
     history_level = 0
-    for n in range(body_start(text), len(lines)):
+    for n in range(body_start(lines), len(lines)):
         line = lines[n]
-        h = re.match(r"^(#+)\s*(.*)", line)
+        h = re.match(r"^(#+)\s*(.*)", line) if line.startswith("#") else None
         if h:
             level = len(h.group(1))
             if in_history and level <= history_level:
@@ -93,7 +92,7 @@ def citations_in(text: str) -> list[tuple[int, list[str], str]]:
             if HISTORY_HEADING.search(h.group(2)):
                 in_history, history_level = True, level
             continue
-        if in_history or SKIP_LINE.match(line):
+        if in_history or "v" not in line or SKIP_LINE.match(line):
             continue
         versions = [m.group(0) for m in VERSION.finditer(line) if not in_marker(line, m.start())]
         if not versions or not DOC_REF.search(line):
