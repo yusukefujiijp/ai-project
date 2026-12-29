@@ -1,7 +1,7 @@
 ---
 title: "GitHub操作の事前確認"
-version: v001
-updated: 2026-10-20
+version: v002
+updated: 2026-12-29
 scope: "resolve-github-runtimeの説明・起動Query・形成と確認記録"
 ---
 # GitHub操作の事前確認
@@ -12,9 +12,16 @@ GitHubの接続・手順・環境の不整合を確認し、現在の依頼で�
 
 ```text
 $resolve-github-runtimeを使い、現在の依頼で利用できるGitHubの接続・手順・権限を確認して、次に取れる行動を判断してください。
+GitHubに接続できることと、今回の依頼で操作が許可されていることを区別してください。
+
+このSkillを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/resolve-github-runtime/SKILL.md
+
+取得や表示が途中で切れたら、未読箇所から続きを取得してください。指定された必須資料・読取順・Identity・Binding・EOFを守ってください。
+必須資料を取得できない場合は、該当するFailure契約に従い、影響する操作だけを止め、未確認の範囲・影響・再開に必要な最小の手順を示してください。
 ```
 
-登録済みSkillが利用できない環境では、[共有SKILL.md](SKILL.md)を実際に読み、指示資料として利用できます。登録・自然発動・操作権限が成立したとは扱いません。適用される必読資料が欠ける場合は、その契約が止める操作を停止します。本入口は、見えないSkillの本文だけに代替先の案内が閉じ込められないようにする経路です。
+[共有SKILL.md](SKILL.md)を指示資料として読んでも、Skillの登録・自然発動・操作権限が成立したとは扱いません。
 
 ## 形成と確認記録
 
@@ -39,3 +46,5 @@ $resolve-github-runtimeを使い、現在の依頼で利用できるGitHubの接
 使い方とコピー用QueryはこのREADME、実行時の判断・手順は[SKILL.md](SKILL.md)、UIの表示・起動設定は[agents/openai.yaml](agents/openai.yaml)が所有します。Queryを専用フォルダへ分けず、このREADMEで保守します。[Skills Hub](../README.md)は一覧と共有・配布の共通方針への入口です。形成史は必要な時に参照し、通常利用の追加必読にはしません。
 
 2026-10-20、Humanの承認に基づき、Hubに集まっていた個別の説明・Query・記録をこのREADMEへ移しました。この移管から新たな挙動検証・環境への反映・実利用効果を認定しません。
+
+2026-12-29、Codex Bot の下書き提案（マージは人間の判断待ち）。起動Queryのコピー範囲に共有原本のURL、全文読解の指示、取得が中断した場合や必須資料を取得できない場合の対応を加えました。
