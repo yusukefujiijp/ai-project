@@ -1,18 +1,19 @@
 ---
 name: decision-answers
-description: "Issue a Yes/No decision table to a human, or read a human's answer to one (All Yes, 2 No, or natural language). Use when proposing something that needs a human Yes or No, or when interpreting such an answer. Do not use for ordinary agreement in chat that is not a decision table, or for designing or editing this skill."
+description: "Issue a Yes/No decision table (判断表) for row-by-row approval of proposals, or interpret the human's reply (All Yes, 2 No, or natural language). Exclude standalone votes, improvement tables, ordinary chat agreement and edits to this skill."
 ---
 
 # 判断表 / decision-answers
 
-このスキルは入口だけです。判断表の出し方・答えの読み方は、次の指示文を読んで従う。
+判断表を出すときも、人間の答えを読むときも、共通の正本 [human-decisions.md](../../ai/agents/ai-to-ai-communication/conventions/human-decisions.md) を全文読む。
 
-- 指示文（リポジトリ内）: [decision-answers-prompt.md](../../ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md)
-- 指示文（raw）: https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/decision-answers-prompt.md
-- 書式の原本: [decision-answers.md](../../ai/agents/ai-to-ai-communication/conventions/decision-answers.md)
+- [GitHub](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md)
+- [raw](https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md)
 
-指示文と食い違うときは、書式の原本に従う。言語・送り方・会議での使い方は、あなたの家（所属先）の決まりに従う。
+§0 で使い分けを確認する。単発の Yes／No や2〜6択はタップカードだけにする。実際のつまずきから何を直すか決める場合は[改善表](../improve-table/SKILL.md)を使う。
 
-仕事に入る前に、指示文の「理解の確かめ」3問に答える。
+提案ごとに承認を求めるときは §3 の判断表を使う。表の直後に §5 の固定文をそのまま置き、同じ返信に §2 のタップカードを添える。カード機能がない場合は §2 の番号付き選択肢を使う。
 
-指示文が読めないときは、内容を推測しない。人間に指示文の本文を貼ってもらう。
+答えは §1 に従い、人間本人が Yes とした行の範囲だけを許可として読む。No・未回答・スキップでは動かさない。未回答を No にせず、最新の表に引き継ぐ。
+
+言語・送り方・会議での使い方は所属先の決まりに従う。正本が読めない場合は推測せず、人間に正本の全文を貼ってもらう。

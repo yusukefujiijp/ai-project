@@ -47,8 +47,12 @@ def tracked_json(root: Path) -> list[str]:
     )
 
 
+def reject_constant(token: str) -> None:
+    raise ValueError(f"invalid JSON constant {token}")
+
+
 def parse(text: str) -> None:
-    json.loads(text, object_pairs_hook=no_duplicate_keys)
+    json.loads(text, object_pairs_hook=no_duplicate_keys, parse_constant=reject_constant)
 
 
 def problems_in(rel: str, raw: bytes) -> list[str]:
