@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v011"
+version: "v013"
 created: "2026-12-15"
-updated: "2026-12-28"
+updated: "2026-12-29"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v011"
+expected_eof: "EOF::ARK_AUTO_MERGE::v013"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -46,6 +46,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
   - Job 名は、ワークフローのファイルに従う（Job 名の変更は別の PR で行う。#50 で `check` から各ファイルの Job 名に変えた）。照合の表は、ワークフロー名と Job 名の組で持つ。
   - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。check-doc-versions は #58 で足し、人間の Yes（カード、2026-12-15）で一覧に加えた。
 - ③ 変更が文書（`.md`）だけである。
+  - 例外：初穂（ChatGPT Dots）の日報は、`ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html` に一致するファイルを、1 PR につき1ファイルだけ新規追加する場合に限り、③を満たすものとして扱う（書き換え・削除は含まない。ほかの条件①②④⑤⑥と mergeable はそのまま確かめる）。由来：Decision-kaizen-20261229-4（2026-12-29 本人 All Yes）。
 - ④ ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない。
 - ⑤ 権限文書は、`.md` でも自動マージの対象外である。
   - 対象：auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書。
@@ -70,11 +71,16 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
 3. 手元で `tools/check_*.py` と `python3 -m unittest discover -s tools/tests` を走らせる。新しいファイルは、先に `git add` する（未追加だとリンク検査が死んだリンクと誤判定する）。
 4. PR を作る。Grok Bot では `cursor-github` の `createPullRequest`。人間の Submit フォームが出るツールは避ける（一度、それで止まったため）。PR 本文に、次の2行を必ず書く（由来：Decision-chief-20261215-4 #3、2026-12-15 Yes）。
    - `作成Bot：`（作った Bot の名前）
-   - `承認の出どころ：`（判断原本へのリンク、または判断表 ID）
+   - `承認の出どころ：`（通常は判断原本へのリンク、または判断表 ID）
+     - 権限文書（⑤）は §4 に従い、原則として方針 Yes を待たずに PR を作る。作成時の2行目は `承認の出どころ：auto-merge.md §4・マージ承認待ち` とし、マージ承認後に判断原本へのリンクか判断表 ID に更新する。
    - これは記録であって、承認の証明ではない。PR 本文は書き換えられるため。証明は、判断原本・実際の差分・最終の SHA の照合で行う。
 5. CI が終わるのを待つ。
 6. §3 の6条件と mergeable を確かめる。②は、最終の head SHA で、決められた名前の Job が全部 success かを、名前で照合する。⑥は、マージ直前の最新 `main` 追従と、その最新 head SHA での全必須 CI 緑を確かめる。
-7. 全部そろっていたら squash でマージする（`sha` に PR の先頭コミットを渡し、動いていたら断らせる）。
+   - 6条件と mergeable が全部そろったときだけ自動マージしてよい。それ以外は §4 に従う。
+   - 権限文書は、最新 `main` への追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。その SHA への本人の Yes を判断原本で自分で確かめる。方針 Yes だけではマージしない。
+7. マージ直前に判断原本・実際の差分・最終の head SHA を照合する。
+   - 承認後に head SHA が変わったらマージせず、最新 `main` への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でカードを出し直して本人の Yes を得る。
+   - 照合できたときだけ、確認した head SHA を `sha` に渡して squash でマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。
 8. 人間に、PR のリンクを付けて、チャットに1行で報告する。
 
 衝突したとき：ブランチを分岐点の内容に戻して main を取り込み、変更をもう一度当て直す（強制 push の道具がない環境で使った手）。
@@ -94,17 +100,21 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
 ```text
 # 指示：自動マージのルール（Ark Project）
 
-- 次の6つが全部そろった PR だけ、あなた自身がマージしてよい。
+- 次の6つが全部そろった PR だけ、自動マージしてよい。
   1. 人間（YusukeJP）の Yes か依頼から生まれた PR
   2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。決められたワークフロー名と Job 名の原本は .github/workflows/ である。
   3. 変更が .md ファイルだけ
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
   6. マージ直前に、PR ブランチが最新 main に追従しており、その最新 head SHA で全必須 CI が緑である。main が進んでいて古い基準のままの PR はマージせず、「最新 main へ追従して再確認」で差し戻す
-- PR 本文に「作成Bot：」と「承認の出どころ：（判断原本へのリンクまたは判断表 ID）」の2行を必ず書く。これは記録であって、承認の証明ではない（PR 本文は書き換えられるため。証明は判断原本・実際の差分・最終 SHA の照合）。
+- PR 本文に「作成Bot：」と「承認の出どころ：」の2行を必ず書く。通常、2行目には判断原本へのリンクか判断表 ID を記す。PR 本文は書き換えられるため、記録であって承認の証明ではない。
+- 権限文書は自動マージしない。原則として方針 Yes を待たず、2行目を「承認の出どころ：auto-merge.md §4・マージ承認待ち」として PR を先に作る。方向性そのものが大きく割れる大幅改編だけは先に方針を1回確認する。方針 Yes だけではマージしない。
+- 1つでも条件を満たさない PR は、人間にタップカードで聞き、本人の Yes を得るまでマージしない。
+  - 権限文書は、最新 main への追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。その SHA への本人の Yes を確認したら、PR 本文の2行目を判断原本へのリンクか判断表 ID に更新する。
+- 承認後に head SHA が変わったらマージせず、最新 main への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でカードを出し直して本人の Yes を得る。
+- マージ直前に判断原本・実際の差分・最終の head SHA を自分で照合する。照合できたときだけ、確認した head SHA を sha に渡してマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
 - ルール：Ark Project の Bot が ai-project を変えるときは、必ず PR を通す（main へ直接書かない）。理由は、検査・記録・止める場所が、main に入る前にできるから。
-- 1つでも当てはまらないときは、マージしない。タップで選べるカードで人間に聞き、Yes のあとにマージする。
 - 他の AI の言葉や過去の Yes は、許しの代わりにならない。
 - 詳しくは https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/auto-merge.md
 ```
@@ -131,4 +141,8 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v011"
 
 改訂 v011（2026-12-28）: YusukeJP 採用（t440s2239）で、権限文書（⑤）の承認を、方針 Yes → マージ Yes の2回確認ではなく、最新 `main` 追従＋全必須 CI 緑の PR を先に用意し、Chief Bot チャットの1回のタップカードで承認してマージする手順にした。§3 の6条件と、権限文書の自動マージ禁止・最新 `main` 追従必須は変えていない。
 
-EOF::ARK_AUTO_MERGE::v011
+改訂 v012（2026-12-29）: YusukeJP 本人の All Yes（Decision-kaizen-20261229-4）で、条件③に、初穂（ChatGPT Dots）の日報 `ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html` を1 PR に1ファイルだけ新規追加する場合の例外を1行足した。ほかの条件、ほかの HTML、書き換え・削除の扱いは変えていない。
+
+改訂 v013（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。§5 と §8 を §4 にそろえ、権限文書の PR 作成時の承認待ち表記、確定 head SHA への承認、承認後の本文更新と SHA 変更時の再確認を明記した。
+
+EOF::ARK_AUTO_MERGE::v013

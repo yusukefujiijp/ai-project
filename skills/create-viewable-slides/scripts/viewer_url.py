@@ -31,8 +31,8 @@ def direct_pptx_url(value: str) -> str:
         if tail[0] not in {"blob", "raw"}:
             raise ValueError("Use a GitHub blob or raw file URL.")
         tail = tail[1:]
-        if tail[:2] == ["refs", "heads"]:
-            tail = tail[2:]
+    if tail[:2] == ["refs", "heads"]:
+        tail = tail[2:]
     if len(tail) < 2 or not (
         tail[0] == "main" or re.fullmatch(r"[0-9a-fA-F]{40}", tail[0])
     ):
