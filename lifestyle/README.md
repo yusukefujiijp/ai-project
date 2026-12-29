@@ -1,10 +1,11 @@
 ---
 title: "Lifestyle — 生活領域の入口"
 canonical_path: "lifestyle/README.md"
-version: "v002"
+version: "v003"
 created: "2026-10-14"
-updated: "2026-11-13"
+updated: "2026-12-29"
 role: "Stable domain discovery; not a second record store or current-state board"
+expected_eof: "EOF::LIFESTYLE_ENTRY::v003"
 ---
 
 # Lifestyle — 生活領域の入口
@@ -16,6 +17,7 @@ role: "Stable domain discovery; not a second record store or current-state board
 | 領域 | 何を育てるか | 現行入口 |
 |---|---|---|
 | chocoZAP | First Move（旧称Sweet Spot）・Full ROM Spot（FRS）、来館、方法の工夫、学習・分析を、本人の経験と訂正から継続して育てる独立テーマ | [chocoZAPのREADME](chocozap/README.md) |
+| Caffeine | 「カフェインガム」が指す製品を共通の前提とし、場面別の経験からコーヒーやガムの使い所を考える | [CaffeineのREADME](caffeine/README.md) |
 
 ## 接続と役割
 
@@ -27,4 +29,8 @@ Current Humanの目的・Correction・STOPと、対象に適用される読取�
 
 この入口の初版は、承認されたchocoZAP移設に必要な案内を整える範囲。生活領域全体の分類・運用を確定するものではない。[PR #8](https://github.com/yusukefujiijp/ai-project/pull/8)で目的・切替・確認範囲を辿れる。配置や接続方法も、今後のHuman Feedbackと権限に応じて改善できる。
 
-EOF::LIFESTYLE_ENTRY::v002
+## 改訂記録
+
+- v003（2026-12-29）：領域一覧にCaffeineの担当原本へのリンクを追加。Codex Bot の下書き提案（マージは人間の判断待ち）
+
+EOF::LIFESTYLE_ENTRY::v003
