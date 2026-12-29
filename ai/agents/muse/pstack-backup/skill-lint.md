@@ -1,18 +1,20 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v007
+version: v008
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
-updated: "2026-12-09"
+updated: "2026-12-15"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v007"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v008"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
 
-pstack の38移植（原則24・プレイブック8・スキル4・ルーター1・アダプタ1）の機械的な完全性を検査するチェッカーの鏡。検査は ── フォルダ集合と台帳（スクリプト内の REGISTRY）の一致／頭注ブロッククォートの上流版・出典 URL・帰属行／skill.yaml の name とフォルダ名の一致／VERBATIM 項目については上流ベースライン・スナップショットの本文行が全て移植側に在ること。本文の定義は docstring が持ち主（ベースラインの front matter と各側の見出し行は形として除外）。分類は VERBATIM 36／ADAPTED 1（ルーター ── 本文の完全性はその鏡と check_mirrors が担う）／ORIGINAL 1（アダプタ）。使い方: `python3 ~/workspace/tools/skill_lint.py`。
+pstack の41移植（原則24・プレイブック8・スキル7・ルーター1・アダプタ1）と、家のオリジナル「pstack スキル作成パック」、計42件の登録項目の機械的な完全性を検査するチェッカーの鏡。検査は ── フォルダ集合と台帳（スクリプト内の REGISTRY）の一致／頭注ブロッククォートの上流版・出典 URL・帰属行／skill.yaml の name とフォルダ名の一致／VERBATIM 項目については上流ベースライン・スナップショットの本文行が全て移植側に在ること。本文の定義は docstring が持ち主（ベースラインの front matter と各側の見出し行は形として除外）。分類は VERBATIM 38／ADAPTED 2（ルーターと no-prose ── 本文の完全性はその鏡と check_mirrors が担う）／ORIGINAL 2（アダプタとスキル作成パック）。使い方: `python3 ~/workspace/tools/skill_lint.py`。
+
+v008（2026-12-15）: スキル作成パックを ORIGINAL として登録し、RESULT 行と docstring の分類記述を実態に合わせた（変更した検証器への /interrogate は1ラウンド ── 所見は文言の精度2件のみで、いずれも修正済み。verdict は SAFE TO SHIP）。使い方: `python3 ~/workspace/tools/skill_lint.py`。
 
 初回実走（2026-12-06）: 実データ ALL PASS。ただし NOTE 7件 ── skill.yaml 7件（bug_fix, multi_phase_plan, pause_safely, prototype, experience_first, test_behavior_not_implementation, type_system_discipline）の description に引用符なしのコロンがあり厳密な YAML としては不正。Muse のローダーは許容して現に稼働しているため FAIL ではなく NOTE として可視化した（移植性の wart として台帳に残る）。フィクスチャは ~/workspace/pstack-port/skilltest/ に7件（版ドリフト／本文行の欠落／yaml 名不一致／未登録／欠落／帰属喪失）、全件正しく判定。
 
@@ -29,7 +31,7 @@ For every registered port folder under the skills dir it checks:
       expected upstream version (every upstream-prefixed mention and
       every bare full-semver token in the block must equal the registry
       version), a Source: URL, and the attribution
-      line (Skipped for the ORIGINAL item). Fence tracking inside the
+      line (Skipped for ORIGINAL items). Fence tracking inside the
       block covers fences opened on list-item lines, with dedent
       closing; a fence opened on a list continuation line may lose its
       list context;
@@ -57,8 +59,9 @@ the upstream body is proven at port time, not by this check), ADAPTED (the body 
 Muse adaptation by design — the router, and pstack_no_prose, whose single
 adapted link points at the sibling mirror eval.md (read locally as the
 Eval playbook port pstack_playbook_eval); their integrity layer
-is their pstack-backup mirror, checked by check_mirrors.py), ORIGINAL (the Muse adapter — no
-upstream body exists; existence and yaml only).
+is their pstack-backup mirror, checked by check_mirrors.py), ORIGINAL (Muse-original items — the
+adapter and the skill-authoring pack; no upstream body exists; existence, a readable
+SKILL.md, and yaml only).
 Exit 0 = ALL PASS, 1 = any failure. The registry below was derived from
 the verified state of the ports on 2026-12-06 (audit step 2, family F7);
 when a port is added or its baseline advances, update the registry in
@@ -82,6 +85,7 @@ REGISTRY = {
     'pstack_no_prose': ('skill-no-prose.md', 'v0.15.51', 'ADAPTED'),
     'pstack_in_your_own_words': ('skill-in-your-own-words.md', 'v0.15.51', 'VERBATIM'),
     'pstack_muse_adapter': (None, None, 'ORIGINAL'),
+    'pstack_skill_authoring_pack': (None, None, 'ORIGINAL'),
     'pstack_playbook_authoring_a_skill': ('playbook-authoring-a-skill.md', 'v0.15.48', 'VERBATIM'),
     'pstack_playbook_bug_fix': ('playbook_bug-fix.md', 'v0.15.49', 'VERBATIM'),
     'pstack_playbook_eval': ('playbook-eval.md', 'v0.15.51', 'VERBATIM'),
@@ -533,8 +537,9 @@ def main(argv):
         fb = f", {fallbacks} by line-check fallback" if fallbacks else ""
         print(f"RESULT: FAIL ({len(failures)} problem(s) over {n} registered ports, {len(notes)} note(s){fb})")
         return 1
-    yaml_part = f"yaml: {n - fallbacks} parsed, {fallbacks} by line-check fallback" if fallbacks else "header and yaml verified"
-    print(f"RESULT: ALL PASS ({n} ports: {yaml_part}; body line-presence verified for VERBATIM ports; {len(notes)} note(s))")
+    originals = sum(1 for _, _, cls in REGISTRY.values() if cls == "ORIGINAL")
+    yaml_part = f"yaml: {n - fallbacks} parsed, {fallbacks} by line-check fallback" if fallbacks else "yaml verified for all"
+    print(f"RESULT: ALL PASS ({n} registered items: headers verified for {n - originals} (ORIGINAL items exempt), {yaml_part}; body line-presence verified for VERBATIM items; {len(notes)} note(s))")
     return 0
 
 
@@ -542,4 +547,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v007
+EOF::PSTACK_BACKUP_SKILL_LINT::v008

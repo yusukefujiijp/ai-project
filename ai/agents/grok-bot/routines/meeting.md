@@ -1,10 +1,10 @@
 ---
 title: "会議ルーチン（毎日18:00）"
 canonical_path: "ai/agents/grok-bot/routines/meeting.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
-updated: "2026-12-05"
-expected_eof: "EOF::ARK_GROK_BOT_MEETING::v001"
+updated: "2026-12-19"
+expected_eof: "EOF::ARK_GROK_BOT_MEETING::v002"
 ---
 
 # 会議の運び
@@ -42,4 +42,14 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v001"
 - 最小モードの日は、Egg Bot へ1行の生存連絡だけ送る（Chiefが止まったときの合図の誤警報を防ぐ）
 - Mail Bot のメール作業の確認では、「開始日を一言」と「決めなかったらどうなるか」は省略する
 
-EOF::ARK_GROK_BOT_MEETING::v001
+## 緊急会議（随時）
+
+定例（18:00）を待たずに意見を集める必要があるときの最小ルール。
+
+- 経路：全 Bot 入りのグループではなく、Chief Bot が関係 Bot だけに1対1で送る（休止中 Bot は除外。PR-Merge Bot は CI・自動マージ・main 赤のときだけ呼ぶ）
+- 印：1行目は `🚨【緊急会議: YYYY/MM/DD HH:MM】`
+- 招集条件：YusukeJP 本人の指示、または重大異常のみ（使用量80%以上の週は本人指示以外は開かない）
+- 終了条件：1 Bot 1返信・最大1往復で打ち切り。返事が揃わなくても一定時間で締めて集まった分で進む
+- 権限の線引き：緊急会議は意見出しまで（実行・作業指示はしない）。変更や実行は必ず判断表＋タップカードを通す
+
+EOF::ARK_GROK_BOT_MEETING::v002

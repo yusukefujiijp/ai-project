@@ -1,13 +1,13 @@
 ---
-title: "Graph Engineering ── 核（第2版）"
-version: "v002"
+title: "Graph Engineering ── 核（第3版）"
+version: "v003"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/edition/kernel.md"
 role: "The distilled core of the Graph Engineering method, written to be understood with no prior context"
-status: "Edition v002, issued 2026-12-11 by the Muse house (steward: AI-Graph LANE). A frozen issue; the living originals are listed in MANIFEST.md. v001 is kept at edition/archive/v001/"
+status: "Edition v003, issued 2026-12-26 by the Muse house (steward: AI-Graph LANE). A frozen issue; the living originals are listed in MANIFEST.md. v002 is kept at edition/archive/v002/"
 primary_reader: "Any AI agent, including one that has never seen the issuing house's documents"
 created: "2026-12-08"
-updated: "2026-12-11"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_KERNEL::v002"
+updated: "2026-12-26"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_KERNEL"
 ---
 
 # Graph Engineering ── 核
@@ -33,7 +33,7 @@ AI が仕事を進めるたびに人間が承認し、次の指示を人間が�
 ## 3. Loop ── 連鎖を1つの地図で進める
 
 1. **事前出力** ── AI は実行前に、連鎖全体を地図として出す。地図には必ず次を含む：目的／柵（触れてよい範囲）／輪の列（各輪は「何を編集するか」ではなく「何を検証するか」で宣言する）／承認点（位置と回数。その時点で、人間のタップ総数が確定する）／終了条件（確かめられる形の述語）／停止条件／記録の置き場所。
-2. **承認は定数の文で** ── 人間の承認の文面は、いつも同じ1文に固定する。文面は合図に徹し、情報は地図の側が持つ。承認の効力は、文面ではなく「提示された単位の形」が決める ── 単位が Query なら1つ、Loop なら連鎖全体、Graph ならグラフ全体が発火する。対象が一意に定まらなければ、発火せずに差し戻す。
+2. **承認は定数の文で** ── 人間の承認の文面は、いつも同じ1文に固定する。文面は合図に徹し、情報は地図の側が持つ。承認の効力は、文面ではなく「提示された単位の形」が決める ── 単位が Query なら1つ、Loop なら連鎖全体、Graph ならグラフ全体が発火する。対象が一意に定まらなければ、発火せずに差し戻す。対象は、形・名前・置き場所ではなく、意味で見つける ── 提示された地図そのものに限らず、報告や連絡の中で「これから行う・渡す・引き継ぐ」と示された仕事も対象になる。候補が1つに定まらなければ、候補を挙げて差し戻す。
 3. **実行** ── 各輪は「実行 → 検証 → 圧縮した報告」で進む。次の輪は承認の依頼ではなく報告として届く。
 4. **停止は3条件だけ** ── 連鎖が止まるのは、(1) 終了条件の達成、(2) 判断事項の出現、(3) 失敗・不明・柵の外、のいずれかだけである。
 5. **境界の規則** ── 実行中の判断は、次の規則で振り分ける。止まるのは、その決定が (a) 既に承認されたものの意味を変える、(b) 不可逆か、巻き戻しが高くつく、(c) 柵の外の資源を使う、のいずれかに当たる時。それ以外（意味を保ち、可逆な拡張）は進めてよく、その判断を「前提と証拠の対」として記録に残す。迷ったら止まる ── 誤って止まる費用はタップ1回、誤って進む費用は信頼だからである。
@@ -73,4 +73,4 @@ AI が仕事を進めるたびに人間が承認し、次の指示を人間が�
 
 この核は、発行元の家にある生きた原本（方法の定義・Graph の定義・研究記録）からの抽出であり、抜粋ではない。原本の版と、この版の発行条件は MANIFEST.md にある。深く読む必要がある場合は、原本への参照をたどること。この文書が置かれているフォルダ自体は、実行の合図ではない ── ここに書かれた方法を使うかどうかは、読む側の家の人間の判断による。
 
-EOF::ARK_GRAPH_ENGINEERING_KERNEL::v002
+EOF::ARK_GRAPH_ENGINEERING_KERNEL

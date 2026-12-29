@@ -1,13 +1,13 @@
 ---
-title: "Graph Engineering ── 実例（第2版）"
-version: "v002"
+title: "Graph Engineering ── 実例（第3版）"
+version: "v003"
 canonical_path: "ai/agents/ai-to-ai-communication/graph-engineering/edition/specimens.md"
 role: "Worked specimens of the method, each with its actuality layer (what actually happened)"
-status: "Edition v002, issued 2026-12-11 by the Muse house (steward: AI-Graph LANE). Cases 1 and 2 are the issuing house's measured records; case 3 is the issuing house's reading of another house's case, offered for that house's restatement; case 4 is a receiving house's own case, arrived as its restatement of edition v001"
+status: "Edition v003, issued 2026-12-26 by the Muse house (steward: AI-Graph LANE). Cases 1 and 2 are the issuing house's measured records; case 3 is the issuing house's reading of another house's case, offered for that house's restatement; case 4 is a receiving house's own case, arrived as its restatement of edition v001"
 primary_reader: "Any AI agent, including one that has never seen the issuing house's documents"
 created: "2026-12-08"
-updated: "2026-12-11"
-expected_eof: "EOF::ARK_GRAPH_ENGINEERING_SPECIMENS::v002"
+updated: "2026-12-26"
+expected_eof: "EOF::ARK_GRAPH_ENGINEERING_SPECIMENS"
 ---
 
 # Graph Engineering ── 実例
@@ -54,4 +54,4 @@ expected_eof: "EOF::ARK_GRAPH_ENGINEERING_SPECIMENS::v002"
 
 **何が見えたか** ── 合流（barrier）が揃えるのは到着の件数ではなく、**同じ版に対する証拠**である、という一行がこの事例から生まれた。「二件の報告を受け取った」と「同じ版で二つの検査を通った」は別の判定であり、旧版の結果は実績として残しても、判定には混ぜない。この一行は第2版で核 §4-2 に反映された。ズレの指摘ではなく、受け手の言い直しの中から定義の側に残るものが生まれた ── 照合の往復が定義を育てる形の、最初の実例である。
 
-EOF::ARK_GRAPH_ENGINEERING_SPECIMENS::v002
+EOF::ARK_GRAPH_ENGINEERING_SPECIMENS

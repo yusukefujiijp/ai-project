@@ -1,24 +1,14 @@
 ---
-title: "check-mirrors ── 鏡の新鮮度チェッカーの鏡"
-version: v012
-canonical_path: "ai/agents/muse/pstack-backup/check-mirrors.md"
-role: "Mirror of the local mirror-freshness checker ~/workspace/pstack-port/check_mirrors.py (canonical original stays local). The daily watch runs it as its step 5; it compares every pstack-backup mirror against its local original and reconciles coverage against the registry README."
-status: "mirror / restore by copying the fenced script back to ~/workspace/pstack-port/check_mirrors.py"
-created: "2026-12-03"
-updated: "2026-12-08"
-repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS::v012"
+title: check_mirrors.py の鏡
+version: v013
+canonical_path: ai/agents/muse/pstack-backup/check-mirrors.md
+role: ローカル原本 ~/workspace/pstack-port/check_mirrors.py の鏡（鏡の新鮮度チェッカー本体）
+status: backup-mirror
+created: 2026-12-03
+updated: 2026-12-26
+repository: yusukefujiijp/ai-project
+expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS"
 ---
-
-# check-mirrors ── 鏡の新鮮度チェッカー
-
-pstack-backup の鏡がローカル原本と一致しているかを確認するチェッカーの鏡。PyYAML に依存する（front matter の解析のため。読み込めない環境では理由を名指しして停止する）。使い方: `python3 ~/workspace/pstack-port/check_mirrors.py`。状態は MATCH／DRIFT／MISSING／UNKNOWN で名指しし、台帳（backup README）との突合で網羅性も担保する。宣言と射程（本文のみ比較、EOF の値は比較しない、台帳自身は唯一の宣言済み例外、watch-cron の正典ファイル経由の規約と残余）はスクリプト冒頭の docstring が持ち主。
-
-この鏡は 2026-12-03 に新設した（YusukeJP の判断Task A）。それまで新鮮度チェッカーは、自家製の検証器の中で唯一バックアップの控えを持たない存在で、復元可能性の穴だった。チェッカーは自身の鏡もフェンス項目として検査する ── 抽出は行ベースなので、スクリプト自身が含むフェンス文字列で抽出が切れることはない。
-
-2026-12-06 の追加（監査ステップ2の鎖・輪2）: フェンス項目を2件追加した ── skill-lint（38移植の完全性チェッカー）と eval-scan（Eval 汚染スキャナ）、いずれも自家製検証器の新しい鏡。台帳の checked 集合も同じ2件を加えた。変更は検証器自身への変更として /interrogate 第5ラウンドで攻撃済み ── 所見は全て裏づけで棄却（網羅性の突合・RESULT 集計・終了コード・失敗の分離はいずれも不変）、回帰はフィクスチャ世界を33件に拡張して統合ランナー全件 PASS。この鏡は追加後の v006。
-
-2026-12-06 の追加（監査ステップ2の鎖・輪4）: フェンス項目をさらに2件追加した ── reply-lint（返信契約チェッカー）と proc-check（決定ログの完了証拠チェッカー）。/interrogate 第6ラウンドで攻撃済み ── 両スクリプトのフェンス往復はバイト単位で一致し、16通りの状態組合せでも網羅性・RESULT・終了コードに回帰なし。既知の限界を1件宣言する: ローカル読み取りはプラットフォームの既定エンコーディングに依存し、ASCII ロケールでは UnicodeDecodeError → UNKNOWN（loud であり、誤った MATCH にはならない）になる ── 修正は次回の check_mirrors 変更と束ね、その時に監査する。この鏡は追加後の v007。
 
 ````python
 #!/usr/bin/env python3
@@ -68,8 +58,12 @@ Scope — what is compared:
   extraction of zero rows on either side is UNKNOWN — empty is never
   evidence of agreement.
 - Decoding is asymmetric on purpose: mirror text is decoded with
-  replacement, so corruption in a mirror surfaces as DRIFT (the safe
-  direction), while a local file that is not valid UTF-8 is UNKNOWN.
+  replacement, while a local file that is not valid UTF-8 is
+  UNKNOWN. Precisely: a replacement character retained in
+  successfully extracted comparison content causes DRIFT unless
+  the corresponding local content also contains U+FFFD.
+  Corruption may instead alter extraction, cause UNKNOWN, or
+  remain invisible in excluded content.
 
 Coverage — the registry is the inventory's single owner:
 - The backup README (the registry) is fetched and its registered
@@ -99,7 +93,9 @@ Declared residual: the file and the live cron definition are not
 machine-compared by this script.
 
 Every item is read inside its own guard, so one item's failure never
-stops the run and the RESULT line always prints.
+stops the run and the RESULT line prints — for an ordinary terminal
+or pipe stdout; a replaced, detached or closed stdout is outside
+this guarantee.
 
 The fetch is three-state (ok / missing / unknown) by HTTP status —
 the same pattern as bundle_lint's repo_file, implemented independently
@@ -172,9 +168,32 @@ matter with PyYAML — this script now depends on the yaml module,
 like bundle_lint, and stops loudly without it; an unparseable front
 matter makes its item UNKNOWN; and _first_cell_raw consumes
 backslash pairs with the same parity as split_cells.
+On 2026-12-26 (Decision-pstack-20261226-1 row 4), the three local
+reads (local_body, the rule-table's AGENTS.md read, and
+check_section's local read) gained an explicit encoding='utf-8':
+the declared semantics — a local file that is not valid UTF-8 is
+UNKNOWN — no longer depend on the platform default encoding, so a
+forced non-UTF-8 locale cannot silently change what is compared.
+The same day's /interrogate round found the output side still
+locale-dependent: under a forced ASCII locale a report line
+carrying non-ASCII detail raised UnicodeEncodeError and killed
+the run before RESULT — a path the read fix had just made
+reachable. stdout is therefore reconfigured to UTF-8 with
+replacement at startup, restoring — for ordinary terminal/pipe
+capture — the guarantee below that the RESULT line prints. The
+second round's residual: a stdout replaced by a wrapper without
+reconfigure, a PYTHONIOENCODING override, or a closed stream can
+still defeat it; those are declared outside the guarantee. The
+fixture harness (cmtest) has its own locale-dependent capture and
+fixture writes — a harness limitation, recorded in the audit
+report, not the checker's production path.
 """
 import os, re, subprocess, sys, pathlib
 from datetime import datetime
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 try:
     import yaml
 except ImportError:
@@ -199,7 +218,7 @@ def fetch(name, base=None):
     """Return (status, text): 'ok', 'missing' (404), or 'unknown'.
 
     A curl that cannot even be started (missing binary, broken PATH)
-    is 'unknown', never a traceback: the RESULT line always prints.
+    is 'unknown', never a traceback: the RESULT line prints.
     """
     if base is None:
         base = RAW
@@ -267,7 +286,7 @@ def mirror_body(text):
     return '\n'.join(lines).strip('\n')
 
 def local_body(path):
-    return normalize(pathlib.Path(path).read_text()).strip('\n')
+    return normalize(pathlib.Path(path).read_text(encoding='utf-8')).strip('\n')
 
 FENCE_OPEN = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
 
@@ -552,7 +571,7 @@ def check_fence(label, local_path, mirror_name, fence):
 def check_rule_table():
     label = 'rule-table'
     try:
-        agents = pathlib.Path(HOME/"AGENTS.md").read_text()
+        agents = pathlib.Path(HOME/"AGENTS.md").read_text(encoding='utf-8')
     except Exception as e:
         report('UNKNOWN', label, f'local unreadable ({e})'); return
     status, text = fetch('rule-table.md')
@@ -745,7 +764,7 @@ def mirror_copy(text):
 def check_section(label, local_path, heading, mirror_name, mode,
                   heading_prefix=False):
     try:
-        local_text = pathlib.Path(local_path).read_text()
+        local_text = pathlib.Path(local_path).read_text(encoding='utf-8')
     except Exception as e:
         report('UNKNOWN', label, f'local unreadable ({e})'); return
     status, text = fetch(mirror_name, RAW_RUNTIME)
@@ -874,4 +893,4 @@ if __name__ == '__main__':
     sys.exit(main())
 ````
 
-EOF::PSTACK_BACKUP_CHECK_MIRRORS::v012
+EOF::PSTACK_BACKUP_CHECK_MIRRORS

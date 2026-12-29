@@ -1,13 +1,13 @@
 ---
 title: /correct 対応表（規則↔執行者）の鏡
-version: v005
+version: v006
 canonical_path: ai/agents/muse/pstack-backup/rule-table.md
 role: ~/AGENTS.md の Correction rule table 節の鏡。編集の本命は ~/AGENTS.md。
 status: backup-mirror
 created: 2026-11-27
-updated: 2026-12-10
+updated: 2026-12-26
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::PSTACK_BACKUP_RULE_TABLE::v005
+expected_eof: EOF::PSTACK_BACKUP_RULE_TABLE
 ---
 
 ## Correction rule table (pstack /correct, v1 — 2026-11-27)
@@ -28,6 +28,8 @@ Effect measurement (adopted 2026-12-05 via the muse-agent-operations-kit incarna
 | 8 | Loop-state invisibility — whether a Loop is running is not visible on the surface and can only be inferred (seal re-arrivals in the Ops LANE room and YusukeJP having to ask whether a state meant "no Next Loop needed", 2026-12-05; TOWER status reports likewise listed lane activity, not Loop state) | A Loop's state is shown as a surface signal, never left to inference: a room with a live Loop carries a state line, Loop start/finish is announced explicitly, and the TOWER keeps one state board | The state-signal mechanism (state line + explicit start/finish announcement + TOWER state board) — design v001 (2026-12-05, under audit with the AI-Loop LANE and the Ops LANE) ── 第5層（実行時の可観測性）へ移行中。効果は未測定のまま | Loop の状態に触れる報告・返信に、状態行または状態板の記載が実在し、両者が一致すること。再発の観測点 = 状態を推論で確認する質問の件数と、封の再到着の件数（帰属は「状態不明に起因／意図的／未分類」の3区分で記録し、推測で寄せない）。効果の判定窓は、仕組みの下で完走した Loop の次の3件 | 未測定 |
 | 9 | Gear-selection drift — closing with Next Step alone when a Next Graph could honestly be drawn (2026-12-08: three rooms needed YusukeJP's conversion prompt before the gear rose; Ops had classified continuing calibration work as "steady-state" and stepped down from the map. First discoverer: YusukeJP) | In closings for continuing work, declare the gear and propose the highest honestly drawable gear (Graph → Loop → Query); when stepping down, state the reason in one line. "Steady-state / running" as a classification is not by itself a reason to step down | The gear declaration in the closing form (declaration line + one-line step-down reason); the Graph-designer persona experiment (conversion prompt v002, Ops LANE design) runs alongside as the symptomatic countermeasure, its effect measured separately ── 第7層が主。締めの形だけ reply_lint が第2層で検査 | 継続する仕事への返信に、ギア宣言が実在すること。Graph 未満のギアでは下降理由の一行が併記されていること。再発の観測点 = 描けたはずの単位に YusukeJP が変換プロンプトを投げるか、Graph の不在を指摘した件数 | 未測定 |
 
+| 10 | Copyable text embedded in prose — a line meant to be pasted was buried inside a sentence (the embedded example line and the pasted plain-text mention, 2026-12-14; the example test message 「テストです。聞こえますか？」 inside an instruction sentence, 2026-12-15) | Any text meant to be copied stands alone in its own plaintext code block, never embedded in prose; check every instruction reply for a copyable span before sending | The standing MEMORY.md rule plus this class ── 第7層（提示前の自己点検） | コピー用の文字列を含む返信で、その文字列が単独のコードブロックに立っていること。再発の観測点 = 埋め込みの指摘件数 | 未測定 |
+
 Layer annotation (added 2026-12-10, pstack LANE, under Decision-tower-20261209-1 row 1): each class's Enforced-by cell also names its layer in Lauren Tan's 7 categories (1 codebase shape / 2 static analysis / 3 testing / 4 formal methods / 5 runtime / 6 feedback loop / 7 agent judgment) — the rule table read as a judgment-debt ledger. Baseline at annotation: classes resting mainly on layer 7 are 2, 3, 5, 6, 9 (5 of 9). The house health metric is not the residue count but the downward migration speed: re-count whenever this table changes, at least monthly, and record how many classes moved down a layer, with the evidence being a mechanical check that now exists (checker + fixtures). The full mapping lives in the audit-grid map (ai/agents/muse/tower/lane/pstack-lane/artifacts/audit-grid-map_2026-12-10.md, §3).
 
-EOF::PSTACK_BACKUP_RULE_TABLE::v005
+EOF::PSTACK_BACKUP_RULE_TABLE

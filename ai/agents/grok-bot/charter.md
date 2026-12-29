@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v001"
+version: "v002"
 created: "2026-12-01"
-updated: "2026-12-15"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v001"
+updated: "2026-12-25"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v002"
 ---
 
 # Ark Project 憲章
@@ -21,6 +21,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - **Mail Bot**：メール専任（休止中）。メールの判断はすべて Mail Bot のチャットで行う。
 - **samwise**：yusukefujiijp/ai-project の庭番（コードベースの手入れ役）。PRやリポジトリで繰り返し出る雑草を見つけ、決まった検査（tools/ とCI）にする。毎週木曜18:30（日本時間）に直近のPRを読み取り専用でレビューする。
 - **Kaizen Bot**：Egg Bot が作った実験のBot。第三者の目で、読み取り専用のプロセス監査をする。ai-project の履歴とBotの活動を毎週日曜20:00（日本時間）に点検し、自分のチャットで報告する。
+- **Harvest Bot**：週次使用量リセット（金曜 18:14 JST）の前に、余剰枠を読み取り専用の待機メニューから成果物に変えて YusukeJP へ届ける（[bots/harvest.md](bots/harvest.md)）。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
 
@@ -140,5 +141,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-05：決定の Yes／No の書式を [decision-table.md](decision-table.md) へ移した（STR-028）。番号ごとの Yes／No（All Yes も可）は変えない。
 - 2026-12-05：改善案6件を All Yes。会議は18:00の1回で続ける（使用量切れを先に見込む備え。0:00・12:00は戻さない）、Mail Botの残作業は保留（時間が取れるまで。催促・件数・アンドンなし）、原則「想定内化」（成功事例として記録）、使用量の3モード（通常・軽量・最小）、報告の先頭に固定欄「あなたが決めること」、Grokのコミットが来たときだけブリッジを読む、Gemini肩代わりの設計、Chiefが止まったときの合図（Egg Bot、30時間）。使用量ブロックに🧭モード行を追加。
 - 2026-12-15：Botの名簿を この憲章の「体制」1か所に集約し、samwise と Kaizen Bot を追加（5体）。ほかの文書の名簿はここへのリンクに置き換えた。
+- 2026-12-25：Harvest Bot を名簿に追加し、仕様を [bots/harvest.md](bots/harvest.md) に置いた。
 
-EOF::ARK_GROK_BOT_CHARTER::v001
+EOF::ARK_GROK_BOT_CHARTER::v002

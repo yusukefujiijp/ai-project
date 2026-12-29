@@ -1,12 +1,12 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v001"
+version: "v004"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-26"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
-expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
+expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 ---
 
 # 外のAIへ
@@ -22,9 +22,10 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 
 ## 3. 書くときのルール（4つ）
 
-### ルール1：変更は必ず PR を通す
-- いつから：2026-12-15。人間の Yes（Improve-chief-20261215-5）で決まった。
-- 対象：Ark Project の Bot が ai-project を変えるとき。main へ直接書かない。
+### ルール1：原則は PR。直 push は例外
+- いつから：原則は 2026-12-15。人間の Yes（Improve-chief-20261215-5）で決まった。例外は 2026-12-26。人間の承認（YusukeJP、t428s2171）で足した。
+- 原則：PR を作れる AI（Ark Project の Bot 群・PR 対応の外部 AI）は、必ず PR 経由にする。main へ直接書かない。
+- 例外：main 直 push しかできない環境、または緊急時は、直 push を許容する。ただし、直 push のあと main の CI が赤になった場合は、push した側が最優先で復旧（修正）する。
 - 理由：何をしたかを、あとからたどれるため。AI にとって、人間の手間よりずっと大きな得になる。詳しくは auto-merge.md の「なぜPRを通すか」。
 - 手順：
   1. main からブランチを作る（名前は自由。例：muse/fix-count-claims-v026）
@@ -46,7 +47,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 次の5つが全部そろったときだけ、Bot は人間に聞かずにマージしてよい。
 
 1. 人間（YusukeJP）の Yes か依頼から生まれた PR
-2. 決められたチェック（ルール4の6本）が、最終の head SHA で全部 success。かつ mergeable
+2. 決められたチェック（ルール4）が、最終の head SHA で全部 success。かつ mergeable
 3. 変更が `.md` ファイルだけ
 4. ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない
 5. 権限文書ではない
@@ -55,25 +56,25 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 - 権限文書は、5つがそろっていても、必ず人間のカードを通す。例：auto-merge.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md。Bot の働き方を決める bots/ の下の .md も、この仲間として扱う。判定は変更前（base の main）の規約で行う。
 - 最新の条件は auto-merge.md の「3. マージしてよい条件」を見る。
 
-### ルール4：PR で必ず通るチェック（6本）
-| ワークフロー名 | Job 名 | 見ること |
-|---|---|---|
-| check-count-claims | count-claims | 文書に書いた件数が、実物の件数と合っているか |
-| check-doc-versions | doc-versions | front matter の version・expected_eof・ファイル最後の EOF 行が合っているか |
-| check-markdown-links | markdown-links | .md の中のリンク先があるか |
-| check-payload-counts | payload-counts | データファイルの件数の整合 |
-| check-skill-structure | skill-structure | .agents/skills の構成 |
-| check-tools-tests | test | tools/ のテスト |
-
+### ルール4：PR で必ず通るチェック
+- 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
 - 手元で確かめるときは、`tools/check_*.py` を動かす（例：`python3 tools/check_count_claims.py`）。
 - 新しいファイルは、先に `git add` してから検査する。
-- 6本の最新の一覧は、auto-merge.md の「3. マージしてよい条件」の②を見る。
+- 最新の条件は、auto-merge.md の「3. マージしてよい条件」の②を見る。
 
 ## 4. GitHub に直接書けないとき
 - 直した文（全文、または「前」と「後」の組）を、人間経由で Chief Bot に渡す。Chief Bot が PR にする。
 - マージは、ルール3に従う。
 
-## 5. 外のAIの名簿
+## 5. 人間に聞くときの2つの表
+- 判断表＝何を許すか。改善表＝何を直すか。どちらも、原本が勝つ。この節は場所を指すだけで、ルールは写さない。
+
+| 表 | 原本 | 貼れる指示文 | スキル |
+|---|---|---|---|
+| 判断表（Decision） | [decision-answers.md](decision-answers.md) | [decision-answers-prompt.md](decision-answers-prompt.md) | [skills/decision-answers/](../../../../skills/decision-answers/README.md) |
+| 改善表（Improve） | [improve-table.md](improve-table.md) | [improve-table-prompt.md](improve-table-prompt.md) | skills/improve-table/（作成中。入ったらリンクにする） |
+
+## 6. 外のAIの名簿
 宛先を書く前に、この表を見て確かめる（2026-12-15、Chief Bot が Muse を ChatGPT Dots と取り違えたため）。
 
 | 呼び名 | 作った会社・製品 | リポジトリのフォルダ | メモ |
@@ -88,7 +89,13 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS::v001"
 - 「不明」は、リポジトリに書かれていないという意味。推測で埋めない。分かったら1行を直す。
 - 新しい外のAIが加わるたびに、1行足す。
 
-## 6. 改訂
+## 7. 改訂
 改訂 v001（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6 #1・#2）で新設。外のAI向けのルール案内と、外のAIの名簿。
 
-EOF::ARK_FOR_OUTSIDE_AIS::v001
+改訂 v002（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #4）で、「人間に聞くときの2つの表」の節（第5節）を足した。名簿は第6節に、改訂は第7節に移った。
+
+改訂 v003（2026-12-25）: Decision-chief-20261225-1 #5（t397u）で、ルール4の手書きチェック一覧と「6本」の件数を外し、原本を [.github/workflows/](../../../../.github/workflows/) へのリンクにした。
+
+改訂 v004（2026-12-26）: 人間の承認（YusukeJP、t428s2171）で、ルール1を「PR を作れる AI は必ず PR 経由」と「直 push しかできない環境・緊急時は許容。直 push 後に main の CI が赤なら、push した側が最優先で復旧する」の2段構えにした。
+
+EOF::ARK_FOR_OUTSIDE_AIS

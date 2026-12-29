@@ -1,12 +1,12 @@
 ---
 title: "Conventions — 全AI共通の書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/README.md"
-version: "v004"
+version: "v006"
 created: "2026-12-05"
-updated: "2026-12-15"
+updated: "2026-12-23"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shelf of one-file promises shared by every AI-Agent"
-expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
+expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v006"
 ---
 
 # Conventions
@@ -15,10 +15,12 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
 
 今ある約束:
 
-- [判断表（Yes/No表）](decision-answers.md)
-- [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md)
-- [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md)
-- [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md)
+- [人間に決めてもらうときの共通書式（タップカード・判断表・改善表）](human-decisions.md) — 正本
+- [判断表（Yes/No表）](decision-answers.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
+- [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
+- [タップで答える指示文（どのAIにも貼れる）](tap-to-answer.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
+- [改善表（事実から「何を直すか」を決める表・実験版）](improve-table.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
+- [改善表を使うための指示文（どのAIにも貼れる）](improve-table-prompt.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
 - [自動マージ（Botがマージしてよい条件と手順）](auto-merge.md)
 - [外のAIへ（リポジトリに書くときのルールと、外のAIの名簿）](for-outside-ais.md)
 
@@ -36,4 +38,8 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004"
 
 改訂 v004（2026-12-15）: 人間の All Yes（Improve-chief-20261215-6）で、外のAI向けの案内 `for-outside-ais.md` を棚に加えた。
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v004
+改訂 v005（2026-12-15）: 人間の All Yes（Improve-chief-20261215-7 #3）で、改善表の指示文 `improve-table-prompt.md` を棚に加えた。原本 `improve-table.md` は変えていない。
+
+改訂 v006（2026-12-23）: Decision-chief-20261222-2 の All Yes で、人間に決めてもらう書式の正本を `human-decisions.md` にし、旧5ファイルを redirect stub として棚に残した。
+
+EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v006
