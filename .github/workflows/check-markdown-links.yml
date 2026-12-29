@@ -1,8 +1,6 @@
 name: check-markdown-links
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   markdown-links:
     runs-on: ubuntu-latest

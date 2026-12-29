@@ -1,8 +1,6 @@
 name: check-payload-counts
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   payload-counts:
     runs-on: ubuntu-latest

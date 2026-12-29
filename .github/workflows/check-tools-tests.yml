@@ -8,4 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tools/tests
+      # PRs retain all individual workflow/job pairs for the merge gate.
+      - if: github.event_name == 'pull_request'
+        run: python3 -m unittest discover -s tools/tests
+      - name: Run all checks and tests on main
+        if: github.event_name == 'push'
+        run: bash tools/run_checks.sh
