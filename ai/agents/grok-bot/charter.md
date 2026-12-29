@@ -16,6 +16,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 
 ## 体制
 - Botの名簿の原本はこの節。ほかの文書は名簿を書き写さず、ここへリンクする。
+- **Codex Bot**：2026-12-28 に新設。OpenAI Codex CLI で ai-project を整理整頓し、下書き PR を開く。マージはしない（[bots/codex.md](bots/codex.md)）。
 - **Chief Bot**：本流の司令塔。目的・文脈・最終判断の準備を持つ錨。「なぜやるか」「本当に要るか」を担う。
 - **Egg Bot**：Bot設計係（dr eggbot v2 公式テンプレートから導入）。「どう作るか」に強い。前のめり癖（はやりがち）があるので、作る前に必ず関所を通す。
 - **Mail Bot**：メール専任（休止中）。メールの判断はすべて Mail Bot のチャットで行う。
