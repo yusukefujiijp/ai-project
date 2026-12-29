@@ -1,10 +1,10 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v008"
+version: "v009"
 created: "2026-12-15"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v009"
 ---
 
 # PR-Merge Bot
@@ -94,7 +94,7 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
 
 ## 効果の確認
 
-- 動き始めて1週目の終わりに、[Kaizen Bot](kaizen.md) の日曜の点検で、差し戻しの回数とチャットの往復を見てもらう
+- 動き始めて1週目の終わりに、[Kaizen Bot](kaizen.md) の週次点検（[憲章の「体制」](../charter.md#体制)に従い、月曜12:00 JST）で、差し戻しの回数とチャットの往復を見てもらう
 
 ## できるまで
 
@@ -107,4 +107,6 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
 
 改訂 v008（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。権限文書の PR 作成とマージ承認を分け、自動マージに必要な本人の Yes か依頼を明記した。作業指示と PR 本文にも承認待ちの扱いを加えた。
 
-EOF::ARK_GROK_BOT_PR_MERGE::v008
+改訂 v009（2026-12-30）: 本人の依頼で、「効果の確認」の週次点検日時を憲章にそろえた。
+
+EOF::ARK_GROK_BOT_PR_MERGE::v009
