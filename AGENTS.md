@@ -1,7 +1,7 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.24-candidate"
+version: "v004.25-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。第5.1節に、書き込み前に共通のPR規約と外部AI向け案内を確認する手順を追加。"
   - "2026-12-29: 第6.2節に、タップカードが使えるときは Next Query をカードの選択肢（推奨を先頭）で示し、カードが使えないときだけコピー用コードブロックを使う規則を1段落追加（Decision-kaizen-20261229-5）。三節構成とコピー範囲の定義は変えない。"
   - "2026-12-15: Add one non-boot pointer in section 6.2 to the shared improve-table convention, next to the decision-answers pointer (Improve-chief-20261215-7 #1). Not a startup read; no other AGENTS text changes."
   - "2026-12-05: Point section 6.2 at the shared decision-answers convention only when a Yes/No table is issued or read (STR-028). Not a startup read."
@@ -390,7 +391,14 @@ Plan-onlyの一時生成は、現在の依頼に[Plan Mode](skills/plan-mode/SKI
 
 ### 5.1 Mainline and Write Guard
 
-mainはCanonical GitHub Realityの基準である。直接main、Branch、Worktree等の作業方法は、Current Request、適用Tool、競合、変更の性質から必要十分に選ぶ。現在の明示Refを勝手に変更せず、隔離作業と公開・mergeの権限を混同しない。
+mainはCanonical GitHub Realityの基準である。現在の明示Refを勝手に変更せず、隔離作業と公開・mergeの権限を混同しない。
+
+このリポジトリ（`ai-project`）に書き込む場合は、作業方法を選ぶ前に次の規約を確認する。読み取り専用の作業にはこの確認を課さず、Plan-onlyや明示STOPを優先する。
+
+- 正本の[auto-merge.md](ai/agents/ai-to-ai-communication/conventions/auto-merge.md)で、PR経由の原則と、検査結果に基づく自動マージの条件・人間の承認が必要な場合（§3・§4）を確認する。
+- 外部AI向けの[for-outside-ais.md](ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md) §3で、PRを作れるAIへの適用、mainへの直接書き込みの例外とその際の復旧責任を確認する。正本と異なる場合は正本を優先する。
+
+適用される規約と承認Scopeの範囲内で、Current Request、適用Tool、競合、変更の性質に応じてBranch、Worktree等の作業方法を選ぶ。
 
 承認済みのGitHub作業では次を行う。
 
