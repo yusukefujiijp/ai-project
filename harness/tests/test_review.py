@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ark_harness import review
 from ark_harness.__main__ import main as cli_main
-from ark_harness.contracts import Evidence, Finding, LineRange, Output, ReadMark, Request, Result, SourceInput
+from ark_harness.contracts import Evidence, Finding, LineRange, Output, ReadMark, Request, Result, Run, SourceInput
 from ark_harness.review import add_tree, bundle, finish, ingest, load_run, mark_read, pause, resume, start, verified_sources
 from ark_harness.sources import json_bytes, read_coverage, read_model, sha256
 from test_sources import FIXTURE, snapshot, source
@@ -352,6 +352,38 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         (self.run_root / "request.json").write_text("{}")
         with self.assertRaisesRegex(ValueError, "immutable"):
             load_run(self.run_root)
+
+    def test_run_requires_each_initial_immutable_file(self):
+        for name in ("request.json", "profile.json", "tree.json"):
+            with self.subTest(missing=name):
+                data = self.run.to_dict()
+                del data["immutable_files"][name]
+                with self.assertRaisesRegex(ValueError, "immutable_files"):
+                    Run.from_dict(data)
+
+    def test_load_run_rejects_empty_or_tree_only_immutable_files(self):
+        for files in ({}, {"tree.json": self.run.immutable_files["tree.json"]}):
+            with self.subTest(files=files):
+                data = self.run.to_dict()
+                data["immutable_files"] = files
+                (self.run_root / "run.json").write_bytes(json_bytes(data))
+                with self.assertRaisesRegex(ValueError, "immutable_files"):
+                    load_run(self.run_root)
+
+    def test_run_rejects_unexpected_immutable_files(self):
+        for path in ("sources.json", "trees/short.json", f"trees/{'A' * 40}.json",
+                     f"trees/{'a' * 40}.json.bak", f"trees/nested/{'a' * 40}.json"):
+            with self.subTest(path=path):
+                data = self.run.to_dict()
+                data["immutable_files"][path] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "immutable_files"):
+                    Run.from_dict(data)
+
+    def test_add_tree_preserves_initial_immutable_files(self):
+        history = snapshot(commit="a" * 40)
+        add_tree(self.run_root, history)
+        expected = self.run.immutable_files | {f"trees/{history.commit}.json": sha256(json_bytes(history))}
+        self.assertEqual(load_run(self.run_root).immutable_files, expected)
 
     def test_bundle_streams_large_output_and_returns_zip_digest(self):
         self.populate()
