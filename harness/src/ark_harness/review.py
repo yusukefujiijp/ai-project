@@ -9,8 +9,8 @@ import zipfile
 from pathlib import Path
 
 from . import __version__
-from .checks import validate_result
-from .contracts import Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
+from .checks import reference_checks, validate_result
+from .contracts import Check, Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
 from .sources import (atomic_bytes, build_source, check_mark, json_bytes, local_path, now,
                       read_model, sha256, verify_source, write_json)
 
@@ -77,15 +77,27 @@ def snapshots(root: Path, run: Run) -> dict[str, Snapshot]:
 
 
 def verified_sources(root: Path, run: Run) -> SourceIndex:
+    return _verified_sources(root, snapshots(root, run))
+
+
+def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
+    """Share parsed trees within one command, rechecking every stored source."""
     sources = read_model(root, "sources.json", SourceIndex)
     if len({s.source_id for s in sources.sources}) != len(sources.sources):
         raise ValueError("duplicate source identity")
-    trees = snapshots(root, run)
     for source in sources.sources:
         if source.commit not in trees:
             raise ValueError("source snapshot is not registered")
         verify_source(root, trees[source.commit], source)
     return sources
+
+
+def check_link(root: Path, source_id: str, href: str) -> list[Check]:
+    trees = snapshots(root, load_run(root))
+    sources = _verified_sources(root, trees)
+    if not any(s.source_id == source_id for s in sources.sources):
+        raise ValueError("origin must be a verified source")
+    return reference_checks(href, source_id, trees)
 
 
 def active(root: Path) -> Run:
@@ -118,7 +130,7 @@ def ingest(root: Path, incoming: SourceInput) -> str:
     if incoming.commit not in trees:
         raise ValueError("register this commit's complete tree before ingesting sources")
     record, data = build_source(trees[incoming.commit], incoming)
-    sources = verified_sources(root, run)
+    sources = _verified_sources(root, trees)
     previous = next((s for s in sources.sources if s.source_id == record.source_id), None)
     if previous:
         if previous.sha256 != record.sha256:
