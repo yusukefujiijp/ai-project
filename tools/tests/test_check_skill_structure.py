@@ -103,6 +103,26 @@ class NewLocation(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(self.rules(self.run_check({"n/SKILL.md": text})), ["new-description"])
 
+    def test_description_requires_text_before_the_next_field(self):
+        for value in (
+            "# comment", "null", "Null # comment", "NULL", "~", '"" # comment', "'  ' # comment",
+            r'"\t\n"', r'"\x20\u3000\U00000020"', "|", ">- # comment", "|+\n   \n  ",
+            ">2-\n\n# comment", "|2\n # outside", "\n  # comment",
+        ):
+            with self.subTest(value=value):
+                text = f"---\nname: n\ndescription: {value}\nmetadata:\n  key: text\n---\nbody\n"
+                self.assertEqual(self.rules(self.run_check({"n/SKILL.md": text})), ["new-description"])
+
+    def test_description_preserves_quoted_and_multiline_text(self):
+        for value in (
+            '"#" # comment', "'null'", '"~"', "'|'", "''''", r'"\"" # comment', "C# # comment",
+            "| # comment\n  一行目\n  二行目", ">-\n\n  folded\n  text", "|2+\n  # literal",
+            "\n  indented text", '"first\n  second"', "# comment\n  説明", r'"\\u3000"',
+        ):
+            with self.subTest(value=value):
+                text = f"---\nname: n\ndescription: {value}\n---\nbody\n"
+                self.assertEqual(self.run_check({"n/SKILL.md": text}), [])
+
     def test_reserved_folder_without_skill_md_passes(self):
         self.assertEqual(self.run_check({"_drafts/notes.md": "x\n"}), [])
 

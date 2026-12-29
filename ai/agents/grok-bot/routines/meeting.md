@@ -1,10 +1,10 @@
 ---
 title: "会議ルーチン（毎日18:00）"
 canonical_path: "ai/agents/grok-bot/routines/meeting.md"
-version: "v002"
+version: "v003"
 created: "2026-12-01"
-updated: "2026-12-19"
-expected_eof: "EOF::ARK_GROK_BOT_MEETING::v002"
+updated: "2026-12-29"
+expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
 ---
 
 # 会議の運び
@@ -16,8 +16,11 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v002"
 
 ## 始める
 
-- Chief Bot が Egg Bot と Mail Bot へ、それぞれ1対1で送る
-- 1行目の印は `👥【会議室: YYYY/MM/DD HH:MM】`（例：`👥【会議室: 2026/12/05 18:00】`）
+- 通常・軽量モードでは、Chief Bot が定例の正式参加者にそれぞれ1対1で送る（軽量は1往復まで）
+  - 送信前に[憲章の「体制」](../charter.md#体制)で稼働状況を確認し、休止中の Bot は除外する
+  - 現在の送信先は Egg Bot と [Kaizen Bot](../bots/kaizen.md)。休止中の Mail Bot には送らない
+- 最小モードでは会議を送信せず、返信も読まない。Egg Bot へ1行の生存連絡だけ送る（Chiefが止まったときの合図の誤警報を防ぐ）
+- 会議メッセージの1行目の印は `👥【会議室: YYYY/MM/DD HH:MM】`（例：`👥【会議室: 2026/12/05 18:00】`）
 - ユーザーへの報告も、同じ印から始める
 - 旧グループチャット「Ark Project 会議室」へは投稿しない（読み取り専用の過去ログ）
 
@@ -39,7 +42,6 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v002"
 - 判断待ちKANBANボードを書き換えるのは Chief Bot（止まったときだけ Egg Bot が予備）
 - 新しいことがなければ「変化なし」の1行で終える
 - 会議のあと（または決定の直後）に、公開してよい範囲で [state.md](../state.md) を更新する
-- 最小モードの日は、Egg Bot へ1行の生存連絡だけ送る（Chiefが止まったときの合図の誤警報を防ぐ）
 - Mail Bot のメール作業の確認では、「開始日を一言」と「決めなかったらどうなるか」は省略する
 
 ## 緊急会議（随時）
@@ -52,4 +54,6 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v002"
 - 終了条件：1 Bot 1返信・最大1往復で打ち切り。返事が揃わなくても一定時間で締めて集まった分で進む
 - 権限の線引き：緊急会議は意見出しまで（実行・作業指示はしない）。変更や実行は必ず判断表＋タップカードを通す
 
-EOF::ARK_GROK_BOT_MEETING::v002
+改訂 v003（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。定例の送信条件を「始める」にまとめ、Mail Bot の休止と Kaizen Bot の正式参加を反映した。
+
+EOF::ARK_GROK_BOT_MEETING::v003
