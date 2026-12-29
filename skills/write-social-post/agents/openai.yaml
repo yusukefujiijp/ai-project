@@ -1,7 +1,7 @@
 interface:
   display_name: "SNS投稿"
   short_description: "対話と資料から、実際のAIとの協働が伝わる正確なX/SNS公開文を作成・修正する"
-  default_prompt: "$write-social-post（SNS投稿）を使い、現在参照できる会話・提示資料・最新の訂正をもとに、X向けの公開文を作成してください。今回は原稿作成のみです。\n\n登録済みスキルが利用できなければ、次の共有Skill原本を今回の手順書として読んでください。\nhttps://github.com/yusukefujiijp/ai-project/blob/main/skills/write-social-post/SKILL.md\n\nSkill本文と参照先の公開文Promptを全文確認し、執筆手順・条件に従ってください。語り手とAI名は実際の協働関係と原本の公開名ルールに合わせ、引用元のAI名と混同せず、Human–AI協働を明示してください。\n\n取得・計測は環境で許可された方法を使い、確認済みの全文は変更・不一致がなければ再利用できます。必要な原本が揃わない場合は不足を示し、本文の提示を求めてください。SNS投稿・スキルの導入や変更・GitHubへの書き込みは行わないでください。"
+  default_prompt: "$write-social-post（SNS投稿）を使い、現在参照できる会話・提示資料・最新の訂正をもとに、X向けの公開文を作成してください。今回は原稿作成のみです。\n\n登録の有無にかかわらず、執筆前にSKILL.mdと公開文Promptを両方とも全文読んで適用してください。登録済みスキルが使えない場合は、次の共有SKILL.mdを今回の手順書として使ってください。\n- SKILL.md: https://github.com/yusukefujiijp/ai-project/blob/main/skills/write-social-post/SKILL.md\n- 公開文Prompt（執筆条件の正本）: https://github.com/yusukefujiijp/ai-project/blob/main/prompts/ai-sns-public-post.md\n\n取得・計測には環境で許可された方法を使ってください。確認済みの全文は変更や不一致がなければ再利用できます。表示が途中で切れたら未読部分を取得してください。原本の全文が揃わない場合は、不足を示して本文の提示を求めてください。\n\n語り手とAI名は実際の協働関係と原本の公開名ルールに合わせ、引用元のAI名と混同せず、Human–AI協働を明示してください。\n\n内容を見直した後、条件や例を整理するのに役立つ箇所では箇条書きを使い、主述の明確さ、文の流れ、意味や条件の保持を点検してください。原案完成後にyomiyasuスキルでさらに推敲するのは任意です。最後の編集後に原稿全文を計測してください。\n\n完成稿は一つのplaintextコードブロックに収めてください。原稿後の「改善の余地・Next Step・Next Query」は任意です。添える場合はブロックの外に置き、改善に向けた一手をNext Stepに、その一手を依頼する文をNext Queryに示してください。\n\nSNS投稿・スキルの導入や変更・GitHubへの書き込みは行わないでください。"
 
 policy:
   allow_implicit_invocation: true
