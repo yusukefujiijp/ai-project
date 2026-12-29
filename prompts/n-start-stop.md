@@ -1,8 +1,9 @@
 ---
 title: "n-start-stop"
-version: "v003"
+version: "v004"
+updated: "2026-12-29"
 status: "active / canonical / natural-start-stop-gate-system / ai-side-n-stop-firstfruit"
-canonical_path: "s_special/n-start-stop.md"
+canonical_path: "prompts/n-start-stop.md"
 
 source_file: "S_n-start-stop_v002.md"
 source_version: "v002"
@@ -45,8 +46,8 @@ root_guard:
 
 # 【🌱🛑 n-start-stop: Natural Start / Natural Stop Gate System】
 
-Version: `v003`  
-Canonical path: `s_special/n-start-stop.md`  
+Version: `v004`\
+Canonical path: `prompts/n-start-stop.md`\
 Status: `active / canonical / natural-start-stop-gate-system / ai-side-n-stop-firstfruit`
 
 ---
@@ -771,6 +772,10 @@ N-Stop to New N-Start(誤った方向へのN-Stopが、正しいVisionの発見�
 - N-Stopを Completion Guard + Direction Guard + Collaboration Guard として再整理。
 - Global Protocol化しないGuardを維持。
 - Root / Fruit Guardを維持。
+
+### §20.4 v004
+
+- 2026-12-29 — Codex Bot の下書き提案（マージは人間の判断待ち）。正本の指定を `prompts/n-start-stop.md` に修正。§20.3 の target path は当時の旧住所として保持。
 
 ---
 

@@ -3,10 +3,10 @@
   "format": "ark-task-records",
   "format_version": "v001",
   "record_id": "ark100-16-task-records",
-  "revision": 1,
+  "revision": 2,
   "role": "thread_experience_record",
   "created": "2026-12-05",
-  "updated": "2026-12-05",
+  "updated": "2026-12-29",
   "source_context": {
     "repository": "yusukefujiijp/ai-project",
     "thread": "Ark100:16",
@@ -57,12 +57,13 @@
       "kind": "practice_statement",
       "label": "就寝前三点セット（オープンループ閉じ・呼吸脱力・逆瞬き）",
       "description": "ベッドに入る前にタスクを紙に出す（オープンループを閉じる）。入ったあと呼吸＋身体の脱力を行い、最後に逆瞬きを行う流れを思い出したい。順番は推奨だが必須ではない。どれか一つだけでも可。道具・スマホ不要。毎晚必ず全部行う義務にはしない。",
+      "scope": "就寝前に三点セットを思い出したいという継続的な希望とその登録承認。実施状況、毎晩の義務、医学的効果は含まない。",
       "evidence": {
         "status": "confirmed",
-        "kind": "human_report",
+        "basis": "human_report",
+        "source_refs": ["bedtime-trinity-s01", "bedtime-trinity-s02"],
         "note": "本人がバランスの良さを評価し、推奨方向での登録を明示に承認した。"
-      },
-      "source_refs": ["bedtime-trinity-s01", "bedtime-trinity-s02"]
+      }
     }
   ],
   "edges": [],
@@ -73,6 +74,11 @@
         "revision": 1,
         "date": "2026-12-05",
         "reason": "就寝前三点セットを継続的希望として新規登録"
+      },
+      {
+        "revision": 2,
+        "date": "2026-12-29",
+        "reason": "Codex Bot の下書き提案（マージは人間の判断待ち）。bedtime-trinity-set の適用範囲を scope に明記し、共通スキーマに合わせて evidence.kind を evidence.basis に訂正し、source_refs を evidence 内へ移動。原文とIDは保持。"
       }
     ]
   }
