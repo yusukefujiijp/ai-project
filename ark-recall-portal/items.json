@@ -1,8 +1,8 @@
 {
   "format": "ark-recall-items",
   "format_version": "v002",
-  "revision": 12,
-  "updated": "2026-12-05",
+  "revision": 13,
+  "updated": "2026-12-29",
   "role": "source-linked recall view; not an independent event ledger",
   "coverage": {
     "scope": "初版の休日前準備・Token Reset、2026-10-01 Ark28:01の就寝前フットマッサージ、および2026-10-02 Ark28:02の出勤時タオル想起希望、2026-10-04 Ark28:03の休日前の納豆想起希望、2026-10-07 Ark28:05の休日前ワコー・一日一店以内の方針（2026-10-08明示保存依頼）、2026-10-08 Ark28:05の就寝前サプリ摂取・舌出し運動の想起登録依頼、2026-10-11 Ark99:02の乾燥後・買い物後の帰宅時即仕分けにおけるCaffeineの使い所の発見、および2026-11-01 Ark00で受け取った帰宅時Tシャツの季節メモ（本人が「10月下旬」から「11月から」へ訂正。基点2026/11/01、地域・終期未指定）、および2026-11-30 Ark100:15の就寝前のArk-Recallに関する会話内Simulationと本人の応答・入口への訂正、および2026-12-05 Ark100:16の就寝前三点セット（オープンループ閉じ・呼吸脱力・逆瞬き）の登録",
@@ -580,7 +580,7 @@
         {
           "path": "ark-project/ark100/ark100-16/task-records.json",
           "record_id": "ark100-16-task-records",
-          "reviewed_revision": 1,
+          "reviewed_revision": 2,
           "node_ids": [
             "bedtime-trinity-set"
           ],
