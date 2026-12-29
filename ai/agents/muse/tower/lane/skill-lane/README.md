@@ -1,20 +1,20 @@
 ---
 title: "skill-lane/ ── Skill LANE の家（入口と憲章）"
-version: "v009"
+version: "v010"
 canonical_path: "ai/agents/muse/tower/lane/skill-lane/README.md"
 role: "Entrance and charter of the Skill LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-11-15 with charter (LANE.md) and model case 001; this README was created the same day under Standards 001–002, absorbing the charter, and the separate LANE.md was deleted; Case 002 (canon defects repair) executed on 2026-11-15 (v002); Case 003 (question-count fossil) executed on 2026-11-15 (v003); Case 004 (skills living-reference audit, record only) recorded on 2026-11-27 (v004); Case 005 (correction of the audit count in the Case 004 record) executed on 2026-11-27 (v005); room temporarily closed on 2026-12-04 (v006); room reopened on 2026-12-08 by the Ops LANE on YusukeJP's word, and Case 006 ($save skill revision for the AI-Agent / AI-Graph era) executed the same day (v007); Case 007 (renaming of the save startup-Query forms for context-free readability) executed on 2026-12-08 (v008); Case 008 (bundle_lint skills zone and the Skills Hub reflection of the save revision) executed on 2026-12-08 (v009)"
 created: "2026-11-15"
-updated: "2026-12-08"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v009"
+expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v010"
 ---
 
 # skill-lane/ ── Skill LANE の家
 
 このフォルダは、**Skill LANE** の家である。Skill LANE は、Ark Project の共有スキル（repo の skills/）の修正・改善を担う専門線である ── 生きた参照の保持、版の追従、スイッチ類の点検と改訂が、主な仕事である。
 
-本書は、この家の入口であると同時に、憲章を内包する（仕様002 ── 家の直下の文書は README 1点だけとし、憲章はその中の節とする）。入口の節が案内を担い、後半の**憲章**の節が、このレーンの定めを担う。
+本書は、この家の入口であると同時に、憲章を内包する（[仕様002](../github-lane/standards/002_charter-inside-readme.md)）。入口の節が案内を担い、後半の**憲章**の節が、このレーンの定めを担う。
 
 ## 中身
 
@@ -99,5 +99,6 @@ expected_eof: "EOF::AI_MAMMOTH_SKILL_LANE_README::v009"
 - v007（2026-12-08）: 部屋の復活と Case 006 の実行にあわせ、cases の一覧へ 006 を追加し、憲章5「現在地」へ Case 006 の実行済みを追記し、現在の状態を再開中へ現行化した。あわせて憲章1へ設計ペルソナ（本気モード）の常設を反映した。
 - v008（2026-12-08）: Case 007 の実行にあわせ、cases の一覧へ 007 を追加し、憲章5「現在地」へ Case 007 の実行済みを追記した。あわせて現在地の Case 006 の行の二形の名前に、改名済みである旨を注記した。
 - v009（2026-12-08）: Case 008 の実行にあわせ、cases の一覧へ 008 を追加し、憲章5「現在地」へ Case 008 の実行済みを追記した。
+- v010（2026-12-29）: 仕様002の説明を、入口と憲章を本書にまとめる原則にそろえた。Codex Bot の下書き提案（マージは人間の判断待ち）
 
-EOF::AI_MAMMOTH_SKILL_LANE_README::v009
+EOF::AI_MAMMOTH_SKILL_LANE_README::v010
