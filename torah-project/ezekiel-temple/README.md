@@ -1,8 +1,8 @@
 ---
 title: "エゼキエル神殿構想"
-canonical_path: "ezekiel-temple/README.md"
-version: "v001"
-updated: "2026-10-05"
+canonical_path: "torah-project/ezekiel-temple/README.md"
+version: "v002"
+updated: "2026-12-29"
 timezone: "Asia/Tokyo"
 role: "構想保存 / concept preservation"
 status: "構想を保持・実装未決定・オープンソース再利用は保留"
@@ -65,3 +65,7 @@ Humanが改行のみのREADMEを用意し（`Sentinel_240958b750508191af6412093a
 - 日本語で理解できる入口は、Humanの望む価値にどうつながるか。
 
 これは今すぐ解くTask一覧ではない。再開時はHumanのその時点の意図と新しい根拠へ照合し、構想保存という現在地から適切な範囲を決める。
+
+## 改訂
+
+改訂 v002（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。移動後の配置に合わせて `canonical_path` を修正。構想の形成記録と実装に関する判断は変更していない。
