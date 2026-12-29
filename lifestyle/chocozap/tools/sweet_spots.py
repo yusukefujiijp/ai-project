@@ -113,7 +113,7 @@ def validate_data(data):
             "timezone is required")
     require(isinstance(data.get("records"), list), "records must be an array")
     record_ids = set()
-    sessions, entries, snapshots = {}, {}, {}
+    sessions, snapshots = {}, {}
     total = 0
     for record in data["records"]:
         require(isinstance(record, dict), "each record must be an object")
@@ -259,11 +259,6 @@ def validate_data(data):
             require(all(a is None or b is None or a == b for a, b in zip(prior, identity)),
                     loc + ": session identity changed; reconcile the source record")
             sessions[session] = tuple(a if a is not None else b for a, b in zip(prior, identity))
-            if visit["location"] is not None and entered is not None:
-                entry_key = (visit["location"], entered)
-                require(entry_key not in entries or entries[entry_key] == session,
-                        loc + ": same arrival has multiple session IDs")
-                entries[entry_key] = session
             snapshot_key = (session, as_of)
             state = (exited, status)
             require(snapshot_key not in snapshots or snapshots[snapshot_key] == state,
@@ -355,7 +350,15 @@ def validate_data(data):
             require("approximate" not in start or type(start["approximate"]) is bool,
                     rid + ": approximate must be boolean")
 
-    for session in sessions:
+    entries = set()
+    for visit, entered, exited, _ in merged_visits(data):
+        session = visit["session_id"]
+        require(entered is None or exited is None or entered <= exited,
+                session + ": exit precedes entry across reports")
+        if visit["location"] is not None and entered is not None:
+            entry_key = (visit["location"], entered)
+            require(entry_key not in entries, session + ": same arrival has multiple session IDs")
+            entries.add(entry_key)
         states = sorted((as_of, state) for (sid, as_of), state in snapshots.items() if sid == session)
         has_exit = False
         for _, (exited, status) in states:
@@ -391,17 +394,16 @@ def validate_data(data):
             "visits": len(sessions)}
 
 
-def visit_rows(data):
-    """Latest snapshot per entry ID, not a claim about distinct workout sessions."""
+def merged_visits(data):
+    """Yield each latest snapshot with known fields, parsed times and all source reports."""
     groups = defaultdict(list)
     for record in data["records"]:
         for visit in record.get("visits", []):
             groups[visit["session_id"]].append((record, visit))
-    rows = []
-    for session, candidates in groups.items():
+    for candidates in groups.values():
         last = max(check_timestamp(v["as_of"], "as_of") for _, v in candidates)
         current = [(r, v) for r, v in candidates if check_timestamp(v["as_of"], "as_of") == last]
-        record, visit = sorted(current, key=lambda pair: (pair[0]["id"], pair[1]["id"]))[0]
+        _, visit = min(current, key=lambda pair: (pair[0]["id"], pair[1]["id"]))
         merged = dict(visit)
         for _, prior in sorted(candidates, key=lambda pair: check_timestamp(pair[1]["as_of"], "as_of"), reverse=True):
             for field in ("entered_at", "exited_at", "location"):
@@ -411,14 +413,21 @@ def visit_rows(data):
                         merged["exit_date_basis"] = prior.get("exit_date_basis", "source_row")
         entered = check_timestamp(merged["entered_at"], "entered_at") if merged["entered_at"] else None
         exited = check_timestamp(merged["exited_at"], "exited_at") if merged["exited_at"] else None
+        yield merged, entered, exited, candidates
+
+
+def visit_rows(data):
+    """Latest snapshot per entry ID, not a claim about distinct workout sessions."""
+    rows = []
+    for visit, entered, exited, candidates in merged_visits(data):
         refs = sorted(r["id"] + "/" + v["id"] for r, v in candidates)
         rows.append({
-            "session_id": session, "visit_date": visit["visit_date"],
-            "location": merged["location"], "entered_at": merged["entered_at"],
-            "exited_at": merged["exited_at"], "status": visit["status"],
+            "session_id": visit["session_id"], "visit_date": visit["visit_date"],
+            "location": visit["location"], "entered_at": visit["entered_at"],
+            "exited_at": visit["exited_at"], "status": visit["status"],
             "as_of": visit["as_of"],
-            "exit_date_basis": merged.get("exit_date_basis",
-                                          "source_row" if exited else "unknown"),
+            "exit_date_basis": visit.get("exit_date_basis",
+                                         "source_row" if exited else "unknown"),
             "duration_minutes": (exited - entered).total_seconds() / 60 if entered and exited else None,
             "evidence_refs": refs,
             "source_refs": sorted({r["id"] + "/" + value for r, v in candidates
@@ -713,6 +722,46 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(summary["completed_stay_minutes"], 110)
         self.assertEqual(summary["ongoing_at_report_count"], 0)
         self.assertEqual(len(flatten(data)), 1)
+
+    def split_visit_fixture(self):
+        data = self.visit_fixture()
+        record = data["records"][0]
+        first = record["visits"][0]
+        later = dict(first, entered_at=None, as_of="2026-01-02T09:00+09:00")
+        first.update(location=None, exited_at=None)
+        data["records"].append(dict(record, id="r2", spots=[], visits=[later]))
+        return data
+
+    def test_partial_reports_preserve_known_fields_and_unknown_exit(self):
+        data = self.split_visit_fixture()
+        earlier, later = data["records"]
+        later["visits"].append(dict(earlier["visits"][1], location=None, entered_at=None,
+                                    as_of="2026-01-02T09:00+09:00"))
+        data["records"].reverse()
+        self.assertEqual(validate_data(data)["visits"], 2)
+        first, second = visit_rows(data)
+        self.assertEqual(first["location"], "test gym")
+        self.assertEqual(first["duration_minutes"], 70)
+        self.assertEqual(first["evidence_refs"], ["r1/v1", "r2/v1"])
+        self.assertEqual(second["location"], "test gym")
+        self.assertEqual(second["entered_at"], "2026-01-02T07:30+09:00")
+        self.assertIsNone(second["exited_at"])
+        self.assertIsNone(second["duration_minutes"])
+        self.assertEqual(visit_monthly_summary(data)[0]["timed_stay_count"], 1)
+
+    def test_exit_before_entry_across_reports_rejected(self):
+        data = self.split_visit_fixture()
+        data["records"][1]["visits"][0]["exited_at"] = "2026-01-01T17:00+09:00"
+        with self.assertRaisesRegex(ValueError, "exit precedes entry"):
+            validate_data(data)
+
+    def test_duplicate_arrival_completed_across_reports_rejected(self):
+        data = self.split_visit_fixture()
+        visits = data["records"][0]["visits"]
+        visits.append(dict(visits[0], id="v3", session_id="duplicate",
+                           location="test gym", entered_at="2026-01-01T09:00Z"))
+        with self.assertRaisesRegex(ValueError, "same arrival has multiple session IDs"):
+            validate_data(data)
 
     def test_duplicate_arrivals_conflicting_snapshots_and_regression_rejected(self):
         for case in ("identity", "conflict", "regression"):
