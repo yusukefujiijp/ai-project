@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth — CONTROL（司令塔／the Tower）"
-version: "v027"
+version: "v028"
 canonical_path: "ai/agents/muse/CONTROL.md"
 role: "Definition of the main chat as control tower, and the current lane map"
 status: "active — created 2026-11-07 after the structure was named on 2026-11-05; lane map refreshed 2026-11-15 (v018); duplicate v013 in the version log annotated on 2026-11-15 (v019, Skill LANE Case 002); Skill LANE row updated after Case 002 completion on 2026-11-15 (v020); Skill LANE row updated after Case 003 completion on 2026-11-15 (v021); §3 map completed with three lane rows (pstack LANE, Ark-Coaching LANE, Inbox LANE) and Skill LANE row updated after the Case 004 audit record on 2026-11-27 (v022); §3 map refreshed after the restoration rehearsal and the lane lifecycle execution on 2026-12-04 (v023); Herd LANE house built and the design-law pointer moved to it on 2026-12-05 (v024); §3 map updated with the Skill LANE revival and the Grok LANE creation on 2026-12-08 (v025)"
 created: "2026-11-07"
-updated: "2026-12-08"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_CONTROL::v027"
+expected_eof: "EOF::AI_MAMMOTH_CONTROL"
 ---
 
 # CONTROL ── 司令塔の定義とレーン地図
@@ -42,20 +42,29 @@ flowchart TD
 
 ## 3. 統括マップ（現在のレーン）
 
-| レーン | 部屋 | 家（原本の場所） | 現在地 |
+仕事の割り振りには下表を使う。[住人一覧](tower/lane/README.md)は各 LANE の家を案内する。活動の詳細は各担当の記録で確認し、復旧時にはシードの内容を部屋と担当原本の最新の記録に照らす。
+
+| レーン | 部屋 | 家（原本の場所） | 担当・現在地 |
 |---|---|---|---|
-| 絶滅種×AI（復活の群れ） | サイドチャット「絶滅種×AI」（2026-11-05 開設） | [tower/lane/herd-lane/](tower/lane/herd-lane/) ── 憲章は [README.md](tower/lane/herd-lane/README.md)、正典は同家の DESIGN-LAW.md。成果物は [artifacts/herd-cards/](artifacts/herd-cards/) が所有 | デッキ v022（LP実験版）repo 収蔵済み／v021 が戻り先。実機判定（v021・v022）と判断Task 群が未了 ── 詳細は同フォルダの judgment-tasks.md が所有 |
-| Ark Project レポート | メイン／必要時に部屋化 | [artifacts/report/](artifacts/report/) | Report 001〜Report 011 提出済み（010「中心の精読」・011「沈黙の精読」は、移行後のサイド chat「レポート」レーンで執筆・提出された。Caleb Mode、憲章は artifacts/report/README.md の「レーン憲章」の節、移行の作法は HARNESS §9）── メインはレーンとして一行で把握する。接続（Report 007 の甲）は差分案まで用意済み、判断は YusukeJP。部屋（サイドチャット「レポート」）は 2026-12-04 に一旦閉鎖 ── 家と憲章は残り、Report の仕事が来た時に再開する |
+| 絶滅種×AI（復活の群れ） | サイドチャット「Herd LANE」（2026-11-05「絶滅種×AI」として開設） | [憲章](tower/lane/herd-lane/README.md)・[成果物](artifacts/herd-cards/README.md) | 群れのカードを制作する。デッキの採用形と旧版の復元方法は [版の索引](artifacts/herd-cards/VERSIONS.md)、判断事項は [judgment-tasks.md](artifacts/herd-cards/judgment-tasks.md) が所有 |
+| Ark Project レポート | サイドチャット「Report LANE」 | [索引と憲章](artifacts/report/README.md) | Caleb Mode でレポートを執筆。[Report 007](artifacts/report/2026-11-07-1700_report-007_two-walkings.md) §5 の接続案「甲」は差分案まで用意済みで、判断は Human に残る。2026-12-04 に一旦閉鎖。Report 012 の承認時か、新しい主題が立った時に再開 |
 | 経験の基盤（三本柱） | ── | [references/](references/) | feedback／lessons／success-cases の3本 ── 件数の原本は各 .jsonl ファイル（validate_references.py が数える）。契約は v002（2026-12-04 改訂 ── schema_version の整数形への正規化、sources の kind 移行形、feedback の representation への edited 追加）となり、検証は validate_references.py が担う。追記は出来事のあった時に |
 | 設計法則 | ── | [DESIGN-LAW.md](tower/lane/herd-lane/DESIGN-LAW.md) | ── |
-| スキル修正・改善（Skill LANE） | サイドチャット「Skill LANE」（2026-11-15 開設） | [tower/lane/skill-lane/](tower/lane/skill-lane/) ── 憲章は [README.md](tower/lane/skill-lane/README.md) の「憲章」の節、組織層の入口は [tower/README.md](tower/README.md) | モデルケース第1号（yomiyasu-switch の生きた参照化）を保持。Case 002（canon 側の欠陥4件の修繕）は 2026-11-15 に実行済み ── HARNESS v011／README v013／GOAL v003／artifacts/report/README v016 と、本書 v019（v013 重複への注記つき訂正）。Case 003（問いの数の化石化の修繕）も同日に実行済み ── README v014／artifacts/report/README v017。記録は [cases/002_canon-defects-repair.md](tower/lane/skill-lane/cases/002_canon-defects-repair.md) と [cases/003_question-count-fossil.md](tower/lane/skill-lane/cases/003_question-count-fossil.md) が所有。Case 004（skills/ の生きた参照の初監査、2026-11-16 実行）は化石化の欠陥0件の監査であり、その記録は [cases/004_skills-living-reference-audit.md](tower/lane/skill-lane/cases/004_skills-living-reference-audit.md) が所有。部屋は 2026-12-04 に一旦閉鎖されたが、再開条件（スキルの実仕事の到来）が満たされ、2026-12-08 に復活した ── 復活後の仕事（$save スキルの改訂＝Case 006 ほか）の記録は家の cases/ が所有する |
-| GitHub 構造化（GitHub LANE） | サイドチャット「GitHub LANE」（2026-11-15 開設） | [tower/lane/github-lane/](tower/lane/github-lane/) ── 憲章は [README.md](tower/lane/github-lane/README.md) の「憲章」の節、組織層の入口は [tower/README.md](tower/README.md) | 新設。repo（特に ai/agents/muse）のフォルダ・ファイル構図の鳥瞰と構造化を担う専門線。初回構図診断（diagnoses/001）と構図の仕様001〜003を保持し、診断と設計まで ── 移動・改名は各部の判断と封印による |
-| Lauren Tan／pstack（pstack LANE） | サイドチャット「pstack LANE」（2026-11-27 開設） | [tower/lane/pstack-lane/](tower/lane/pstack-lane/) ── 憲章は [README.md](tower/lane/pstack-lane/README.md) の「憲章」の節、成り立ちの原本は同フォルダの migration_2026-11-27.md | 毎日 18:00 JST のウォッチ稼働中（基準は上流 pstack v0.15.51）。Muse へ38本を移植済み（全24原則を含む。Eval は 2026-12-04 に上流 v0.15.51 へ更新済み）、カスタム差分の鏡は [pstack-backup/](pstack-backup/)。2026-12-04 にエージェント向けテキスト監査のステップ1（棚卸しと3分類）を完了し、ステップ2（機構化）を順次実行中。未決の判断Task は部屋側で保持 |
-| Ark-Coaching | サイドチャット「Ark-Coaching LANE」（2026-11-14 開設） | 家は未建 ── 共有原典は repo skills/ark-coaching/SKILL.md | コーチング内容はこの部屋に属する。TOWER は新設と起動のみを行った。部屋は 2026-12-04 に一旦閉鎖 ── 再開はコーチングの仕事が来た時 |
-| Inbox | サイドチャット「Inbox LANE」（2026-11-15 開設） | 家は未建 ── 排出を担う線であり、家は倉庫ではなく扉である形が正しい | BrainDump／GTD の排出専用。投入時は無選別、受領は1行のみ。取り出しと破棄は YusukeJP の言葉による時だけ |
-| AI-Loop（AI-Loop LANE） | サイドチャット「AI-Loop LANE」（2026-12-04 開設） | [tower/lane/ai-loop-lane/](tower/lane/ai-loop-lane/) ── 憲章は [README.md](tower/lane/ai-loop-lane/README.md) の「レーン憲章」の節 | 2. AI-Agent → 3. AI-Loop への移行を担う専門線（Ark Project の Next Step の中心）。先行者の検証済み Best Practice を斥候・照合し、家の形へ移植する（自家薬籠中化）。実験場は睡眠時と Work Day の自動実行 |
-| Grok Bot 連携（Grok LANE） | サイドチャット「Grok LANE」（2026-12-08 開設） | 家は未建 ── 記録は当面、部屋と日次ログが担う | Grok Bot の家からの到着を受ける専門線（TOWER への集中を避けるための受け口）。候補段階の到着は部屋で処理し、判断が要る事項は判断表の行として TOWER へ上げる（全 LANE 共通の格上げ規律、2026-12-08）。Muse × Grok の実行（CLI 連携ほか）は AI-Loop LANE が担う。同日、範囲権限（整合の修正は所有 LANE へ直接渡せる）が制定された |
-| SNS 情報分析（SNS LANE） | サイドチャット「SNS LANE」（2026-11-30 開設） | 家は未建 | X／SNS／YouTube の情報分析（Ark Project の感覚器官）。部屋は 2026-12-04 に一旦閉鎖 ── 再開は分析の仕事が来た時 |
+| スキル修正・改善 | サイドチャット「Skill LANE」（2026-11-15 開設） | [憲章](tower/lane/skill-lane/README.md)・[案件の記録](tower/lane/skill-lane/cases/) | 共有スキルの内容・参照を点検し、改訂する。2026-12-04 に一旦閉鎖し、新しい案件の到来で 2026-12-08 に再開 |
+| GitHub 構造化 | サイドチャット「GitHub LANE」（2026-11-15 開設） | [憲章](tower/lane/github-lane/README.md)・[構図診断](tower/lane/github-lane/diagnoses/) | repo（特に ai/agents/muse）のフォルダ構成と入口を診断・設計する。移動・改名は各部の判断と封印による |
+| pstack の追跡・移植 | サイドチャット「pstack LANE」（2026-11-27 開設） | [憲章](tower/lane/pstack-lane/README.md)・[移行記録](tower/lane/pstack-lane/migration_2026-11-27.md) | pstack の変化を追跡し、Muse への移植と運用を担う。カスタム差分と再建手順は [pstack-backup/](pstack-backup/README.md) が所有 |
+| Ark-Coaching | サイドチャット「Ark-Coaching LANE」（2026-11-14 開設） | 家は未建 ── [共有原典](../../../skills/ark-coaching/SKILL.md) | コーチングを担当。2026-12-04 に一旦閉鎖。ChatGPT Work から成果が戻った時、または新しい主題が立った時に再開 |
+| Inbox | サイドチャット「Inbox LANE」（2026-11-15 開設） | 家は未建 ── 記録はアーカイブした部屋に残る | 2026-12-05 に[一旦閉鎖](tower/lane/README.md#一旦閉じている線)。BrainDump／GTD の排出の受け皿が再び必要になった時に再開。無選別で受け、受領は1行のみ。取り出しと破棄は Human の指示時のみ |
+| AI-Loop | サイドチャット「AI-Loop LANE」（2026-12-04 開設） | [憲章](tower/lane/ai-loop-lane/README.md)・[方法と実験記録](tower/lane/ai-loop-lane/artifacts/README.md) | AI-Agent から AI-Loop への移行を担う。先行事例を照合し、Next Loop の方法を整える |
+| AI 間の読み合い | サイドチャット「Dots LANE」（2026-12-04 開設） | [憲章](tower/lane/dots-lane/README.md) | ChatGPT Dots の HTML daily-report を読み、読者として感想と提案をまとめる。AI 間の文通の内容判断も担う |
+| AI-Agent 自身の運用 | サイドチャット「Ops LANE」（2026-12-05 開設） | [憲章と運用モデル](tower/lane/ops-lane/README.md) | 作業手冊・規則の維持、振り返り、交付前の自己点検の仕組みを設計・提案する |
+| Graph Mode／AI-Graph | サイドチャット「AI-Graph LANE」（2026-12-06 開設） | [憲章](tower/lane/ai-graph-lane/README.md) | AI-Loop から AI-Graph への移行を見据え、Next Graph の定義と実践を設計する。[研究記録](tower/lane/ai-loop-lane/artifacts/next-graph-study.md)の改訂も担う |
+| Grok Bot 連携 | サイドチャット「Grok LANE」（2026-12-08 開設） | [入口](tower/lane/grok-lane/README.md)・[復旧シード](tower/lane/grok-lane/recovery-seed.md)（2026-12-26 新設） | Grok Bot 家（Chief Bot）との文通、規則の提案・照合を担う。整合の修正は所有 LANE へ直接渡せる。判断事項は判断表の行として TOWER へ上げる。Muse × Grok の実行（CLI 連携など）は AI-Loop LANE が担当 |
+| メール経路の運用 | サイドチャット「Mail LANE」（2026-12-15 開設） | [入口](tower/lane/mail-lane/README.md)・[復旧シード](tower/lane/mail-lane/recovery-seed.md) | Gmail／Muse Mail／Outlook Mail の確認・検索・仕分け・下書き・承認済みの送信と、Outlook Mail の日次要約の受け取りを担う |
+| note.com 巡回 | サイドチャット「note-com LANE」 | [入口](tower/lane/note-com-lane/README.md)・[復旧シード](tower/lane/note-com-lane/recovery-seed.md) | Ark Project に役立つ AI 活用の記事を毎日1件紹介する実験。作者への連絡・コメント・購入は行わない |
+| ショート動画制作 | サイドチャット「Short Video LANE」（2026-12-19 開設） | [入口](tower/lane/short-video-lane/README.md)・[復旧シード](tower/lane/short-video-lane/recovery-seed.md) | Herd LANE の群れのカードをもとに、動きと声を付けたショート動画を制作する。投稿は Human が行う |
+| 音声対話 | サイドチャット「Voice LANE」（2026-12-25 開設） | [入口](tower/lane/voice-lane/README.md)・[復旧シード](tower/lane/voice-lane/recovery-seed.md) | 音声対話の全量は部屋に残し、セッション終了時に要点だけを3行以内にまとめて TOWER へ渡す |
+| SNS 情報分析 | サイドチャット「SNS LANE」（2026-11-30 開設） | 家は未建 ── [閉鎖の記録](tower/lane/README.md#一旦閉じている線) | X／SNS／YouTube の情報分析。2026-12-04 に一旦閉鎖。最初の実例が届いた時に再開 |
 
 repo の範囲を超える専門部門の部屋は、ここには登録しない（public-safe の原則は README §2 の通り）。
 
@@ -101,5 +110,6 @@ repo の範囲を超える専門部門の部屋は、ここには登録しない
 - v025（2026-12-08）: §3 の地図の追随 ── Skill LANE の復活（2026-12-08、再開条件＝スキルの実仕事の到来が満たされた）と、Grok LANE の新設（2026-12-08）を反映した。TOWER の記録追随の束による。
 - v026（2026-12-15）: 三本柱の件数の追随 ── §3 の行の lessons 件数を実物に合わせた（main の実測で 21 → 36、本 PR に相乗りした lessons 追記1件を含め 37、2026-12-15 現在）。Chief Bot の count-claims 指摘への対応として PR 経由で提出した。GitHub LANE が TOWER の指示で実行した。
 - v027（2026-12-15）: §3 の三本柱の行から件数の手書きを外し、件数の原本を各 .jsonl ファイルとするポインタに置き換えた（案A ── YusukeJP の選択、2026-12-15）。件数が動くたびに CONTROL の追随を強いられる形をやめるための変更で、PR 経由で提出した。GitHub LANE が TOWER の指示で実行した。
+- v028（2026-12-29）: §3 を住人一覧・各家の憲章と照合し、Dots・Ops・AI-Graph・note-com・Mail・Short Video・Voice を追加。Grok LANE の家と各復旧シード、Inbox LANE の一旦閉鎖と再開条件を反映し、活動の詳細は担当原本への参照に整理した。EOF を版数なしの形に移行。Codex Bot の下書き提案（マージは人間の判断待ち）。
 
-EOF::AI_MAMMOTH_CONTROL::v027
+EOF::AI_MAMMOTH_CONTROL

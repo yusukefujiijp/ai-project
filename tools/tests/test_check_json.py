@@ -43,6 +43,26 @@ class CheckJson(unittest.TestCase):
                 (problem,) = cj.problems_in("ark-recall-portal/items.json", raw)
                 self.assertTrue(problem.startswith("ark-recall-portal/items.json: not valid JSON"))
 
+    def test_nonstandard_constants_are_rejected_in_json(self):
+        for token in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(token=token):
+                (problem,) = cj.problems_in("a.json", token.encode())
+                self.assertTrue(problem.startswith("a.json: not valid JSON"))
+                self.assertIn(token, problem)
+
+    def test_nested_constant_and_duplicate_key_report_their_jsonl_lines(self):
+        raw = b'{"id": 1}\n\n{"values": [0, -Infinity]}\n{"a": 1, "a": 2}\n{"id": 2}\n'
+        constant, duplicate = cj.problems_in("r.jsonl", raw)
+        self.assertTrue(constant.startswith("r.jsonl:3:"))
+        self.assertIn("-Infinity", constant)
+        self.assertTrue(duplicate.startswith("r.jsonl:4:"))
+        self.assertIn("duplicate key 'a'", duplicate)
+
+    def test_quoted_constants_are_valid_strings(self):
+        raw = b'["NaN", "Infinity", "-Infinity"]\n'
+        self.assertEqual(cj.problems_in("a.json", raw), [])
+        self.assertEqual(cj.problems_in("r.jsonl", raw), [])
+
     def test_duplicate_key_is_named(self):
         (problem,) = cj.problems_in("a.json", b'{"a": 1, "a": 2}')
         self.assertIn("duplicate key 'a'", problem)
