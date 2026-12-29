@@ -1,8 +1,8 @@
 ---
 title: "AI専用Graph Mode / ai-graph-mode"
-contract_version: "v003"
-status: "Shared source verified; personal skill installed and read back; post-install Graph execution not tested"
-updated: "2026-11-07"
+contract_version: "v004"
+status: "Shared source draft pending human review. Personal skill verification applies only to the 2026-11-07 text."
+updated: "2026-12-30"
 ---
 
 # AI専用Graph Mode / ai-graph-mode
@@ -13,7 +13,7 @@ Humanが必要なときに明示し、一回答だけ、AIの関係探索・検�
 
 実行時の成果は、AI用Mermaid一つ、その実際のソースから導出した静的なAI用Visualize一つ、題材について何が分かったかをHumanへ説明する分析の三点一組とする。
 
-実行契約は採用済みv003を基礎とする。今回のSkill化は、その契約を短い入口から利用できるようにするための配置である。
+一回答限定の実行契約はそのままに、今回の改訂案では通常のNext Queryの表示を[AGENTS.md §6.2](../../AGENTS.md#next-query)に合わせる。
 
 ## 呼出しQuery
 
@@ -99,4 +99,10 @@ Humanは本Skillの本文・利用README・登録情報とHub追加案を採用�
 
 Root・Teshuvah・Humanの権限・GuardはSKILL.mdと現在の適用契約に従う。Skillの採用や登録から、共有標準化、常時実行、外部送信の権限を作らない。
 
-EOF::AI_GRAPH_MODE_README::v003
+### 2026-12-30：共有本文の改訂案
+
+改訂 v004（2026-12-30）：Codex Bot の下書き提案（マージは人間の判断待ち）。通常のNext Queryはタップカードで推奨の選択肢を先頭に置き、カードが使えないときだけコピー用コードブロックを使う。
+
+2026-11-07の登録確認とSHA-256は当時の本文に限る。今回の改訂案について、個人Skillの更新・再取得や実際の表示確認は行っていない。
+
+EOF::AI_GRAPH_MODE_README::v004
