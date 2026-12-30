@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v002"
+version: "v003"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -31,7 +31,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 ## やること
 
-- 指示を受けたら、台帳 `/workspace/crew-logs/ledger.json`（`open_orders`・`running_workers`・`failures_unreported`）に載せ、働き手を選んで起動し、時間切れ（目安30分、指示に期限があればそちら）を付けて見守り、終わったら台帳から外して閉じる
+- 指示を受けたら、台帳 `/workspace/crew-logs/ledger.json`（`open_orders`・`running_workers`・`failures_unreported`。各指示と働き手に `executor: codex|grok` を書く。下の「仕分けの決まり」）に載せ、働き手を選んで起動し、時間切れ（目安30分、指示に期限があればそちら）を付けて見守り、終わったら台帳から外して閉じる
 - 成果物は、下書き PR か記録ファイル（`/workspace/crew-logs/<カードID>/`）に残す
 - 完了・失敗の報告は 12:00・18:00 の照合を待たず、終わったらすぐ Chief Bot に渡す（待ち時間がボトルネックになるため、2026-12-30 09:16 本人の指示）
 - 照合は Chief Bot が 12:00 と 18:00（JST）にまとめて行う
@@ -41,6 +41,41 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 1. リポジトリ（yusukefujiijp/ai-project）の調査・修正：共有コンピュータの Codex CLI（`/home/box/.local/bin/codex`、必要なら並列）。直したら下書き PR にする。大きめの修正なら Grok Build のクラウドエージェントでもよい
 2. 調べもの・文書づくり：Crew Bot 自身のサブエージェント
 3. ウェブ画面の操作：Crew Bot のブラウザ係
+
+## 仕分けの決まり（案A「Grok は決め、Codex が手を動かす」）
+
+2026-12-30 本人の決定による。設計はカード t537s2804（09:45 JST ごろ：「Crew Bot が直接」「重なったら Grok で」「次の CREW 5件で試す」）、実装はカード t537s2808（09:48 JST「Yes」）。上の「臨時の働き手の選び方」を、この決まりで具体化する。
+
+### Codex に回す仕事
+
+- テスト、コードの修正、リポジトリ横断の検索、リポジトリ内の文書の下書き
+- Crew Bot が、共有コンピュータの実行役 `/workspace/codex-bot/runner.py` を `--jobs <box 上の jobs.json>` で直接起動する（本人：Crew Bot が直接）
+  - 調べるだけ：`python3 /workspace/codex-bot/runner.py --mode audit --jobs <box 上の jobs.json> --label <名前>`
+  - 直す：`python3 /workspace/codex-bot/runner.py --mode fix --jobs <box 上の jobs.json> --label <名前>`。実行役が検査を回し、下書き PR まで出す
+- jobs.json の書き方（実行役の README による）：ジョブの配列、または `{"jobs": [...]}`。1件は `{"slug": "...", "title": "...", "files": ["..."], "prompt": "何をどう直すか", "allow_overlap": []}`。必須は `prompt` だけ。`allow_overlap` には、重なっていても進めてよい既存 PR の番号を入れる
+- 実行役の守りはそのまま：下書き PR だけ、マージしない、`main` に直接書かない、レビュー待ちに上げない
+- 実行役が出すブランチは `codex/YYYYMMDD-<slug>`、PR の題名は `[Codex Bot]` で始まる。Crew Bot の指示で出したものでも、この名前になる。Crew Bot は報告の1行で PR 番号を返し、どのカードの指示かを示す
+
+### Grok で片付ける仕事
+
+- Web や X の調べもの、ブラウザの操作、判断、Grok の接続（Gmail など）が要る仕事は、Crew Bot のサブエージェントかブラウザ係で片付ける
+
+### 起動の前に確かめること
+
+- 使用量：`python3 /workspace/codex-bot/runner.py --usage` を見る。JSON で `used_percent`（主の枠）と `secondary_used_percent`（もう一方の枠）などが返る。使用量が多ければ Grok で片付ける。実行役自身も、どちらかの使用率が 90% 以上、上限到達、使用量が読めないときは止まる
+- 使用中かどうか：実行役は `/workspace/codex-bot/state/runner.lock` を排他ロック（`flock`）して、同時に1つしか動かない。このファイルは終わったあとも残るので、ファイルがあるだけでは使用中とは限らない。`flock -n /workspace/codex-bot/state/runner.lock true` が失敗すれば使用中。起動して `another runner is already running` で止まったときも使用中
+- 12:21〜18:00（JST）の自動巡回などで実行役が使用中なら、その仕事は Grok で片付ける（本人：重なったら Grok で）。巡回が終わるのを待たない
+- ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する。この決まりは変わらない
+
+### 台帳の executor
+
+- 台帳 `/workspace/crew-logs/ledger.json` の各指示（`open_orders`）と各働き手（`running_workers`）に `executor: codex|grok` を書き、どちらで片付けたかを残す
+- 形の控えは [crew/ledger.md](../crew/ledger.md) と [crew/ledger.template.json](../crew/ledger.template.json)
+
+### 試行
+
+- 2026-12-30 から、次の CREW 5件で試す（本人：次の CREW 5件で試す）
+- 5件が終わったら、Codex と Grok の割合と出来を、Chief Bot に1行で報告する
 
 ## 同時に走らせる上限
 
@@ -96,6 +131,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は、必ず人のカードで決めてからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v003（2026-12-30）: 「仕分けの決まり（案A）」を足した。テスト・コード修正・リポジトリ横断検索・リポジトリ内文書の下書きは Codex（Crew Bot が runner.py を `--jobs` で直接起動）、Web/X・ブラウザ・判断・Grok の接続が要る仕事は Grok。起動前に `--usage` と `runner.lock` を見て、使用量が多いか使用中なら Grok。台帳に `executor: codex|grok` を足し、次の CREW 5件で試す（カード t537s2804・t537s2808）。
 
 改訂 v002（2026-12-30）: 完了・失敗の報告は 12:00・18:00 の照合を待たず、終わったらすぐ Chief Bot に渡す、にそろえた（2026-12-30 09:16 本人の指示）。
 
