@@ -25,9 +25,14 @@ COMMANDS = [
 
 def run_check(command: tuple[str, ...]) -> tuple[int, str, float]:
     start = time.monotonic()
-    result = subprocess.run([sys.executable, "-B", *command], cwd=ROOT,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    return result.returncode, result.stdout, time.monotonic() - start
+    try:
+        result = subprocess.run([sys.executable, "-B", *command], cwd=ROOT,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    except (OSError, UnicodeDecodeError) as exc:
+        code, output = 1, f"{type(exc).__name__}: {exc}"
+    else:
+        code, output = result.returncode, result.stdout
+    return code, output, time.monotonic() - start
 
 
 def main(argv=None) -> int:

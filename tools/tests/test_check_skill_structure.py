@@ -19,6 +19,7 @@ def build(root: Path, skills: dict[str, dict[str, str]], rows: str) -> None:
 
 
 GOOD = {"SKILL.md": "---\nname: a\ndescription: x\n---\nbody\n", "README.md": "r\n"}
+GOOD_B = {**GOOD, "SKILL.md": "---\nname: b\ndescription: x\n---\nbody\n"}
 ROW_A = "| A / a | x | [README](a/README.md) |"
 
 
@@ -33,6 +34,45 @@ class SkillStructure(unittest.TestCase):
 
     def test_complete_skill_passes(self):
         self.assertEqual(self.run_check({"a": GOOD}, ROW_A), [])
+
+    def test_swapped_procedures_fail_on_both_rows(self):
+        rows = (
+            "| A / a | x | [README・Query](a/README.md) / [SKILL.md](b/SKILL.md) |\n"
+            "| B / b | x | [README・Query](b/README.md) / [SKILL.md](a/SKILL.md) |"
+        )
+        problems = self.run_check({"a": GOOD, "b": GOOD_B}, rows)
+        self.assertEqual([p.split(":")[0] for p in problems], ["row-mismatch", "row-mismatch"])
+        for readme, procedure in (("a", "b"), ("b", "a")):
+            self.assertTrue(any(f"{readme}/README.md" in p and f"{procedure}/SKILL.md" in p for p in problems))
+
+    def test_another_live_procedure_is_not_hidden_by_a_matching_link(self):
+        row = "| A | x | [README](a/README.md) / [手順](a/SKILL.md) / [詳細](b/SKILL.md#steps) |"
+        (problem,) = self.run_check({"a": GOOD, "b": GOOD_B}, row)
+        self.assertTrue(problem.startswith("row-mismatch"))
+        self.assertIn("b/SKILL.md", problem)
+
+    def test_procedure_matching_only_the_legacy_guide_fails(self):
+        row = "| Skill A | x | [README](a/README.md) / [手順](./b/SKILL.md) / [旧版の読取案内](b/README.md) |"
+        (problem,) = self.run_check({"a": GOOD, "b": GOOD_B}, row)
+        self.assertTrue(problem.startswith("row-mismatch"))
+        self.assertIn("a/README.md", problem)
+        self.assertIn("b/SKILL.md", problem)
+
+    def test_legacy_guide_and_pilot_are_not_live_row_targets(self):
+        row = (
+            "| A | x | [共有版README・Query](a/README.md#query) / [SKILL.md](a/SKILL.md) "
+            "/ [旧版の読取案内](b/README.md) / [Pilot](../.agents/skills/n/README.md) |"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build(root, {"a": GOOD, "b": GOOD_B}, row)
+            pilot = root / ".agents/skills/n"
+            pilot.mkdir(parents=True)
+            (pilot / "SKILL.md").write_text(NEW_GOOD, encoding="utf-8")
+            (pilot / "README.md").write_text("pilot", encoding="utf-8")
+            self.assertEqual(css.violations(root), set())
+            (pilot / "README.md").unlink()
+            self.assertEqual(css.violations(root), {("dead-link", "../.agents/skills/n/README.md")})
 
     def test_skill_added_without_index_row_is_named(self):
         (problem,) = self.run_check({"a": GOOD}, "")
