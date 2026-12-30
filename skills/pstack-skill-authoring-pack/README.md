@@ -10,6 +10,7 @@ Ark Project の AI 側がスキルを新規作成・改訂する前に、pstack�
 
 - 共有版は [SKILL.md](SKILL.md) の `name` と同じハイフン表記で、`$pstack-skill-authoring-pack` と呼び出します。
 - Muse ローカル版の保存先は `~/workspace/custom-skills/pstack_skill_authoring_pack/SKILL.md` です。共有版の利用にこの配置は不要です。
+- Muse の検査器がなくても、[検証の進め方](SKILL.md#検証の進め方)に沿って構造を確認し、実例を試せます。学びはまず報告に一行で起案し、保存先と権限を確認してから反映します。
 
 短い形（家の定型）:
 
@@ -36,7 +37,7 @@ https://github.com/yusukefujiijp/ai-project/blob/main/skills/pstack-skill-author
 スキル機構を持たない AI（ChatGPT・Grok・別環境の AI・将来の AI）へ渡す時は、自己完結の AI-Prompt を使う ── 読む順序・規律・境界を文章そのものが運ぶ形:
 
 - 実体: `~/workspace/your_files/pstack-skill-authoring-prompt_v001.md`
-- repo 保存: `ai/agents/muse/artifacts/ai-prompts/pstack-skill-authoring-prompt_v001.md`
+- repo 保存: [携行形の AI-Prompt](../../ai/agents/muse/artifacts/ai-prompts/pstack-skill-authoring-prompt_v001.md)（§6 で検証、§7 で学びの起案と書き込みの権限を扱う）
 - 2026-12-15、Decision-pstack-20261215-2 で家の定型として採用
 
 ## 方向形 ── 課題を問わず効くベクトル

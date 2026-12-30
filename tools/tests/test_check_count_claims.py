@@ -52,13 +52,15 @@ class CountClaims(unittest.TestCase):
         self.assertIn("states 1 skills", problem)
         self.assertIn("links 2", problem)
 
-    def check_hub(self, total=3, active=2, legacy=1, extra_row=""):
+    def check_hub(self, total=3, active=2, legacy=1, extra_row="", sentence=None):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             build(root, 3, total)
+            if sentence is None:
+                sentence = f"掲載する共有Skillは{total}件（現用{active}件と、後継行から参照する旧版の読取案内{legacy}件）。"
             (root / "skills/README.md").write_text(
                 "## 2. Available skills\n\n"
-                f"掲載する共有Skillは{total}件（現用{active}件と、後継行から参照する旧版の読取案内{legacy}件）。"
+                f"{sentence}"
                 "旧名は[案内](alias/README.md)へ。\n\n"
                 "| Skill | 使用場面 | 入口・手順 |\n|---|---|---|\n"
                 "| A / a | x | [README・Query](a/README.md) / [SKILL.md](a/SKILL.md) "
@@ -74,6 +76,21 @@ class CountClaims(unittest.TestCase):
         self.assertEqual(len(problems), 2)
         self.assertTrue(any("現用1件" in p and "現用2件" in p for p in problems))
         self.assertTrue(any("旧版の読取案内2件" in p and "旧版の読取案内1件" in p for p in problems))
+
+    def test_spaced_skill_counts_are_checked(self):
+        sentence = "掲載する共有Skillは 3件（現用 2件、旧版の読取案内　1件）。"
+        self.assertEqual(self.check_hub(sentence=sentence), [])
+        problems = self.check_hub(sentence="掲載する共有Skillは3件（現用 99件、旧版の読取案内　8件）。")
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(any("現用 99件" in p and "現用2件" in p for p in problems))
+        self.assertTrue(any("旧版の読取案内　8件" in p and "旧版の読取案内1件" in p for p in problems))
+
+    def test_conflicting_skill_counts_are_checked_after_correct_ones(self):
+        sentence = "掲載する共有Skillは3件（現用2件、現用99件）。掲載する共有Skillは4件。"
+        problems = self.check_hub(sentence=sentence)
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(any("現用99件" in p for p in problems))
+        self.assertTrue(any("states 4 skills" in p for p in problems))
 
     def test_new_skill_with_only_total_updated_fails(self):
         row = "| C / c | x | [README・Query](c/README.md) / [SKILL.md](c/SKILL.md) |\n"
@@ -113,6 +130,27 @@ class CountClaims(unittest.TestCase):
         tail = "feedback 2／lessons 1／success-cases 9。件数の原本は各 .jsonl ファイル。"
         (problem,) = self.run_check(3, 2, row_tail=tail)
         self.assertIn("success-cases 9", problem)
+
+    def test_pointer_does_not_hide_individual_counts(self):
+        pointer = "件数の原本は各 .jsonl ファイル。"
+        self.assertEqual(self.run_check(3, 2, row_tail=pointer + "feedback 2"), [])
+        for pillar, space in zip(cc.PILLARS, (" ", "　", "")):
+            claim = f"{pillar}{space}999"
+            with self.subTest(claim=claim):
+                (problem,) = self.run_check(3, 2, row_tail=pointer + claim)
+                self.assertIn(f"{pillar} 999", problem)
+                self.assertIn(f"{pillar}.jsonl has", problem)
+
+    def test_all_pillars_are_required_without_pointer(self):
+        self.assertEqual(self.run_check(3, 2, row_tail="lessons1、feedback  2、success-cases　3"), [])
+        (problem,) = self.run_check(3, 2, row_tail="feedback 2、lessons 1、lessons 1")
+        self.assertIn("neither", problem)
+
+    def test_conflicting_pillar_counts_are_checked_in_both_orders(self):
+        complete = "feedback 2／lessons 1／success-cases 3"
+        for tail in (complete + "、feedback 9", "feedback 9、" + complete):
+            (problem,) = self.run_check(3, 2, row_tail=tail)
+            self.assertIn("feedback 9", problem)
 
     def test_missing_row_still_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
