@@ -1,6 +1,10 @@
-# x-html-thumbnail
+---
+title: "x-html-thumbnail"
+version: v002-candidate
+updated: 2026-12-30
+---
 
-候補版 v001-candidate
+# x-html-thumbnail
 
 ## 用途
 
@@ -8,16 +12,20 @@
 
 ## 起動Query
 
-候補の試用時は、このQueryと一緒に同じ版の `SKILL.md` と `references/thumbnail-design.md` を渡す。任意のX本文は、入力として分かる形で添えられる。
+候補版を試すときは、このQueryの末尾に完成HTMLを添える。共有原本を取得できない環境では、同じ候補一式の `SKILL.md` と `references/thumbnail-design.md` も添付する。任意のX本文は、入力として分かる形で添えられる。
 
 ```text
 【x-html-thumbnail: 完成HTMLからXポスト用のサムネイルを作る】
 宛先：このQueryをHumanが直接入力するThreadのCurrent AI
-Version：v001-candidate
+Query Version：v002-candidate
 Mode：候補版によるX向けサムネイル制作・比較。
 
-- この依頼と同時に渡された x-html-thumbnail の候補 SKILL.md を実際に全文読み、記載の条件と順序に従って同じ候補版の制作基準を取得して全文を確認し、今回に該当する判断を適用してください。
-- 必須Source、読取順、Identity、Binding、Exact EOFを守り、取得・表示切れは回収してください。候補本文を取得できない場合は、未確認範囲・制作への影響・最小の回復方法を示してください。
+- x-html-thumbnail の SKILL.md と制作基準が同じ候補一式として添付されていれば、その組を優先してください。
+- 同一版の組がそろわない場合は、main の先頭コミットのSHAを一度だけ確定し、次の両URLの main を同じSHAに置き換えて共有原本を取得してください。添付と共有原本を混ぜないでください。
+  - SKILL.md https://github.com/yusukefujiijp/ai-project/blob/main/skills/x-html-thumbnail/SKILL.md
+  - 制作基準 https://github.com/yusukefujiijp/ai-project/blob/main/skills/x-html-thumbnail/references/thumbnail-design.md
+- Skillを直接利用できない場合も、まず SKILL.md を全文読み、§3の順に完成HTMLと枚数を確認してください。制作前に、制作基準が同じ候補一式または同じリビジョンの x-html-thumbnail 用であることを照合し、冒頭から末尾の EOF::X_HTML_THUMBNAIL_DESIGN まで全文を読んで適用してください。
+- 必須Source、読取順、Identity、Binding、Exact EOFを守り、取得・表示切れは未読箇所から回収してください。必須資料や完成HTMLを取得できない場合、または両資料が同じ版だと確認できない場合は、影響する制作を保留し、未確認範囲・制作への影響・最小の回復方法を示してください。
 - 末尾の完成HTMLから、Xポスト用のサムネイルを指定枚数で作ってください。X本文も与えられた場合は、画像と組み合わせて確認してください。各案の狙いと確認範囲、推奨理由、代替テキストを添えてください。採用はHumanが判断します。
 
 枚数: 複数
@@ -47,3 +55,5 @@ HTML:
 - 入力となる単一HTMLの生成は [disposable-html](https://github.com/yusukefujiijp/ai-project/blob/main/skills/disposable-html/SKILL.md) が担当する。
 - このSkillは完成HTMLを根拠に、画像の制作、比較、採用候補の引き渡しまでを扱う。
 - 完成した成果をGitHubへ配置する回は [Artifact → GitHub](https://github.com/yusukefujiijp/ai-project/blob/main/prompts/artifact-to-github.md) へつなぐ。X投稿の実行と、画像添付またはリンクカードの表示確認は、採用後の公開工程で扱う。
+
+改訂 v002-candidate（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。起動Queryに両資料の共有原本URLを加え、同一版の添付を優先すること、共有原本を同じコミットから取得すること、取得・照合できない場合の保留条件を明記した。

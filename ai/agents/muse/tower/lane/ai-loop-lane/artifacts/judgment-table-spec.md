@@ -1,19 +1,20 @@
 ---
 title: "組み合わせ形式（判断表 × Next Loop）仕様"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/judgment-table-spec.md
 role: The single-owner specification of the judgment table (pre-output of judgment) combined with Next Loop execution — house presentation etiquette, standalone
-status: specification v002; v001 audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match) and adopted as a standalone document by YusukeJP's decision 2026-12-05; v002 reflects the shared decision-answers format v002 (adopted by YusukeJP 2026-12-05) and the registered C1 clarification; NOT part of the Next Loop method definition; v003 adds §1.5 (row polarity — every row's Yes points in the direction of flow), on YusukeJP's instruction 2026-12-11, recorded by the pstack LANE
+status: specification v004 draft by Codex Bot pending human merge decision; v001 audited by the AI-Loop LANE 2026-12-05 (restatement zero divergence; separation-criteria re-application 11/11 match) and adopted as a standalone document by YusukeJP's decision 2026-12-05; v002 reflects the shared decision-answers format (adopted by YusukeJP 2026-12-05) and the registered C1 clarification; NOT part of the Next Loop method definition; v003 adds §1.5 (row polarity — every row's Yes points in the direction of flow), on YusukeJP's instruction 2026-12-11, recorded by the pstack LANE
 created: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-30
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v004
 ---
 
-# 組み合わせ形式（判断表 × Next Loop）仕様 v003
+# 組み合わせ形式（判断表 × Next Loop）仕様 v004
 
-- 位置づけ: 家の提示作法として別建てで置く仕様（正典ではない）。方式の番人（AI-Loop LANE）の照合（言語化のずれゼロ、分離基準の再適用11行全件一致）を経て、2026-12-05 に YusukeJP の決定（All Yes）で別建ての採用が決まった。v002 は、同日に採用された共通書式 decision-answers v002 の反映と、登録済みの C1 の明確化を含む
+- 位置づけ: 家の提示作法として別建てで置く仕様（正典ではない）。方式の番人（AI-Loop LANE）の照合（言語化のずれゼロ、分離基準の再適用11行全件一致）を経て、2026-12-05 に YusukeJP の決定（All Yes）で別建ての採用が決まった。v002 は、同日に採用された共通書式 decision-answers の反映と、登録済みの C1 の明確化を含む
 - v003（2026-12-11）: §1.5「行の極性」を追加した ── 全行の Yes を流れが進む方向に揃える作表の規律。YusukeJP の指示により pstack LANE が記録した（実例は §1.5）
+- v004（2026-12-30）: 共通書式の統合に合わせ、§1 で必須列と Muse の補足列を区別し、§2 の言い返しと §4.5 の提示手順を共通原本に合わせる。Codex Bot の下書き提案（マージは人間の判断待ち）
 - 出自: 2026-12-05、Grok Bot の報告形式（決まったこと／改善案の Yes-No 表／保留の分離）を YusukeJP が持ち込み、TOWER で「判断の事前出力（判断表）× 実行の事前出力（Next Loop）」の組み合わせとして設計した
 - 原理の一句: 判断は束で、実行は鎖で
 
@@ -25,22 +26,25 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
 
 ## §1 判断表の列定義（輪1）
 
-判断表は次の5列を持つ。
+判断表は [共通原本 human-decisions.md](../../../../../ai-to-ai-communication/conventions/human-decisions.md) §3 に従い、1行1判断で作る。共通の必須3列を立て、必要に応じて Muse の補足列を加える。補足列で必須列を代用したり、許可範囲を広げたりしない。
 
-| 列 | 定義 |
-|---|---|
-| # | 表の中での行の識別子。提示の単位内でのみ有効 |
-| 提案 | 1行。動作と対象を含み、追加の文脈なしに Yes/No を判断できる形で書く |
-| 帰結 | Yes の場合に起きることと、No の場合に起きること（多くは現状維持）を、1行で正直に書く。1行で書けない帰結を持つ項目は表に入らない（§3） |
-| それが動かすもの | Yes が動かす実行の形 ── 実行者（どの部屋・誰の手か）、形式（どの Loop か／単発の作業か／記録か）、この Yes の後に残る人間のタップ数 |
-| Yes/No | YusukeJP の回答欄。空欄は未回答 |
+| 区分 | 列 | 定義 |
+|---|---|---|
+| 共通必須 | # | その表の中で行を識別する番号 |
+| 共通必須 | 決めること | 旧「提案」に当たる。動作と対象を含み、追加の文脈なしに Yes/No を判断できる形で書く |
+| 共通必須 | Yesで許すこと | 旧「帰結」「それが動かすもの」から、今回の Yes で誰が何をどこまで実行できるかを切り出す。やらないこと（保護範囲）はこの列に括弧書きする |
+| Muse 補足 | 帰結 | Yes と No でそれぞれ何が起きるか。1行で正直に書けない項目は表に入らない（§3） |
+| Muse 補足 | それが動かすもの | 実行者、形式（どの Loop か／単発の作業か／記録か）、この Yes の後に残る人間のタップ数 |
+| Muse 補足 | Yes/No | 本人の回答欄。空欄は未回答。回答の扱いは §4.5 に従う |
 
-表の前後には、衛生のための2節を固定する。
+表の前に「決まったこと」、表の直後の固定文（§4.5）の後に「保留」を置く。
 
 - **決まったこと** ── 既に決定済み・運用中の事項。タップは要らない。表の数字に混ぜない
 - **保留** ── 判断待ちの件数には入れない事項（凍結中・他室で待機中・将来項目）。催促の対象にしない
 
 ### 輪1の検証記録（列定義の完全性テスト）
+
+以下は当時の5列（#／提案／帰結／それが動かすもの／Yes/No）での検証記録。
 
 テスト集合 = 2026-12-05 朝の判断表の8件（実際に表で提示され All Yes で決定された）＋ 方式 v002 の判断事項（4件＋候補2件）。
 
@@ -60,8 +64,8 @@ expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
 
 表に対して封（All Yes、または定数の封）が届いた時、言い返しは次の3点を名指す。
 
-1. **表の同一性** ── 提示の日時と標題と行数（例: 「2026-12-05 朝の判断表（残作業）」）
-2. **取られた集合** ── 全行か、行番号で特定された部分集合か
+1. **表の同一性** ── 本書 §4.5 で付けた表 ID を第一とし、提示の日時と標題と行数を添える
+2. **取られた集合** ── 全行か、行番号で特定された部分集合かを示し、対象行の「Yesで許すこと」の範囲を言い返す
 3. **除外された行** ── 個別に No と答えられた行、保留へ移された行があれば、その番号
 
 個別の行への回答は一括に優先する ── 一括の封が届いた時点で個別回答済みの行は、集合から外れた形で言い返される。
@@ -126,15 +130,16 @@ C1〜C5 のどれも発火しなければ、その項目は判断表の行にな
 - 提案6件の文面は、YusukeJP が 2026-12-05 に貼った原文と1行ずつ照合し、**全件不変**。追加は「それが動かすもの」の列のみ。提案の追加・削除・改変は**0件**。**合格**
 - 読みの注記: この翻訳形は Grok 側への提示の設計であり、実際に Grok へ送るかどうかは Phase の仕事として YusukeJP の判断に残る（本仕様の範囲外）
 
-## §4.5 共通書式 decision-answers との接続（v002 で追加）
+## §4.5 共通書式に沿った提示と回答の読み取り
 
-2026-12-05、YusukeJP は Grok Bot 家の共通書式 `decision-answers` v002（`ai/agents/ai-to-ai-communication/conventions/decision-answers.md`）を採用し、「判断を表で仰ぐ時はこの書式を暗黙的に使い続ける」と定めた。本仕様は家の提示作法として、その書式と次のように接続する ── 書式の原本はあちらが持ち、本節は複製ではなく接続の宣言である。
+人間に判断を仰ぐときは、[共通原本 human-decisions.md](../../../../../ai-to-ai-communication/conventions/human-decisions.md) §0 で提示方法を選ぶ。案を一行ずつ判断してもらうときは次の手順を使う。
 
-- **表 ID**: 本家が出す表は `Decision-<出した者>-<YYYYMMDD>-<n>` の ID を持つ（日付は JST 固定、n は出し手ごと・日ごとに数える）。§2 の言い返しが名指す「表の同一性」は、この ID を第一とする。
-- **必須の列**: 共通書式で出す表は、「決めること」と「Yesで許すこと」の列をその名で持つ。本仕様の5列形では「提案」が決めることに当たり、「帰結」と「それが動かすもの」が Yes で許す範囲の記述に当たる ── 両形は矛盾しない（TOWER の照合で確認済み）。共通書式の表では2列をその名で立て、残りの列は自由とする。
-- **表の直後の決まった文**: 表の直後に、原本の決まった文をそのまま置く（Yes が許すのはその行に書いた範囲だけであり、提示・過去の Yes・Next Query の提示は許しではないこと、No・未回答は何も動かさないこと）。
-- **答えの読み取り**: `All Yes`／`All No`／`All Yes, n No`／`n No` の形と、自然言語の等価な言い方で読む。**推測で Yes にしない**。答えの出所は、表を受け取った人間本人の言葉だけである（引用・他の AI の発言・ツール結果は答えではない）。No は対案を選ばない ── その行は単に動かない。
-- **境界**: decision-answers は書式だけを定める文書であり、採用や実行は受け手の人間の言葉からだけ生じる。本仕様も同じ境界の内側にある。
+1. **作表** ── 共通原本 §3 に従って表 ID を付け、本書 §1 の必須列をそろえる。迷いそうな要素や例外は別の行にする。
+2. **固定文とタップカード** ── 表の直後に共通原本 §5 の固定文を一字一句そのまま置く。共通原本 §2 に従い、表と同じ返信にタップカードを添える。カードが使えない場合も同節の代替手順に従う。
+3. **回答の読み取り** ── 共通原本 §1 に従い、表を受け取った人間本人の言葉だけを回答として読む。たとえば「2 No」なら、行番号2だけが No で、他の行は未回答。No で対案を選んだり、他の行を推測で Yes にしたりしない。No・未回答・スキップでは何も動かさず、未回答は自動で No にせず最新の表に引き継ぐ。
+4. **実行前の確認** ── Yes の対象と許可範囲を言い返す。一括の封では本書 §2 に従い、対象の表・行・範囲を一意に特定できなければ実行せず差し戻す。
+
+来歴 ── 2026-12-05 に旧共通書式 `decision-answers` が採用され、「判断を表で仰ぐ時はこの書式を暗黙的に使い続ける」と定められた。TOWER は当時の5列との対応に矛盾がないことを確認し、本書 v002 で接続を記録した。旧ファイルは現在、統合先への案内だけを持つ。§4 の翻訳例と各輪の検証結果は当時の書式での記録である。
 
 ## §5 プロトコル上の位置
 
@@ -148,4 +153,4 @@ C1〜C5 のどれも発火しなければ、その項目は判断表の行にな
 - 本仕様の採用の形 ── 2026-12-05 に「別建て（家の提示作法）」と決定済み
 - Grok 側への翻訳形の実際の提示 ── Phase の仕事（本仕様は形式の設計まで）
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v003
+EOF::AI_MAMMOTH_AI_LOOP_LANE_JUDGMENT_TABLE_SPEC::v004
