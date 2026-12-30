@@ -1,23 +1,23 @@
 ---
 title: "References — 回復と突破の継承基盤"
 canonical_path: "references/README.md"
-version: "v005"
+version: "v006"
 status: "human-authorized references consolidation / evolving through feedback"
 created: "2026-10-10"
-updated: "2026-10-31"
+updated: "2026-12-30"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
   source_thread: "Ark27:12"
   scope: "Staged Home B meaning ownership and navigation; preserve explicit Source contracts, prior evidence and other owners"
-updated_reason: "Add attributed feedback, consolidate nine full success narratives in JSONL, and connect domain records through single-owner format contracts; preserve lessons and historical formation. Add Wiki-specific learning owner routing without duplicating shared records."
+updated_reason: "2026-12-30: Codex Bot の下書き提案（マージは人間の判断待ち）。第3節でSkillsの学びの保存先を選ぶ案内をSkills Hubに一本化。 Add attributed feedback, consolidate nine full success narratives in JSONL, and connect domain records through single-owner format contracts; preserve lessons and historical formation. Add Wiki-specific learning owner routing without duplicating shared records."
 role: "Cross-domain learning entry, complementary directions and owner routing; bodies and update guidance remain with their owners"
 change_records:
   - "control-center/changes/STR-018-flexible-readme-principle.md"
   - "control-center/changes/STR-019-references-learning-memory.md"
   - "control-center/changes/STR-023-shared-references-three-pillars.md"
 validation_boundary: "Organization and persistence do not establish other AI understanding, reproducibility or real-world outcomes"
-expected_eof: "EOF::SHARED_REFERENCES::v005"
+expected_eof: "EOF::SHARED_REFERENCES::v006"
 ---
 
 # References — 回復と突破の継承基盤
@@ -62,7 +62,7 @@ Humanの「AI-New Era: From Probability to Certainty」は、貴重な成功の�
 - 領域やActorを越えて再利用できる判断は、この[全体用lessons](lessons/README.md)へ。
 - Humanが価値を認めた独立して役立つ成功は、[success-cases](success-cases/README.md)へ。選び出した成功の意味を残し、経験原本や成果物の詳細は参照でつなぐ。
 - Dots固有の協働・運用に適用する学びは、[Dots lessons](../ai/agents/dots/lessons/README.md)へ。
-- Radio・VoiceなどSkills固有の条件が中心なら、[Skills Hub](../skills/README.md#skills-lessons)が案内する[集約lessons](../skills/_references/lessons.jsonl)へ。保存場所の集約を、各lessonの全Skillへの一般化と混同しない。その他の専門領域は、その入口が指定する原本へ。
+- Skills固有の条件が中心なら、[Skills Hubの「Skills lessons」](../skills/README.md#skills-lessons)で担当原本と適用範囲を確認する。その他の専門領域は、その入口が指定する原本へ。
 - 出来事の詳細・成果物・通信・日時記録は、それぞれの経験原本・成果原本・Board・[records](../records/README.md)へ。lessonは必要な根拠へ接続し、全文を集め直さない。
 
 同じ目的・意味の現行記録を複数箇所へ同期コピーしない。専門から全体へ広げる場合は、何を一般化し、どの条件を専門側に残すかを確かめる。既存lessonの移設・統合が必要なら、現在の権限、重要な意味、旧参照、IDと履歴を保持できる方法を選ぶ。ここを設けたことだけで既存のDots・専門lessonを一括移設しない。
@@ -106,4 +106,4 @@ Humanはこの対のエレガントさを評価し、AIが構成を考える時�
 
 初期の共有Feedbackは今回の適用拡大の希望一件に限定する。既存lesson五件と専門側データを保持し、成功事例九件は本文・識別情報を保ってJSONLへ継ぐ。原本対応・旧URL・確認範囲は[STR-023](../control-center/changes/STR-023-shared-references-three-pillars.md)が所有する。保存を他AIの理解・自動学習・実利用効果へ読み替えず、RootとHumanのCorrection・STOPを保持する。
 
-EOF::SHARED_REFERENCES::v005
+EOF::SHARED_REFERENCES::v006
