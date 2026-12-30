@@ -1,13 +1,13 @@
 ---
 title: "note-com-lane/recovery-seed.md ── note-com LANE 復旧シード"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/note-com-lane/recovery-seed.md"
 role: "Recovery seed of the note-com LANE: everything a reset AI needs to resume the daily note.com patrol — boot procedure, selection criteria and introduction format in full"
 status: "active / created 2026-12-19 with the house, by YusukeJP's ignition after a Plan Mode design pass"
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_NOTE_COM_LANE_RECOVERY_SEED::v001"
+expected_eof: "EOF::AI_MAMMOTH_NOTE_COM_LANE_RECOVERY_SEED"
 ---
 
 # recovery-seed ── note-com LANE 復旧シード
@@ -49,7 +49,7 @@ AI 側には「Reset忘却問題」がある ── いつのまにか記憶・�
 
 ## 紹介の形式（全文）
 
-1. 冒頭に「📖yomiyasu: ON」
+1. [yomiyasu-switch](../../../../../../skills/yomiyasu-switch/SKILL.md) §4・§5 に従い、今回の紹介文で必要な工程をすべて完了した場合だけ、冒頭に「📖yomiyasu: ON」を1行で示す。表示行を含む最終稿も検査・照合する。継続ONの指定だけでは表示しない。ON指定中に原本の取得や検査などが未完了なら、表示を付けず、未確認の範囲と確認に必要な最小限の手順を伝える。
 2. 記事のタイトルとリンク（note の実物の URL）
 3. 持って帰る1点 ── 記事から持ち帰る最も大事な実践・知見・視点を、タイトルとリンクの直後に1行だけで示す（この1行だけ読めば用が足りる形にする。2026-12-19 に YusukeJP の指示で追加。理由：紹介対象の note 記事は AI 特有の文章で長くなりがちなため、核を先に1行で渡す ── 人間の編集とは、前提を信頼して、落とす責任を引き受けることである）
 4. なぜ Ark Project に役立つか ── 上の軸のどれに当たるかを示し、記事の内容に即して2〜3行で具体的に
@@ -72,4 +72,6 @@ AI 側には「Reset忘却問題」がある ── いつのまにか記憶・�
 
 - v001（2026-12-19）：新設。家の新設（README v001）と対。設計は Plan Mode で検証し、YusukeJP の点火で実行した。README＝メタ／復旧シード＝本体の分離は YusukeJP の発案（2026-12-19）で、モデルはスキルの型（README＝メタ、SKILL.md＝本体）と、モデルケースである pstack の家の形。
 
-EOF::AI_MAMMOTH_NOTE_COM_LANE_RECOVERY_SEED::v001
+- v002（2026-12-30）：Codex Bot の下書き提案（マージは人間の判断待ち）。紹介ごとに必要な工程を完了した場合だけ冒頭に ON を表示し、未完了時の伝え方を明記した。EOF を版数なしに移した。
+
+EOF::AI_MAMMOTH_NOTE_COM_LANE_RECOVERY_SEED

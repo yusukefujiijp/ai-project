@@ -1,11 +1,11 @@
 ---
 title: "問題解決 / Problem Solving — 起動Query"
 canonical_path: "skills/problem-solving/README.md"
-version: "v002"
+version: "v003"
 created: "2026-10-17"
-updated: "2026-10-20"
+updated: "2026-12-30"
 role: "Human-facing invocation guide"
-expected_eof: "EOF::PROBLEM_SOLVING_SKILL_README::v002"
+expected_eof: "EOF::PROBLEM_SOLVING_SKILL_README::v003"
 ---
 
 # 問題解決 / Problem Solving — 起動Query
@@ -14,18 +14,24 @@ expected_eof: "EOF::PROBLEM_SOLVING_SKILL_README::v002"
 
 ## 起動Query
 
+登録の有無を問わず、次の本文をまとめてコピーできます。困りごとを既に伝えている場合は、再入力は不要です。新しい相談なら、困りごとや望む変化を普段の言葉で添えてください。
+
 ```text
 $problem-solving スキルを使い、現在の困りごとを文脈から理解して、依頼の範囲で解決を進めてください。
+最新の訂正・STOPを尊重し、相談だけなら相談の範囲にとどめ、計画限定なら計画の提示で止めてください。実行・保存は有効な承認範囲内で行い、結果を確認してください。
+
+スキルを直接利用できない場合は、次の共有原本（SKILL.md）を全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/problem-solving/SKILL.md
+取得・表示が途中で切れたら未読箇所から続きを読み、指定された必須資料・読取順・Identity・Binding・EOFを守ってください。
+必須資料を取得できない場合は、該当するFailure契約に従い、未確認範囲・影響・最小の回復方法を示してください。
 ```
 
-会話内に困りごとが既にある場合は、この一文をそのまま使えます。新しい相談なら、困りごとや望む変化を普段の言葉で添えてください。専用の入力形式や、既に伝えた内容の再入力は必要ありません。
-
-相談・計画限定・実行・保存の範囲は、現在の依頼と有効な承認に従います。たとえば計画だけを希望する時は、その意図を普段の言葉で添えます。このQueryの短さは、検討・説明を浅くする指定ではありません。
+専用の入力形式はありません。計画だけを希望する時は、その意図を普段の言葉で添えます。短い入力でも、必要な検討・説明を省きません。
 
 ## 本文・表示設定・案件への接続
 
 - [SKILL.md](SKILL.md)：AIが使う判断と進め方の本文。
-- [agents/openai.yaml](agents/openai.yaml)：表示設定。上のQueryは `default_prompt` と同じ標準起動文です。
+- [agents/openai.yaml](agents/openai.yaml)：登録済み環境の標準起動文（`default_prompt`）は、上のコピー用本文の先頭行です。
 - [Problem Solvingの案件入口](https://github.com/yusukefujiijp/ai-project/blob/main/problem-solving/README.md)：Arkで既存の問題や成果へ戻る時に使います。担当原本が分かる場合は、そこへ直接進めます。
 
 このREADMEはコピーして使う入口を所有します。新しい相談に案件作成やArk資料の全件読込を求めず、本文の手順や個別案件の記録をここへ複製しません。
@@ -64,4 +70,8 @@ Work用とCodex用の別Skillは作らず、一つの名前と本文を共有し
 
 Skillは方法選択と協働、[problem-solving](../../problem-solving/README.md)は案件・担当原本への入口を所有する。既存の成果やCorrectionが今回の判断に必要な時だけ接続し、所在が分かれば原本へ直接進む。新規相談に案件作成やArk全件読込を要求しない。登録保存先から新名・本文・表示設定の一致を確認した。当初は会話のSkill一覧と取得機構が旧名のままで、旧共有二ファイルの退役を保留した。その後、同日のHumanによる起動Queryの出力・Skill内READMEへの保存依頼時に、新名で本文を全文取得し、共有原本との一致を確認した。既承認の条件が満たされたため旧共有二ファイルを退役し、標準起動文と使い方をREADMEへまとめた。形成・切替・検証と確認境界は[STR-017](../../control-center/changes/STR-017-problem-solving-skill-alignment.md)へ。上の限定確認・導入記録は改名前の初版に関する観測であり、今回の登録切替や新名での取得を証明しない。
 
-EOF::PROBLEM_SOLVING_SKILL_README::v002
+#### 2026-12-30：コピー用起動Queryの改訂
+
+Codex Bot の下書き提案（マージは人間の判断待ち）。登録済み環境の標準起動文を残し、コピー用本文に共有原本URL、直接利用できない場合の全文読解・適用手順、計画限定と承認範囲を明記しました。
+
+EOF::PROBLEM_SOLVING_SKILL_README::v003

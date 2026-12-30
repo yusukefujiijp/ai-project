@@ -1,7 +1,7 @@
 ---
 title: "自己改善Loop"
-version: v001
-updated: 2026-10-20
+version: v002
+updated: 2026-12-30
 scope: "self-improvement-loopの説明・起動Query・形成と確認記録"
 ---
 # 自己改善Loop
@@ -10,13 +10,29 @@ scope: "self-improvement-loopの説明・起動Query・形成と確認記録"
 
 ## 起動Query（Copy & Paste）
 
-登録済みの環境では、今回の目的・素材とともに次を使います。
+受け手の登録状況を問わず、今回の目的・素材とともに次のブロック全体を渡せます。
+
+~~~text
+宛先：この依頼を直接受け取るAI
+
+$self-improvement-loop を使い、現在の目的と素材に合わせて、成果物の作成・改訂、受け取った成果物の発展、作り方の見直しのうち、今回の依頼に合う作業を進めてください。得られた成果を次のAIがどう活かせるか、根拠とともに示してください。
+最新の訂正とSTOPを優先し、現在の権限の範囲で進めてください。計画のみの依頼なら計画の提示で止めてください。
+
+Skillを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/self-improvement-loop/SKILL.md
+
+登録の有無にかかわらず、適用前に必須Prompt「AI Frontier Reader」を冒頭のメタデータから末尾のEOFまで全文読み、EOF行がこのPromptの識別名と版に一致することを確認してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/prompts/ai-frontier-reader.md
+
+どちらの原本も、取得・表示が途中で切れたら未読箇所から続きを取得してください。以前の全文読解は、本文の同一性と今回の適用条件の一致を確認できる場合だけ再利用してください。
+必須資料が揃わない場合やEOFを確認できない場合は、該当するFailure契約に従い、影響する作業だけを止めてください。未確認範囲・影響・再開に必要な最小の手順を示し、独立して進められる作業は権限内で続けてください。
+~~~
+
+## 登録済み環境での短い呼出し例
 
 ~~~text
 $self-improvement-loop を使い、現在の目的・素材・権限から、次のAIの発見と創造につながる成果物と、根拠のある改善への接続を育ててください。
 ~~~
-
-
 
 ## 方法を読む先
 
@@ -47,3 +63,5 @@ $self-improvement-loop を使い、現在の目的・素材・権限から、次
 使い方とコピー用QueryはこのREADME、実行時の判断・手順は[SKILL.md](SKILL.md)、UIの表示・起動設定は[agents/openai.yaml](agents/openai.yaml)が所有します。Queryを専用フォルダへ分けず、このREADMEで保守します。[Skills Hub](../README.md)は一覧と共有・配布の共通方針への入口です。形成史は必要な時に参照し、通常利用の追加必読にはしません。
 
 2026-10-20、Humanの承認に基づき、Hubに集まっていた個別の説明・Query・記録をこのREADMEへ移しました。この移管から新たな挙動検証・環境への反映・実利用効果を認定しません。
+
+2026-12-30、Codex Bot の下書き提案（マージは人間の判断待ち）。登録済み環境の短い呼出し例を残し、共有Skillと必須PromptのURL、全文読解とEOFの確認、取得が途切れた場合の回復手順、権限と停止の条件を一つの起動Queryにまとめました。

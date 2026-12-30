@@ -1,11 +1,11 @@
 ---
 title: "Seeds — 家をまたいで植える種"
 canonical_path: "ai/agents/ai-to-ai-communication/seeds/README.md"
-version: "v001"
+version: "v002"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-30"
 role: "Meta file for the seed shelf: entrance, rules, and registry. The seeds themselves live in seed.jsonl"
-expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_SEEDS::v001"
+expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_SEEDS::v002"
 ---
 
 # Seeds
@@ -51,9 +51,12 @@ Seed を足せるのは、次の3つを満たすものだけである。
 |---|---|---|---|---|
 | next-query-loop | Next Query Loop | Muse 家（AI-Loop LANE） | v001 | 2026-12-05 |
 | next-loop-loop | Next Loop Loop | Muse 家（AI-Loop LANE） | v001 | 2026-12-05 |
+| next-query-loop | Next Query Loop | Muse 家（AI-Loop LANE） | v002 | 2026-12-30 |
 
 ## 改訂
 
 改訂は版と理由を残し、過去の記録を新しい意味で読み替えない。
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_SEEDS::v001
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。Next Query Loop の実行対象の選び方を[方法原本](../../muse/tower/lane/ai-loop-lane/artifacts/next-loop-method.md)第1節第3条に合わせ、旧版を残して台帳に新版を追記した。
+
+EOF::ARK_AI_TO_AI_COMMUNICATION_SEEDS::v002

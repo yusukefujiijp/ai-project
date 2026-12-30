@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v004"
+version: "v005"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -52,7 +52,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 - Crew Bot が、共有コンピュータの実行役 `/workspace/codex-bot/runner.py` を `--jobs <box 上の jobs.json>` で直接起動する（本人：Crew Bot が直接）
   - 調べるだけ：`python3 /workspace/codex-bot/runner.py --mode audit --jobs <box 上の jobs.json> --label <名前>`
   - 直す：`python3 /workspace/codex-bot/runner.py --mode fix --jobs <box 上の jobs.json> --label <名前>`。実行役が検査を回し、下書き PR まで出す
-- jobs.json の書き方（実行役の README による）：ジョブの配列、または `{"jobs": [...]}`。1件は `{"slug": "...", "title": "...", "files": ["..."], "prompt": "何をどう直すか", "allow_overlap": []}`。必須は `prompt` だけ。`allow_overlap` には、重なっていても進めてよい既存 PR の番号を入れる
+- jobs.json の書き方（実行役の README による）：ジョブの配列、または `{"jobs": [...]}`。1件は `{"slug": "...", "title": "...", "files": ["..."], "prompt": "何をどう直すか", "allow_overlap": []}`。必須は `prompt` だけ。`allow_overlap` に PR 番号を指定しても、先着優先の例外として同じファイルを変更する権限は生じない
 - 実行役の守りはそのまま：下書き PR だけ、マージしない、`main` に直接書かない、レビュー待ちに上げない
 - 実行役が出すブランチは `codex/YYYYMMDD-<slug>`、PR の題名は `[Codex Bot]` で始まる。Crew Bot の指示で出したものでも、この名前になる。Crew Bot は報告の1行で PR 番号を返し、どのカードの指示かを示す
 
@@ -99,7 +99,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 - [Codex Bot](codex.md)＝定時の整理整頓パトロール（patrol.md）。実行役 runner.py が Codex CLI で直して、下書き PR まで出す
 - Crew Bot＝指示があったときに片付ける
 - 境目は中身ではなく「きっかけ」（定時か、本人のカードIDつきの指示か）
-- 作業前に Codex Bot の開いている下書き PR を確かめ、同じファイルなら先着優先（[AGENTS.md](../../../../AGENTS.md) §5.1）で待つか、`CREW-FAIL｜…｜取り合い` で返す
+- 競合判断の正本は [AGENTS.md](../../../../AGENTS.md) §5.1「開いている PR の先着優先」。Codex でも Grok でも、作業前に GitHub で開いているすべての PR の変更ファイルと作業対象を照合する。担当者や下書きかどうかを問わず、レビュー待ちの PR も含める
+- 重なるファイルには手を出さず、重なりが解消するまで待つか、`CREW-FAIL｜…｜取り合い` で Chief Bot に報告する
 - ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する
 - [PR-Merge Bot](pr-merge.md)：Crew Bot は下書き PR を出すまで。マージは本人の Yes のあと PR-Merge Bot が担う
 
@@ -129,8 +130,10 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 ## この文書の扱い
 
-- bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は、必ず人のカードで決めてからマージする
+- bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は自動マージせず、[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4 に従い、本人がカードで承認してからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v005（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。AGENTS.md §5.1 に合わせ、作業前に開いている全 PR の変更ファイルを照合し、重なれば待つか報告するよう改めた。`allow_overlap` の指定では例外にならないことと、権限文書のマージには本人の承認が要ることを明記した。
 
 改訂 v004（2026-12-30）: 仕分けの決まりの「使用量が多ければ Grok」を、「Codex の `runner.py --usage` の used_percent が 80% 以上なら Grok（runner 自身の 90% 停止の手前で余裕を持つため。2026-12-30 Chief Bot の判断）」に具体化した。
 
