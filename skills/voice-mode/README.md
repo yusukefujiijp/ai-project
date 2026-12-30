@@ -1,9 +1,9 @@
 ---
 title: "Voice Mode — 音声相談の準備と学び"
 canonical_path: "skills/voice-mode/README.md"
-version: "v001"
+version: "v002"
 created: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-30"
 role: "usage, invocation and formation guide"
 ---
 
@@ -13,27 +13,35 @@ ChatGPT Voiceを使う前の準備、報告された問題の切り分け、会�
 
 ## 起動Query
 
-```text
-$voice-mode で、これからの音声相談に必要な準備を手伝って。
-```
+### ChatGPT Voiceでの音声相談に備える
 
-[UI設定](agents/openai.yaml)と同じ標準起動文です。相談の目的や必要な背景がまだ会話にない時は、普段の言葉で添えてください。会話後の振り返りや問題の相談では、その目的を伝えれば、全工程を毎回やり直す必要はありません。
-
-登録を使えないAIには、次の依頼を渡せます。
+受け手の導入状況にかかわらず、次の依頼をコピーしてください。相談の目的や必要な背景がまだ会話にない時は、普段の言葉で添えてください。
 
 ```text
-次の共有SKILL.mdを実際に読み、Voice Modeを今回の依頼へ適用してください。
+$voice-mode で、これからChatGPT Voiceで行う音声相談の準備を手伝ってください。今の文脈から相談の目的と背景を整理し、必要に応じて、そのまま話せる最初の一言や準備メモを作ってください。
+
+現行のSkillを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
 https://github.com/yusukefujiijp/ai-project/blob/main/skills/voice-mode/SKILL.md
-これからの音声相談に必要な準備を手伝ってください。相談の目的や背景は現在の文脈から確認してください。
+取得・表示が途中で切れたら未読箇所から回収し、指定された必須依存・読取順・Identity・Binding・Exact EOFを守ってください。必須資料を取得できない場合は、該当するFailure契約に従い、未確認範囲・影響・最小の回復方法を示してください。
 ```
+
+### UIの標準起動文（音声相談の準備用）
+
+[agents/openai.yaml](agents/openai.yaml) の表示用短文は「$voice-mode で、これからの音声相談に必要な準備を手伝って。」です。
 
 ## 使い方と役割
+
+会話後の振り返りや問題の相談では、その目的を伝えれば、全工程を毎回やり直す必要はありません。
 
 実際の判断と手順は[SKILL.md](SKILL.md)を使います。ChatGPT Voice内から直接このSkillが呼び出せること、音声会話をAIが取得・監視できること、準備文が自動反映されることは、Skillの存在だけでは成立しません。通常チャットで作る準備文や、Humanが報告した内容からの支援と区別します。
 
 一方向の聴取用本文やTheme提案には[Podcast Mode](../podcast-mode/README.md)を使えます。第三者の相談とHuman本人の事情を混ぜず、準備依頼を外部送信・公開の許可にしません。簡潔な準備は、AIの検討や説明の深さを下げる指定ではありません。
 
 変化する学びの担当原本は[Skillsの集約lessons](../_references/lessons.jsonl)、読取・更新方法は[Skills Hub](../README.md#skills-lessons)です。必要な行の条件・出典・留保を一緒に読み、会話ごとに自動記録したり、専用のlessonコピーを再作成したりしません。
+
+## 改訂記録
+
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。音声相談の準備依頼に共有原本URLと読取条件を含め、UIの短文と区別した。
 
 ## 形成と確認の境界
 
