@@ -1,7 +1,7 @@
 ---
 title: "Chief Bot の控え — 入口"
 canonical_path: "ai/agents/grok-bot/chief/README.md"
-version: "v001"
+version: "v002"
 created: "2026-12-30"
 updated: "2026-12-30"
 role: "Chief Bot の決まり・今日決めたこと・記録の控えの入口"
@@ -14,7 +14,7 @@ Chief Bot の決まりと記録を、箱がリセットされても戻せるよ�
 
 ## 原本と控え
 
-- 役割の正本は [bots/chief.md](../bots/chief.md)。役割・権限の正本はそちらで、このフォルダは写しと記録を持つ
+- Chief Bot の役割・権限の正本は [bots/chief.md](../bots/chief.md)。このフォルダには写しと記録を置く
 - 振り分けの方向と Bot の名簿の原本は [charter.md](../charter.md) の「体制」
 - 正本と控えが食い違ったら、正本に従う
 
@@ -28,13 +28,15 @@ Chief Bot の決まりと記録を、箱がリセットされても戻せるよ�
 
 ## 置き場所の考え
 
-- 兄弟の Bot は、役割を [bots/](../bots/chief.md) に1ファイルずつ持つ
-- Bot ごとの控えフォルダは、Crew Bot の控え `ai/agents/grok-bot/crew/`（下書き PR #254。main にまだ無いので、ここでは文字で書く）と同じ形にした
-- [Grok Bot README](../README.md) の一覧には、まだこのフォルダを載せていない。README は開いている PR #180 が編集中なので、先着優先で触っていない
+- 各 Bot の役割文書は [bots/](../bots/) に1ファイルずつ置く
+- このフォルダは [Crew Bot の控え](../crew/README.md) と同じ形にした
+- [Grok Bot README のファイル一覧](../README.md#ファイル) から、Chief Bot と Crew Bot の控えを開ける
 
 ## 置かないもの
 
 - [Grok Bot README](../README.md#置いてはいけないもの) に従う。トークン、鍵、Bot の内部ID、本人の言葉のそのままの引用は置かない
 - リポジトリの clone は置かない
+
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。`bots/` のリンク先を役割文書の一覧に直し、Crew Bot の控えと親 README の掲載先を案内した。
 
 EOF::ARK_GROK_BOT_CHIEF_FOLDER
