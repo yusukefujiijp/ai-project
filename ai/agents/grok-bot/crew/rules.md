@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/crew/rules.md"
-version: "v005"
+version: "v006"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW_RULES"
@@ -55,9 +55,10 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 
 - 正本は [bots/crew.md](../bots/crew.md#仕分けの決まり)。ここはその控え
 - 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
-- Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、runner がロック中のとき、Codex の `used_percent` が 80% 以上のときだけ
+- Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、Codex の `used_percent` が 80% 以上のときだけ。runner が使用中でも Grok には回さない
 - Grok ではサブエージェントかブラウザ係（同時に1つだけ）で片付ける
-- 起動前に `runner.py --usage` と `/workspace/codex-bot/state/runner.lock` の排他ロックを確かめる
+- 起動前に `runner.py --usage` を確かめる。`runner.lock` が使用中でも、起動した依頼は待ち行列に積まれ、前の実行が終わったら古い順に動く
+- 急ぎの仕事を Grok に回すのは、YusukeJP 本人がそう名指ししたときだけ
 - Codex は Crew Bot が `--jobs <box 上の jobs.json>` で直接起動する。調べるだけは `--mode audit`、直すのは `--mode fix`（下書き PR まで）
 - ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する
 - 台帳の各指示と働き手に `executor: codex|grok` を書く
@@ -77,6 +78,8 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - マージ、下書き PR をレビュー待ちに上げること、`main` への直接 push
 - 定時の整理整頓パトロール（Codex Bot）、緊急会議の記録（Scribe Bot）、運用監査（Kaizen Bot）
 - 外部への送信や公開、購入。他の Bot への変更依頼
+
+改訂 v006（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。正本に合わせ、runner が使用中のときは Grok に回さず Codex の待ち行列で待つようにした（Decision-kaizen-20261230-1、カード t84s332、19:59 JST）。
 
 改訂 v005（2026-12-30）: 働き手の既定と Grok を使う場合を正本にそろえた（本人カード t594s3143、19:47 JST）。
 
