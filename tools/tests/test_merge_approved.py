@@ -1,4 +1,3 @@
-from datetime import datetime, timedelta, timezone
 import io
 import json
 import subprocess
@@ -16,7 +15,8 @@ import merge_approved as ma
 REPO = "yusukefujiijp/ai-project"
 CI = ".github/workflows/ci.yaml"
 BASE, OLD, NEW = ("a" * 40, "b" * 40, "c" * 40)
-APPROVAL = "168:bbbbbbb:t501s2599:08:23"
+SQUASH = "d" * 40
+APPROVAL = "168:bbbbbbb:t501s2599:2026-12-30T08:23:00+09:00"
 
 
 def workflow(name, source):
@@ -56,6 +56,9 @@ class MergeApprovedTests(unittest.TestCase):
         self.now = 0
         self.sleeps = []
         self.check_latency = 0
+        self.merge_parents = None
+        self.merge_commit = dict(oid=SQUASH)
+        self.faults = {}
 
     def sleep(self, seconds):
         self.sleeps.append(seconds)
@@ -69,9 +72,12 @@ class MergeApprovedTests(unittest.TestCase):
             return json.dumps({"data": {"repository": {"object": {"entries": self.entries}}}})
         if args[0] == "api":
             path = args[1]
+            if path in self.faults:
+                raise self.faults[path]
             if path == f"repos/{REPO}/git/ref/heads/main":
                 self.events.append("main")
                 sha = self.refs.pop(0) if len(self.refs) > 1 else self.refs[0]
+                self.last_main = sha
                 return json.dumps(dict(object=dict(sha=sha)))
             if path.startswith(f"repos/{REPO}/actions/runs/"):
                 run = int(path.split("/")[-1])
@@ -79,6 +85,9 @@ class MergeApprovedTests(unittest.TestCase):
                                        path=self.run_paths[run]))
             if path == f"repos/{REPO}/compare/{self.base}...{OLD}?per_page=1":
                 return json.dumps(dict(behind_by=int(self.behind)))
+            if path == f"repos/{REPO}/commits/{SQUASH}":
+                parents = [self.last_main] if self.merge_parents is None else self.merge_parents
+                return json.dumps(dict(parents=[dict(sha=parent) for parent in parents]))
             if path == f"repos/{REPO}/commits/{NEW}":
                 return json.dumps(dict(parents=[dict(sha=p) for p in self.parents]))
             self.assertEqual(path, f"repos/{REPO}/pulls/168/update-branch")
@@ -94,8 +103,9 @@ class MergeApprovedTests(unittest.TestCase):
         if number == "171":
             raise subprocess.CalledProcessError(1, args)
         if command == "view":
-            if args[-1] == "state,headRefOid":
-                return json.dumps(dict(state=self.merge_state, headRefOid=self.state["headRefOid"]))
+            if args[-1] == "state,headRefOid,mergeCommit":
+                return json.dumps(dict(state=self.merge_state, headRefOid=self.state["headRefOid"],
+                                       mergeCommit=self.merge_commit))
             self.assertIn("isCrossRepository", args[-1])
             if self.updating:
                 if self.delay:
@@ -145,7 +155,8 @@ class MergeApprovedTests(unittest.TestCase):
             self.output = stdout.getvalue()
             report = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(report["dry_run"], not apply)
-            skipped = any(r["status"] == "skipped" for r in report["results"])
+            skipped = any(r["status"] == "skipped" or r.get("parent_matches_main") is False
+                          for r in report["results"])
             self.assertEqual(self.exit_code, int(skipped))
             return report["results"]
 
@@ -178,7 +189,7 @@ class MergeApprovedTests(unittest.TestCase):
         self.assertEqual(self.output, "MERGE_APPROVED_DONE merged=168 skipped=\n")
 
     def test_head_mismatch_and_gh_failure_continue_only_in_approved_order(self):
-        records = self.run_batch("172:ddddddd:t1s1:00:01,171:bbbbbbb:t2s2:15:20," + APPROVAL)
+        records = self.run_batch("172:ddddddd:t1s1:2026-12-30T00:01:00+09:00,171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00," + APPROVAL)
         self.assertNotEqual(self.exit_code, 0)
         self.assertEqual(self.numbers[:2], ["172", "171"])
         self.assertEqual(set(self.numbers[2:]), {"168"})
@@ -260,7 +271,7 @@ class MergeApprovedTests(unittest.TestCase):
 
     def test_each_pr_uses_fresh_main_after_previous_merge(self):
         self.refs = [BASE, BASE, NEW, NEW]
-        records = self.run_batch(APPROVAL + ",169:bbbbbbb:t2s3:09:00")
+        records = self.run_batch(APPROVAL + ",169:bbbbbbb:t2s3:2026-12-30T09:00:00+09:00")
         self.assertEqual([r["main_sha"] for r in records], [BASE, NEW])
         self.assertEqual(self.writes, ["merge", "merge"])
         self.assertEqual(self.events, ["main", "checks", "main", "merge"] * 2)
@@ -363,17 +374,144 @@ class MergeApprovedTests(unittest.TestCase):
         self.assertEqual(self.writes, [])
 
     def test_gh_error_alone_returns_nonzero(self):
-        record, = self.run_batch("171:bbbbbbb:t2s2:15:20")
+        record, = self.run_batch("171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00")
         self.assertEqual(record["reason"], "gh_error")
         self.assertNotEqual(self.exit_code, 0)
 
-    def test_approval_date_uses_today_in_jst(self):
-        now = datetime(2026, 12, 29, 16, tzinfo=timezone.utc)
-        with patch.object(ma, "datetime") as clock:
-            clock.now.side_effect = now.astimezone
-            record, = self.run_batch(apply=False)
-            clock.now.assert_called_once_with(timezone(timedelta(hours=9)))
-        self.assertEqual(record["approved_time"], "2026-12-30T08:23:00+09:00")
+    def test_approval_date_preserves_explicit_jst_timestamp(self):
+        for approved_time in ("2026-12-29T23:59:59+09:00", "2026-12-30T10:49:00+09:00",
+                              "2028-02-29T00:00:00+09:00"):
+            with self.subTest(approved_time=approved_time):
+                record, = self.run_batch(f"168:bbbbbbb:t501s2599:{approved_time}", apply=False)
+                self.assertEqual(record["approved_time"], approved_time)
+
+    def test_invalid_approval_dates_rejected_before_any_gh_call(self):
+        for bad in ("08:23", "2026-12-30", "2026-12-30T10:49+09:00",
+                    "2026-12-30T10:49:00", "2026-12-30T01:49:00Z",
+                    "2026-12-30T10:49:00+00:00", "2026-12-30 10:49:00+09:00",
+                    "2026-02-29T10:49:00+09:00", "2026-13-01T10:49:00+09:00",
+                    "2026-12-30T24:00:00+09:00", "2026-12-30T10:60:00+09:00",
+                    "2026-12-30T10:49:60+09:00", "2026-12-30T10:49:00+09:00\n",
+                    "２０２６-12-30T10:49:00+09:00"):
+            with self.subTest(bad=bad), redirect_stderr(io.StringIO()), \
+                    patch.object(ma, "gh") as gh, self.assertRaises(SystemExit):
+                ma.main(["--repo", REPO, "--apply", "--approved", f"168:bbbbbbb:t501s2599:{bad}"])
+            gh.assert_not_called()
+
+    def test_valid_card_ids(self):
+        for card in ("t565s2969", "Chief-20261230-codex", "Decision-codex-20261229-1"):
+            with self.subTest(card=card):
+                record, = ma.approvals(f"168:bbbbbbb:{card}:2026-12-30T10:49:00+09:00")
+                self.assertEqual(record["card_id"], card)
+
+    def test_invalid_card_ids(self):
+        for card in ("Chief", "-a-b", "a--b", "a b", "x;rm", "../x", "a:b",
+                     "ｔ１ｓ１", "t565s2969\n", "Chief-20261230-codex\n"):
+            with self.subTest(card=card), self.assertRaises(ma.argparse.ArgumentTypeError):
+                ma.approvals(f"168:bbbbbbb:{card}:2026-12-30T10:49:00+09:00")
+
+    def test_merge_records_matching_squash_parent(self):
+        record, = self.run_batch()
+        self.assertEqual(self.exit_code, 0)
+        self.assertTrue(record["merged"])
+        self.assertIs(record["parent_matches_main"], True)
+        self.assertEqual(record["merge_commit_sha"], SQUASH)
+        self.assertEqual(record["merge_parents"], [BASE])
+        self.assertNotIn("message", record)
+
+    def test_each_pr_compares_squash_parent_with_its_last_main(self):
+        self.refs = [BASE, BASE, NEW, NEW]
+        records = self.run_batch(APPROVAL + ",169:bbbbbbb:t2s3:2026-12-30T09:00:00+09:00")
+        self.assertEqual([r["merge_parents"] for r in records], [[BASE], [NEW]])
+        self.assertEqual([r["parent_matches_main"] for r in records], [True, True])
+
+    def test_merge_records_mismatched_squash_parent_without_undo(self):
+        self.state["isDraft"] = True
+        self.merge_parents = ["e" * 40]
+        record, = self.run_batch()
+        self.assertTrue(record["merged"])
+        self.assertEqual(record["status"], "merged")
+        self.assertIs(record["parent_matches_main"], False)
+        self.assertNotEqual(self.exit_code, 0)
+        self.assertEqual(self.writes, ["ready", "merge"])
+        self.assertIn("parent_mismatch=168", self.output)
+
+    def test_unreadable_squash_commit_records_failed_verification(self):
+        for merge_commit, faults in (
+                (None, {}),
+                (dict(oid=SQUASH), {f"repos/{REPO}/commits/{SQUASH}":
+                                    subprocess.TimeoutExpired("gh", 60)})):
+            with self.subTest(merge_commit=merge_commit):
+                self.merge_commit = merge_commit
+                self.faults = faults
+                record, = self.run_batch()
+                self.assertTrue(record["merged"])
+                self.assertIs(record["parent_matches_main"], False)
+                self.assertIn("parent_verification_error", record)
+                self.assertNotEqual(self.exit_code, 0)
+
+    def test_timeout_after_branch_update_request_is_unknown(self):
+        timeout = subprocess.TimeoutExpired("gh", 60)
+        cases = (
+            ("request", {f"repos/{REPO}/pulls/168/update-branch": timeout}, ()),
+            ("polling", {}, ("--timeout", "0")),
+            ("view", {}, ()),
+            ("parents", {f"repos/{REPO}/commits/{NEW}": timeout}, ()),
+        )
+        for name, faults, flags in cases:
+            with self.subTest(name=name):
+                self.setUp()
+                self.behind = True
+                self.faults = faults
+                fake = self.fake_gh
+
+                def delayed(*args, **kwargs):
+                    if name == "view" and self.updating and args[:2] == ("pr", "view"):
+                        raise timeout
+                    return fake(*args, **kwargs)
+
+                with patch.object(self, "fake_gh", delayed):
+                    record, = self.run_batch(APPROVAL, *flags)
+                self.assertEqual(record["status"], "skipped")
+                self.assertEqual(record["branch_updated"], "unknown")
+                self.assertNotIn("merge", self.writes)
+                self.assertIn("新しい head で承認し直す", record["message"])
+                if name == "parents":
+                    self.assertIn(NEW, record["message"])
+
+    def test_timeout_before_branch_update_does_not_claim_update(self):
+        self.behind = True
+        self.faults = {f"repos/{REPO}/compare/{BASE}...{OLD}?per_page=1":
+                       subprocess.TimeoutExpired("gh", 60)}
+        record, = self.run_batch()
+        self.assertNotIn("branch_updated", record)
+        self.assertNotIn("message", record)
+        self.assertEqual(self.writes, [])
+
+    def test_stop_after_branch_update_requests_reapproval_of_new_head(self):
+        latest = "e" * 40
+        cases = (
+            ("diff_changed", {"diffs": [b"+before", b"+after"]}, NEW),
+            ("head_mismatch", {"changes": {"headRefOid": latest}}, latest),
+            ("timeout", {"rollups": [[]]}, NEW),
+        )
+        for reason, settings, expected in cases:
+            with self.subTest(reason=reason):
+                self.setUp()
+                self.behind = True
+                for key, value in settings.items():
+                    setattr(self, key, value)
+                record, = self.run_batch(APPROVAL, "--timeout", "1")
+                self.assertEqual(record["reason"], reason)
+                self.assertIs(record["branch_updated"], True)
+                self.assertEqual(record["message"], f"新しい head で承認し直す: {expected}")
+                self.assertEqual(self.writes, ["update-branch"])
+
+    def test_stop_without_branch_update_has_no_reapproval_message(self):
+        self.changes = {"headRefOid": NEW}
+        record, = self.run_batch()
+        self.assertEqual(record["reason"], "head_mismatch")
+        self.assertNotIn("message", record)
 
     def test_wrong_repo_or_conflicting_modes_rejected(self):
         for flags in (["--repo", "owner/project"], ["--repo", REPO, "--apply", "--dry-run"],
@@ -384,11 +522,11 @@ class MergeApprovedTests(unittest.TestCase):
             gh.assert_not_called()
 
     def test_invalid_later_entry_or_duplicate_stops_before_any_gh_call(self):
-        for bad in ("", "169:aaaaaaa:t2s2", "169::t2s2:08:23", "169:aaaaaaa::08:23",
-                    "169:aaaaaaa:t2s2:24:00", "169:aaaaaaa:t2s2:08:23:00",
-                    "--help:aaaaaaa:t2s2:08:23", "169:aaaaaaa:t2:08:23",
-                    "169:aaaaaaa:t2s1x:08:23", "169:aaaaaaa:xt2s1:08:23",
-                    "168:aaaaaaa:t2s1:08:23"):
+        for bad in ("", "169:aaaaaaa:t2s2", "169::t2s2:2026-12-30T08:23:00+09:00", "169:aaaaaaa::2026-12-30T08:23:00+09:00",
+                    "169:aaaaaaa:t2s2:2026-12-30T24:00:00+09:00", "169:aaaaaaa:t2s2:08:23:00",
+                    "--help:aaaaaaa:t2s2:2026-12-30T08:23:00+09:00", "169:aaaaaaa:t2:2026-12-30T08:23:00+09:00",
+                    "169:aaaaaaa:t2s1x:2026-12-30T08:23:00+09:00", "169:aaaaaaa:xt2s1:2026-12-30T08:23:00+09:00",
+                    "168:aaaaaaa:t2s1:2026-12-30T08:23:00+09:00"):
             with self.subTest(bad=bad), redirect_stderr(io.StringIO()), \
                     patch.object(ma, "gh") as gh, self.assertRaises(SystemExit):
                 ma.main(["--repo", REPO, "--apply", "--approved", APPROVAL + "," + bad])

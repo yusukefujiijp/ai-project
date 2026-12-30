@@ -3,12 +3,14 @@
 
 Dry-run by default. Use --apply to update and merge.
 Example: python3 tools/merge_approved.py --repo yusukefujiijp/ai-project --dry-run \
-    --approved '168:894edab:t501s2599:08:23,169:27c1afd:t501s2599:08:23'
+    --approved '168:894edab:t501s2599:2026-12-30T08:23:00+09:00,169:27c1afd:t501s2599:2026-12-30T08:23:00+09:00'
+
+See tools/merge_approved_README.md.
 """
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 import hashlib
 import json
 import math
@@ -18,7 +20,6 @@ import subprocess
 import time
 
 REPO = "yusukefujiijp/ai-project"
-JST = timezone(timedelta(hours=9))
 
 
 class Skip(Exception):
@@ -28,22 +29,26 @@ class Skip(Exception):
 def approvals(value):
     records = []
     seen = set()
-    today = datetime.now(JST).date()
     for item in value.split(","):
         fields = item.split(":", 3)
         if len(fields) != 4:
-            raise argparse.ArgumentTypeError("expected PR:SHA:CARD:HH:MM")
-        number, sha, card, clock = fields
+            raise argparse.ArgumentTypeError("expected PR:SHA:CARD:YYYY-MM-DDTHH:MM:SS+09:00")
+        number, sha, card, approved_time = fields
         if not (re.fullmatch(r"[1-9][0-9]*", number)
                 and re.fullmatch(r"[a-fA-F0-9]{7,40}", sha)
-                and re.fullmatch(r"t\d+s\d+", card, re.ASCII)
-                and re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", clock)):
+                and re.fullmatch(r"(?:t[0-9]+s[0-9]+|[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)", card, re.ASCII)
+                and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\+09:00",
+                                 approved_time, re.ASCII)):
             raise argparse.ArgumentTypeError("invalid PR number, SHA, card ID or time")
+        try:
+            datetime.fromisoformat(approved_time)
+        except ValueError:
+            raise argparse.ArgumentTypeError("invalid approval date or time") from None
         if number in seen:
             raise argparse.ArgumentTypeError("duplicate PR number")
         seen.add(number)
         records.append(dict(number=int(number), approved_sha=sha, card_id=card,
-                            approved_time=f"{today}T{clock}:00+09:00", actions=[]))
+                            approved_time=approved_time, actions=[]))
     return records
 
 
@@ -210,9 +215,12 @@ def process(args, record):
             raise Skip("cross_repository")
         if not re.fullmatch("[0-9a-f]{40}", data["headRefOid"]):
             raise Skip("invalid_sha")
+        if "branch_updated" in record:
+            record["latest_head"] = data["headRefOid"]
         return data
 
     base = record["main_sha"] = main_sha(repo)
+    last_main = base
     initial = view()
     head = record["initial_head"] = initial["headRefOid"]
     if not head.startswith(record["approved_sha"].lower()):
@@ -231,19 +239,27 @@ def process(args, record):
         actions.append("update-branch")
     if behind and args.apply:
         record.update(branch_updated=None, merged=False, head=None)
-        # PUT update-branch merges the base branch. Acceptance (202) is asynchronous.
-        gh("api", f"{api}/pulls/{number}/update-branch", "--method", "PUT",
-           "-f", "expected_head_sha=" + head)
-        for updated in poll(args, view):
-            if updated["headRefOid"] != head:
-                head = record["head"] = updated["headRefOid"]
-                break
-            if updated["mergeable"] == "CONFLICTING":
-                raise Skip("conflict")
-        parents = json.loads(gh("api", f"{api}/commits/{head}"))["parents"]
-        if [p["sha"] for p in parents] != [record["initial_head"], base]:
-            raise Skip("unexpected_update")
-        record["branch_updated"] = True
+        try:
+            # PUT update-branch merges the base branch. Acceptance (202) is asynchronous.
+            gh("api", f"{api}/pulls/{number}/update-branch", "--method", "PUT",
+               "-f", "expected_head_sha=" + head)
+            for updated in poll(args, view):
+                if updated["headRefOid"] != head:
+                    head = record["head"] = updated["headRefOid"]
+                    break
+                if updated["mergeable"] == "CONFLICTING":
+                    raise Skip("conflict")
+            parents = json.loads(gh("api", f"{api}/commits/{head}"))["parents"]
+            if [p["sha"] for p in parents] != [record["initial_head"], base]:
+                raise Skip("unexpected_update")
+            record["branch_updated"] = True
+        except subprocess.TimeoutExpired:
+            record["branch_updated"] = "unknown"
+            raise
+        except Skip as exc:
+            if str(exc) == "timeout":
+                record["branch_updated"] = "unknown"
+            raise
         if updated["mergeable"] == "CONFLICTING":
             raise Skip("conflict")
 
@@ -258,6 +274,7 @@ def process(args, record):
     paths = {}
 
     def inspect(timeout):
+        nonlocal last_main
         # The rollup and PR head must come from the same view.
         current = view(checks=True, timeout=timeout)
         if current["headRefOid"] != head:
@@ -265,7 +282,8 @@ def process(args, record):
         if current["mergeable"] == "CONFLICTING":
             raise Skip("conflict")
         green = checks_passed(current["statusCheckRollup"] or [], required, record, paths)
-        if main_sha(repo) != base:
+        last_main = main_sha(repo)
+        if last_main != base:
             raise Skip("main_changed")
         return current, green
 
@@ -298,12 +316,31 @@ def process(args, record):
         actions.append("merge")
         record["merged"] = None
         pr("merge", "--squash", "--match-head-commit", head)
-        result = json.loads(pr("view", "--json", "state,headRefOid"))
+        result = json.loads(pr("view", "--json", "state,headRefOid,mergeCommit"))
+        if "branch_updated" in record and isinstance(result.get("headRefOid"), str) \
+                and re.fullmatch("[0-9a-f]{40}", result["headRefOid"]):
+            record["latest_head"] = result["headRefOid"]
         if result["state"] == "OPEN":
             record["merged"] = False
         if result["state"] != "MERGED" or result["headRefOid"] != head:
             raise Skip("merge_unconfirmed")
-        record.update(status="merged", merged=True)
+        record.update(status="merged", merged=True, parent_matches_main=False)
+        try:
+            merge_sha = result["mergeCommit"]["oid"]
+            if not isinstance(merge_sha, str) or not re.fullmatch("[0-9a-f]{40}", merge_sha):
+                raise ValueError("invalid merge commit")
+            record["merge_commit_sha"] = merge_sha
+            commit = json.loads(gh("api", f"{api}/commits/{merge_sha}"))
+            merge_parents = [parent["sha"] for parent in commit["parents"]]
+            record["merge_parents"] = merge_parents
+            record["parent_matches_main"] = merge_parents == [last_main]
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError, AttributeError):
+            record["parent_verification_error"] = "unable to read squash commit parents"
+        if not record["parent_matches_main"]:
+            record["message"] = (
+                f"マージ済みですが、squash コミットの親がマージ前の main ({last_main}) と"
+                "一致することを確認できませんでした。main の履歴を確認してください。"
+            )
     finally:
         if made_ready and record.get("status") != "merged":
             actions.append("ready --undo")
@@ -338,7 +375,7 @@ def main(argv=None):
 
     # Check the destination before any remote write and checkpoint after each PR.
     save()
-    merged, skipped, planned = [], [], []
+    merged, skipped, planned, verification_failed = [], [], [], []
     for record in args.approved[0]:
         try:
             process(args, record)
@@ -349,7 +386,22 @@ def main(argv=None):
             record.update(status="skipped", reason=reason)
         except (ValueError, TypeError, KeyError, AttributeError):
             record.update(status="skipped", reason="invalid_response")
-        if record["status"] == "merged":
+        if record["status"] == "skipped" and (
+                record.get("branch_updated") == "unknown"
+                or record.get("branch_updated") is True
+                or ("branch_updated" in record and record.get("head"))):
+            new_head = record.get("latest_head") or record.get("head")
+            if new_head and new_head != record.get("initial_head"):
+                message = f"新しい head で承認し直す: {new_head}"
+            else:
+                message = "ブランチ更新の結果が不明です。現在の head を確認し、新しい head で承認し直す。"
+            if "merge" in record["actions"] and record.get("merged") is None:
+                message = "マージ結果が不明です。PR が未マージであることを確認してから、" + message
+            record["message"] = message
+        if record.get("parent_matches_main") is False:
+            merged.append(str(record["number"]))
+            verification_failed.append(str(record["number"]))
+        elif record["status"] == "merged":
             merged.append(str(record["number"]))
         elif record["status"] == "dry_run":
             planned.append(str(record["number"]))
@@ -359,8 +411,9 @@ def main(argv=None):
         save()
 
     preview = f" dry_run={','.join(planned)}" if not args.apply else ""
-    print(f"MERGE_APPROVED_DONE merged={','.join(merged)} skipped={','.join(skipped)}{preview}")
-    return int(bool(skipped))
+    warning = f" parent_mismatch={','.join(verification_failed)}" if verification_failed else ""
+    print(f"MERGE_APPROVED_DONE merged={','.join(merged)} skipped={','.join(skipped)}{preview}{warning}")
+    return int(bool(skipped or verification_failed))
 
 
 if __name__ == "__main__":
