@@ -1,9 +1,9 @@
 ---
 title: "Podcast Mode — Theme提案と聴取用本文"
 canonical_path: "skills/podcast-mode/README.md"
-version: "v001"
+version: "v002"
 created: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-30"
 role: "usage, invocation and formation guide"
 ---
 
@@ -13,33 +13,48 @@ role: "usage, invocation and formation guide"
 
 ## 起動Query
 
-今の文脈からThemeを選びたい時に使います。これは旧Hubの承認済み入口を移したものです。
+受け手の導入状況にかかわらず、目的に合う依頼を一つコピーしてください。使い方の詳細は[SKILL.md](SKILL.md)にあります。
+
+### 今聴きたいThemeを選ぶ
+
+旧Hubから引き継いだ提案用の入口です。選んだ案に付く生成依頼は、同じThreadでも別Threadでもそのまま使えます。
 
 ```text
-$podcast-mode でPodcast Theme Modeを使い、今の文脈から、今聴くと価値があるThemeを提案してください。各案に、聴くと何が見えてくるかと、その案だけで使えるコピー用の生成依頼を添えてください。
-```
+$podcast-mode のPodcast Theme Modeで、今の文脈から聴く価値のあるThemeを提案してください。案ごとに中心の問い、今聴く理由、聴くと何が見えてくるかを示し、今回は本文の生成に進まないでください。
+各案に、別Threadでも単独で使える聴取用本文の生成依頼を一つのtextコードブロックで添えてください。依頼には、そのThemeと問い、必要な背景・指定、次の共有原本URLと読取条件を含めてください。
 
-Themeが決まっている時は、次の入口へ題材や現在の意図を添えられます。以下は現行Skillの本文生成用途に合わせた例で、候補選択を必須工程にしません。
-
-```text
-$podcast-mode を使い、今の文脈で指定したThemeを、耳で理解できる一続きの話にしてください。
-```
-
-方法と条件は[SKILL.md](SKILL.md)、UIの標準起動文は[agents/openai.yaml](agents/openai.yaml)が所有します。登録を使えないAI、登録側が旧版を返す環境には、次の依頼を渡せます。
-
-```text
-次の共有SKILL.mdを実際に読み、Podcast Modeを今回の依頼へ適用してください。
+現行のSkillを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
 https://github.com/yusukefujiijp/ai-project/blob/main/skills/podcast-mode/SKILL.md
-今回は、今の文脈から聴く価値のあるThemeを提案し、各案にその案だけで使えるコピー用の生成依頼を添えてください。
+取得・表示が途中で切れたら未読箇所から回収し、指定された必須依存・読取順・Identity・Binding・Exact EOFを守ってください。必須資料を取得できない場合は、該当するFailure契約に従い、未確認範囲・影響・最小の回復方法を示してください。
 ```
 
-Podcast Theme ModeはこのSkill内の機能名です。別の `$podcast-theme-mode` を登録したという意味ではありません。選んだ案は同じThreadでも別Threadでも使えます。本文生成、実際のThread起動・移行、保存・公開・予定操作の権限は区別します。
+### 選んだThemeで聴取用本文を作る
+
+Themeが決まっていれば、提案を経ずに使えます。受け手にまだ伝わっていないThemeや中心の問い、必要な背景は依頼に添えてください。
+
+```text
+$podcast-mode を使い、私が指定したThemeでそのまま聴取用本文を作ってください。候補の再提案は不要です。中心の問いと背景を踏まえ、耳だけで理解できる一続きの話にしてください。
+
+現行のSkillを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/podcast-mode/SKILL.md
+取得・表示が途中で切れたら未読箇所から回収し、指定された必須依存・読取順・Identity・Binding・Exact EOFを守ってください。必須資料を取得できない場合は、該当するFailure契約に従い、未確認範囲・影響・最小の回復方法を示してください。
+```
+
+### UIの標準起動文（Theme提案用）
+
+[agents/openai.yaml](agents/openai.yaml) の表示用短文は「$podcast-mode で、今の文脈からPodcast Theme Modeの案を、聴く価値とコピーできる生成依頼を添えて提案してください。」です。
+
+Podcast Theme ModeはこのSkill内の機能名です。別の `$podcast-theme-mode` を登録したという意味ではありません。本文生成、実際のThread起動・移行、保存・公開・予定操作の権限は区別します。
 
 ## 役割と更新先
 
 旧「Radio Mode」「ラジオモード」が聴取用依頼を指す場合も内容として継承しますが、旧 `$radio-mode` の機械的転送や全環境での新名称発動を保証しません。双方向のChatGPT Voiceの準備・相談は[Voice Mode](../voice-mode/README.md)へ接続します。
 
 変化する学びは[集約lessons](../_references/lessons.jsonl)、その選び方・保存方法は[Skills Hub](../README.md#skills-lessons)が所有します。このREADMEは使い方とQuery、形成の読み筋を所有し、SKILL本文やlessonを別原本として複製しません。
+
+## 改訂記録
+
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。Theme提案と選択済みThemeの本文生成の各依頼に共有原本URLと読取条件を含め、UIの短文と区別した。
 
 ## 形成と確認の記録
 
