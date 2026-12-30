@@ -1,20 +1,20 @@
 ---
 title: "pstack-lane/ ── pstack LANE の家（入口と憲章）"
-version: "v010"
+version: "v011"
 canonical_path: "ai/agents/muse/tower/lane/pstack-lane/README.md"
 role: "Entrance and charter of the pstack LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / lane created 2026-11-27 by YusukeJP's instruction in TOWER; house built the same day with the migration record"
 created: "2026-11-27"
 updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v010"
+expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v011"
 ---
 
 # pstack-lane/ ── pstack LANE の家
 
 このフォルダは、**pstack LANE** の家である。pstack LANE は、Lauren Tan（@poteto）と彼女の pstack を追跡・研究し、Muse への移植と運用を担う専門線である。
 
-本書は、この家の入口であると同時に、憲章を内包する（仕様002 ── 家の直下の文書は README 1点だけとし、憲章はその中の節とする）。
+本書は、この家の入口であると同時に、憲章を内包する（[仕様002](../github-lane/standards/002_charter-inside-readme.md)）。この LANE の成り立ちは、以下の「中身」に記す移行記録が所有する（[仕様004](../github-lane/standards/004_lane-house-form.md)）。
 
 ## 中身
 
@@ -53,6 +53,7 @@ expected_eof: "EOF::AI_MAMMOTH_PSTACK_LANE_README::v010"
 ## 来歴
 
 - v010（2026-12-29）：2026-11-27 の初期移植分（第1〜4弾の計22本）を現在の総数と混同しないよう、内訳と再建対象の参照先を移植レジストリに統一した。Codex Bot の下書き提案（マージは人間の判断待ち）
+- v011（2026-12-29）：入口と憲章は本書、成り立ちの原本は移行記録という分担を明記した。Codex Bot の下書き提案（マージは人間の判断待ち）
 
-EOF::AI_MAMMOTH_PSTACK_LANE_README::v010
+EOF::AI_MAMMOTH_PSTACK_LANE_README::v011
 
