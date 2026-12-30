@@ -73,6 +73,27 @@ class SourceTests(unittest.TestCase):
         record.read_marks.append(ReadMark(source_id=record.source_id, ranges=[LineRange(start=2, end=2)],
                                            reviewer="test", note="remaining line"))
         self.assertEqual(read_coverage(record), "full-declared")
+        self.assertTrue(covers(record, LineRange(start=1, end=3)))
+
+    def test_reading_and_citations_cannot_combine_reviewers(self):
+        record, _ = build_source(snapshot(), source())
+        first = LineRange(start=1, end=1)
+        rest = LineRange(start=2, end=3)
+        whole = LineRange(start=1, end=3)
+        record.read_marks.append(ReadMark(source_id=record.source_id, ranges=[first],
+                                          reviewer="A", note="first line"))
+        record.read_marks.append(ReadMark(source_id=record.source_id, ranges=[rest],
+                                          reviewer="B", note="last two lines"))
+        self.assertEqual(read_coverage(record), "partial-declared")
+        self.assertTrue(covers(record, first))
+        self.assertTrue(covers(record, rest))
+        self.assertFalse(covers(record, LineRange(start=1, end=2)))
+        self.assertFalse(covers(record, whole))
+
+        record.read_marks.append(ReadMark(source_id=record.source_id, ranges=[first],
+                                          reviewer="B", note="finished reading"))
+        self.assertEqual(read_coverage(record), "full-declared")
+        self.assertTrue(covers(record, whole))
 
     def test_eof_does_not_hide_missing_middle(self):
         with self.assertRaisesRegex(ValueError, "blob mismatch"):
@@ -160,10 +181,12 @@ class SourceTests(unittest.TestCase):
         record, _ = build_source(snap, SourceInput(schema_version=1, repository=FIXTURE["repository"],
             commit=FIXTURE["commit"], path="empty.md", blob_sha=git_blob_sha(b""), content=body,
             role="subject", purpose="empty fixture"))
+        self.assertEqual(read_coverage(record), "not-declared")
         mark = ReadMark(source_id=record.source_id, ranges=[], reviewer="test", note="verified empty body")
         check_mark(record, mark)
         record.read_marks.append(mark)
         self.assertEqual(read_coverage(record), "full-declared")
+        self.assertFalse(covers(record, LineRange(start=1, end=1)))
 
     def test_generated_schema_exposes_required_fields_and_version(self):
         schema = Request.json_schema()
