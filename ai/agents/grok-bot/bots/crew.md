@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v006"
+version: "v007"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -41,7 +41,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 経緯：案A は t537s2804・t537s2808（2026-12-30 09:47〜09:48 JST）で始め、t594s3143（19:47 JST）で executor の既定を codex にした。
 
 - 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
-- Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、runner がロック中のとき、Codex の `used_percent` が 80% 以上のときだけ
+- Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、Codex の `used_percent` が 80% 以上のときだけ。runner が使用中でも Grok には回さない（下の待ち行列）
 - Grok では Crew Bot のサブエージェントかブラウザ係で片付ける
 
 ### Codex の起動
@@ -56,8 +56,10 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 ### 起動の前に確かめること
 
 - 使用量：`python3 /workspace/codex-bot/runner.py --usage` を見る。JSON で `used_percent`（主の枠）と `secondary_used_percent`（もう一方の枠）などが返る。主の枠の 80% で Grok に回し、停止まで余裕を持たせる。実行役は、どちらかの使用率が 90% 以上、上限到達、使用量が読めないときは止まる
-- 使用中かどうか：実行役は `/workspace/codex-bot/state/runner.lock` を排他ロック（`flock`）して、同時に1つしか動かない。このファイルは終わったあとも残るので、ファイルがあるだけでは使用中とは限らない。`flock -n /workspace/codex-bot/state/runner.lock true` が失敗すれば使用中。起動して `another runner is already running` で止まったときも使用中
-- 12:21〜18:00（JST）の自動巡回などで実行役が使用中なら、その仕事は Grok で片付ける（本人：重なったら Grok で）。巡回が終わるのを待たない
+- 使用中かどうか：確かめなくてよい。実行役は `/workspace/codex-bot/state/runner.lock` を排他ロック（`flock`）して同時に1つしか動かないが、使用中に起動された依頼は失敗せず、`state/queue/pending/` に積まれて `queued <id> …` の1行を出し、終了コード 0 で戻る
+- 12:21〜18:00（JST）の自動巡回などで実行役が使用中でも、その仕事は Codex の待ち行列に積み、前の実行が終わったら古い順に動く。Grok には回さない
+- 急ぎの仕事を Grok に回すのは、YusukeJP 本人がそう名指ししたときだけ
+- 待ち行列の中身は `python3 /workspace/codex-bot/runner.py --queue-status` で見る。正本と動きは [codex-bot/README.md](../codex-bot/README.md)
 - ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する。この決まりは変わらない
 
 ### 台帳の executor
@@ -125,6 +127,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は自動マージせず、[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4 に従い、本人がカードで承認してからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v007（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。runner が使用中のときは Grok に回さず、Codex の待ち行列で順番を待つようにした。急ぎを Grok に回すのは本人が名指ししたときだけ（Decision-kaizen-20261230-1、カード t84s332、19:59 JST）。
 
 改訂 v006（2026-12-30）: 臨時の働き手の既定を codex にし、Grok を使う場合を絞った（本人カード t594s3143、19:47 JST）。
 
