@@ -49,7 +49,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 - 条件が1つでも欠けたら、[auto-merge.md](auto-merge.md) §4 に従い、人間にタップカードで聞き、本人の Yes を得る。
 - 権限文書（⑤）は自動マージしない。変更前の `main` の規約で判定し、Bot の働き方を決める `bots/` の下の `.md` も含める。
 - 権限文書は原則として方針 Yes を待たずに PR を作る。方向性そのものが大きく割れる大幅改編だけは、先に方針を1回確認する。最新 `main` 追従と全必須 CI 緑を確かめ、[auto-merge.md](auto-merge.md) §4 に従い、Chief Bot チャットの1回のタップカードで確定 head SHA への本人の Yes を得る。
-- 承認後に head SHA が変わったらマージしない。最新 `main` への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でタップカードを出し直して本人の Yes を得る。
+- 承認後に head SHA が変わったらマージしない。最新 `main` への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でタップカードを出し直して本人の Yes を得る。ただし [auto-merge.md](auto-merge.md) の差分一致の例外（`gh pr diff` がバイト単位で承認時と同じで、チェックがすべて緑なら `--match-head-commit` でマージしてよい）に当たる場合を除く。
 - どの PR でも、[auto-merge.md §5 の手順7](auto-merge.md#5-手順how) に従い、マージ直前に判断原本・実際の差分・最終の head SHA を自分で照合する。照合できたときだけ、確認した head SHA を `sha` に渡して squash でマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。
 
 ### ルール4：PR で必ず通るチェック
@@ -99,6 +99,6 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 
 改訂 v006（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。第5節で判断表・改善表の共通原本 human-decisions.md を直接案内し、GitHub を読めない AI にはその全文を渡すと明記した。
 
-改訂 v007（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。ルール3に承認後の head SHA 変更時の再承認とマージ直前の照合・SHA 指定を、ルール4に単体テストを含む事前検査の手順を加えた。
+改訂 v007（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。ルール3に承認後の head SHA 変更時の再承認（auto-merge.md の差分一致の例外を除く）とマージ直前の照合・SHA 指定を、ルール4に単体テストを含む事前検査の手順を加えた。
 
 EOF::ARK_FOR_OUTSIDE_AIS
