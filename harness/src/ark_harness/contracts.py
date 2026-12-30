@@ -28,7 +28,8 @@ def repo_path(value: str) -> str:
     return value
 
 
-Sha1 = Annotated[str, Rule(pattern=r"[0-9a-f]{40}")]
+SHA1_PATTERN = r"[0-9a-f]{40}"
+Sha1 = Annotated[str, Rule(pattern=SHA1_PATTERN)]
 Sha256 = Annotated[str, Rule(pattern=r"[0-9a-f]{64}")]
 Text = Annotated[str, Rule(nonblank=True)]
 Repository = Annotated[str, Rule(pattern=r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")]
@@ -353,6 +354,15 @@ class Run(Contract):
     state: Literal["active", "paused", "complete", "partial"] = "active"
     checkpoint_note: str = ""
     immutable_files: dict[RepoPath, Sha256]
+
+    def check(self):
+        required = {"request.json", "profile.json", "tree.json"}
+        missing = required - self.immutable_files.keys()
+        if missing:
+            raise ValueError(f"Run.immutable_files: missing required inputs: {sorted(missing)}")
+        for path in self.immutable_files:
+            if path not in required and not re.fullmatch(rf"trees/{SHA1_PATTERN}\.json", path):
+                raise ValueError(f"Run.immutable_files: unexpected path: {path}")
 
 
 @dataclass(kw_only=True)
