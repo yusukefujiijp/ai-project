@@ -1,11 +1,11 @@
 ---
 title: "GitHubのPPTXをiPhoneの共有から見る"
-version: "v002"
+version: "v003"
 created: "2026-10-24"
-updated: "2026-10-24"
+updated: "2026-12-30"
 date_timezone: "Asia/Tokyo"
-status: "GitHub共有から日本語三枚のiPhone閲覧をHuman確認済 / URL貼付け経路は未確認"
-expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v002"
+status: "GitHub共有から日本語三枚のiPhone閲覧をHuman確認済 / 改訂後のURL変換とURL貼付け経路は実機未確認"
+expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v003"
 ---
 
 # GitHubのPPTXをiPhoneの共有から見る
@@ -16,7 +16,7 @@ expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v002"
 
 ## 今回の対応範囲
 
-公開GitHubの `main` に置いた `.pptx` 一件を対象にする。GitHubアプリが共有するファイルページURL、GitHubのrawリンク、raw.githubusercontent.comの直接URLを同じ処理へつなぐ。複数URLを渡した場合は最初の一件だけを使う。
+公開GitHubの `main` に置いた `.pptx` 一件を対象にする。GitHubのファイルページ（`blob`）、`raw` リンク、`raw.githubusercontent.com` の直接URLのいずれも、`main` と `refs/heads/main` を同じ `main` の直接URLにそろえる。複数URLを渡した場合は最初の一件だけを使う。
 
 ファイルはGitHubに置いたまま、MicrosoftのWeb Viewerで表示する。ChatGPTログインは閲覧経路に含まれない。Microsoftが取得できる公開URLが必要で、private repositoryや期限付きの認証URLは対象外。別branch、slashを含むref、特殊な共有形式、日本語・空白を含むファイル名の端末上の変換は、この初版の実機保証に含めない。既に閲覧用URLなら、そのリンクを直接開けばよい。
 
@@ -33,21 +33,23 @@ expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v002"
 
 1. **入力からURLを取得（Get URLs from Input）**：入力を「ショートカットの入力」にする。
 2. **リストから項目を取得（Get Item from List）**：1のURL一覧から「最初の項目」。
-3. **テキストを置き換え（Replace Text）**：2の出力を対象に、下の検索文字列と置換文字列を設定する。**正規表現をオン**にする。
+3. **テキストを置き換え（Replace Text）**：2の出力を対象に、下の検索文字列と置換文字列を設定する。**正規表現をオン**にし、大文字と小文字を区別する。設定済みの場合も、検索文字列と置換文字列をセットで更新する。
 
 検索文字列：
 
 ```text
-\Ahttps://github\.com/([^/]+)/([^/]+)/(?:blob/|raw/(?:refs/heads/)?)(main/)
+\Ahttps://(?:github\.com/([^/?#\s]+/[^/?#\s]+)/(?:blob|raw)|raw\.githubusercontent\.com/([^/?#\s]+/[^/?#\s]+))/(?:refs/heads/)?main/
 ```
 
 置換文字列：
 
 ```text
-https://raw.githubusercontent.com/$1/$2/$3
+https://raw.githubusercontent.com/$1$2/main/
 ```
 
-4. **一致するテキスト（Match Text）**：アクション検索では **一致** と入力する。対象を3の出力 **アップデートされたテキスト** の変数一個だけにし、次に一致する部分を取得する。変数名を文字入力せず、出力の青いトークンを選ぶ。直接PPTXだけを選び、末尾の `?raw=true` や `#...` は除く。
+GitHubのファイルページとrawリンクでは `$1` に、直接URLでは `$2` に `所有者/リポジトリ名` が入る。もう一方は空になるため、`$1$2` の間にスラッシュを入れない。
+
+4. **一致するテキスト（Match Text）**：アクション検索では **一致** と入力する。対象を3の出力 **アップデートされたテキスト** の変数一個だけにし、次に一致する部分を取得する。変数名を文字入力せず、出力の青いトークンを選ぶ。ここでも大文字と小文字を区別する（拡張子だけは正規表現で区別しない）。直接PPTXだけを選び、末尾の `?raw=true` や `#...` は除く。
 
 ```text
 \Ahttps://raw\.githubusercontent\.com/[^/?#\s]+/[^/?#\s]+/main/[^?#\s]+(?i:\.pptx)(?=[?#]|\z)
@@ -98,6 +100,8 @@ URL貼付けの補助入口を確かめる時は、同じショートカット�
 
 v002では共有経路の実機成功、実際のアクション名「一致するテキスト」と条件表示「任意の値」、導入時Feedbackを反映した。
 
+v003（2026-12-30）はCodex Bot の下書き提案（マージは人間の判断待ち）。手順3で三形式の `refs/heads/main` を `main` にそろえた。手順3・4の正規表現はローカルで検査し、改訂後のiPhone実機での動作は未確認。
+
 ## 根拠
 
 - [Apple：別のアプリからショートカットを実行](https://support.apple.com/en-au/guide/shortcuts/apd163eb9f95/ios)：共有シート表示と入力の適合。
@@ -106,4 +110,4 @@ v002では共有経路の実機成功、実際のアクション名「一致す�
 - [URL Encodeのアクション資料](https://matthewcassinelli.com/actions/url-encode/)：文字列のエンコード。実機での型の扱いは上記の確認対象。
 - [Microsoft：Office Web Viewer](https://www.microsoft.com/en-us/microsoft-365/blog/2013/04/10/office-web-viewer-view-office-documents-in-a-browser/)：2013年の仕組みの説明。今回の現行iPhoneでの成立根拠はHuman報告であり、古い説明だけで将来の可用性を保証しない。
 
-EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v002
+EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v003
