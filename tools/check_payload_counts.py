@@ -22,6 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+READ_CHARS = 64 * 1024
 FENCE = re.compile(r"```text\n(.*?)\n```", re.S)
 COUNT = re.compile(r"^payload_character_count:\s*(\d+)\s*$", re.M)
 LIMIT = re.compile(r"^payload_limit:\s*(\d+)\s*$", re.M)
@@ -43,10 +44,28 @@ def front_and_body(text: str) -> tuple[str, str]:
     return "", text
 
 
+def read_payload_text(path: Path) -> str:
+    """Keep only the prefix when later text cannot affect the first payload."""
+    with path.open(encoding="utf-8") as source:
+        prefix = source.read(READ_CHARS)
+        if len(prefix) < READ_CHARS:
+            return prefix
+        if prefix.startswith("---\n"):
+            front, rest = front_and_body(prefix)
+            # A missing closing delimiter or text fence may fall beyond the prefix.
+            if rest == prefix or (COUNT.search(front) and not FENCE.search(rest)):
+                return prefix + source.read()
+
+        # Still reject invalid UTF-8 anywhere, even in a long, unrelated appendix.
+        while source.read(READ_CHARS):
+            pass
+        return prefix
+
+
 def stale_payloads(root: Path) -> dict[tuple[str, str, str], str]:
     problems: dict[tuple[str, str, str], str] = {}
     for rel in tracked_markdown(root):
-        text = (root / rel).read_text(encoding="utf-8")
+        text = read_payload_text(root / rel)
         if "payload_character_count:" not in text:
             continue
         front, rest = front_and_body(text)
