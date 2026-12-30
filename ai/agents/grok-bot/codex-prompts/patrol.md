@@ -80,8 +80,9 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - この依頼文 `ai/agents/grok-bot/codex-prompts/patrol.md` は Chief Bot が管理します。書き換えの候補にしません。問題を見つけたら、ほかの候補の problem か why_valuable に書き添えるだけにします。
 
 ### 3.4 価値の大きい作業メニュー（在庫）
-- 在庫は上から順に使い、1回の巡回で1項目・1つの下書き PR にまとめます。中身の追加・入れ替えは Chief Bot が決めます。
-- §3.1 のとおり、候補は A 類を優先し、在庫から選んだ1件を含めて最大5件です。
+- 在庫は上から順に使い、1回の巡回で1項目・1つの下書き PR にまとめます。下に書いた順番（(a)→(e)）が、そのまま優先順位です。中身の追加・入れ替えは Chief Bot が決めます。
+- 「A 類（.md のみ）を優先」（§3.1）は、通常の巡回で見つけた直し物だけに当てはまります。在庫の項目には当てはめません。候補は、在庫から選んだ1件を含めて最大5件です。
+- (a)(b) でコードやテストを直すときも、下書き PR だけにし、`.github/workflows/` には触れません。
 - 巡回では候補を挙げるだけです。修正の段階で行う作業と完了条件は、fix に書いてください。
 
 - (a) CI に入っていない harness（`harness/tests`）と markdown-to-html（`skills/markdown-to-html/scripts/test_render.py`）のテストを走らせ、壊れているところを直します。`.github/workflows/` には触れません。
