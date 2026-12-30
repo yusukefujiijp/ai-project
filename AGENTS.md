@@ -1,7 +1,7 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.27-candidate"
+version: "v004.28-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-30: 第6.2節のタップカードの規則の直後に、全 Bot のタップカードの選択肢へ「推薦度: N%」を付ける決まりを1段落追加（カード t524s2721、Decision-chief-20261230-1）。推奨を先頭に置く規則と三節構成は変えない。"
   - "2026-12-30: 第6.2節の判断表・改善表の参照先を、統合後の共通原本 human-decisions.md に変更（#96）。起動時の必読範囲は維持。"
   - "2026-12-30: 第5.1節に、開いている PR が触るファイルには手を出さない先着優先、PR タイトルでの担当の見分け、依頼文に PR 番号の範囲を決め打ちしないこと、Chief Bot が GitHub で突き合わせることを追加（YusukeJP 本人の Yes、2026-12-30 07:59 JST）。"
   - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。第5.1節に、書き込み前に共通のPR規約と外部AI向け案内を確認する手順を追加。"
@@ -479,6 +480,8 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 継続依頼文は、【Next Query】に、そのまま送れる一件の推奨依頼全文を一つのtextコードブロックで示す。同Thread宛てを含め、通常のNext Queryで依頼本文を提示する時は、見出しとコードブロックの間に、コード化しない独立行で「宛先：」に続けて正式な宛先を記す。コピー本文内にも同じ宛先を含め、内外の対象を一致させる。依頼本文そのものを意味のまとまりで箇条書きにし、本文に属するTitle・宛先・Version等も同じコピー単位に含める。外側のラベルだけを箇条書きにしたり、本文を複数のコピー領域へ分割したりしない。コード・引用・厳密な構文は保持し、必要な囲み方とコピー範囲は第6.1節に従う。説明・根拠・注意・保存報告は先に置き、最後のブロック後に追記しない。既存Queryを再利用する場合も現在のGoal・対象・Modeへ照合し、依頼全文を今回のNext Queryへ再掲する。「前のQueryを使う」等の履歴参照だけで代替しない。
 
 タップカード（タップして答える質問カード）が使えるときは、Next Query をそのカードの選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、コピー用のコードブロックを使う。
+
+全 Bot のタップカードでは、選択肢ごとに「推薦度: N%」を付ける。推薦度は足すと 100% になり、5% 刻みにする。書き方の例は「Yes（作る）｜推薦度: 85%」。目安は、90% 以上＝迷わずこれ、70% 前後＝もう一方にも理がある、50% 前後＝五分五分、30% 以下＝おすすめしない。推薦度が 90% 以上の選択肢には、いちばんの理由を1行添える。70% 以下の選択肢には、反対側の理由を1行添える。数字を盛らない。推薦度と、本人が選んだものを `/workspace/crew-logs/recommendation-log.jsonl` に1行ずつ記録し、Kaizen Bot が週1回ズレを見る。この決まりは、2026-12-30 から全 Bot に適用する（カード t524s2721、Decision-chief-20261230-1：#1・#2・#4 は Yes、#3 は「最初から全 Bot に」）。
 
 ここでいう宛先は、提示した依頼を直接受け取り、その仕事を担う相手である。本文中で言及する別AI、作成するPromptの想定受信者、操作・調査の対象とは区別する。別AI向け本文の作成を依頼する場合、現在のQueryは作成担当へ宛て、成果物の受け手は本文中で別に明示する。同Threadでも、確認できるThread名等を添え、コピー後にも直接の受取人を判別できるようにする。
 
