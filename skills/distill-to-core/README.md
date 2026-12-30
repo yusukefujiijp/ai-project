@@ -1,7 +1,7 @@
 ---
 title: "一言言語化 / distill-to-core"
-version: v001
-updated: 2026-10-20
+version: v002
+updated: 2026-12-30
 status: skill usage and invocation guide
 ---
 
@@ -11,11 +11,21 @@ status: skill usage and invocation guide
 
 ## 起動Query
 
-今回の対象や場面とともに使います。次は現行UIの標準起動文です。
+スキルの導入状況にかかわらず、次のブロックをコピーし、今回の対象とともに使います。
 
 ```text
-$distill-to-core を使い、次の対象を「対象 | 本質」の二列表で一言言語化してください。
+$distill-to-core を使い、今回指定した対象を「対象 | 本質」の二列表で一言言語化してください。
+
+このスキルを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/distill-to-core/SKILL.md
+
+取得や表示が途中で切れたら、未読箇所から末尾まで再取得してください。指定された必須資料・読取順・Identity・Binding・EOFを守ってください。
+共有原本や必須資料を取得できない場合は、該当するFailure契約に従って影響する作業だけを止め、未確認の範囲・影響・最小の回復方法を示してください。
 ```
+
+UIの標準起動文（表示設定からの引用）
+
+> $distill-to-core を使い、次の対象を「対象 | 本質」の二列表で一言言語化してください。
 
 ## 使い方と担当原本
 
@@ -38,3 +48,5 @@ $distill-to-core を使い、次の対象を「対象 | 本質」の二列表で
 このREADMEは説明・起動Query・形成と確認範囲を、[SKILL.md](SKILL.md)は実際の判断と手順を所有します。QueryはこのREADMEで管理し、別のQuery専用フォルダへ分けません。[表示設定](agents/openai.yaml)の標準起動文にはUI上の役割があるため、対応するQueryの変更時は意味の整合を確認します。READMEの全文を毎回の起動条件にはしません。
 
 2026-10-20のREADME整備では、現行本文・表示設定と[移管前Hubの固定版](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/skills/README.md)を根拠に、このスキルの入口と記録を個別化しました。本文中の日付付きの確認は各時点の証拠であり、今回の文書移動による再試験や全環境の動作保証を意味しません。共有・導入の共通方針は[Skills Hub](../README.md#4-source-and-distribution)を参照します。
+
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。コピー用の起動Queryに共有原本のURL、全文読解と表示切れの回収手順、必須資料を取得できない場合の対応をまとめ、UIの標準起動文を別に引用しました。
