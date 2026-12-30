@@ -1,10 +1,10 @@
 ---
 title: Ark Harness — Repository Review
-version: 0.1.4
-implementation_version: 0.2.0
+version: 0.1.5
+implementation_version: 0.3.0
 status: initial-implementation
-updated: 2026-12-29
-updated_reason: 全文読解と引用の検査で担当者をまたいで申告を合算しないことを明記。Codex Bot の下書き提案（マージは人間の判断待ち）
+updated: 2026-12-30
+updated_reason: 同じ原本の複数リンクを一度の照合で検査する check-links を追加
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -14,7 +14,7 @@ home_b_alignment:
 
 # Ark Harness
 
-本書の文書版はv0.1.4、実行実装はv0.2.0、交換schemaは1。`ingest`で複数の`--input`を指定すると、同じrunで固定treeと既存cacheの照合を一度にまとめられる。[Work Adapter §2.1](adapters/chatgpt-work/README.md#21-原本をデータとして受け渡す)に使用例がある。既存runの再開には、そのrunに記録された実装コードを使う。
+本書の文書版はv0.1.5、実行実装はv0.3.0、交換schemaは1。`ingest`で複数の`--input`を指定すると、同じrunで固定treeと既存cacheの照合を一度にまとめられる。[Work Adapter §2.1](adapters/chatgpt-work/README.md#21-原本をデータとして受け渡す)に使用例がある。同じ原本の複数のリンクを検査するときは、[Work Adapter §3](adapters/chatgpt-work/README.md#3-実際に読み読んだ範囲を記録する)の`check-links`を使える。既存runの再開には、そのrunに記録された実装コードを使う。
 
 依頼、固定した原本、読解範囲、検証、成果物を一件の仕事として接続する実行補助。初版は **ChatGPT Work + GitHub読取Connector + Python 3.12以降のPOSIX環境**を対象にする。レビュー方法の原本は[Repository Review Prompt](../repository-reviews/review-prompt.md)。Harnessはその方法を複製・移動せず、実行時に固定commitから取得する。
 
