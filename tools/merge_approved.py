@@ -147,8 +147,10 @@ def workflow_run_id(check):
 def listed_runs(head, missing):
     if len(missing) < 2:
         return {}
+    # Bound the response even when many other runs share this head.
+    per_page = min(100, len(missing))
     try:
-        response = gh("api", f"repos/{REPO}/actions/runs?head_sha={head}&per_page=100")
+        response = gh("api", f"repos/{REPO}/actions/runs?head_sha={head}&per_page={per_page}")
     except (OSError, subprocess.CalledProcessError):
         return {}  # Still require an exact lookup for every missing run.
     runs = json.loads(response)["workflow_runs"]

@@ -16,7 +16,7 @@ REPO = "yusukefujiijp/ai-project"
 CI = ".github/workflows/ci.yaml"
 BASE, OLD, NEW = ("a" * 40, "b" * 40, "c" * 40)
 RUNS = f"repos/{REPO}/actions/runs"
-LIST = f"{RUNS}?head_sha={OLD}&per_page=100"
+LIST = f"{RUNS}?head_sha={OLD}&per_page=2"
 SQUASH = "d" * 40
 APPROVAL = "168:bbbbbbb:t501s2599:2026-12-30T08:23:00+09:00"
 
@@ -86,7 +86,7 @@ class MergeApprovedTests(unittest.TestCase):
                 sha = self.refs.pop(0) if len(self.refs) > 1 else self.refs[0]
                 self.last_main = sha
                 return json.dumps(dict(object=dict(sha=sha)))
-            if path == f"{RUNS}?head_sha={self.state['headRefOid']}&per_page=100":
+            if path == f"{RUNS}?head_sha={self.state['headRefOid']}&per_page=2":
                 if self.list_response is not None:
                     return self.list_response
                 return json.dumps(dict(workflow_runs=[
@@ -363,6 +363,11 @@ class MergeApprovedTests(unittest.TestCase):
         self.assertEqual(self.sleeps, [30])
         self.assertEqual(self.writes, ["ready", "merge"])
         self.assertEqual(record["status"], "merged")
+
+    def test_list_page_size_is_capped_at_github_limit(self):
+        with patch.object(ma, "gh", return_value=b'{"workflow_runs": []}') as gh:
+            self.assertEqual(ma.listed_runs(OLD, {str(i) for i in range(1, 106)}), {})
+        gh.assert_called_once_with("api", f"{RUNS}?head_sha={OLD}&per_page=100")
 
     def test_single_uncached_run_and_external_urls_do_not_trigger_list(self):
         external = dict(check("test"), detailsUrl="https://github.com/other/repo/actions/runs/2")
