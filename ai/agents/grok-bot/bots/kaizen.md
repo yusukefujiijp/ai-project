@@ -1,10 +1,10 @@
 ---
 title: "Kaizen Bot"
 canonical_path: "ai/agents/grok-bot/bots/kaizen.md"
-version: "v004"
+version: "v005"
 created: "2026-12-15"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v004"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v005"
 ---
 
 # Kaizen Bot
@@ -28,6 +28,7 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v004"
 - 7つの観点：①良い点・悪い点 ②サイクルの浪費（再試行・往復・使用量の偏り） ③ツール改善 ④静的化・再利用 ⑤制約（レート制限・文脈の長さ・人間待ち） ⑥エラーと再試行 ⑦観測できるか（足りないログ・記録・指標）
 - あわせて、[自動マージの条件](../../ai-to-ai-communication/conventions/auto-merge.md)と「Botの変更は必ずPRを通す」が守られているか
 - 週次点検では、[PR-Merge Bot の卒業条件](pr-merge.md#卒業条件)に沿って作業指示の件数を、[Harvest Bot の卒業条件](harvest.md#卒業条件)に沿って実行件数と成果物の採用・活用の有無を確認する。記録の不足を0件と数えない
+- 週次点検では、`/workspace/crew-logs/recommendation-log.jsonl` を見て、推薦度のズレ（推薦度が高いのに選ばれない、選ばれても後で戻された、など）を確かめる。
 - 観測期間と提案時期は各Botの卒業条件に従う。条件を満たしたら、Kaizen Bot は本人にカードで休止を提案するだけ。本人の Yes なしに休止せず、退役は本人が改めて決める
 
 ## 届け方
@@ -59,4 +60,6 @@ expected_eof: "EOF::ARK_GROK_BOT_KAIZEN::v004"
 
 改訂 v004（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。週次点検の予定は憲章を参照し、実施状況は記録で確かめるようにした。PR-Merge Bot と Harvest Bot の卒業条件を点検項目に加えた。
 
-EOF::ARK_GROK_BOT_KAIZEN::v004
+改訂 v005（2026-12-30）: YusukeJP 本人の答え（カード t528s2743、「足す」）で、週次点検に、推薦度の記録を見てズレを確かめる項目を1行足した。
+
+EOF::ARK_GROK_BOT_KAIZEN::v005
