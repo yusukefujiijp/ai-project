@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a tracked .json or .jsonl file is not valid JSON.
+"""Check tracked JSON syntax and daily activity records.
 
 On 2026-12-05, ark-recall-portal/items.json was committed five times in a row
 with placeholder text instead of JSON (061161f `PLACEHOLDER_FOR_FULL_UPDATE`,
@@ -11,8 +11,8 @@ Rules:
   .json   the whole file must parse as one JSON value
   .jsonl  every non-blank line must parse as one JSON value
 
-Only syntax is checked (plus duplicate object keys, which JSON readers silently
-drop). Schema and required fields belong to each file's own contract.
+All files reject duplicate object keys and nonstandard numeric constants.
+Daily records/YYYY/MM/YYYY-MM-DD.jsonl also follow records/README.md §§3, 5.
 `__archives/` is frozen record and is not scanned. There is no baseline: every
 tracked JSON file on main parses today.
 
@@ -22,11 +22,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 FROZEN = ("__archives/",)
+DAILY = re.compile(r"records/[0-9]{4}/[0-9]{2}/[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl")
+UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+TOKYO = ZoneInfo("Asia/Tokyo")
 
 
 def no_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
@@ -51,11 +57,90 @@ def reject_constant(token: str) -> None:
     raise ValueError(f"invalid JSON constant {token}")
 
 
-def parse(text: str) -> None:
-    json.loads(text, object_pairs_hook=no_duplicate_keys, parse_constant=reject_constant)
+def parse(text: str) -> object:
+    return json.loads(text, object_pairs_hook=no_duplicate_keys, parse_constant=reject_constant)
 
 
-def problems_in(rel: str, raw: bytes) -> list[str]:
+def nonblank(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def activity_path(stamp: object) -> str | None:
+    if not isinstance(stamp, str):
+        return None
+    try:
+        utc = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+        # strptime also accepts unpadded components and lowercase t/z.
+        if utc.isoformat() + "Z" != stamp:
+            return None
+        day = utc.replace(tzinfo=timezone.utc).astimezone(TOKYO).date().isoformat()
+    except (ValueError, OverflowError):
+        return None
+    return f"records/{day[:4]}/{day[5:7]}/{day}.jsonl"
+
+
+def activity_problems(
+    row: object, rel: str, number: int, seen: dict[str, tuple[str, int]]
+) -> list[str]:
+    if not isinstance(row, dict):
+        return ["expected an activity record object"]
+
+    problems = []
+    version = row.get("schema_version")
+    if type(version) is not int or version != 1:
+        problems.append("schema_version must be the integer 1")
+    for field in ("recorded_by", "summary"):
+        if not nonblank(row.get(field)):
+            problems.append(f"{field} must be a non-empty string")
+
+    expected = activity_path(row.get("recorded_at"))
+    if expected is None:
+        problems.append("recorded_at must be a valid UTC timestamp (YYYY-MM-DDTHH:mm:ssZ)")
+    elif expected != rel:
+        problems.append(f"recorded_at belongs in {expected} (Asia/Tokyo)")
+
+    sources = row.get("sources")
+    locators = []
+    if not isinstance(sources, list) or not sources:
+        problems.append("sources must be a non-empty array")
+    else:
+        for index, source in enumerate(sources):
+            if not isinstance(source, dict) or not all(
+                nonblank(source.get(field)) for field in ("locator", "supports")
+            ):
+                problems.append(f"sources[{index}] must have non-empty locator and supports strings")
+            else:
+                locators.append(source["locator"].strip())
+
+    # Sorted daily paths and append order put existing targets before corrections.
+    record_id = row.get("id")
+    if "corrects" in row:
+        target = row["corrects"]
+        if not isinstance(target, str) or not UUID.fullmatch(target):
+            problems.append("corrects must be a lowercase UUID")
+        elif target == record_id or target not in seen:
+            problems.append("corrects must refer to a different, earlier activity record")
+        else:
+            target_rel, _ = seen[target]
+            if target_rel != rel:
+                # Accept a filename, path or URL, optionally with a line reference.
+                filename = re.escape(Path(target_rel).name)
+                if not any(re.search(rf"(^|/){filename}($|[#?:])", loc) for loc in locators):
+                    problems.append(f"sources must identify the corrected file {target_rel}")
+
+    if not isinstance(record_id, str) or not UUID.fullmatch(record_id):
+        problems.append("id must be a lowercase UUID")
+    elif record_id in seen:
+        path, line = seen[record_id]
+        problems.append(f"duplicate activity id (first seen at {path}:{line})")
+    else:
+        seen[record_id] = (rel, number)
+    return problems
+
+
+def problems_in(
+    rel: str, raw: bytes, seen: dict[str, tuple[str, int]] | None = None
+) -> list[str]:
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as e:
@@ -67,20 +152,35 @@ def problems_in(rel: str, raw: bytes) -> list[str]:
             return [f"{rel}: not valid JSON ({e}); restore the JSON content"]
         return []
     problems = []
-    for number, line in enumerate(text.split("\n"), 1):
+    daily = DAILY.fullmatch(rel) is not None
+    if seen is None:
+        seen = {}
+    lines = text.removesuffix("\n").split("\n")
+    if daily and text and not text.endswith("\n"):
+        problems.append(f"{rel}:{len(lines)}: missing final LF")
+    for number, line in enumerate(lines, 1):
+        if daily and "\r" in line:
+            problems.append(f"{rel}:{number}: use LF line endings")
         if not line.strip():
+            if daily:
+                problems.append(f"{rel}:{number}: expected a record, not a blank line")
             continue
         try:
-            parse(line)
+            value = parse(line)
         except ValueError as e:
             problems.append(f"{rel}:{number}: line is not valid JSON ({e}); one JSON value per line")
+            continue
+        if daily:
+            for issue in activity_problems(value, rel, number, seen):
+                problems.append(f"{rel}:{number}: {issue}")
     return problems
 
 
 def check(root: Path) -> list[str]:
     problems: list[str] = []
+    seen: dict[str, tuple[str, int]] = {}
     for rel in tracked_json(root):
-        problems += problems_in(rel, (root / rel).read_bytes())
+        problems += problems_in(rel, (root / rel).read_bytes(), seen)
     return problems
 
 

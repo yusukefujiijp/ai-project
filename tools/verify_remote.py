@@ -42,6 +42,12 @@ def local_blobs(commit: str, paths: list[str]) -> dict[str, str]:
     return {path: expected[path] for path in paths}
 
 
+def _require_object(value: object, field: str) -> dict:
+    if not isinstance(value, dict):
+        raise ValueError(f"missing or invalid GitHub object: {field}")
+    return value
+
+
 def fetch(commit: str, paths: list[str], branch: str | None) -> dict:
     # Only numbered aliases enter the query. Path and ref values travel as variables.
     variables = {f"p{i}": f"{commit}:{p}" for i, p in enumerate(paths)}
@@ -59,26 +65,35 @@ def fetch(commit: str, paths: list[str], branch: str | None) -> dict:
         input=json.dumps({"query": query, "variables": variables}).encode(),
         timeout=60,
     )
-    response = json.loads(result)
-    if response.get("errors") or not (response.get("data") or {}).get("repository"):
+    response = _require_object(json.loads(result), "response")
+    if response.get("errors"):
         raise ValueError("incomplete GitHub response")
-    return response["data"]["repository"]
+    data = _require_object(response.get("data"), "data")
+    repository = _require_object(data.get("repository"), "repository")
+    if not repository:
+        raise ValueError("incomplete GitHub response")
+    return repository
 
 
 def verify(commit: str, expected: dict[str, str], remote: dict, branch: str | None) -> None:
+    _require_object(remote, "repository")
     if branch is not None:
-        ref = remote.get("ref") or {}
-        if (ref.get("target") or {}).get("oid") != commit:
+        ref = _require_object(remote.get("ref"), f"ref for {branch}")
+        target = _require_object(ref.get("target"), f"ref target for {branch}")
+        if target.get("oid") != commit:
             raise ValueError(f"unexpected or missing branch head: {branch}")
     for i, (path, oid) in enumerate(expected.items()):
-        blob = remote.get(f"f{i}") or {}
+        blob = _require_object(remote.get(f"f{i}"), f"blob for {path}")
         if blob.get("isTruncated") is not False or not isinstance(blob.get("text"), str):
             raise ValueError(f"missing, non-text or truncated blob: {path}")
+        size = blob.get("byteSize")
+        if type(size) is not int or size < 0:
+            raise ValueError(f"invalid byteSize: {path}")
         data = blob["text"].encode("utf-8")
         if data.startswith((b"version https://git-lfs.github.com/spec/", b"version https://hawser.github.com/spec/")):
             raise ValueError(f"verify LFS content separately: {path}")
         actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-        if actual != oid or blob.get("oid") != oid or blob.get("byteSize") != len(data):
+        if actual != oid or blob.get("oid") != oid or size != len(data):
             raise ValueError(f"Git blob or byte count mismatch: {path}")
 
 
