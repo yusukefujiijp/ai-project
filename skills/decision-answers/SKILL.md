@@ -10,7 +10,9 @@ description: "Issue a Yes/No decision table (判断表) for row-by-row approval 
 - [GitHub](https://github.com/yusukefujiijp/ai-project/blob/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md)
 - [raw](https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md)
 
-§0 で使い分けを確認する。単発の Yes／No や2〜6択はタップカードだけにする。実際のつまずきから何を直すか決める場合は[改善表](../improve-table/SKILL.md)を使う。
+§0 で使い分けを確認する。単発の Yes／No や2〜6択はタップカードだけにする。
+
+実際のつまずきから何を直すか決める場合は、改善表（improve-table）に切り替える。スキルを直接利用できない場合は、[改善表の SKILL.md](https://github.com/yusukefujiijp/ai-project/blob/main/skills/improve-table/SKILL.md) を全文読んで適用する。
 
 提案ごとに承認を求めるときは §3 の判断表を使う。表の直後に §5 の固定文をそのまま置き、同じ返信に §2 のタップカードを添える。カード機能がない場合は §2 の番号付き選択肢を使う。
 

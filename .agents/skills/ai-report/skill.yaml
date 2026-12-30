@@ -1,0 +1,5 @@
+name: ai-report
+title: "AI間報告"
+description: "AI間報告の方向を読み込む。報告を頼まれたら、初見のAIが根拠と次の判断をつかめる本文を一度でコピーできる形にする。"
+category: Work and knowledge
+include_in_prompt: false
