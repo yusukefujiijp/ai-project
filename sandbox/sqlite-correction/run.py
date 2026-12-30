@@ -39,6 +39,20 @@ def reject_constant(value):
     raise InputError("NON_JSON_CONSTANT: " + value)
 
 
+def canonical_json(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def json_equal(left, right):
+    # Python equality conflates true with 1 and false with 0, even in nested values.
+    return canonical_json(left) == canonical_json(right)
+
+
+def differing_fields(actual, expected):
+    return sorted(key for key in actual.keys() | expected.keys()
+                  if key not in actual or key not in expected or not json_equal(actual[key], expected[key]))
+
+
 def load_fixture(raw):
     nodes, edges, ids = {}, {}, set()
     for number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
@@ -192,7 +206,7 @@ def main():
     file_result = file_query(nodes, edges)
     sql_result = sqlite_query(nodes, edges)
     checks = {
-        "complete_evidence_bundle_equal": file_result == sql_result,
+        "complete_evidence_bundle_equal": json_equal(file_result, sql_result),
         "expected_candidates_and_paths": sql_result["review_candidates"] == [
             {"id": "P1", "depends_on_path": ["P1", "I1"]},
             {"id": "P2", "depends_on_path": ["P2", "P1", "I1"]}],
