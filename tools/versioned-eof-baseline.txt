@@ -237,7 +237,6 @@ ai/agents/muse/tower/lane/skill-lane/cases/README.md
 ai/platforms/chatgpt/global-custom-instructions.md
 ai/platforms/chatgpt/user-profile.md
 ai/platforms/grok/instructions.md
-ark-recall-portal/README.md
 artifacts/README.md
 artifacts/reports/2026-10-25/2026-10-25-ai-to-ai-report.md
 artifacts/reports/2026-10-25/2026-10-25-artifacts-that-reach-the-reader.md
