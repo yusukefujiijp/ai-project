@@ -15,6 +15,8 @@ import merge_approved as ma
 REPO = "yusukefujiijp/ai-project"
 CI = ".github/workflows/ci.yaml"
 BASE, OLD, NEW = ("a" * 40, "b" * 40, "c" * 40)
+RUNS = f"repos/{REPO}/actions/runs"
+LIST = f"{RUNS}?head_sha={OLD}&per_page=100"
 SQUASH = "d" * 40
 APPROVAL = "168:bbbbbbb:t501s2599:2026-12-30T08:23:00+09:00"
 
@@ -42,6 +44,8 @@ class MergeApprovedTests(unittest.TestCase):
         self.events = []
         self.run_paths = {1: CI, 2: ".github/workflows/other.yml"}
         self.run_head = None
+        self.run_reads = []
+        self.list_response = None
         self.fail_merge = False
         self.fail_undo = False
         self.behind = False
@@ -72,6 +76,9 @@ class MergeApprovedTests(unittest.TestCase):
             return json.dumps({"data": {"repository": {"object": {"entries": self.entries}}}})
         if args[0] == "api":
             path = args[1]
+            if path.startswith(RUNS):
+                self.assertEqual(len(args), 2)
+                self.run_reads.append(path)
             if path in self.faults:
                 raise self.faults[path]
             if path == f"repos/{REPO}/git/ref/heads/main":
@@ -79,9 +86,15 @@ class MergeApprovedTests(unittest.TestCase):
                 sha = self.refs.pop(0) if len(self.refs) > 1 else self.refs[0]
                 self.last_main = sha
                 return json.dumps(dict(object=dict(sha=sha)))
-            if path.startswith(f"repos/{REPO}/actions/runs/"):
+            if path == f"{RUNS}?head_sha={self.state['headRefOid']}&per_page=100":
+                if self.list_response is not None:
+                    return self.list_response
+                return json.dumps(dict(workflow_runs=[
+                    dict(id=i, head_sha=self.run_head or self.state["headRefOid"], path=path)
+                    for i, path in self.run_paths.items()]))
+            if path.startswith(f"{RUNS}/"):
                 run = int(path.split("/")[-1])
-                return json.dumps(dict(head_sha=self.run_head or self.state["headRefOid"],
+                return json.dumps(dict(id=run, head_sha=self.run_head or self.state["headRefOid"],
                                        path=self.run_paths[run]))
             if path == f"repos/{REPO}/compare/{self.base}...{OLD}?per_page=1":
                 return json.dumps(dict(behind_by=int(self.behind)))
@@ -341,6 +354,89 @@ class MergeApprovedTests(unittest.TestCase):
         record, = self.run_batch()
         self.assertEqual(record["status"], "merged")
         self.assertIn([self.run_paths[2], "test"], record["required_checks"])
+
+    def test_one_run_lookup_per_uncached_id_or_batch(self):
+        self.state["isDraft"] = True
+        self.rollups = [[check("Build app"), check("extra", 2)], self.green + [check("extra", 2)]]
+        record, = self.run_batch()
+        self.assertEqual(self.run_reads, [LIST])
+        self.assertEqual(self.sleeps, [30])
+        self.assertEqual(self.writes, ["ready", "merge"])
+        self.assertEqual(record["status"], "merged")
+
+    def test_single_uncached_run_and_external_urls_do_not_trigger_list(self):
+        external = dict(check("test"), detailsUrl="https://github.com/other/repo/actions/runs/2")
+        self.rollups = [[check("Build app"), external], self.green + [check("extra", 2)]]
+        self.assertEqual(self.run_batch()[0]["status"], "merged")
+        self.assertEqual(self.sleeps, [30])
+        self.assertEqual(self.run_reads, [f"{RUNS}/1", f"{RUNS}/2"])
+
+    def test_incomplete_page_only_looks_up_missing_id_and_ignores_unrequested_runs(self):
+        self.list_response = json.dumps(dict(workflow_runs=[
+            dict(id=3, head_sha=OLD, path=CI), dict(id=2, head_sha=OLD, path=self.run_paths[2])]))
+        self.run_paths[3] = CI
+        self.rollups = [[check("Build app"), check("extra", 2)], self.green + [check("extra", 3)]]
+        self.assertEqual(self.run_batch()[0]["status"], "merged")
+        self.assertEqual(self.run_reads, [LIST, f"{RUNS}/1", f"{RUNS}/3"])
+
+    def test_list_failure_requires_verified_individual_reads(self):
+        for failure, reason in ((None, None), (OSError(), "gh_error"),
+                                (subprocess.TimeoutExpired("gh", 60), "timeout")):
+            with self.subTest(reason=reason):
+                self.setUp()
+                self.rollups = [self.green + [check("extra", 2)]]
+                self.faults[LIST] = subprocess.CalledProcessError(1, "gh")
+                if failure:
+                    self.faults[f"{RUNS}/2"] = failure
+                record, = self.run_batch()
+                self.assertEqual(self.run_reads, [LIST, f"{RUNS}/1", f"{RUNS}/2"])
+                self.assertEqual(record.get("reason"), reason)
+                self.assertEqual(self.writes, [] if failure else ["merge"])
+
+    def test_malformed_or_ambiguous_runs_never_make_draft_ready(self):
+        run = dict(id=1, head_sha=OLD, path=CI)
+        self.state["isDraft"] = True
+        self.rollups = [self.green + [check("extra", 2)]]
+        for runs, reason in (([run, run], "ambiguous_checks"),
+                             ([dict(run, head_sha=NEW)], "head_mismatch"),
+                             ([dict(run, id=True)], "invalid_response"),
+                             ([dict(run, id="1")], "invalid_response"),
+                             ([dict(run, path=" ")], "invalid_response"),
+                             ([dict(run, path=None)], "invalid_response"),
+                             ({}, "invalid_response")):
+            with self.subTest(runs=runs):
+                self.list_response = json.dumps(dict(workflow_runs=runs))
+                self.assertEqual(self.run_batch()[0]["reason"], reason)
+                self.assertEqual(self.writes, [])
+
+    def test_list_timeout_and_mismatched_fallback_id_stop_before_writes(self):
+        self.rollups = [self.green + [check("extra", 2)]]
+        self.faults[LIST] = subprocess.TimeoutExpired("gh", 60)
+        self.assertEqual(self.run_batch()[0]["reason"], "timeout")
+        self.assertEqual(self.run_reads, [LIST])
+        self.faults.clear()
+        self.list_response = json.dumps(dict(workflow_runs=[]))
+        fake = self.fake_gh
+
+        def wrong_id(*args, **kwargs):
+            if args == ("api", f"{RUNS}/1"):
+                return json.dumps(dict(id=2, head_sha=OLD, path=CI))
+            return fake(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", wrong_id):
+            self.assertEqual(self.run_batch()[0]["reason"], "invalid_response")
+        self.assertEqual(self.writes, [])
+
+    def test_listed_success_cannot_override_failed_or_pending_rollup(self):
+        self.list_response = json.dumps(dict(workflow_runs=[
+            dict(id=i, path=path, head_sha=OLD, conclusion="success")
+            for i, path in self.run_paths.items()]))
+        for status, reason in (("COMPLETED", "check_failed"), ("IN_PROGRESS", "timeout")):
+            with self.subTest(status=status):
+                self.rollups = [self.green + [check("extra", 2, status, "FAILURE")]]
+                record, = self.run_batch(APPROVAL, "--timeout", "1")
+                self.assertEqual(record["reason"], reason)
+                self.assertEqual(self.writes, [])
 
     def test_run_for_another_head_cannot_satisfy_checks(self):
         self.run_head = NEW
