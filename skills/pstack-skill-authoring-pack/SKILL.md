@@ -15,6 +15,8 @@ description: "スキル作成・改訂の前に読む pstack 原本の索引。A
 
 ## 読む順序
 
+`~/` で始まるパスは Muse での参照先。共有版では、各項目の原本 URL から同じ順に読む。
+
 ### 背骨 ── 手順そのもの
 
 1. **Authoring a Skill playbook** ── スキル作成の手順の背骨。まずこれを通読する
@@ -76,10 +78,21 @@ description: "スキル作成・改訂の前に読む pstack 原本の索引。A
 ## 家の形 ── この家でスキルを作る時の決まり
 
 - フォルダ構成: `README.md`（meta ── 用途・起動 Query・形成記録の入口）＋ `SKILL.md`（本体）＋ `skill.yaml` ＋ `agents/openai.yaml`。雛形はこのパックの `template/` に同梱
-- pstack の移植スキルを作る場合は、移植ヘッダ（upstream の版・Source・attribution）を付け、`skill_lint` の REGISTRY に登録する
-- 作成・改訂の後は検査器を回す: `python3 ~/workspace/tools/skill_lint.py`
-- 学びが生まれたら lessons（`ai/agents/muse/references/lessons/lessons.jsonl`）へ行を起案し、次の束（PR）に相乗りさせる。push・PR の前に「未記録の学びがないか」を確認する
-- repo への反映は PR 経由（2026-12-15 採用のルール）。main へ直接書かない
+- pstack の移植スキルを作る場合は、移植ヘッダ（upstream の版・Source・attribution）を付ける
+
+### 検証の進め方
+
+作成・改訂後は、使える検査器を実行し、検査対象外の項目は手作業で補う。検査器がなければ構造全体を手作業で確認する。
+
+- **構造** ── `SKILL.md` 冒頭の `name` がフォルダ名・起動 Query の呼出し名と一致するか、`description` に用途が書かれているか、必要なファイルとリンク先が存在するかを確かめる。この repo の `skills/` では、ルートから `python3 tools/check_skill_structure.py` を実行すると、一覧への掲載、名前の一致、README の有無を検査できる。
+- **実例** ── 想定される依頼を少なくとも一つ選び、実際にスキルの手順をたどって、期待した結果が得られるか確かめる。
+- **Muse での追加検査** ── `skill_lint.py` が使える場合、移植・家のスキルはまず `REGISTRY` を確認する。未登録なら今回の権限に登録が含まれる場合だけ登録し、登録済みの状態で `python3 ~/workspace/tools/skill_lint.py` を実行する。
+- **報告** ── 確認方法と結果を示し、実施できなかった項目は理由とともに未検証と明記する。Muse の検査器や登録権限がなくても構造と実例の確認は進め、Muse での登録状況や移植の完全性まで確認済みとしない。
+
+### 学びと repo への反映
+
+- 学びがあれば、報告に一行で起案する。[Skills lessons](../README.md#skills-lessons) などで担当原本を特定し、今回の保存権限と公開範囲を確認できた場合だけ反映する。Muse の lessons への追記や PR への同梱を前提にしない。
+- repo への反映は人間が明示的に承認した範囲で PR 経由とし、main へ直接書かない。
 
 ## 呼びかけ文（定型）
 
