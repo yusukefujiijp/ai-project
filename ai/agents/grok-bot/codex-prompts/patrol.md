@@ -1,7 +1,7 @@
 ---
 title: "【Ark Project 整理整頓: Codex 巡回（起動係モード）】"
 canonical_path: "ai/agents/grok-bot/codex-prompts/patrol.md"
-version: "v001"
+version: "v002"
 created: "2026-12-30"
 updated: "2026-12-30"
 owner: "Chief Bot（この依頼文を管理し、書き換える）"
@@ -13,7 +13,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 
 # 【Ark Project 整理整頓: Codex 巡回（起動係モード）】
 
-- Version: v001
+- Version: v002
 - 発行: 2026-12-30 JST
 - 発行者・管理者: Chief Bot（Ark Project の取りまとめ役）
 - 依頼主: YusukeJP（リポジトリ所有者）
@@ -79,6 +79,27 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - 権限文書を対象にするときは、problem か why_valuable に「権限文書」と書いてください。
 - この依頼文 `ai/agents/grok-bot/codex-prompts/patrol.md` は Chief Bot が管理します。書き換えの候補にしません。問題を見つけたら、ほかの候補の problem か why_valuable に書き添えるだけにします。
 
+### 3.4 価値の大きい作業メニュー（在庫）
+- 在庫は上から順に使い、1回の巡回で1項目・1つの下書き PR にまとめます。中身の追加・入れ替えは Chief Bot が決めます。
+- §3.1 のとおり、候補は A 類を優先し、在庫から選んだ1件を含めて最大5件です。
+- 巡回では候補を挙げるだけです。修正の段階で行う作業と完了条件は、fix に書いてください。
+
+- (a) CI に入っていない harness（`harness/tests`）と markdown-to-html（`skills/markdown-to-html/scripts/test_render.py`）のテストを走らせ、壊れているところを直します。`.github/workflows/` には触れません。
+  - 1回の分量の目安: 両方のテストを走らせ、失敗の原因を1つに絞って直します。
+  - 完了条件: 修正前に失敗したテストが通り、両方を走らせ直しても新たな失敗がありません。
+- (b) `tools/*.py` のうち、テストがない関数にテストを足します。
+  - 1回の分量の目安: 1つの関数を選び、通常の入力と境界値のテストを `tools/tests` に足します。
+  - 完了条件: 追加したテストで期待どおりの結果を確かめ、`tools/tests` 全体が通ります。
+- (c) スキル全体を skill-structure の規則（`tools/check_skill_structure.py`）に照らして見直し、説明の重複、古い版の引用、切れたリンクを直します。
+  - 1回の分量の目安: 1つのスキルとその案内を見直します。
+  - 完了条件: 説明を正本にまとめ、引用とリンク先を原文と照らし合わせ、スキル構造・版の引用・リンクの検査が通ります。
+- (d) `AGENTS.md` と conventions（`ai/agents/ai-to-ai-communication/conventions/`）の食い違いを洗い出して表にします。
+  - 1回の分量の目安: 1つの決まりについて、両方の該当箇所と食い違い、直し方を表にまとめます。
+  - 完了条件: 表から両方の根拠をたどれ、食い違いを解消する修正が `.md` だけの下書き PR にまとまっています。
+- (e) `ai/agents/grok-bot/bots/*.md` の名刺（Ark Bot Card）が `ai/agents/grok-bot/bots/_card-template.md` の型どおりかを点検します。
+  - 1回の分量の目安: 1体の Bot の役割文書を点検します。
+  - 完了条件: 文書の先頭に名刺があるかを確かめ、型の各項目と書き方に照らして、不足や食い違いの有無を示せます。
+
 ━━━━━━━━━━━━━━━━━━━━
 ## Layer 4｜確かめる角度（Lens）
 ━━━━━━━━━━━━━━━━━━━━
@@ -102,5 +123,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - この依頼文自身を、書き換えの候補にしていない。
 
 改訂 v001（2026-12-30）: YusukeJP 本人の決定（2026-12-30 08:10 JST、Chief Bot のチャットのタップカード）で、Codex Bot を起動するだけの係にしたことに合わせ、巡回用の依頼文として新しく作った。実行役が候補の洗い出しに使う「何を探すか」だけを書く形にしている。
+
+改訂 v002（2026-12-30）: Chief Bot が決めた内容で、「価値の大きい作業メニュー（在庫）」の節を加えた。
 
 EOF::ARK_GROK_BOT_CODEX_PATROL
