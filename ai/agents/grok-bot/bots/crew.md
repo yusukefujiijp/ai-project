@@ -38,6 +38,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 ## 仕分けの決まり
 
+経緯：案A は t537s2804・t537s2808（2026-12-30 09:47〜09:48 JST）で始め、t594s3143（19:47 JST）で executor の既定を codex にした。
+
 - 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
 - Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、runner がロック中のとき、Codex の `used_percent` が 80% 以上のときだけ
 - Grok では Crew Bot のサブエージェントかブラウザ係で片付ける
