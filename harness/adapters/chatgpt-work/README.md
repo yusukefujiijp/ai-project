@@ -1,4 +1,10 @@
-# ChatGPT Work Adapter — 文書 v0.1.2
+---
+version: 0.1.3
+updated: 2026-12-29
+updated_reason: 担当者ごとの読解申告と引用範囲の判定を明記。Codex Bot の下書き提案（マージは人間の判断待ち）
+---
+
+# ChatGPT Work Adapter — 文書 v0.1.3
 
 対象実行実装は`ark-harness` v0.2.0、交換schemaは1。複数の取得済み原本を一回の`ingest`で照合し、登録できる。
 
@@ -124,7 +130,11 @@ PYTHONPATH=harness/src python3 -m ark_harness ingest \
 }
 ```
 
-空ファイルは空のrangesで明示申告できる。同じblobを同じ作業文脈で全文読解済みなら、commit/path/blobの一致を確認して読解記録を再利用できるが、別AIの記録を自身の理解の証明へ読み替えない。関連範囲だけ読んだ長い文書を全文既読にしない。
+同じ担当者が分けて読むときは同じ`reviewer`を使い、別の担当者には異なる識別子を使う。Harnessは原本ごとに、同じ`reviewer`の申告だけをまとめる。誰か一人の申告が全行を覆えば`full-declared`となる。引用も、引用する範囲全体を一人が申告している場合に限り認める。例えば、Aが1行目、Bが2〜3行目を読んだ3行の原本は`partial-declared`で、2〜3行目は引用できるが、1〜3行目をまとめて引用することはできない。
+
+空ファイルも申告前は`not-declared`で、空の`ranges`で明示申告すると`full-declared`になる。引用できる行はない。
+
+同じblobを同じ作業文脈で全文読解済みなら、commit/path/blobの一致を確認して読解記録を再利用できるが、別AIの記録を自身の理解の証明へ読み替えない。関連範囲だけ読んだ長い文書を全文既読にしない。
 
 既存原本にある必読依存・Identity・STOPはHostが解決する。方法の参照一覧を無条件に全資料の新必読にはしない。必要な固定履歴は、そのcommitの完全treeを`add-tree`し、同じ方法で取得する。現用リンクと固定履歴を混ぜない。`check-link --href ...`は指定ファイル参照の存在を検査し、anchor・外部URL等の未検査は別に返す。
 

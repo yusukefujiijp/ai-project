@@ -12,8 +12,10 @@ import unittest
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+VISIT_TZ = ZoneInfo("Asia/Tokyo")
 SCOPES = {"current", "historical", "unspecified"}
 KINDS = {"observation", "update", "reaffirmation", "unspecified"}
 CSV_FIELDS = [
@@ -75,6 +77,16 @@ def check_timestamp(value, where):
         raise ValueError(where + ": invalid timestamp") from exc
     require(parsed.tzinfo is not None, where + ": timezone is required")
     return parsed
+
+
+def visit_local_time(timestamp):
+    """Use Tokyo for calendar checks, keeping the original instants for elapsed time."""
+    if timestamp is None:
+        return None
+    try:
+        return timestamp.astimezone(VISIT_TZ)
+    except OverflowError as exc:
+        raise ValueError("visit timestamp outside the Asia/Tokyo date range") from exc
 
 
 def observations(record):
@@ -216,15 +228,18 @@ def validate_data(data):
             entered = (check_timestamp(visit["entered_at"], loc + "/entered_at")
                        if visit["entered_at"] is not None else None)
             as_of = check_timestamp(visit.get("as_of"), loc + "/as_of")
-            require(visit["visit_date"] <= as_of.date().isoformat(), loc + ": visit follows snapshot")
+            snapshot_date = visit_local_time(as_of).date().isoformat()
+            local_entry = visit_local_time(entered)
+            require(visit["visit_date"] <= snapshot_date, loc + ": visit follows snapshot")
             require(entered is None or entered <= as_of, loc + ": entry follows snapshot")
-            require(entered is None or entered.date().isoformat() == visit["visit_date"],
+            require(local_entry is None or local_entry.date().isoformat() == visit["visit_date"],
                     loc + ": entry date differs from visit_date")
-            require(not record["reported_date"] or as_of.date().isoformat() <= record["reported_date"],
+            require(not record["reported_date"] or snapshot_date <= record["reported_date"],
                     loc + ": snapshot follows report date")
             require("exited_at" in visit, loc + ": exited_at must be explicit (null allowed)")
             exited = (check_timestamp(visit["exited_at"], loc + "/exited_at")
                       if visit["exited_at"] is not None else None)
+            local_exit = visit_local_time(exited)
             status = visit.get("status")
             require(status in {"exited", "ongoing", "exit_unknown"}, loc + ": invalid visit status")
             basis = visit.get("exit_date_basis")
@@ -235,18 +250,19 @@ def validate_data(data):
                 require((basis == "unknown") == (exited is None),
                         loc + ": exit_date_basis conflicts with exit timestamp")
                 if basis == "same_day_from_row":
-                    require(exited.date().isoformat() == visit["visit_date"],
+                    require(local_exit.date().isoformat() == visit["visit_date"],
                             loc + ": same-day exit is on a different date")
                 if basis == "next_day_inferred_from_clock_rollover":
-                    require(entered is not None and
-                            (exited.date() - entered.date()).days == 1 and
-                            exited.time() < entered.time(),
+                    require(local_entry is not None and
+                            (local_exit.date() - local_entry.date()).days == 1 and
+                            local_exit.time() < local_entry.time(),
                             loc + ": invalid next-day clock rollover")
             require(exited is None or status == "exited",
                     loc + ": status conflicts with exit timestamp")
-            require(exited is None or (exited <= as_of and
-                    (entered <= exited if entered else visit["visit_date"] <= exited.date().isoformat())),
-                    loc + ": exit outside entry/snapshot interval")
+            if exited is not None:
+                after_entry = (entered <= exited if entered is not None else
+                               visit["visit_date"] <= local_exit.date().isoformat())
+                require(after_entry and exited <= as_of, loc + ": exit outside entry/snapshot interval")
             for key in ("source", "as_of_source"):
                 source_ref(visit.get(key), loc + "/" + key)
             for key, value in visit.items():
@@ -283,12 +299,14 @@ def validate_data(data):
             members = [v for v in record.get("visits", []) if v["visit_date"].startswith(month + "-")]
             require(len(members) == count, rid + ": coverage count differs from transcribed entries")
             as_of = check_timestamp(coverage.get("as_of"), rid + "/coverage.as_of")
-            require(not record["reported_date"] or as_of.date().isoformat() <= record["reported_date"],
+            snapshot_date = visit_local_time(as_of).date().isoformat()
+            require(not record["reported_date"] or snapshot_date <= record["reported_date"],
                     rid + ": coverage follows report date")
             require(all(check_timestamp(v["as_of"], "as_of") <= as_of for v in members),
                     rid + ": coverage precedes its included reports")
-            expected_scope = "full_month" if month < as_of.strftime("%Y-%m") else "month_to_date"
-            require(month <= as_of.strftime("%Y-%m") and coverage.get("scope") == expected_scope,
+            snapshot_month = snapshot_date[:7]
+            expected_scope = "full_month" if month < snapshot_month else "month_to_date"
+            require(month <= snapshot_month and coverage.get("scope") == expected_scope,
                     rid + ": coverage scope conflicts with snapshot month")
         chains = defaultdict(list)
         correction_ids = set()
@@ -801,6 +819,47 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(summary["timed_stay_count"], 1)
         self.assertIsNone(summary["visits"][1]["duration_minutes"])
 
+    def test_entry_month_and_snapshot_date_use_tokyo(self):
+        for entered, exited, snapshot in (
+                ("2026-01-31T16:00Z", "2026-01-31T17:00Z", "2026-01-31T18:00Z"),
+                ("2026-01-31T16:00Z", "2026-02-01T02:00+09:00", "2026-01-31T18:00Z"),
+                ("2026-02-01T01:00+09:00", "2026-02-01T02:00+09:00", "2026-02-01T03:00+09:00")):
+            with self.subTest(entered=entered, exited=exited):
+                data = self.visit_fixture()
+                record = data["records"][0]
+                visit = record["visits"][0]
+                record.update(reported_date="2026-02-01", visits=[visit])
+                visit.update(visit_date="2026-02-01", entered_at=entered, exited_at=exited,
+                             as_of=snapshot, exit_date_basis="same_day_from_row")
+                validate_data(data)
+                self.assertEqual(visit_summary(data, "2026-01")["entry_count"], 0)
+                month, = visit_monthly_summary(data)
+                self.assertEqual((month["month"], month["unique_visit_days"]), ("2026-02", 1))
+                row, = visit_rows(data)
+                self.assertEqual((row["entered_at"], row["exited_at"], row["as_of"]),
+                                 (entered, exited, snapshot))
+                self.assertEqual(row["duration_minutes"], 60)
+                record["reported_date"] = "2026-01-31"
+                with self.assertRaisesRegex(ValueError, "snapshot follows report date"):
+                    validate_data(data)
+                record["reported_date"] = "2026-02-01"
+                visit["visit_date"] = "2026-01-31"
+                with self.assertRaisesRegex(ValueError, "entry date differs"):
+                    validate_data(data)
+
+    def test_tokyo_midnight_within_one_utc_day(self):
+        data = self.visit_fixture()
+        visit = data["records"][0]["visits"][0]
+        visit.update(entered_at="2026-01-01T14:26Z", exited_at="2026-01-01T15:18Z",
+                     exit_date_basis="next_day_inferred_from_clock_rollover")
+        validate_data(data)
+        self.assertEqual(visit_summary(data)["completed_stay_minutes"], 52)
+        visit["exit_date_basis"] = "same_day_from_row"
+        with self.assertRaisesRegex(ValueError, "same-day exit"):
+            validate_data(data)
+        visit.update(visit_date="2026-01-02", entered_at=None, exit_date_basis="explicit_date")
+        validate_data(data)
+
     def coverage_fixture(self):
         data = self.visit_fixture()
         record = data["records"][0]
@@ -850,6 +909,25 @@ class RegressionTests(unittest.TestCase):
         record["visit_coverage"][0].update(scope="full_month", as_of="2026-02-01T08:00+09:00")
         validate_data(data)
         self.assertEqual(visit_monthly_summary(data)[0]["coverage_scope"], "full_month")
+
+    def test_coverage_scope_changes_at_tokyo_midnight(self):
+        data = self.coverage_fixture()
+        record = data["records"][0]
+        record["reported_date"] = "2026-02-01"
+        coverage = record["visit_coverage"][0]
+        coverage["as_of"] = "2026-01-31T14:59Z"
+        validate_data(data)
+        coverage["as_of"] = "2026-01-31T15:00Z"
+        with self.assertRaisesRegex(ValueError, "coverage scope"):
+            validate_data(data)
+        coverage["scope"] = "full_month"
+        validate_data(data)
+        month, = visit_monthly_summary(data)
+        self.assertTrue(month["count_matches_header"])
+        self.assertEqual(month["coverage_as_of"], "2026-01-31T15:00Z")
+        record["reported_date"] = "2026-01-31"
+        with self.assertRaisesRegex(ValueError, "coverage follows report date"):
+            validate_data(data)
 
     def test_overnight_inference_and_missing_exit_survive_csv(self):
         data = self.visit_fixture()
