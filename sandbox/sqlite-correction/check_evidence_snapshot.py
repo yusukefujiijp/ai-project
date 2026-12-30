@@ -13,6 +13,14 @@ import sys
 
 sys.dont_write_bytecode = True
 
+script = Path(__file__).resolve()
+spec = importlib.util.spec_from_file_location("evidence_snapshot_tools", script.with_name("check_snapshot_version.py"))
+snapshot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(snapshot)
+baseline = snapshot.load_module(script.with_name("run.py"), "evidence_baseline")
+canonical_json = baseline.canonical_json
+json_equal = baseline.json_equal
+
 REQUIRED_V2_SHA256 = "47f6663c6d19512ecec057add2ecbeee91b0e3d9ad8f93f7b3f84ce4f46de909"
 EXPECTED_RECORD_IDS = {"C1", "I1", "P1", "P2", "S1"}
 EXPECTED_RELATION_IDS = {"E1", "E2", "E3", "E4"}
@@ -25,10 +33,6 @@ EXPECTED_CANDIDATES = [
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def canonical_json(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
 def compare_records(bundle, frozen_reference):
@@ -51,14 +55,14 @@ def compare_records(bundle, frozen_reference):
             actual = {key: value for key, value in row.items() if key != "source_ref"}
             if expected is None:
                 issues.append({"id": identifier, "problem": "unknown_source_record"})
-            elif actual == expected:
-                matched += 1
-            else:
-                fields = sorted(key for key in set(actual) | set(expected)
-                                if key not in actual or key not in expected or actual[key] != expected[key])
+                continue
+            fields = baseline.differing_fields(actual, expected)
+            if fields:
                 issues.append({"id": identifier, "problem": "record_content_mismatch", "fields": fields,
                                "expected_values": {key: expected.get(key) for key in fields},
                                "actual_values": {key: actual.get(key) for key in fields}})
+            else:
+                matched += 1
     return {"matches_reference_records": not issues, "checked": checked,
             "matched": matched, "issues": issues,
             "comparison_scope": "Raw fields of the 5 expected nodes and 4 edges, by ID; source_ref checked separately"}
@@ -74,15 +78,10 @@ def main():
     args = parser.parse_args()
     if args.base_source_commit:
         require(re.fullmatch(r"[0-9a-f]{40}", args.base_source_commit), "FULL_COMMIT_REQUIRED")
-    script = Path(__file__).resolve()
     names = ("fixture.jsonl", "run.py", "check_relation_swap.py", "check_snapshot_version.py")
     paths = {name: script.with_name(name) for name in names}
     originals = {name: path.read_bytes() for name, path in paths.items()}
-    spec = importlib.util.spec_from_file_location("evidence_snapshot_tools", paths["check_snapshot_version.py"])
-    snapshot = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(snapshot)
     observer = snapshot.load_module(paths["check_relation_swap.py"], "evidence_observer")
-    baseline = snapshot.load_module(paths["run.py"], "evidence_baseline")
     digest = observer.digest
     v1 = originals["fixture.jsonl"]
     require(digest(v1) == snapshot.V1_SHA256, "BASE_FIXTURE_CHANGED")
@@ -127,11 +126,11 @@ def main():
     require(len(matches) == 1 and matches[0]["text"] == required_c1, "OUTPUT_C1_CHANGED")
     matches[0]["text"] = old_c1
     changes = [(a["id"], key) for a, b in zip(normal["records"], stale["records"])
-               for key in set(a) | set(b) if a.get(key) != b.get(key)]
+               for key in baseline.differing_fields(a, b)]
     require(changes == [("C1", "text")]
             and len(normal["records"]) == len(stale["records"])
-            and {key: value for key, value in normal.items() if key != "records"}
-                == {key: value for key, value in stale.items() if key != "records"},
+            and json_equal({key: value for key, value in normal.items() if key != "records"},
+                           {key: value for key, value in stale.items() if key != "records"}),
             "ONLY_OUTPUT_C1_TEXT_MAY_CHANGE")
     stale_check = compare_records(stale, frozen_reference)
     version_check = snapshot.assess_version(required_v2_bytes, required_v2_bytes, digest)
@@ -144,7 +143,7 @@ def main():
             "variant": name, "input_sha256": digest(required_v2_bytes),
             "input_version_check": version_check,
             "candidates_and_paths_preserved": bundle["review_candidates"] == EXPECTED_CANDIDATES,
-            "source_metadata_preserved": metadata == normal_metadata,
+            "source_metadata_preserved": json_equal(metadata, normal_metadata),
             "source_metadata_declares_required_V2": all(
                 ref["input_variant"] == "V2" and ref["input_sha256"] == REQUIRED_V2_SHA256
                 for ref in metadata.values()),
