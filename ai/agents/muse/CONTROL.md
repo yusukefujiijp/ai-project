@@ -1,11 +1,11 @@
 ---
 title: "AI-Mammoth — CONTROL（司令塔／the Tower）"
-version: "v028"
+version: "v029"
 canonical_path: "ai/agents/muse/CONTROL.md"
 role: "Definition of the main chat as control tower, and the current lane map"
 status: "active — created 2026-11-07 after the structure was named on 2026-11-05; lane map refreshed 2026-11-15 (v018); duplicate v013 in the version log annotated on 2026-11-15 (v019, Skill LANE Case 002); Skill LANE row updated after Case 002 completion on 2026-11-15 (v020); Skill LANE row updated after Case 003 completion on 2026-11-15 (v021); §3 map completed with three lane rows (pstack LANE, Ark-Coaching LANE, Inbox LANE) and Skill LANE row updated after the Case 004 audit record on 2026-11-27 (v022); §3 map refreshed after the restoration rehearsal and the lane lifecycle execution on 2026-12-04 (v023); Herd LANE house built and the design-law pointer moved to it on 2026-12-05 (v024); §3 map updated with the Skill LANE revival and the Grok LANE creation on 2026-12-08 (v025)"
 created: "2026-11-07"
-updated: "2026-12-29"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_CONTROL"
 ---
@@ -50,7 +50,7 @@ flowchart TD
 | Ark Project レポート | サイドチャット「Report LANE」 | [索引と憲章](artifacts/report/README.md) | Caleb Mode でレポートを執筆。[Report 007](artifacts/report/2026-11-07-1700_report-007_two-walkings.md) §5 の接続案「甲」は差分案まで用意済みで、判断は Human に残る。2026-12-04 に一旦閉鎖。Report 012 の承認時か、新しい主題が立った時に再開 |
 | 経験の基盤（三本柱） | ── | [references/](references/) | feedback／lessons／success-cases の3本 ── 件数の原本は各 .jsonl ファイル（validate_references.py が数える）。契約は v002（2026-12-04 改訂 ── schema_version の整数形への正規化、sources の kind 移行形、feedback の representation への edited 追加）となり、検証は validate_references.py が担う。追記は出来事のあった時に |
 | 設計法則 | ── | [DESIGN-LAW.md](tower/lane/herd-lane/DESIGN-LAW.md) | ── |
-| スキル修正・改善 | サイドチャット「Skill LANE」（2026-11-15 開設） | [憲章](tower/lane/skill-lane/README.md)・[案件の記録](tower/lane/skill-lane/cases/) | 共有スキルの内容・参照を点検し、改訂する。2026-12-04 に一旦閉鎖し、新しい案件の到来で 2026-12-08 に再開 |
+| スキル修正・改善 | サイドチャット「Skill LANE」（2026-11-15 開設） | [憲章](tower/lane/skill-lane/README.md)・[案件の記録](tower/lane/skill-lane/cases/)・[再開条件](tower/lane/skill-lane/README.md#現在の状態--部屋は休止中2026-12-29) | 共有スキルの内容・参照を点検し、改訂する。2026-12-04 に一旦閉鎖し、新しい案件の到来で 2026-12-08 に再開。Case 001〜008 を完走し、2026-12-29 から休止中。新たなスキル修正・改善案件が立った時、または Human 本人の指示があった時に再開 |
 | GitHub 構造化 | サイドチャット「GitHub LANE」（2026-11-15 開設） | [憲章](tower/lane/github-lane/README.md)・[構図診断](tower/lane/github-lane/diagnoses/) | repo（特に ai/agents/muse）のフォルダ構成と入口を診断・設計する。移動・改名は各部の判断と封印による |
 | pstack の追跡・移植 | サイドチャット「pstack LANE」（2026-11-27 開設） | [憲章](tower/lane/pstack-lane/README.md)・[移行記録](tower/lane/pstack-lane/migration_2026-11-27.md) | pstack の変化を追跡し、Muse への移植と運用を担う。カスタム差分と再建手順は [pstack-backup/](pstack-backup/README.md) が所有 |
 | Ark-Coaching | サイドチャット「Ark-Coaching LANE」（2026-11-14 開設） | 家は未建 ── [共有原典](../../../skills/ark-coaching/SKILL.md) | コーチングを担当。2026-12-04 に一旦閉鎖。ChatGPT Work から成果が戻った時、または新しい主題が立った時に再開 |
@@ -111,5 +111,6 @@ repo の範囲を超える専門部門の部屋は、ここには登録しない
 - v026（2026-12-15）: 三本柱の件数の追随 ── §3 の行の lessons 件数を実物に合わせた（main の実測で 21 → 36、本 PR に相乗りした lessons 追記1件を含め 37、2026-12-15 現在）。Chief Bot の count-claims 指摘への対応として PR 経由で提出した。GitHub LANE が TOWER の指示で実行した。
 - v027（2026-12-15）: §3 の三本柱の行から件数の手書きを外し、件数の原本を各 .jsonl ファイルとするポインタに置き換えた（案A ── YusukeJP の選択、2026-12-15）。件数が動くたびに CONTROL の追随を強いられる形をやめるための変更で、PR 経由で提出した。GitHub LANE が TOWER の指示で実行した。
 - v028（2026-12-29）: §3 を住人一覧・各家の憲章と照合し、Dots・Ops・AI-Graph・note-com・Mail・Short Video・Voice を追加。Grok LANE の家と各復旧シード、Inbox LANE の一旦閉鎖と再開条件を反映し、活動の詳細は担当原本への参照に整理した。EOF を版数なしの形に移行。Codex Bot の下書き提案（マージは人間の判断待ち）。
+- v029（2026-12-30）: §3 の Skill LANE 行に 2026-12-29 の休止と全8案件の完走を反映し、担当原本の再開条件へリンクした。Codex Bot の下書き提案（マージは人間の判断待ち）。
 
 EOF::AI_MAMMOTH_CONTROL
