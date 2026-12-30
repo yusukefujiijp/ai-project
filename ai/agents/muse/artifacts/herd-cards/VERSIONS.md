@@ -16,6 +16,8 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 
 ## 現在の採用形
 
+`herd-cards.html` は版番号なしの正規名。新しい版が採用されるたび、この正規名の中身が指す版を本索引で更新する。
+
 - 2026-12-07 に採用が確定した実験デッキ **v029**（Decision-tower-20261207-3 行1 の All Yes）の[採用時の原本](https://github.com/yusukefujiijp/ai-project/blob/03083903ce9f3c598fb477b38da85c43bd2c7fc1/ai/agents/muse/artifacts/herd-cards/herd-cards.html)は 1,797,404 bytes、SHA-256 `832afb9b425b3b7aaf1548818214b01349d1e05fad6f04de1079521b52c79eae`、git blob `1b834f60`。
 - [herd-cards.html](herd-cards.html) は v029 の No.6 で軌跡の描画を必要な間だけ動かす修正案。1,797,717 bytes、SHA-256 `6480e16fbb68428255a16fe65737f51054991f40008f5caeba513326065cbc5a`、git blob `2ad3c2bb`。2026-12-31 の提案時点で、修正案の採用判断と実機確認は未実施。
 
