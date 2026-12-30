@@ -6,6 +6,7 @@ Rules, each checked per skills/<name>/SKILL.md:
   frontmatter  SKILL.md does not open with a front matter block whose `name:` is <name>
   readme       skills/<name>/README.md is missing
   dead-link    a link in the Hub table points at a file that does not exist
+  row-mismatch a Hub row links a live README and procedure in different skill folders
 
 The new location .agents/skills/ gets a smaller set (no Hub row, count or README.md
 needed). Its names in the baseline and in messages start with ".agents/skills/":
@@ -36,7 +37,7 @@ from pathlib import Path
 def hub_rows(root: Path) -> list[str]:
     hub = (root / "skills/README.md").read_text(encoding="utf-8")
     section = hub.split("## 2. Available skills", 1)[1].split("\n## ", 1)[0]
-    return [r for r in section.splitlines() if r.startswith("| ") and not r.startswith("| Skill")]
+    return [r for r in section.splitlines() if r.startswith("| ") and not r.startswith("| Skill |")]
 
 
 NEW_ROOT = ".agents/skills"
@@ -120,11 +121,27 @@ def new_root_violations(root: Path, old_names: set[str]) -> set[tuple[str, str]]
 
 def violations(root: Path) -> set[tuple[str, str]]:
     found: set[tuple[str, str]] = set()
-    rows = hub_rows(root)
-    indexed = {m for r in rows for m in re.findall(r"\]\(([\w-]+)/(?:README|SKILL)\.md", r)}
-    for link in {m for r in rows for m in re.findall(r"\]\(([^)\s#]+)", r)}:
-        if not link.startswith(("http", "/")) and not (root / "skills" / link).exists():
-            found.add(("dead-link", link))
+    indexed = set()
+    for row in hub_rows(root):
+        readmes, procedures = set(), set()
+        for label, link in re.findall(r"\[([^\]]*)\]\(([^)\s#]+)", row):
+            if not link.startswith(("http", "/")) and not (root / "skills" / link).exists():
+                found.add(("dead-link", link))
+            # Only direct children of skills/ participate, never a separate Pilot.
+            target = re.fullmatch(r"(?:\./)?([\w-]+)/(README|SKILL)\.md", link)
+            if not target:
+                continue
+            name, kind = target.groups()
+            indexed.add(name)
+            if kind == "SKILL":
+                procedures.add(name)
+            elif label != "旧版の読取案内":
+                readmes.add(name)
+        if readmes and procedures and len(readmes | procedures) > 1:
+            targets = [f"{name}/README.md" for name in sorted(readmes)]
+            targets.extend(f"{name}/SKILL.md" for name in sorted(procedures))
+            found.add(("row-mismatch", ", ".join(targets)))
+
     for skill_md in sorted((root / "skills").glob("*/SKILL.md")):
         name = skill_md.parent.name
         if name not in indexed:
@@ -153,6 +170,7 @@ FIXES = {
     "frontmatter": "start skills/{0}/SKILL.md with a front matter block containing `name: {0}`",
     "readme": "add skills/{0}/README.md",
     "dead-link": "skills/README.md links {0}, which does not exist; fix or remove the row",
+    "row-mismatch": "skills/README.md §2 links {0} in one row; use the same skill folder for README.md and SKILL.md",
     "new-skill-md": "add {0}/SKILL.md, or rename the folder to start with _ if it is a reserved folder",
     "new-frontmatter": "start {0}/SKILL.md with a front matter block whose `name:` is the folder name",
     "new-description": "give {0}/SKILL.md a non-empty `description:` in its front matter",

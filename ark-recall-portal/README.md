@@ -1,17 +1,18 @@
 ---
 title: "Ark Recall Portal — 想起の入口"
-version: "v0.2.0"
+version: "v0.2.1"
 status: "seasonal capture and recall integrated / verification recorded in tests / cross-year real-life feedback pending"
-updated: "2026-10-25"
+updated: "2026-12-29"
 canonical_path: "ark-recall-portal/README.md"
-expected_eof: "ARK_RECALL_PORTAL_EOF_v002"
-updated_reason: "Human approved Recall Hub navigation while retaining the existing seasonal capture, advance recall, correction and data-identity contract"
+expected_eof: "ARK_RECALL_PORTAL_EOF"
+updated_reason: "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。参照エラーと原本の版差を分けて検査する手順を追加し、文書の版数はversionに統一。"
 navigation_patch:
   date: "2026-10-14"
   scope: "MAP改名に合わせ現行参照のみをmap-current-positionへ更新。既存の役割・権限・運用契約を保持"
   source: "skills/README.md#map-current-position-revision"
 recall_hub_navigation_patch:
   date: "2026-10-25"
+  reason: "Human approved Recall Hub navigation while retaining the existing seasonal capture, advance recall, correction and data-identity contract"
   scope: "Skillの利用名とCurrent参照をrecall-hubへ接続。データ住所・Identity・v002運用・宣言EOFを保持"
   source: "skills/recall-hub/README.md"
 ---
@@ -138,6 +139,11 @@ Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human
 
 Sourceのrevisionがreviewed_revisionより進んでいれば関連する差分を確認する。同じrevisionだからHumanの新しい訂正が無効になるわけではない。未対応の重要な形式変更は推測で読まず、その範囲を明示する。形式はこの初版に永久固定せず、変更時に意味と対応関係を残す。
 
+リポジトリのルートで `python3 tools/check_recall_sources.py` を実行すると、`items.json` の `scene_ids` を `scenes[].id` と照合する。各項目と `episode_overrides`・`corrections` の `source_refs` については、`path` が指す原本の `record_id` が参照元と一致するか、`node_ids` と `source_ids` がその原本の `nodes[].id` と `sources[].id` にそれぞれ存在するかを確認する。
+
+- 参照切れ、IDの不一致、改訂番号の不正、原本より先の `reviewed_revision` はエラーになり、終了コードは1になる。
+- 原本の版が進んだ参照は「要確認」として項目ID・原本のパス・両方の改訂番号を表示する。要確認だけなら終了コードは0。検査器はファイルを変更しない。関連する原文や訂正を読み、想起内容や適用条件への影響を確認してから、§4.2に沿って `reviewed_revision` を更新する。
+
 ### 5.1 v002の任意の想起文脈
 
 `format_version=v002`はv001の既存項目を保持し、項目ごとの任意`recall_context`を追加する。v001とv002を読め、既存の場面項目に空の季節情報を強制しない。季節は横断する検索軸であり、月・旬ごとのSceneやSkillを大量に作らない。季節の入口Sceneは項目が無くても能力の案内に使えるが、経験の存在を意味しない。
@@ -172,4 +178,4 @@ Sourceのrevisionがreviewed_revisionより進んでいれば関連する差分�
 
 当初の天候・服装の文章は設計例であり、本番の季節経験としては未収録。季節機能の導入と実記録の件数を分ける。既存の場面項目は保持し、v002は季節を含む自然な追加入力を扱う。構造確認と、隔離資料を使った元会話なしの応答結果は[検証ケース](tests/recall-cases.json)へ記す。別年に実生活で役立つことや、すべての環境で自然にSkillが選ばれることは、導入だけでは確認済みにしない。
 
-ARK_RECALL_PORTAL_EOF_v002
+ARK_RECALL_PORTAL_EOF
