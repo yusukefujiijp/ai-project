@@ -66,6 +66,18 @@ class MarkdownLinks(unittest.TestCase):
             cml.dead_link_message("a.md -> before.md"),
         ])
 
+    def test_large_file_finishes_links_and_fence_openers_across_chunks(self):
+        text = (
+            "a" * (cml.CHUNK_CHARS - 2) + "[x](before.md)\n"
+            + "b" * (cml.CHUNK_CHARS - 2) + "\n~~~text\n"
+            + "[hidden](hidden.md)\n" * 12000
+            + "~~~\n[after](after.md)"
+        )
+        self.assertEqual(self.run_check({"a.md": text}), [
+            cml.dead_link_message("a.md -> after.md"),
+            cml.dead_link_message("a.md -> before.md"),
+        ])
+
     def test_large_file_preserves_replacement_decoding_and_line_boundaries(self):
         with repo({"a.md": ""}) as tmp:
             path = Path(tmp) / "a.md"
