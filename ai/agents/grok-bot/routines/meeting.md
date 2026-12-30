@@ -1,10 +1,10 @@
 ---
 title: "会議ルーチン（毎日18:00）"
 canonical_path: "ai/agents/grok-bot/routines/meeting.md"
-version: "v003"
+version: "v004"
 created: "2026-12-01"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_MEETING::v004"
 ---
 
 # 会議の運び
@@ -48,12 +48,16 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v003"
 
 定例（18:00）を待たずに意見を集める必要があるときの最小ルール。
 
-- 経路：全 Bot 入りのグループではなく、Chief Bot が関係 Bot だけに1対1で送る（休止中 Bot は除外。PR-Merge Bot は CI・自動マージ・main 赤のときだけ呼ぶ）
+- 司会：議題を出した Bot が務める（[state.md](../state.md) の Decision-kaizen-20261229-2）
+- 経路：全 Bot 入りのグループは使わず、司会が関係 Bot だけに1対1で議題を送る（休止中 Bot は除外。PR-Merge Bot は CI・自動マージ・main 赤のときだけ呼ぶ）
 - 印：1行目は `🚨【緊急会議: YYYY/MM/DD HH:MM】`
 - 招集条件：YusukeJP 本人の指示、または重大異常のみ（使用量80%以上の週は本人指示以外は開かない）
 - 終了条件：1 Bot 1返信・最大1往復で打ち切り。返事が揃わなくても一定時間で締めて集まった分で進む
+- 報告：司会が返事を集めてまとめ、本人へ報告する
 - 権限の線引き：緊急会議は意見出しまで（実行・作業指示はしない）。変更や実行は必ず判断表＋タップカードを通す
 
 改訂 v003（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。定例の送信条件を「始める」にまとめ、Mail Bot の休止と Kaizen Bot の正式参加を反映した。
 
-EOF::ARK_GROK_BOT_MEETING::v003
+改訂 v004（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。緊急会議では議題を出した Bot が司会を務め、個別に議題を送り、返事をまとめて本人へ報告することを明記した。
+
+EOF::ARK_GROK_BOT_MEETING::v004
