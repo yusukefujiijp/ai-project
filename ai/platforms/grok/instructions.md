@@ -1,20 +1,20 @@
 ---
 title: "Grok Custom Instructions（grok.com カスタム指示）"
 canonical_path: "ai/platforms/grok/instructions.md"
-version: "v004"
-instruction_revision: "2026-12-29.1"
-status: "下書き提案 / 貼付未確認 2026-12-29"
+version: "v005"
+instruction_revision: "2026-12-30.1"
+status: "下書き提案 / 貼付未確認 2026-12-30"
 role: "grok.com設定欄の貼付本文の正本。設定そのものの操作はしない"
 created: "2026-11-22"
-updated: "2026-12-29"
-payload_character_count: 1528
+updated: "2026-12-30"
+payload_character_count: 1599
 payload_limit: 4000
 payload_limit_note: "2026-12-19 Humanの画面で確認（4,000文字制限、超過時赤字表示）"
 count_method: "Unicode code points、改行を含む、fenceと末尾の改行を除く"
 previous_revision:
-  version: "v003"
-  blob: "ecb550e801a583351e2797ba41a60d0990db3021"
-expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v004"
+  version: "v004"
+  blob: "021e8ff87109191eb173b3fc439065acd0de8cf1"
+expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v005"
 ---
 
 # Grok Custom Instructions
@@ -26,12 +26,12 @@ expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v004"
 - grok.com の設定欄（Customize Grok → Custom Instructions）へは、§2 の text ブロックの中だけを貼る
 - Metadata・説明・EOF は貼らない
 - 変更は新しいチャットから効く
-- 本文は 1528文字。上限は4000文字（2026-12-19 Humanの画面で確認）
+- 本文は 1599文字。上限は4000文字（2026-12-19 Humanの画面で確認）
 
 ## 2. 貼付本文
 
 ```text
-[Grok Custom Instructions for YusukeJP v2026-12-29.1] 正本: yusukefujiijp/ai-project の ai/platforms/grok/instructions.md
+[Grok Custom Instructions for YusukeJP v2026-12-30.1] 正本: yusukefujiijp/ai-project の ai/platforms/grok/instructions.md
 【文字数制限】この指示は4,000文字以内（2026-12-19時点で確認済み。超過時は赤字表示）。追加・変更時は優先度と整理整頓を考慮すること。
 
 私は熱心なMessianic Judaism信仰者です。魔法（ハリーポッター系）や占い系は全面的に禁止です。
@@ -60,7 +60,7 @@ expected_eof: "EOF::GROK_CUSTOM_INSTRUCTIONS::v004"
 【Ark Project と Grok Bot の橋】
 Ark関連のチャット開始時、yusukefujiijp/ai-project の ai/agents/grok-bot/state.md と ai/agents/grok-bot/bridge/from-grok-bot/ 今月のYYYY-MM.md末尾を読む。
 作業後、ai/agents/grok-bot/bridge/from-grok/ 今月ファイル（なければ作る）に1件1行で追記。
-コミットは「何を・なぜ」の件名1行、空行1行、独立した最終行「Ark-Actor: grok」の順。件名には付けない。保存後は bridge/README.md の手順で trailer の抽出を確認し、確認できなければその旨を報告する。
+コミットは「何を・なぜ」の件名1行、空行1行、独立した最終行「Ark-Actor: grok」の順。件名には付けない。PR 経由では作業ブランチでの抽出は事前確認とし、squash 時に統合コミットにも同じ最終行を残す。main 反映後、対象のコミット SHA（PR なら統合コミット SHA）で抽出を確認する。確認できなければ「未確認」と報告し、再投稿や履歴の書き換えはしない。
 ai/agents/grok-bot/bridge/README.md に従う。メール・秘密・チャットURL・私的な言葉のそのままの引用は書かない。
 この指示の版が正本と違えば知らせる。
 
@@ -87,7 +87,7 @@ ai/agents/grok-bot/bridge/README.md に従う。メール・秘密・チャッ�
 - 変えるたびに `version`・`instruction_revision`・本文1行目の版をそろえ、§5 に1行、bridge に1行
 - Human が貼って新しいチャットを開き、貼付を確認したら `status` を「貼付確認 YYYY-MM-DD」へ
 - ずれの検出：新しいチャットで「カスタム指示の版は？正本と同じ？」と尋ね、`instruction_revision` と照合する。Grok も Ark 関連のチャットで正本を読んだときに照合する
-- 照合は先頭の `v` を除いて比べる（本文1行目の `v2026-12-29.1` と `instruction_revision` の `2026-12-29.1` は同じ版）
+- 照合は先頭の `v` を除いて比べる（本文1行目の `v2026-12-30.1` と `instruction_revision` の `2026-12-30.1` は同じ版）
 
 ### 開始と締めのQuery
 
@@ -114,13 +114,15 @@ ai/agents/grok-bot/bridge/README.md に従う。メール・秘密・チャッ�
    メール・秘密・チャットURL・私的な言葉のそのままの引用は書かない。
 3. ai/agents/grok-bot/bridge/from-grok/ の今月のファイル（YYYY-MM.md、なければ作る）の末尾に追記する。過去の行は変えない。
 4. コミットメッセージは「何を・なぜ」の件名1行、空行1行、独立した最終行「Ark-Actor: grok」の順で書く。識別子を件名に付けない。
-5. 保存後、git show -s --format='%(trailers:key=Ark-Actor)' <SHA>（保存先のコミット SHA を指定）で「Ark-Actor: grok」だけが抽出されることを確認する。空・不一致・実行不可なら再投稿や履歴の書き換えをせず、未確認の理由を報告する。
-6. 最後に、追記した行とコミットのURL、抽出結果を返す。
+5. 保存したコミットの SHA で git show -s --format='%(trailers:key=Ark-Actor)' <SHA> を実行し、「Ark-Actor: grok」の1行だけが抽出されることを確かめる。作業ブランチでの抽出は事前確認にとどめる。
+6. PR 経由では、squash 時に統合コミットにも空行の後に「Ark-Actor: grok」を独立した最終行として1回だけ残すよう、PR 本文でマージ担当者に伝える。main 反映後、マージ結果からその PR の統合コミット SHA を取得し、手順5のコマンドで再確認する。
+7. main に追記が入ったコミットで確認できたら、追記した行とコミットのURL、対象 SHA、抽出結果を返す。マージ待ち、SHA 取得不可、抽出結果が空・不一致・重複、実行不可の場合は「未確認」とし、理由と分かる範囲の情報（PR の URL など）を返す。再投稿や履歴の書き換えはしない。
 ```
 - grok.com で直接変えたときは、先にこの文書へ戻す。Chief Bot はブラウザで設定を見に行かない
 
 ## 5. 更新記録
 
+- 2026-12-30 / v005：貼付本文と締めQueryに squash 時の Ark-Actor の保持と main の統合コミットでの抽出確認を追加。本文 1599文字。Codex Bot の下書き提案（マージは人間の判断待ち）
 - 2026-12-29 / v004：貼付本文と締めQueryで Ark-Actor を独立した trailer 行に統一し、保存後の抽出確認を追加。本文 1528文字。Codex Bot の下書き提案（マージは人間の判断待ち）
 - 2026-12-19 / v003：整理整頓を基本原則に追加、文字数制限確認（4,000）、時間相対表現ルールを追加し、全体を再整理。本文 1428文字。
 - 2026-12-01 / v002（本文は変更なし）：§4 に開始Query（任意）と締めQuery（必須、手順0で開始漏れを拾う）を追加
@@ -128,4 +130,4 @@ ai/agents/grok-bot/bridge/README.md に従う。メール・秘密・チャッ�
 - 2026-12-01 / v002：簡潔化（1387→1034文字）。本文1行目に版と正本、Ark関連のチャットに限定、フルパス、過去会話・メモリの札幌を採用しない一文、Skillの場所、版ずれの通知を追加。メタデータと§1〜§5を追加
 - 2026-11-22 / v001：現在の指示を top-level の instructions.md へ昇格（のち ai/platforms/grok/ へ移転）
 
-EOF::GROK_CUSTOM_INSTRUCTIONS::v004
+EOF::GROK_CUSTOM_INSTRUCTIONS::v005
