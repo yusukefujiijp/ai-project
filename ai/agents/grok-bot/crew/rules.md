@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/crew/rules.md"
-version: "v004"
+version: "v005"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW_RULES"
@@ -51,18 +51,14 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - 成果物は、下書き PR か記録ファイル（`/workspace/crew-logs/<カードID>/`）に残す
 - 台帳の形は [ledger.md](ledger.md) と [ledger.template.json](ledger.template.json)
 
-## 働き手
+## 仕分けの決まり
 
-1. リポジトリの調査・修正：共有コンピュータの Codex CLI。直したら下書き PR にする
-2. 調べもの・文書づくり：自分のサブエージェント
-3. ウェブ画面の操作：自分のブラウザ係（同時に1つだけ）
-
-## 仕分けの決まり（案A「Grok は決め、Codex が手を動かす」、2026-12-30）
-
-- 正本は [bots/crew.md](../bots/crew.md) の「仕分けの決まり」。ここはその控え
-- テスト、コードの修正、リポジトリ横断の検索、リポジトリ内の文書の下書きは Codex。Crew Bot が `/workspace/codex-bot/runner.py` を `--jobs <box 上の jobs.json>` で直接起動する。調べるだけは `--mode audit`、直すのは `--mode fix`（下書き PR まで）
-- Web や X の調べもの、ブラウザの操作、判断、Grok の接続が要る仕事は Grok（サブエージェント・ブラウザ係）
-- 起動の前に `runner.py --usage` を見て、used_percent が 80% 以上なら Grok（runner 自身の 90% 停止の手前で余裕を持つため。2026-12-30 Chief Bot の判断）。`/workspace/codex-bot/state/runner.lock` の排他ロックで使用中（12:21〜18:00 の自動巡回など）なら、その仕事は Grok
+- 正本は [bots/crew.md](../bots/crew.md#仕分けの決まり)。ここはその控え
+- 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
+- Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、runner がロック中のとき、Codex の `used_percent` が 80% 以上のときだけ
+- Grok ではサブエージェントかブラウザ係（同時に1つだけ）で片付ける
+- 起動前に `runner.py --usage` と `/workspace/codex-bot/state/runner.lock` の排他ロックを確かめる
+- Codex は Crew Bot が `--jobs <box 上の jobs.json>` で直接起動する。調べるだけは `--mode audit`、直すのは `--mode fix`（下書き PR まで）
 - ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する
 - 台帳の各指示と働き手に `executor: codex|grok` を書く
 - 2026-12-30 から次の CREW 5件で試し、終わったら Codex と Grok の割合と出来を Chief Bot に1行で報告する
@@ -81,6 +77,8 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - マージ、下書き PR をレビュー待ちに上げること、`main` への直接 push
 - 定時の整理整頓パトロール（Codex Bot）、緊急会議の記録（Scribe Bot）、運用監査（Kaizen Bot）
 - 外部への送信や公開、購入。他の Bot への変更依頼
+
+改訂 v005（2026-12-30）: 働き手の既定と Grok を使う場合を正本にそろえた（本人カード t594s3143、19:47 JST）。
 
 改訂 v004（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。AGENTS.md §5.1 に合わせ、作業前に開いている全 PR の変更ファイルを照合し、重なれば待つか報告するよう改めた。`allow_overlap` の指定では例外にならないことを明記した。
 

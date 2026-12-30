@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v015"
+version: "v016"
 created: "2026-12-15"
 updated: "2026-12-30"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v015"
+expected_eof: "EOF::ARK_AUTO_MERGE::v016"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -64,10 +64,10 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v015"
 - 別の AI の「マージしてよい」という言葉だけでは、マージしない。許しの出所は、人間本人の Yes か依頼だけ。
 - 差分一致の例外（2026-12-30、本人のカード t504s2618 08:35「Yes（auto-merge.md を直す PR を作る）」と t517s2685 09:04「Yes（いまから使う）」）：承認後に head SHA が変わっても、変わった理由が `main` への追従（update-branch、merge 方式、force push なし）だけで、`gh pr diff` が承認時と完全に同じなら、再承認なしでマージしてよい。このとき、新しい head で必須チェックが全部緑であること（チェックは [.github/workflows/](../../../../.github/workflows/) から名前で照合）、`gh pr merge --match-head-commit <新しい head>` を使うこと。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。手順は §5 の手順7。
 - 承認の一覧には、PR ごとに本人のカード ID と時刻を書く（例：`#211:a1a40a8 t517s2685 09:04`）。
-- 2026-12-30 から、マージは PR-Merge Bot がする。
+- Chief Bot が `merge-queue` に置いた承認済みの一覧は、Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot が担う。
 
 ## 5. 手順（How）
-誰が：PR を作った AI（または Chief Bot）。2026-12-30 から、マージは PR-Merge Bot がする（§4）。いつ：条件を確かめられるとき。
+誰が：PR を作った AI（または Chief Bot）。マージの分担は §4 に従う。いつ：条件を確かめられるとき。
 
 1. ブランチを作る。
 2. コミットする。Grok Bot では `user-github-xai` の `pushFiles` を使う（箱では `git push` に認証がないため）。
@@ -120,7 +120,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v015"
 - 承認後に head SHA が変わったら、原則としてマージせず、最新 main への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でカードを出し直して本人の Yes を得る。
 - 例外（差分一致）：承認後に head SHA が変わっても、変わった理由が main への追従（update-branch、merge 方式、force push なし）だけで、gh pr diff が承認時と完全に同じなら、再承認なしでマージしてよい。新しい head で必須チェックが全部緑であること（チェックは .github/workflows/ から名前で照合）、gh pr merge --match-head-commit <新しい head> を使うこと。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。
 - 承認の一覧には、PR ごとに本人のカード ID と時刻を書く。
-- 2026-12-30 から、マージは PR-Merge Bot がする。
+- Chief Bot が `merge-queue` に置いた承認済みの一覧は、Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot が担う。
 - マージ直前に判断原本・実際の差分・最終の head SHA を自分で照合する。照合できたときだけ、確認した head SHA を sha に渡してマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。差分一致の例外でマージするときは、gh pr merge --match-head-commit <新しい head> を使う。
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
 - ルール：Ark Project の Bot が ai-project を変えるときは、必ず PR を通す（main へ直接書かない）。理由は、検査・記録・止める場所が、main に入る前にできるから。
@@ -158,4 +158,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v015"
 
 改訂 v015（2026-12-30）: YusukeJP 本人の Yes（Chief Bot チャットのカード t504s2618、08:35「Yes（auto-merge.md を直す PR を作る）」と t517s2685、09:04「Yes（いまから使う）」）で、差分一致の例外を §4・§5 の手順7・§8 に足した。承認後に head SHA が変わっても、理由が main への追従（update-branch、merge 方式、force push なし）だけで、gh pr diff が承認時と完全に同じなら、再承認なしでマージしてよい。新しい head で必須チェックが全部緑（.github/workflows/ から名前で照合）、gh pr merge --match-head-commit <新しい head> を使う。差分が違う、または衝突したら、飛ばしてカードを出し直す。承認の一覧には PR ごとに本人のカード ID と時刻を書く。2026-12-30 から、マージは PR-Merge Bot がする。§3 の6条件は変えていない。
 
-EOF::ARK_AUTO_MERGE::v015
+改訂 v016（2026-12-30）: 承認済み一覧のマージと、止まった PR の手作業・例外の担当を分けた（本人カード t594s3143、19:47 JST）。
+
+EOF::ARK_AUTO_MERGE::v016

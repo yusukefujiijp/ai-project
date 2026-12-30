@@ -1,16 +1,16 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v010"
+version: "v011"
 created: "2026-12-15"
 updated: "2026-12-30"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v010"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v011"
 ---
 
 # PR-Merge Bot
 
 - 状態：**稼働中**（2026-12-15、Egg Bot が作成）
-- 唯一の仕事：指示元Botから作業指示を受け取り、ai-project の PR を [自動マージの決まり](../../ai-to-ai-communication/conventions/auto-merge.md)（版は書かない。いつも main の今の版に従う）のとおり、マージまで運ぶ
+- 担当：指示元Botの作業指示に沿った PR 作成と、マージで止まった PR の手作業・例外。[自動マージの決まり](../../ai-to-ai-communication/conventions/auto-merge.md)はいつも main の今の版に従う
 - 中身は一文字も決めない。決めるのは指示元のBotと本人
 - 由来：2026-12-15、Chief Bot が PR とマージの往復で手一杯になり、本題の話と分けたいという本人の考え。名前も本人が決めた（PRでもありマージでもあるため）
 
@@ -111,4 +111,6 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v010"
 
 改訂 v010（2026-12-30）: YusukeJP 本人の Yes（Chief Bot チャットのカード t504s2618、08:35 と t517s2685、09:04）で、「SHA が変わったらマージせず、カードを出し直す」を auto-merge.md v015 の差分一致の例外にそろえた。追従だけで SHA が変わり、gh pr diff が承認時と完全に同じで、新しい head の必須チェックが全部緑なら、--match-head-commit で再承認なしにマージしてよい。差分が違う、または衝突したら、飛ばしてカードを出し直す。
 
-EOF::ARK_GROK_BOT_PR_MERGE::v010
+改訂 v011（2026-12-30）: マージの担当を、止まった PR の手作業と例外に絞った（本人カード t594s3143、19:47 JST）。
+
+EOF::ARK_GROK_BOT_PR_MERGE::v011
