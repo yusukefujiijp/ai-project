@@ -1,7 +1,7 @@
 ---
 title: "Visualize Patch"
-version: v001
-updated: 2026-10-20
+version: v002
+updated: 2026-12-29
 scope: "visualize-patchの説明・起動Query・形成と確認記録"
 ---
 # Visualize Patch
@@ -21,7 +21,7 @@ $visualize-patch スキルを使い、現在の依頼・会話・資料・私の
 
 日本語とiOS縦画面での読みやすさを重視し、表示経路・環境別の条件は現行SKILL.mdに従ってください。図から何が分かるか、必要ならどこを操作すると理解が深まるかを添え、確認済みと未確認を区別してください。
 
-Skillを呼び出せない場合は、次の共有原本を読んで適用してください。
+スキルを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。取得・表示が途中で切れたら未読箇所から末尾まで回収してください。必須資料を取得できない場合は、未確認範囲・影響・最小の回復方法を示してください。
 https://github.com/yusukefujiijp/ai-project/blob/main/skills/visualize-patch/SKILL.md
 ```
 
@@ -40,7 +40,12 @@ https://github.com/yusukefujiijp/ai-project/blob/main/skills/visualize-patch/SKI
 Mermaidが文字列として表示された後など、過去の図を作り直さず、同じThreadの今後の選択を訂正したい時に使う。上の共通入口は現在の可視化を作る依頼、本Queryは今後の適切な機会への切替であり、二つを一緒に貼る必要はない。貼付先は今回のThreadに限り、全Threadへの配布・恒久設定変更を含まない。
 
 ```text
-前のMermaid図は再掲・作り直しをしないでください。このThreadでは今後、可視化が役立ちMermaidを選ぼうとする場面で、利用可能な公式Visualizeを会話内で使ってください。利用可能なら $visualize-patch スキルに従ってください。次の返答で無理に図を作る必要はありません。現在の目的・文脈・検討の深さ・対話の流れを保ち、この指定への長い了承や確認で中断せず、本題へ自然につなげてください。Visualizeを利用できない場合も、Mermaidへ自動的に戻さず、目的に合う文章・表などで説明を続けてください。私がその回にMermaid自体を明示指定した場合は、その指定を尊重してください。現在のPlan-only・STOP・依頼範囲は引き続き守ってください。
+前のMermaid図は再掲・作り直しをしないでください。このThreadでは今後、可視化が役立ちMermaidを選ぼうとする場面で、利用可能な公式Visualizeを会話内で使ってください。次の返答で無理に図を作る必要はありません。
+
+その場面で $visualize-patch スキルに従ってください。スキルを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。取得・表示が途中で切れたら未読箇所から末尾まで回収してください。必須資料を取得できない場合は、未確認範囲・影響・最小の回復方法を示してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/visualize-patch/SKILL.md
+
+現在の目的・文脈・検討の深さ・対話の流れを保ち、この指定への長い了承や確認で中断せず、本題へ自然につなげてください。Visualizeを利用できない場合も、Mermaidへ自動的に戻さず、目的に合う文章・表などで説明を続けてください。私がその回にMermaid自体を明示指定した場合は、その指定を尊重してください。現在のPlan-only・STOP・依頼範囲は引き続き守ってください。
 ```
 
 
@@ -80,3 +85,5 @@ YusukeJPはdot-0000との会話で、Workが選んだMermaidがiOSでは文字�
 使い方とコピー用QueryはこのREADME、実行時の判断・手順は[SKILL.md](SKILL.md)、UIの表示・起動設定は[agents/openai.yaml](agents/openai.yaml)が所有します。Queryを専用フォルダへ分けず、このREADMEで保守します。[Skills Hub](../README.md)は一覧と共有・配布の共通方針への入口です。形成史は必要な時に参照し、通常利用の追加必読にはしません。
 
 2026-10-20、Humanの承認に基づき、Hubに集まっていた個別の説明・Query・記録をこのREADMEへ移しました。この移管から新たな挙動検証・環境への反映・実利用効果を認定しません。
+
+2026-12-29、Codex Bot の下書き提案（マージは人間の判断待ち）。「次から」のQueryに共有原本URLを加え、現在の作成と今後の切替の各Queryに全文読解と取得切れの回収手順を明記しました。
