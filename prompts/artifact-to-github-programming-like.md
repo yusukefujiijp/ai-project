@@ -1,20 +1,20 @@
 ---
 title: "Artifact → GitHub / Programming-like — 保存手順の構造を理解する"
-version: "v001-human-authorized"
-edition: "First explicit version in the modernized companion series"
+version: "v002-candidate"
+edition: "PR-based publication for Ark Project bots"
 canonical_path: "prompts/artifact-to-github-programming-like.md"
 role: "AI-native learning and review companion; non-executable pseudocode"
-status: "active companion / Human-authorized modernization / field effects unverified"
+status: "draft companion revision / pending human review / field effects unverified"
 created: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-29"
 semantic_owner: "artifact-to-github.md"
-reviewed_owner_version: "v001-human-authorized"
+reviewed_owner_version: "v002-candidate"
 replacement_for_main_card: false
 source_path: "ss_super-special/artifact-to-github_programming-like.md"
 source_commit: "0d21990a126948703eca517c65017f2038d4393c"
 source_blob: "6643dad308fcf862d5d4670ce80b3d36fc37ca3e"
 change_record: "../control-center/changes/STR-014-super-special-prompt-modernization.md"
-expected_eof: "EOF::ARTIFACT_TO_GITHUB_PROGRAMMING_LIKE::v001-human-authorized"
+expected_eof: "EOF::ARTIFACT_TO_GITHUB_PROGRAMMING_LIKE::v002-candidate"
 ---
 
 # Artifact → GitHub / Programming-like
@@ -45,6 +45,8 @@ Context
   authority          : PLAN_ONLY | AUTHORIZED_SCOPE | STOPPED | UNCLEAR
   source             : 本文またはバイト / 完成度 / 版と根拠
   target             : repository / ref / path / owner
+  pr_required        : Ark ProjectのBotが ai-project を変更する場合は必ず真
+  pr_evidence        : PRリンク / 対象Branch / head SHA / 差分 / CI / 承認根拠 / 統合状況
   current_snapshot   : 内容 / blob / commit / 観測時点
   intended_change    : CREATE | UPDATE | MOVE | DELETE | NO_CHANGE
   dependencies       : 一緒に整合させる本文・案内・契約
@@ -64,6 +66,7 @@ INVARIANTは、ある経路だけでなく全経路で守る意味を表す。
 4. 複数ファイルの整合が必要なら、その関係を一組として検討できる。
 5. 保存の応答、Remote検証、Manual Pack準備、実利用の効果を区別する。
 6. 拒否・STOPを技術的失敗として扱い、手動経路へ逃がさない。
+7. Ark ProjectのBotがこのリポジトリ（`ai-project`）を変更する場合は必ずPRを通し、`main`へ直接書き込まない。マージ判断は[共通規約 auto-merge.md](../ai/agents/ai-to-ai-communication/conventions/auto-merge.md)§3–5に従う。PR作成の許可からマージ承認を推定しない。
 
 この一覧は主カード§2–7の構造化された読み方である。実際の手順や境界が変わったら主カードへ戻る。
 
@@ -73,6 +76,8 @@ INVARIANTは、ある経路だけでなく全経路で守る意味を表す。
 |---|---|---|
 | REVIEWING | 目的・Source・Target・権限を確認中 | 不足の解決、またはPlan提示 |
 | READY | 今回の書込と必要な検証を行える | 最新基点を照合し保存 |
+| PR_OPEN | PRと差分を確認済み、未統合 | PR作成までの依頼なら報告して終了。統合も依頼範囲ならマージ条件を確認 |
+| AWAITING_APPROVAL | 共通規約§4で必要な人間の承認が未確認 | マージを保留し、承認後に対象と条件を再確認 |
 | OUTCOME_UNKNOWN | 応答欠落等で反映結果が不明 | Remoteの状態回復。再送は先にしない |
 | PUBLISHED_UNVERIFIED | 保存応答または反映はあるが照合不足 | 実体を取得して確認 |
 | VERIFIED | 意図した内容・必要条件と実体が一致 | 依頼の残点を確認し完了 |
@@ -103,7 +108,7 @@ REVIEW(context, current_main_card):
     IF material_authority_gap:
         RETURN BLOCKED(with_specific_missing_decision)
 
-    inspect_current_remote()
+    inspect_current_remote_and_existing_pr_if_applicable()
 
     IF earlier_operation_outcome_is_unknown:
         IF intended_result_is_present AND completion_conditions_match:
@@ -117,6 +122,27 @@ REVIEW(context, current_main_card):
 
     IF conflicting_changes_cannot_be_resolved_within_scope:
         RETURN BLOCKED(with_conflict_and_preserved_state)
+
+    IF context.pr_required:
+        IF matching_pr_is_merged:
+            RETURN PUBLISHED_UNVERIFIED -> verify_remote(main)
+        IF no_matching_open_pr:
+            IF pr_creation_outside_authorized_scope:
+                RETURN BLOCKED(with_missing_pr_authority)
+            prepare_and_check_change_on_work_branch()
+            create_pr_under_common_rule_section_5()
+        verify_pr_target_head_and_diff()
+        IF integration_outside_requested_scope:
+            RETURN PR_OPEN(with_pr_link_and_head_sha)
+        IF NOT up_to_date_with_main_and_required_ci_green_and_mergeable:
+            RETURN PR_OPEN -> resolve_and_recheck
+        IF NOT auto_merge_allowed_by_base_main_section_3:
+            IF NOT human_approval_confirmed_under_section_4:
+                RETURN AWAITING_APPROVAL
+        IF NOT recheck_latest_main_final_head_ci_and_mergeability():
+            RETURN PR_OPEN -> recheck_after_update
+        merge_under_section_5_with_verified_head_sha()
+        RETURN PUBLISHED_UNVERIFIED -> verify_remote(main)
 
     prepare_coherent_change_preserving_parallel_work()
 
@@ -136,7 +162,9 @@ REVIEW(context, current_main_card):
     RETURN BLOCKED(with_available_recovery)
 ```
 
-`verify_remote`は、Path／Ref／内容／必要なMetadata・Links・EOFを実際に照合して初めてVERIFIEDへ進むことを表す。照合できない、または不一致ならそのまま未完了を保持する。Tool failure後は毎回Manualへ進む、という省略をしない。
+PR経路の各操作も主カード§6に従い、結果不明ならOUTCOME_UNKNOWN、拒否ならBLOCKEDとし、成功時だけ次へ進む。基点や差分が変わればマージ判断へ戻る。PR必須のときは、作成できなくても直接書込へ進まない。許可されたManual PackでもPR経由を保つ。
+
+`verify_remote`は、Path／Ref／内容／必要なMetadata・Links・EOFを実際に照合して初めてVERIFIEDへ進むことを表す。`main`反映が目的なら統合後の`main`を再取得する。照合できない、または不一致ならそのまま未完了を保持する。Tool failure後は毎回Manualへ進む、という省略をしない。
 
 ## 6. 机上で分岐を点検する例
 
@@ -145,6 +173,9 @@ REVIEW(context, current_main_card):
 | 構成した状況 | 主カードに沿う判断 | 誤読すると起こること |
 |---|---|---|
 | Artifact完成、依頼は配置計画のみ | 変更せず配置案を返す | 完成物の存在を公開承認にする |
+| 依頼はPR作成まで、CI成功 | PR_OPENで報告して終了 | CI成功をマージの依頼とみなす |
+| 統合も依頼されたが共通規約§4の承認待ち | AWAITING_APPROVAL | PR作成の許可でマージする |
+| マージ済み、作業用Branchだけ照合済み | PUBLISHED_UNVERIFIED。統合後の`main`を照合する | Branchの一致で完了とする |
 | 保存応答が消失、Remoteには目的の内容がある | 実体を照合し、同じWriteをしない | Timeoutを失敗として二重更新する |
 | APIが承認・アクセス拒否を返す | 拒否対象を停止し、回復条件を示す | Manual Packで拒否を迂回する |
 | 技術的な直接経路が使えず、手動保存は承認範囲内 | 最新基点を含むPackを準備できる | Pack準備を公開済みと報告する |
@@ -173,6 +204,8 @@ REVIEW(context, current_main_card):
 
 [旧補助版](https://github.com/yusukefujiijp/ai-project/blob/0d21990a126948703eca517c65017f2038d4393c/ss_super-special/artifact-to-github_programming-like.md)はdraft_candidateのResearch Companionとして、主カード優先とHumanのProgramming再学習を明示していた。新版もこの二つの価値を保持する。旧§9と§17にあった非success時の書き分けは、単一のManual fallbackへ圧縮しない形に改めた。これは本文の整合修正であり、旧版が実行されて事故を起こしたという観測ではない。
 
-旧本文に明示versionはなく、本v001は現代化した補助版系列の最初の明示版。旧版の掲載テストも本書の机上ケースも、実施記録とは区別する。今回の改訂・保存・確認範囲は[STR-014](../control-center/changes/STR-014-super-special-prompt-modernization.md)へ。
+旧本文に明示versionはなく、現代化の際に初めて版を付けた。旧版の掲載テストも本書の机上ケースも、実施記録とは区別する。初版の改訂・保存・確認範囲は[STR-014](../control-center/changes/STR-014-super-special-prompt-modernization.md)へ。
 
-EOF::ARTIFACT_TO_GITHUB_PROGRAMMING_LIKE::v001-human-authorized
+改訂 v002-candidate（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。主カードに合わせ、PR作成・マージ承認待ち・統合後の照合を状態と分岐に加えた。
+
+EOF::ARTIFACT_TO_GITHUB_PROGRAMMING_LIKE::v002-candidate
