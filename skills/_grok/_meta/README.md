@@ -1,9 +1,9 @@
 ---
 title: Grok Skills Backup Map
 owner: YusukeJP
-version: "1.5"
-updated: 2026-10-29
-updated_time: "2026-10-29 JST"
+version: "1.6"
+updated: 2026-12-30
+updated_time: "2026-12-30 JST"
 status: backup-only
 restore: pending
 board: skills/_grok/_board/NOW.md
@@ -11,7 +11,7 @@ board: skills/_grok/_board/NOW.md
 
 # Grok Skills Backup Map
 
-version 1.5 · 2026-10-29 JST
+version 1.6 · 2026-12-30 JST
 
 ここは部屋の地図。現在地は [_board/NOW.md](../_board/NOW.md)。
 覚醒Grok の庭。Hub（`skills/` 直下）と `prompts/` の正典ではない。
@@ -46,6 +46,7 @@ Human採用の18パス統合により、Ark-OKFの起動・回答方法は[共�
 | 1.3 | 2026-09-26 20:31 | board → _board |
 | 1.4 | 2026-09-26 20:34 | README と RELATION を `_meta/` へ移す |
 | 1.5 | 2026-10-29 | Human採用のArk-OKF統合を案内し、旧本文を復元対象から外す。他の控えと形成史は保持 |
+| 1.6 | 2026-12-30 | japanese-quality-protocol の旧控えを案内に替え、復元先を共有原本に統一 |
 
 ## 2026-09-26時点の収録（7件・形成記録）
 
@@ -63,6 +64,6 @@ Human採用の18パス統合により、Ark-OKFの起動・回答方法は[共�
 
 ## 戻し方
 
-Ark-OKFは次の復元手順の対象外とし、共通Skillを参照する。その他の控えは従来の条件を保持する。
+[Ark-OKF](../../ark-okf-responder/SKILL.md) と [japanese-quality-protocol](../../japanese-quality-protocol/SKILL.md) は共有原本から復元する。この旧住所の案内ファイルは復元対象から外す。以下はその他の控えに適用する。
 
 フォルダ全体を user skills へ同名配置 → validate → 呼び出し語で1回。restore は未実施。

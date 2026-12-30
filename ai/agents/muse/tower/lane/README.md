@@ -1,11 +1,11 @@
 ---
 title: "tower/lane/ ── LANE の家の棚"
-version: "v012"
+version: "v013"
 canonical_path: "ai/agents/muse/tower/lane/README.md"
 role: "The lanes' shelf: the frame (who lives where) and the resident list"
 status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05); v008 records the temporary closure of the Inbox LANE room (2026-12-05); v009 adds Herd LANE as seventh resident — its house built and its charter and design law moved in (2026-12-05); v010 adds AI-Graph LANE as eighth resident (2026-12-06); v011 adds note-com LANE as ninth resident (2026-12-19); v012 adds Grok, Mail, Short Video and Voice LANEs as tenth to thirteenth residents (2026-12-26) and moves this file's EOF to the version-less notation"
 created: "2026-11-15"
-updated: "2026-12-26"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 ---
@@ -16,7 +16,8 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 
 ## 枠（住み分け）
 
-- 憲章は、各 LANE の家の README の中の節として置く（仕様002 ── 家の直下の文書は README 1点だけ。独立した LANE.md は置かない）。
+- 各 LANE の家の入口と憲章は、直下の `README.md` 1点にまとめる。憲章はその中の節とし、独立した `LANE.md` は置かない（[仕様002](github-lane/standards/002_charter-inside-readme.md)）。
+- LANE 固有の正本・復旧本文は、README の地図にリンクと役割を明記して家の直下に置ける（[仕様004](github-lane/standards/004_lane-house-form.md) §1 第2条）。
 - 成果物は [artifacts/](../../artifacts/) に置く。家は成果物の倉庫ではない。
 - 状態は各所有者が持つ（地図は CONTROL §3、Report の索引は artifacts/report/README、のように）。家は状態を複製しない。
 - 家の最小形は、README（入口と憲章）1点だけである。内側の間取りは各 LANE の自由とし、空に近い家も正しい家とする ── 排出を担う LANE の家は、倉庫ではなく扉であることが正しい場合がある。
@@ -68,5 +69,7 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 - v011（2026-12-19）：note-com LANE を九番目の住人として加えた ── 家（入口と復旧シード）の新設と対になる棚側の更新。2026-12-16 に実験として始まった note 巡回に家を与えたもので、家は README（メタ）と recovery-seed.md（本体）の2点で建つ。
 
 - v012（2026-12-26）：Grok／Mail／Short Video／Voice の4軒を、十〜十三番目の住人として加えた ── 各家の新設（Decision-tower-20261225-1（暫定）への 2026-12-26 の All Yes、起源は Decision-github-20261221-1）と対になる棚側の更新。4軒とも note-com 方式（README＝メタ／recovery-seed.md＝本体）で建つ。あわせて本書の EOF を版数なし記法（2026-12-21 の作法）へ移した ── 版数は front matter の version だけが所有する。
+
+- v013（2026-12-29）：棚の枠で、入口・憲章の一元化と、固有の正本・復旧本文を直下に置く条件を分けた。Codex Bot の下書き提案（マージは人間の判断待ち）
 
 EOF::AI_MAMMOTH_TOWER_LANE
