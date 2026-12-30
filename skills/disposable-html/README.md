@@ -1,7 +1,7 @@
 ---
 title: "使い捨て単一HTML / disposable-html"
-version: v004
-updated: 2026-12-01
+version: v005
+updated: 2026-12-29
 status: skill usage and invocation guide
 ---
 
@@ -21,7 +21,7 @@ ArkのX投稿を、外部接続のない使い捨て単一HTMLへコンパイル
 
 ## 生成Query
 
-標準はサイバーパンク風です。Simpleを選ぶ回は、このQueryの「表示」を `Simple` に替えます。表示欄が空欄または省略の旧QueryはArk標準で生成します。表示と緩急の詳細は[共有表示Prompt](../../prompts/disposable-html-presentation.md)が持ち、読取条件はSKILL.mdで決めます。
+標準はサイバーパンク風です。Simpleを選ぶ回は、このQueryの「表示」を `Simple` に替えます。表示欄が空欄または省略の旧QueryはArk標準で生成します。表示と緩急の詳細は[共有表示Prompt](https://github.com/yusukefujiijp/ai-project/blob/main/prompts/disposable-html-presentation.md)が持ち、読取条件はSKILL.mdで決めます。
 
 ~~~text
 【disposable-html：X投稿をArkの単一HTMLにする】
@@ -54,7 +54,7 @@ Humanが配色の比較を求めた回に使います。開いているタブの
 
 ## 作者向けの動き・時間の比較
 
-Humanが比較を求めた回に、[共有表示Promptの一条件比較](../../prompts/disposable-html-presentation.md#作者指定の一条件比較)を使います。比べたい場面を一つ選び、同じ表示幅・内容・配置のまま、たとえば光の速さか場面名が現れる時刻の片方を動かします。候補を選び直すと、同じ初期場面から触れられるようにします。Humanの選択は、その回の条件と観察範囲を添えて扱います。
+Humanが比較を求めた回に、[共有表示Promptの一条件比較](https://github.com/yusukefujiijp/ai-project/blob/main/prompts/disposable-html-presentation.md#作者指定の一条件比較)を使います。比べたい場面を一つ選び、同じ表示幅・内容・配置のまま、たとえば光の速さか場面名が現れる時刻の片方を動かします。候補を選び直すと、同じ初期場面から触れられるようにします。Humanの選択は、その回の条件と観察範囲を添えて扱います。
 
 ## 育成Query
 
@@ -103,3 +103,5 @@ Humanが構造改訂を明示したときだけ、一文育成ではなく、そ
 2026-12-01、四川料理の四面の試作をもとに、切替時の枠の安定と操作箇所・文字の見え方を手順へ加える構造改訂を、YusukeJPが候補差分として承認した。作者向けの配色比較を加え、生成Queryの本文を保持した。
 
 2026-12-01、Ark標準をサイバーパンク風とする候補を準備した。Simpleは両スタイルの設計の基準として扱い、表示の詳細を共有表示Promptへ分けた。作者向けの比較に、時間の一条件比較を加えた。起動・表示の検証結果は、その回の証拠の範囲で扱う。
+
+2026-12-29、Codex Bot の下書き提案（マージは人間の判断待ち）。スキル単体で配布しても共有表示Promptを参照できるよう、SKILL.mdとこのREADMEのリンクを共有原本のmain URLに変更した。
