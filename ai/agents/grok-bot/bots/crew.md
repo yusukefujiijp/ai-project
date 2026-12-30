@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v007"
+version: "v008"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -81,7 +81,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 ## 使用量のブレーキ
 
-- Grok 側の週次使用量が 90% 以上なら、新しい指示を受けずに `CREW-FAIL｜…｜使用量` で返す
+- Grok 側の週次使用量が 95% 以上なら、新しい指示を受けずに `CREW-FAIL｜…｜使用量` で返す
 - 急ぎの指示だけは、Chief Bot の判断で例外にできる
 
 ## 失敗したとき
@@ -127,6 +127,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は自動マージせず、[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4 に従い、本人がカードで承認してからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v008（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にした（Decision-kaizen-20261230-2、カード t85s342）。
 
 改訂 v007（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。runner が使用中のときは Grok に回さず、Codex の待ち行列で順番を待つようにした。急ぎを Grok に回すのは本人が名指ししたときだけ（Decision-kaizen-20261230-1、カード t84s332、19:59 JST）。
 
