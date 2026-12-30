@@ -1,13 +1,13 @@
 ---
 title: "github-lane/ ── GitHub LANE の家（入口と憲章）"
-version: "v003"
+version: "v004"
 canonical_path: "ai/agents/muse/tower/lane/github-lane/README.md"
 role: "Entrance and charter of the GitHub LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house built 2026-11-15 (charter and diagnosis first), entrance added the same day on YusukeJP's pointing-out; v002 absorbs the charter into this README under Standard 002 and the separate LANE.md was deleted"
 created: "2026-11-15"
-updated: "2026-12-29"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v003"
+expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README"
 ---
 
 # github-lane/ ── GitHub LANE の家
@@ -51,6 +51,7 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v003"
 4. **層を足す** ── 設計は、壊して作り直すのではなく、層を足す。移行（移設・改名）は各部の後続判断に任せ、関節の遊びを残す。このレーンが単独で他 LANE の住所を動かすことはない。
 5. **束で提示、封印で実行** ── 診断と設計は束として提示し、移動・改名・新設を伴う実行は YusukeJP の封印による。
 6. **読戻し検証** ── 書込みは、読み戻して blob SHA の一致を確認してから、完了と言う（HARNESS §4）。
+7. **棚の入口は束の中で完結** ── 束が新しいフォルダ（棚）を新設する時は、その棚の README.md を同じ束に同梱し、仕様001の適合を束の内側で閉じる（2026-12-27 の巡回で、棚だけが先に着地して入口が1件欠けた実例から。Decision-github-20261227-1）。
 
 ### 憲章3. 境界
 
@@ -92,5 +93,6 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v003"
 - 入口（本書）は同日、YusukeJP の「github-lane/README.mdは？」という指摘を受けて足された。入口の整備を担う線が、自宅の入口を欠いていた ── その事実を、来歴としてここに残す。
 - v002（2026-11-15）：仕様002により、憲章を本書へ内包し、LANE.md を廃止した。
 - v003（2026-12-29）：家の直下に置く文書の診断に使う仕様004を、中身・間取り・読み順に加えた。Codex Bot の下書き提案（マージは人間の判断待ち）
+- v004（2026-12-30）：憲章2に作法7「棚の入口は束の中で完結」を追加（Decision-github-20261227-1）。あわせて EOF を版なし形へ移行
 
-EOF::AI_MAMMOTH_GITHUB_LANE_README::v003
+EOF::AI_MAMMOTH_GITHUB_LANE_README

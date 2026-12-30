@@ -5,7 +5,7 @@ description: "Run one explicit AI-focused Graph Mode invocation: one Mermaid sou
 
 # AI専用Graph Mode
 
-採用済みv003の実行契約を、一回答限定の明示呼出しとして適用する。
+この実行契約を、一回答限定の明示呼出しとして適用する。
 
 目的は、AIの関係探索・検証・更新・継承から、現在の題材について判断に役立つ理解を得ることである。図の生成や新発見の演出を成果の代わりにしない。
 
@@ -99,13 +99,16 @@ Graph処理の終了、Human Review、Goalへの継続、Next Queryの提示、�
 
 現在の承認範囲で遂行可能な仕事は、必要な確認まで完了する。その工程を追加依頼待ちとしてNext Queryへ送り返さない。
 
-末尾はLiving Review・Next Step・Next Queryで接続する。共通の継続・コピー境界は、現在適用される契約に従う。Arkの共通原本は次にある。
-https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md
+通常の継続回答では、末尾をLiving Review・Next Step・Next Queryの三節で接続する。表示とコピー範囲は[AGENTS.md §6.2](https://github.com/yusukefujiijp/ai-project/blob/main/AGENTS.md#next-query)に従い、厳密な出力指定、専用Boot／Failure、無通知条件を優先する。
 
-現在のGoalに有効な接続があり、Humanの判断、情報、Mode変更等が必要なら、選ぶ理由・対象・方法・完了条件・Modeをそろえた、そのまま使える依頼全文を一つのtextコードブロックで示す。宛先を外側と本文内で一致させ、本文に属するTitle等をコピー範囲へ含める。
+現在のGoalに有効な接続があり、Humanの判断、情報、Mode変更等が必要なら、選ぶ理由・対象・方法・完了条件・Modeをそろえた、そのまま使える依頼全文を示す。見出し直下の独立した宛先行と依頼本文内に同じ直接の受取人を記し、本文に属するTitle等も依頼全文に含める。
 
-草案完成やHuman Reviewだけを理由にNext QueryをNoneにしない。一方、Humanの明示的な保留・終了、または現在のGoalに次の依頼が不要な場合は尊重する。形式のための新Taskを作らない。
+タップカードが使えるときは依頼全文をカードの選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、依頼全文を一つのコピー用textコードブロックにまとめる。
+
+草案完成やHuman Reviewだけを理由にNext QueryをNoneにしない。Humanの明示的な保留・終了、または現在のGoalに次の依頼が不要な場合は、Next Queryの本文を「- None」の一行だけにする。形式のための新Taskを作らない。
 
 Next Queryの提示は実行承認ではない。Humanは使用・修正・保留・不使用を選べる。今回のGraph処理の完了から、次のGraph制作や別の仕事を自動開始しない。
 
-EOF::AI_GRAPH_MODE::v003
+改訂 v004（2026-12-30）：Codex Bot の下書き提案（マージは人間の判断待ち）。第7節のNext Query表示をタップカードの利用可否に応じて切り替える。
+
+EOF::AI_GRAPH_MODE::v004
