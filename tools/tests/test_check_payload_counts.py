@@ -47,6 +47,35 @@ class PayloadCounts(unittest.TestCase):
         (problem,) = self.run_check(3, "abc", prose="本文は**9文字／上限5000文字**。")
         self.assertIn("does not say 3文字", problem)
 
+    def test_exact_limit_passes(self):
+        self.assertEqual(self.run_check(3, "文\n𠮷", prose="本文は 3文字。上限は3文字", limit=3), [])
+
+    def test_one_character_over_limit(self):
+        (problem,) = self.run_check(4, "abcd", limit=3)
+        self.assertIn("4 characters", problem)
+        self.assertIn("exceeds payload_limit 3", problem)
+
+    def test_limit_uses_actual_length_even_when_count_is_stale(self):
+        problems = self.run_check(3, "abcd", limit=3)
+        self.assertEqual(len(problems), 2)
+        self.assertTrue(any("states 3 characters" in p for p in problems))
+        self.assertTrue(any("exceeds payload_limit 3" in p for p in problems))
+
+    def test_prose_numbers_must_match_whole_digits(self):
+        for label in ("上限", "上限は"):
+            with self.subTest(label=label):
+                problems = self.run_check(3, "abc", prose=f"本文は13文字／{label}50文字", limit=5)
+                self.assertEqual(len(problems), 2)
+                self.assertTrue(any("does not say 3文字" in p for p in problems))
+                self.assertTrue(any("payload_limit is 5" in p for p in problems))
+
+    def test_limit_is_not_a_payload_count(self):
+        (problem,) = self.run_check(3, "abc", prose="本文は13文字／上限は3文字", limit=3)
+        self.assertIn("does not say 3文字", problem)
+
+    def test_limit_is_optional(self):
+        self.assertEqual(self.run_check(3, "abc", prose="本文は3文字。", limit=None), [])
+
     def test_baseline_tolerates_known_stale_claim_and_flags_fixed_one(self):
         known = f"{REL}\tpayload\t4\n"
         self.assertEqual(self.run_check(4, "abc", prose="本文は**4文字／上限5000文字**。", baseline_text=known), [])

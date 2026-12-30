@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.25-candidate"
+version: "v004.29-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-12-29"
+updated: "2026-12-30"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -208,6 +208,10 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-30: 第6.2節の推薦度の段落に、カードが使えないときの番号付きの選択肢にも推薦度を付ける旨を1文追加（カード t528s2743）。human-decisions.md §2 と同じ文言。ほかの規則は変えない。"
+  - "2026-12-30: 第6.2節のタップカードの規則の直後に、全 Bot のタップカードの選択肢へ「推薦度: N%」を付ける決まりを1段落追加（カード t524s2721、Decision-chief-20261230-1）。推奨を先頭に置く規則と三節構成は変えない。"
+  - "2026-12-30: 第6.2節の判断表・改善表の参照先を、統合後の共通原本 human-decisions.md に変更（#96）。起動時の必読範囲は維持。"
+  - "2026-12-30: 第5.1節に、開いている PR が触るファイルには手を出さない先着優先、PR タイトルでの担当の見分け、依頼文に PR 番号の範囲を決め打ちしないこと、Chief Bot が GitHub で突き合わせることを追加（YusukeJP 本人の Yes、2026-12-30 07:59 JST）。"
   - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。第5.1節に、書き込み前に共通のPR規約と外部AI向け案内を確認する手順を追加。"
   - "2026-12-29: 第6.2節に、タップカードが使えるときは Next Query をカードの選択肢（推奨を先頭）で示し、カードが使えないときだけコピー用コードブロックを使う規則を1段落追加（Decision-kaizen-20261229-5）。三節構成とコピー範囲の定義は変えない。"
   - "2026-12-15: Add one non-boot pointer in section 6.2 to the shared improve-table convention, next to the decision-answers pointer (Improve-chief-20261215-7 #1). Not a startup read; no other AGENTS text changes."
@@ -400,6 +404,16 @@ mainはCanonical GitHub Realityの基準である。現在の明示Refを勝手�
 
 適用される規約と承認Scopeの範囲内で、Current Request、適用Tool、競合、変更の性質に応じてBranch、Worktree等の作業方法を選ぶ。
 
+#### 開いている PR の先着優先 / 全 AI 共通
+
+このリポジトリで作業するすべての AI（Ark Project の Bot、Codex Bot、ChatGPT の Codex、そのほかの外部 AI）は、次を守る。出典は、YusukeJP 本人の Yes（2026-12-30 07:59 JST、Chief Bot のチャットのタップカード）。
+
+1. 作業を始める前に、開いている PR の一覧を確かめる。開いている PR がすでに触っているファイルには手を出さない（先に出したほうが優先）。そのファイルが必要なときは、待つか、報告する。
+2. PR のタイトルで担当を見分ける。`[Codex]` は ChatGPT の Codex（直接）、`[Codex Bot]` は Codex Bot、ブランチ名の先頭が `chief/` なら Chief Bot。ほかの AI は、これまでのタグをそのまま使う。
+3. 作業の依頼文や Prompt に、PR 番号の範囲を決め打ちしない。共有の地図は、GitHub の開いている PR の一覧そのものとする。
+4. Chief Bot が GitHub を見て突き合わせる。所有者が AI どうしの結果を取り次ぐ必要はない。
+
+
 承認済みのGitHub作業では次を行う。
 
 1. repository / ref / path / scopeを具体化し、Current内容と適用指示を読む。
@@ -468,6 +482,8 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 
 タップカード（タップして答える質問カード）が使えるときは、Next Query をそのカードの選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、コピー用のコードブロックを使う。
 
+全 Bot のタップカードでは、選択肢ごとに「推薦度: N%」を付ける。推薦度は足すと 100% になり、5% 刻みにする。書き方の例は「Yes（作る）｜推薦度: 85%」。目安は、90% 以上＝迷わずこれ、70% 前後＝もう一方にも理がある、50% 前後＝五分五分、30% 以下＝おすすめしない。推薦度が 90% 以上の選択肢には、いちばんの理由を1行添える。70% 以下の選択肢には、反対側の理由を1行添える。数字を盛らない。推薦度と、本人が選んだものを `/workspace/crew-logs/recommendation-log.jsonl` に1行ずつ記録し、Kaizen Bot が週1回ズレを見る。この決まりは、2026-12-30 から全 Bot に適用する（カード t524s2721、Decision-chief-20261230-1：#1・#2・#4 は Yes、#3 は「最初から全 Bot に」）。カードが使えないときの番号付きの選択肢にも、推薦度を付ける。書き方の例は「1. Yes（作る）｜推薦度: 85%」。
+
 ここでいう宛先は、提示した依頼を直接受け取り、その仕事を担う相手である。本文中で言及する別AI、作成するPromptの想定受信者、操作・調査の対象とは区別する。別AI向け本文の作成を依頼する場合、現在のQueryは作成担当へ宛て、成果物の受け手は本文中で別に明示する。同Threadでも、確認できるThread名等を添え、コピー後にも直接の受取人を判別できるようにする。
 
 Thread宛てのQuery・Prompt・返信・起動文では、確認済みの正式な宛先に、作成・提示元との関係を添える。同じThreadのAIへの依頼は「現ThreadのCurrent AI」、今回継続する移行先への依頼は「次ThreadのCurrent AI」、移行先ではない別Threadへの依頼は「別ThreadのCurrent AI」とする。新しく生成する宛先では、貼付先の解釈が揺れる「このThreadのCurrent AI」を用いない。
@@ -492,9 +508,7 @@ HumanはNext Queryを使う・修正する・保留する・使わないこと�
 
 提示前に、三節の見立て・選んだ接続・依頼文のGoal・対象・宛先・必要な方法・完了条件・Mode、見出し・最終配置・本文全体のコピー境界・fenceの閉じを確認する。依頼本文を提示する場合は、宛先の内外表示と、本文が仕事を依頼している相手の一致も確かめる。必要な表示の欠落や不一致があれば、現在の指示と確認済み資料から解決し、解決できない時は第2.1節に従い、片方を勝手に選んだり、未確定の転送本文をそのまま送れるNext Queryにしたりしない。形成の出来事とHuman評価は[成功事例](references/success-cases/next-query-as-continuation-interface.md)を参照する。共通規定の運用原本は本節であり、事例を第二の指示原本にしない。
 
-判断表（Yes/No表）を出す・読む時だけ、[conventions/decision-answers.md](ai/agents/ai-to-ai-communication/conventions/decision-answers.md)を参照する。起動時の必読ではない。
-
-改善表（実際につまずいた事実から「何を直すか」を決める表）を出す・読む時だけ、[conventions/improve-table.md](ai/agents/ai-to-ai-communication/conventions/improve-table.md)を参照する。判断表は何を許すか、改善表は何を直すか。起動時の必読ではない。
+判断表（Yes/No 表）や改善表を出すとき、表や回答を読むときは、[共通原本 human-decisions.md](ai/agents/ai-to-ai-communication/conventions/human-decisions.md) を参照する。提案ごとに何を許すかは判断表（§3）、実際のつまずきから何を直すかは改善表（§4）で決める。起動時の必読ではない。
 
 <a id="thread-title"></a>
 

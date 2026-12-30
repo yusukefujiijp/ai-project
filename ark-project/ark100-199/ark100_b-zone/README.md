@@ -1,11 +1,11 @@
 ---
 document_id: "ARK100_B_ZONE"
 title: "Ark100 — Ark-Coaching：継続拠点とB-Zoneからの形成"
-version: "v007-human-authorized"
+version: "v008-candidate"
 role: "Ark100 ongoing coaching entry / B-Zone meaning and source-bound formation record"
-status: "Human-adopted shared-source revision / UI naming, settings, receiver understanding and field effects tracked separately"
+status: "Resume guidance pending Human review / UI naming, settings, receiver understanding and field effects tracked separately"
 created: "2026-10-18"
-updated: "2026-11-14"
+updated: "2026-12-29"
 timezone: "Asia/Tokyo"
 repository: "yusukefujiijp/ai-project"
 canonical_branch: "main"
@@ -30,7 +30,7 @@ experience_navigation_patch:
   source_thread: "Ark100:01"
   authority: "Human requested frequent saving of this case and its latest boundary-care feedback"
   scope: "Bounded case-record entry; shared support runtime and INSTRUCTIONS unchanged"
-expected_eof: "EOF::ARK100_B_ZONE::v007-human-authorized"
+expected_eof: "EOF::ARK100_B_ZONE::v008-candidate"
 revision_authority: "Human adopted the six-source design and authorized shared-source updates and verification only on 2026-11-07; names, UI, registration, sending and thread migration excluded"
 design_base_commit: "87f5f17d2f093dd5313964b4205d53b7791918cf"
 revision_base_commit: "77da336ce3d248766a083861f8c510dbaa2a43f1"
@@ -54,6 +54,10 @@ transition_03_to_04_patch:
   base_commit: "ad1d0122a54e07fd8305f66093d13b4563ead139"
   authority: "Human adopted the03→04 plan and authorized scoped preparation, verification and04 delivery/reception"
   boundary: "Keep prior revision authority and02→03 history; no specialist Skill, Project settings, other ownership or reserve change"
+resume_navigation_patch:
+  date: "2026-12-29"
+  authority: "Codex Bot の下書き提案（マージは人間の判断待ち）"
+  scope: "§8をArk100:21のHandoff・Stateへ接続し、05の指定と21の初回読解を当時の履歴として保持。"
 ---
 
 <a id="ark100--b-zone"></a>
@@ -70,7 +74,7 @@ B-Zoneは、この方法が育った重要な形成モデルであり、現在�
 
 共通の対話方法は[Ark-Coaching](../../../skills/ark-coaching/SKILL.md)、利用Queryは[そのREADME](../../../skills/ark-coaching/README.md)、B-Zone固有の支援は[b-zone](../../../skills/b-zone/SKILL.md)が所有する。保存経験の探索・読出しには既存recall-hubと経験原本を使い、本書へ運用本文や経験データを重複して集めない。
 
-Project名「Ark100: Ark-Coaching」、このThreadの名称 `Ark100:02_2026/10/20; "Ark-Coaching: 今ある言葉から、想起と再開へ"` は候補である。確定・UI反映済みとは扱わない。
+2026-11-07時点のProject名「Ark100: Ark-Coaching」とArk100:02の名称 `Ark100:02_2026/10/20; "Ark-Coaching: 今ある言葉から、想起と再開へ"` は候補である。確定・UI反映済みとは扱わない。現在の継続先は[§8](#ark100-resume)へ。
 
 既存住所 `ark-project/ark100-199/ark100_b-zone/` とdocument_id `ARK100_B_ZONE` は保持する。これらは形成時からの安定した参照先であり、現在の相談をB-Zoneに限定する条件ではない。
 
@@ -144,7 +148,7 @@ Human明示のGoalは、**活用中とは別に、未使用の準備済みThread
 
 初期の00・利用用01・予備02という構成は、2026-10-20の準備計画と受入れ記録である。その後、01は実際の独立ケースと経験を持ち、02もHumanの実入力を受け、B-Zone対策からArk-Coachingの形成・運用へ進んだ。初期の「未使用」を現在の状態へ持ち越さない。
 
-今回採用した分担では、00は準備・入口・受入れ・予備の証拠を扱い、01は既存ケースと経験原本を保持し、02は形成文脈を活かした継続相談・想起・再開を支える。02の役割拡張から、01や他Threadの改名・移管・現在状態の変更を作らない。
+2026-11-07の分担では、00は準備・入口・受入れ・予備の証拠を扱い、01は既存ケースと経験原本を保持し、02は形成文脈を活かした継続相談・想起・再開を支えた。02の役割拡張から、01や他Threadの改名・移管・現在状態の変更を作らない。
 
 継続拠点とは、同じ身体状態や同じ案件を永久に維持することではない。継続する意味・Correction・成果と、その時点だけの身体・場所・行動・権限を分け、新しい入力から現在の支援を組み立てる。
 
@@ -549,9 +553,15 @@ Humanは同じArk100 Project内の03→04をTHREAD_CONTINUEとして計画し、
 
 04の確定Titleは保存後に再取得して一致した。03は受入れと活動先切替の後、先頭❤️のみを外し、残りのTitleを保持して再取得確認した。受入れ冒頭のTitle一行コード面は一致したが、この環境ではCopy操作後のクリップボード更新を確認できなかった。詳細は[04 State](ark100-04/state.json)と[03 State](ark100-03/state.json)が所有する。04へのHuman本人の到達・実利用・生活効果は未観測であり、03を閉鎖・退役したとは扱わない。
 
+<a id="ark100-resume"></a>
+
 ## 8. Future AIの再開
 
-2026-11-20時点のHuman指定では、Ark100:05でArk-Coachingを継続する。Ark100:04の復旧と04→06は後続対象から外し、03→04の受入れは当時の履歴として参照する。Ark100で相談を再開する際は、届いた現在の言葉から支援を始める。個別の残件と実行権限は、最新の依頼と担当記録で確認する。後続の有効なHuman指定があれば、その指定を優先する。
+**Ark-Coachingの継続先はArk100:21。** [21 Handoff](ark100-21/handoff.md)が20からの継承と初回の読取順・受入れ条件を定める。[21 State](ark100-21/state.json)の `progress` には2026-12-15の正式受入れと20から21への活動先切替が記録されている。`now` で現在地と保留事項を確認し、受入れを繰り返さず、届いた現在の言葉から支援を始める。個別の残件と実行権限は最新の依頼と担当記録で確認し、後続の有効なHuman指定を優先する。
+
+**初回読解の照合。** [初回受入れ時の本書](https://github.com/yusukefujiijp/ai-project/blob/f0fe0fc2554a4372a2001c69c56606d0eeea6a37/ark-project/ark100-199/ark100_b-zone/README.md)は、21 Handoffの①に記録されたExact EOFと21 Stateの `evidence.receipt.source_blobs_in_read_order[0]` に一致する。現在の本書は自身が宣言するExact EOFまで読み、初回の読解記録や固定Bindingを上書きしない。明示契約との不一致が解消しない場合は[INSTRUCTIONS](INSTRUCTIONS.md)の `FULL_READ_NOT_VERIFIED` に従う。
+
+**履歴（2026-11-20）。** 当時のHuman指定はArk100:05での継続だった。Ark100:04の復旧と04→06は後続対象から外れ、03→04の受入れは当時の記録として残る。
 
 1. 現在のHuman入力・目的・Correction・STOP・権限を受け取る。過去や別Threadの身体・場所・行動を現在へ移さない。
 2. Ark100の一般相談・再開には[Ark-Coaching](../../../skills/ark-coaching/SKILL.md)を使う。B-Zone固有の支援が必要なら、その必須読解を満たして[b-zone](../../../skills/b-zone/SKILL.md)と本書の該当する意味・経験へ接続する。Benefitを除去だけの対象にも美化にも戻さない。
@@ -567,6 +577,6 @@ B-Zoneで育った、想起・開始・切替を支える具体性を保持し�
 
 現在の相談があれば、その相談へ応答する。改訂依頼なら採用内容・差分・権限に沿って進める。共有原本、設定、名称、受け手の理解、実生活効果の未確認を混同せず、初回立ち上げや完了済みのSkill制作を再作業へ戻さない。
 
-この改訂で残る名称・UI設定、予備状況の確認、別管理のB-Zone側Correctionは、現在の依頼と個別の承認から扱う。02→03継続は上記の限定承認と専用記録に従う。共有原本の保存だけを未観測の移行完了や新しい身体Trialの承認にしない。
+名称・UI設定、予備状況の確認、別管理のB-Zone側Correctionは、現在の依頼と個別の承認から扱う。02→03の限定承認と[受入れ記録](#ark100-03-continuation)は当時の履歴として保持する。共有原本の保存だけを未観測の移行完了や新しい身体Trialの承認にしない。
 
-EOF::ARK100_B_ZONE::v007-human-authorized
+EOF::ARK100_B_ZONE::v008-candidate
