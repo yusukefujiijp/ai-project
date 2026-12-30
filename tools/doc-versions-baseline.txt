@@ -1,5 +1,4 @@
 # Existing version/EOF disagreements in live docs: `file -> problem`. Make the three markers agree, then delete the line; do not add lines without the owner approving.
-ark-recall-portal/README.md -> version-mismatch (version v0.2.0, expected_eof v002)
 control-center/ARCHIVE.md -> version-mismatch (version 1.0.0, expected_eof v001)
 control-center/PLAN.md -> version-mismatch (version 1.0.0, expected_eof v001)
 control-center/changes/STR-003-persistent-collaboration-foundation.md -> version-mismatch (version v001-human-authorized, expected_eof v001)
