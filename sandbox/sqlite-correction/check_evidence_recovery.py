@@ -33,7 +33,7 @@ def inspect_candidate(evidence, observation, bundle, reference, expected_metadat
             and all(observation["original_run_py_checks"].values()),
         "candidate_paths_preserved": bundle["review_candidates"] == evidence.EXPECTED_CANDIDATES,
         "records_match_fixed_V2": record_check["matches_reference_records"],
-        "source_metadata_preserved": metadata == expected_metadata and all(
+        "source_metadata_preserved": evidence.json_equal(metadata, expected_metadata) and all(
             ref["input_variant"] == "V2" and ref["input_sha256"] == REQUIRED_V2_SHA256
             for ref in metadata.values()),
         "correction_target_preserved": bundle["correction_id"] == "C1"
@@ -105,7 +105,7 @@ def main():
     snapshot.attach_provenance(initial, args.base_source_commit, transformation)
     normal = initial["evidence_bundle"]
     normal_frozen = encode(normal)
-    expected_metadata = evidence.source_metadata(normal)
+    expected_metadata = evidence.source_metadata(json.loads(normal_frozen))
     initial_check = inspect_candidate(evidence, initial, normal, frozen_reference, expected_metadata)
     require(initial_check["eligible"], "INITIAL_RETRIEVAL_NOT_CONFIRMED; no mutation or recovery")
     stages.append({"stage": "initial_retrieval", "candidate_check": initial_check})
