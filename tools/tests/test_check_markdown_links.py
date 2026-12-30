@@ -33,6 +33,25 @@ class MarkdownLinks(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
+    def test_only_prose_links_survive_fence_boundaries(self):
+        text = (
+            "   ~~~text\n[example](tilde.md)\n~~~text\n[example](trailing-text.md)\n   ~~~~ \t\n"
+            "[before](before.md)\n"
+            "````markdown\n```\n[example](short.md)\n"
+            "~~~~\n[example](other-marker.md)\n````\n"
+            "[after](after.md)\n"
+            "```\n[example](next.md)\n```\n"
+        )
+        problems = self.run_check({"a.md": text})
+        self.assertEqual(problems, [
+            cml.dead_link_message("a.md -> after.md"),
+            cml.dead_link_message("a.md -> before.md"),
+        ])
+
+    def test_inline_markers_do_not_open_a_block_and_unclosed_fence_reaches_eof(self):
+        text = "See ```\n```example```\n[body](live.md)\n~~~\n[example](hidden.md)"
+        self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> live.md")])
+
     def test_image_exclusion_keeps_adjacent_links_and_links_at_start(self):
         text = "[start](a.md)![image](missing.png)[next](b.md)！[fullwidth](c.md)"
         self.assertEqual(cml.LINK.findall(text), ["a.md", "b.md", "c.md"])
