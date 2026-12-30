@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import tempfile
+from collections.abc import Iterator
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -82,18 +83,25 @@ def merged_ranges(ranges: list[LineRange]) -> list[tuple[int, int]]:
     return merged
 
 
+def _reviewer_ranges(record: SourceRecord) -> Iterator[tuple[int, int]]:
+    """Yield contiguous ranges declared by a single reviewer, across marks."""
+    by_reviewer: dict[str, list[LineRange]] = {}
+    for mark in record.read_marks:
+        by_reviewer.setdefault(mark.reviewer, []).extend(mark.ranges)
+    for ranges in by_reviewer.values():
+        yield from merged_ranges(ranges)
+
+
 def read_coverage(record: SourceRecord) -> str:
     if not record.read_marks:
         return "not-declared"
-    ranges = merged_ranges([r for mark in record.read_marks for r in mark.ranges])
-    if record.line_count == 0 or ranges == [(1, record.line_count)]:
+    if record.line_count == 0 or (1, record.line_count) in _reviewer_ranges(record):
         return "full-declared"
     return "partial-declared"
 
 
 def covers(record: SourceRecord, lines: LineRange) -> bool:
-    return any(start <= lines.start <= lines.end <= end for start, end in
-               merged_ranges([r for mark in record.read_marks for r in mark.ranges]))
+    return any(start <= lines.start <= lines.end <= end for start, end in _reviewer_ranges(record))
 
 
 def check_mark(record: SourceRecord, mark: ReadMark) -> None:
