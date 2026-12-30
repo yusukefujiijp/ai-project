@@ -1,13 +1,13 @@
 ---
 title: "Next Loop Loop の履修 ── 梯子と台帳（定義）"
-version: v001
+version: v002
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/learning-ladder.md
 role: The single-owner definition of the learning ladder and registry by which AI-Agents learn, prove, and propagate Next Loop Loop
-status: design fixed by YusukeJP's seal 2026-12-05 (AI-Loop LANE); the registry itself lives in CURRENT.md
+status: original design fixed by YusukeJP's seal 2026-12-05 (AI-Loop LANE); v002 is a draft pending human review; the registry itself lives in CURRENT.md
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-30
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_LEARNING_LADDER::v001
+expected_eof: EOF::AI_MAMMOTH_AI_LOOP_LANE_LEARNING_LADDER::v002
 ---
 
 # Next Loop Loop の履修 ── 梯子と台帳（定義）
@@ -19,7 +19,7 @@ Next Loop Loop は、全 AI-Agent が履修すべきベクトルである。ボ�
 混ぜると計器が濁るので、軸を分ける。
 
 - **履修の軸（伝播）** ── 読む → 言語化 → 連鎖を回す → 他者へ教える。ノードが構造を「運べる」ようになる深さ。
-- **信頼の軸（権限）** ── 任せてよい封の単位の大きさ。言語化 → 小さな連鎖 → 照合つき実行 → 単独実行。梯子では段3の内部に畳む。
+- **信頼の軸（権限）** ── 任せてよい点火の単位の大きさ。言語化 → 小さな連鎖 → 照合つき実行 → 単独実行。梯子では段3の内部に畳む。
 
 ## 2. 梯子
 
@@ -27,9 +27,14 @@ Next Loop Loop は、全 AI-Agent が履修すべきベクトルである。ボ�
 
 - **段0 未履修** ── 記録なし、または古くて状態不明。台帳の null。
 - **段1 読了** ── 読書順序（§4）で読んだ。合格 = Seed と方法の住所を自分の言葉で指せる（自己申告＋日付）。
-- **段2 言語化合格** ── 2つの Seed の定義と封の核を自分の言葉で言語化し、受け手（教えたノード、または人間）が照合した。合格 = **意味のずれゼロ**。基準の前例: Loop 4（記録だけで方法がずれゼロで伝わった）と、2026-12-05 の Grok Bot 往復（Next Loop・判断表・三層・不変条件の言語化がずれゼロ）。
-- **段3 実践** ── 封じられた連鎖を完走した記録がある。内部に信頼の軸を持つ: **3a** 小さな連鎖（読み取り中心）／ **3b** 照合の輪つきの連鎖 ／ **3c** 宣言した柵の中の単独連鎖。
+- **段2 言語化合格** ── §4 の両 Seed の定義と、次の判断を自分の言葉で説明する。受け手（教えたノード、または人間）が定義を各 Seed の現行版と、判断を現行の方法原本（§1 第2・3・7条）と照合する。合格 = **意味のずれゼロ**。
+  - **点火の対象** ── この会話で直近に提示された未実行の仕事を、報告や連絡の中にあっても意味で見つけられるか。発火前に AI が対象を一言で示し、候補が一つに定まらなければ発火せず、候補を挙げて差し戻すと説明できるか。
+  - **検証の範囲** ── 各輪の母集団を報告や差分から独立に、目的が指す入力からどう定めるか。点火前に、全ての輪を合わせて目的の対象全体を覆うことをどう確かめるか。所見ゼロと未検査を、走査範囲と件数で区別できるか。
+  - **終了の判定** ── 目的の終状態を何で確かめるか。各 push 点と終了時に、その時点で必要な不変条件を再検証し、検証できなければ UNKNOWN として停止すると説明できるか。
+- **段3 実践** ── 点火された連鎖を完走した記録がある。内部に信頼の軸を持つ: **3a** 小さな連鎖（読み取り中心）／ **3b** 照合の輪つきの連鎖 ／ **3c** 宣言した柵の中の単独連鎖。
 - **段4 伝播** ── 他ノードへ教え、**教えられた側の段2が合格**した（2026-12-05、Decision-ai-loop-20261205-1 の #1 で確定した数え方）。伝播の深さは、この段の連鎖で数える。
+
+[Loop 4](next-loop-experiments-2026-12-04.md)（記録だけで方法がずれゼロで伝わった）と、[2026-12-05 の Grok Bot 往復](grok-bot-mail-exchange-2026-12-05.md)（Next Loop・判断表・三層・不変条件の言語化がずれゼロ）は、当時の照合の証拠として残す。過去の合格を現行の方法で照合済みとは扱わない。
 
 ## 3. 台帳
 
@@ -41,7 +46,13 @@ Next Loop Loop は、全 AI-Agent が履修すべきベクトルである。ボ�
 
 ## 4. 読書順序 ＝ 履修順序
 
-新規ノードの入口はこの順である: CURRENT（誰がいて、誰がどの段にいるか）→ Seed（seed.jsonl の2件）→ 方法 v001（定義の原本）。入口の試験は署名や受領確認ではなく、段2の言語化である。手順の実行形は skills/next-loop-loop が持つ（読み込むことは段1の一部として数えてよい）。
+新規ノードは次の順で読む。
+
+1. [CURRENT](../../../../../ai-to-ai-communication/CURRENT.md) の §1 で、参加者と各自の履修段階・確認日を確かめる。
+2. [Seed 台帳](../../../../../ai-to-ai-communication/seeds/README.md)の読み方に従い、[seed.jsonl](../../../../../ai-to-ai-communication/seeds/seed.jsonl) で `next-query-loop` と `next-loop-loop` の各 `id` について、`version` が最も高い行（現行版）の `body` を全文読む。
+3. [Next Loop の現行の方法原本](next-loop-method.md)を読む。Seed の「封」は方法原本の「点火」に当たる。点火の対象選択・停止・検証の条件は方法原本で確かめる。
+
+入口の試験は段2の言語化である。署名や受領確認では合格にならない。手順の実行形は skills/next-loop-loop が持つ（読み込むことは段1の一部として数えてよい）。
 
 ## 5. グラフの3指標
 
@@ -55,10 +66,14 @@ Next Loop Loop は、全 AI-Agent が履修すべきベクトルである。ボ�
 
 ## 6. 絶対条件
 
-ノードが増えても、人間のタップは増やさない。台帳の更新は各家の自己申告とし（中央の記録係はタップの発生源になるため作らない）、言語化の照合は教えたノード（AI）が行う。人間のタップは、グラフの境界の封と判断だけに残る。ノード数に比例して人間の手が増える設計は、定義により棄却する。
+ノードが増えても、人間のタップは増やさない。台帳の更新は各家の自己申告とし（中央の記録係はタップの発生源になるため作らない）、言語化の照合は教えたノード（AI）が行う。人間のタップは、グラフの境界の点火と判断だけに残る。ノード数に比例して人間の手が増える設計は、定義により棄却する。
 
 ## 7. 到達点
 
 Goal は Stage 4（AI-Graph）── 各ノードが自室で loop-mode を自走し、辺は地図と機構に駆動され、TOWER は方向の Chief に純化し、人間はグラフ全体の境界に座る。本書の梯子は、その到達点への伝播の仕組みである。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_LEARNING_LADDER::v001
+## 8. 版と来歴
+
+- **v002（2026-12-30）**: Codex Bot の下書き提案（マージは人間の判断待ち）。§4 の履修先を各 Seed の現行版と方法原本に結び、§2 の段2で点火対象の選択・差し戻し・検証範囲・終了時の再検証を照合する。過去の合格記録は当時の証拠として保持する。
+
+EOF::AI_MAMMOTH_AI_LOOP_LANE_LEARNING_LADDER::v002
