@@ -1,26 +1,27 @@
 ---
 title: "仕様 002 ── 憲章は README に内包する（LANE.md の廃止）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/github-lane/standards/002_charter-inside-readme.md"
-role: "Composition standard owned by the GitHub LANE: a lane house keeps one root document — its README, with the charter as a section inside it"
+role: "Composition standard owned by the GitHub LANE: the house README is the sole entrance and contains the lane charter"
 status: "active / established 2026-11-15 on YusukeJP's decision (KISS), superseding the GitHub LANE's own earlier recommendation to keep LANE.md separate"
 created: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_STD002::v001"
+expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_STD002::v002"
 ---
 
 # 仕様 002 ── 憲章は README に内包する
 
 ## 1. 規範
 
-レーンの**家**は、その直下に置く文書を `README.md` **1点だけ**とする。憲章は、独立した `LANE.md` としては置かず、その README の中の「憲章」の節として**内包**する。
+レーンの**家**は、入口と憲章を直下の `README.md` **1点にまとめる**。憲章はその中の節として**内包**し、独立した `LANE.md` は置かない。
 
 - README の入口の節 ── その家は何か、中身への案内、所有へのポインタ（仕様001の最小形）。
-- README の憲章の節 ── 役割、仕事の作法、境界、読み順、現在地。
-- ファイルは1つ、節ごとに責任は1つ。入口と憲章の二重持ち（同じ役割を2ファイルに書くこと）をしない。
+- README の憲章の節 ── 役割、仕事の作法、境界、読み順、現在地。復旧本文を別に持つ家では、役割と境界を「憲章（要約）」に示し、再開手順の詳細は復旧本文に委ねてよい。
 
-棚フォルダ（家の中の diagnoses/、standards/、cases/ など）は、従来どおり README（入口）のみを持ち、憲章は持たない。
+入口と憲章を他の文書に重ねて持たない。直下に置くレーン固有の正本・復旧本文の条件は、[仕様004](004_lane-house-form.md) §1 第2条に従う。
+
+棚フォルダ（家の中の diagnoses/、standards/、cases/ など）の README は入口を担い、憲章は持たない。
 
 ## 2. 根拠
 
@@ -43,4 +44,10 @@ GitHub LANE の構図診断は、走査のたびに次を数えて報告する�
 
 - 独立した `LANE.md` の残存数と、その住所（追随の完了まで、残存は「未移行」として記録され、違反とは呼ばない ── 移行は各部の作法による）。
 
-EOF::AI_MAMMOTH_GITHUB_LANE_STD002::v001
+直下の文書が複数ある場合は、[仕様004](004_lane-house-form.md) §3 に従って各文書の役割と README の宣言を照合する。
+
+## 6. 来歴
+
+- v002（2026-12-29）：1点にまとめる対象を入口と憲章に限定し、追加文書の診断を仕様004へつないだ。Codex Bot の下書き提案（マージは人間の判断待ち）
+
+EOF::AI_MAMMOTH_GITHUB_LANE_STD002::v002
