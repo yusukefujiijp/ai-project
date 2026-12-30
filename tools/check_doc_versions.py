@@ -26,6 +26,7 @@ Existing mismatches live in tools/doc-versions-baseline.txt as "file -> problem"
 mismatch fails. A baseline line that no longer occurs also fails, so the file only shrinks.
 Fix a legacy mismatch by moving the document to the versionless form:
   python3 tools/check_doc_versions.py --fix <file>
+Only complete markers are rewritten. Ambiguous inputs are reported and left untouched.
 
 One-way ratchet for versioned EOF markers (tools/versioned-eof-baseline.txt):
   versioned-eof  a live .md file has a versioned expected_eof, or a
@@ -54,7 +55,13 @@ FROZEN = ("__archives/", "ark-project/")
 TOKEN = re.compile(r"(?:::|_EOF_)([^:]+)$")
 VERSION = re.compile(r"v\d")
 HTML_COMMENT = re.compile(r"^<!--\s*(.*?)\s*-->$")
-EXPECTED_LINE = re.compile(r"^(expected_eof:[ \t]*)(.*?)([ \t]*)$")
+FENCE = re.compile(r"^---(?:[ \t]+#.*)?[ \t]*\r?$", re.M)
+EXPECTED_KEY = re.compile(r"""(?:^|[{,])[ \t]*["']?expected_eof["']?[ \t]*:""")
+# The ratchet flags any v-digit prefix. Editing requires a complete, known spelling.
+VERSIONED_MARKER = re.compile(
+    r"(?:(?:EOF|END)::[A-Za-z0-9_.-]+(?:::[A-Za-z0-9_.-]+)*::|[A-Za-z0-9_.-]+_EOF_)"
+    r"(?P<version>v[0-9]+(?:\.[0-9]+)*(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?)"
+)
 GUIDANCE = "新規・更新は版数なし EOF::名前 を推奨"
 FIX_HINT = "strip the version suffix to use versionless EOF::NAME (run: python3 tools/check_doc_versions.py --fix <file>)"
 VERSIONED_BASELINE = "tools/versioned-eof-baseline.txt"
@@ -66,20 +73,23 @@ def tracked_files(root: Path) -> list[str]:
 
 
 def front_matter(text: str) -> str | None:
-    if not text.startswith("---\n"):
+    text = text.removeprefix("\ufeff")
+    start = FENCE.match(text)
+    if not start:
         return None
-    end = text.find("\n---", 3)
-    return text[4:end] if end >= 0 else None
+    end = FENCE.search(text, start.end() + 1)
+    return text[start.end() + 1:end.start()].rstrip("\r\n") if end else None
 
 
 def field(block: str, key: str) -> str | None:
-    m = re.search(rf"^{key}:[ \t]*(.*?)[ \t]*$", block, re.M)
+    m = re.search(rf"^{key}:[ \t]*(.*?)[ \t]*\r?$", block, re.M)
     if not m:
         return None
     value = m.group(1)
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-        value = value[1:-1]
-    return value
+    if value.startswith(('"', "'")):
+        quoted = re.fullmatch(r"""(["'])(.*?)\1(?:[ \t]+#.*)?""", value)
+        return quoted.group(2) if quoted else value
+    return re.split(r"[ \t]+#", value, maxsplit=1)[0]
 
 
 def version_token(expected: str) -> str:
@@ -101,14 +111,14 @@ def is_eof_marker(line: str) -> bool:
 
 def strip_version(marker: str) -> str:
     """The marker without its version suffix; unchanged when it carries no version."""
-    m = HTML_COMMENT.match(marker)
-    if m:
-        return marker[: m.start(1)] + strip_version(m.group(1)) + marker[m.end(1):]
-    token = version_token(marker)
-    if not token:
+    comment = HTML_COMMENT.fullmatch(marker)
+    body = comment.group(1) if comment else marker
+    match = VERSIONED_MARKER.fullmatch(body)
+    if not match:
         return marker
-    head = marker[: len(marker) - len(token)]
-    return head[:-2] if head.endswith("::") else head[:-1]
+    head = body[:match.start("version")]
+    name = head[:-2] if head.endswith("::") else head[:-1]
+    return marker[:comment.start(1)] + name + marker[comment.end(1):] if comment else name
 
 
 def trailing_index(lines: list[str]) -> int | None:
@@ -205,6 +215,50 @@ def check(root: Path, baseline: Path, versioned_baseline: Path | None = None) ->
     return problems
 
 
+def expected_line(block: str) -> int | None:
+    """Locate one simple declaration. Unsupported YAML must not look like an absent key."""
+    index = None
+    previous = None
+    for i, line in enumerate(block.split("\n"), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if index is not None and previous == index and line.startswith((" ", "\t")):
+            raise ValueError("multiline expected_eof declaration")
+        if EXPECTED_KEY.search(line):
+            if index is not None or not line.startswith("expected_eof:"):
+                raise ValueError("duplicate or unsupported expected_eof declaration")
+            index = i
+        previous = i
+    return index
+
+
+def migrate(text: str) -> str:
+    """Validate both markers before returning any edits, preserving the original lines."""
+    lines = text.split("\n")
+    block = front_matter(text)
+    if block is None and FENCE.match(text.removeprefix("\ufeff")):
+        raise ValueError("unterminated front matter")
+    i = expected_line(block or "")
+
+    t = trailing_index(lines)
+    if t is None:
+        return text
+    last = lines[t].strip()
+    new_last = strip_version(last)
+    if is_eof_marker(last) and version_token(marker_body(new_last)):
+        raise ValueError("ambiguous trailing EOF marker")
+    if i is not None:
+        expected = field(lines[i], "expected_eof")
+        if not expected:
+            raise ValueError("unsupported expected_eof declaration")
+        new_expected = strip_version(expected)
+        if new_expected != new_last or not is_eof_marker(new_expected):
+            raise ValueError("expected_eof and trailing EOF marker cannot be matched")
+        lines[i] = lines[i].replace(expected, new_expected, 1)
+    lines[t] = lines[t].replace(last, new_last, 1)
+    return "\n".join(lines)
+
+
 def fix(root: Path, paths: list[str]) -> int:
     status = 0
     for raw in paths:
@@ -222,40 +276,16 @@ def fix(root: Path, paths: list[str]) -> int:
             print(f"doc-versions: --fix: no such file {raw}")
             status = 1
             continue
-        text = full.read_bytes().decode("utf-8")
-        lines = text.split("\n")
-        block = front_matter(text)
-        changed = False
-        if block is not None:
-            fm_end = text.find("\n---", 3)
-            fm_lines = text[:fm_end].count("\n") + 1
-            for i in range(1, min(fm_lines, len(lines))):
-                m = EXPECTED_LINE.match(lines[i].rstrip("\r"))
-                if not m:
-                    continue
-                value = m.group(2)
-                quote = value[0] if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'" else ""
-                inner = value[1:-1] if quote else value
-                stripped = strip_version(inner)
-                if stripped != inner:
-                    cr = "\r" if lines[i].endswith("\r") else ""
-                    lines[i] = f"{m.group(1)}{quote}{stripped}{quote}{m.group(3)}{cr}"
-                    changed = True
-                break
-        t = trailing_index(lines)
-        if t is not None:
-            line = lines[t]
-            cr = "\r" if line.endswith("\r") else ""
-            core = line.rstrip("\r")
-            body = core.strip()
-            if is_eof_marker(body):
-                stripped = strip_version(body)
-                if stripped != body:
-                    start = core.index(body)
-                    lines[t] = core[:start] + stripped + core[start + len(body):] + cr
-                    changed = True
+        try:
+            text = full.read_bytes().decode("utf-8")
+            updated = migrate(text)
+        except ValueError as exc:
+            print(f"doc-versions: --fix {rel}: skipped ({exc})")
+            status = 1
+            continue
+        changed = updated != text
         if changed:
-            full.write_bytes("\n".join(lines).encode("utf-8"))
+            full.write_bytes(updated.encode("utf-8"))
         print(f"doc-versions: --fix {rel}: {'updated' if changed else 'no change'}")
     return status
 
