@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v001"
+version: "v002"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -33,7 +33,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - 指示を受けたら、台帳 `/workspace/crew-logs/ledger.json`（`open_orders`・`running_workers`・`failures_unreported`）に載せ、働き手を選んで起動し、時間切れ（目安30分、指示に期限があればそちら）を付けて見守り、終わったら台帳から外して閉じる
 - 成果物は、下書き PR か記録ファイル（`/workspace/crew-logs/<カードID>/`）に残す
-- Chief Bot へは完了・失敗の1行だけを返す。急ぎの指示だけは、すぐ知らせる
+- 完了・失敗の報告は 12:00・18:00 の照合を待たず、終わったらすぐ Chief Bot に渡す（待ち時間がボトルネックになるため、2026-12-30 09:16 本人の指示）
 - 照合は Chief Bot が 12:00 と 18:00（JST）にまとめて行う
 
 ## 臨時の働き手の選び方
@@ -96,5 +96,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は、必ず人のカードで決めてからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v002（2026-12-30）: 完了・失敗の報告は 12:00・18:00 の照合を待たず、終わったらすぐ Chief Bot に渡す、にそろえた（2026-12-30 09:16 本人の指示）。
 
 EOF::ARK_GROK_BOT_CREW

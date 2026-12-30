@@ -1,11 +1,11 @@
 ---
 title: "Grok Bot — Ark Projectチームの復元入口"
 canonical_path: "ai/agents/grok-bot/README.md"
-version: "v003"
+version: "v004"
 created: "2026-12-01"
-updated: "2026-12-29"
+updated: "2026-12-30"
 role: "Grok Bot team save/restore after unexpected box reset"
-expected_eof: "EOF::ARK_GROK_BOT_HOME::v003"
+expected_eof: "EOF::ARK_GROK_BOT_HOME::v004"
 ---
 
 # Grok Bot
@@ -38,6 +38,7 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 | [charter.md](charter.md) | チーム憲章（現行ルールと変更履歴） |
 | [state.md](state.md) | いまの状態（公開してよいことだけ） |
 | [bots/](bots/) | Botごとの役割と操作できる範囲 |
+| `crew/` | Crew Bot の控え：働き方の決まり・巡回・台帳ひな形・作業記録 |
 | [routines/meeting.md](routines/meeting.md) | 毎日18:00の会議の運び |
 | [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
 | [references/success-cases/](references/success-cases/README.md) | Grok Botチームの成功事例（想定内化 ほか） |
@@ -63,4 +64,6 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 
 改訂 v003（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。復元手順とファイル一覧のリンクを `bots/` に直し、担当と稼働状態を確認してから自分の役割文書を読む手順を明記した。
 
-EOF::ARK_GROK_BOT_HOME::v003
+改訂 v004（2026-12-30）: ファイル一覧に `crew/`（Crew Bot の控え：働き方の決まり・巡回・台帳ひな形・作業記録）を足した。`crew/` は main にまだ無いので、リンク切れにならないよう文字で書いた。
+
+EOF::ARK_GROK_BOT_HOME::v004
