@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/crew/rules.md"
-version: "v001"
+version: "v002"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW_RULES"
@@ -57,6 +57,16 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 2. 調べもの・文書づくり：自分のサブエージェント
 3. ウェブ画面の操作：自分のブラウザ係（同時に1つだけ）
 
+## 仕分けの決まり（案A「Grok は決め、Codex が手を動かす」、2026-12-30）
+
+- 正本は [bots/crew.md](../bots/crew.md) の「仕分けの決まり」。ここはその控え
+- テスト、コードの修正、リポジトリ横断の検索、リポジトリ内の文書の下書きは Codex。Crew Bot が `/workspace/codex-bot/runner.py` を `--jobs <box 上の jobs.json>` で直接起動する。調べるだけは `--mode audit`、直すのは `--mode fix`（下書き PR まで）
+- Web や X の調べもの、ブラウザの操作、判断、Grok の接続が要る仕事は Grok（サブエージェント・ブラウザ係）
+- 起動の前に `runner.py --usage` を見て、使用量が多ければ Grok。`/workspace/codex-bot/state/runner.lock` の排他ロックで使用中（12:21〜18:00 の自動巡回など）なら、その仕事は Grok
+- ChatGPT 側の枠は、Codex Bot の定時パトロールを優先する
+- 台帳の各指示と働き手に `executor: codex|grok` を書く
+- 2026-12-30 から次の CREW 5件で試し、終わったら Codex と Grok の割合と出来を Chief Bot に1行で報告する
+
 ## ブレーキと失敗
 
 - Grok 側の週次使用量が 90% 以上なら、新しい指示を受けずに `CREW-FAIL｜…｜使用量` で返す。急ぎの指示だけは Chief Bot の判断で例外にできる
@@ -70,5 +80,7 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - マージ、下書き PR をレビュー待ちに上げること、`main` への直接 push
 - 定時の整理整頓パトロール（Codex Bot）、緊急会議の記録（Scribe Bot）、運用監査（Kaizen Bot）
 - 外部への送信や公開、購入。他の Bot への変更依頼
+
+改訂 v002（2026-12-30）: 案Aの仕分けの決まり（Codex か Grok か、`--usage` と `runner.lock`、台帳の `executor`、5件の試行）を控えとして足した（カード t537s2804・t537s2808）。
 
 EOF::ARK_GROK_BOT_CREW_RULES
