@@ -25,7 +25,7 @@ A line is a citation when all of these hold:
 A token equal to the file's own version still counts: another document often
 carries the same number, and bumping the file's own version must not turn an
 old citation into a new finding. Fenced blocks are scanned too, because paste
-queries quote versions as well.
+queries quote versions as well. Headings inside them do not start or end history.
 
 Existing citations live in tools/version-citations-baseline.txt as
 "file -> cited versions | line text". A new citation fails. A baseline line that
@@ -42,6 +42,11 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+if __package__:
+    from .markdown_fences import mark_fences
+else:
+    from markdown_fences import mark_fences
 
 MUSE = "ai/agents/muse/"
 HISTORICAL = ("__archives/", "records/", "ark-project/", "control-center/changes/", "artifacts/", "handoff", "dialogue", "migration_")
@@ -82,9 +87,9 @@ def citations_in(text: str) -> list[tuple[int, list[str], str]]:
     found = []
     in_history = False
     history_level = 0
-    for n in range(body_start(lines), len(lines)):
-        line = lines[n]
-        h = re.match(r"^(#+)\s*(.*)", line) if line.startswith("#") else None
+    start = body_start(lines)
+    for n, (line, fenced) in enumerate(mark_fences(lines[start:]), start):
+        h = re.match(r"^(#+)\s*(.*)", line) if not fenced and line.startswith("#") else None
         if h:
             level = len(h.group(1))
             if in_history and level <= history_level:
