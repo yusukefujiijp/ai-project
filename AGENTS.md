@@ -1,7 +1,7 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.26-candidate"
+version: "v004.27-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-30: 第6.2節の判断表・改善表の参照先を、統合後の共通原本 human-decisions.md に変更（#96）。起動時の必読範囲は維持。"
   - "2026-12-30: 第5.1節に、開いている PR が触るファイルには手を出さない先着優先、PR タイトルでの担当の見分け、依頼文に PR 番号の範囲を決め打ちしないこと、Chief Bot が GitHub で突き合わせることを追加（YusukeJP 本人の Yes、2026-12-30 07:59 JST）。"
   - "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。第5.1節に、書き込み前に共通のPR規約と外部AI向け案内を確認する手順を追加。"
   - "2026-12-29: 第6.2節に、タップカードが使えるときは Next Query をカードの選択肢（推奨を先頭）で示し、カードが使えないときだけコピー用コードブロックを使う規則を1段落追加（Decision-kaizen-20261229-5）。三節構成とコピー範囲の定義は変えない。"
@@ -503,9 +504,7 @@ HumanはNext Queryを使う・修正する・保留する・使わないこと�
 
 提示前に、三節の見立て・選んだ接続・依頼文のGoal・対象・宛先・必要な方法・完了条件・Mode、見出し・最終配置・本文全体のコピー境界・fenceの閉じを確認する。依頼本文を提示する場合は、宛先の内外表示と、本文が仕事を依頼している相手の一致も確かめる。必要な表示の欠落や不一致があれば、現在の指示と確認済み資料から解決し、解決できない時は第2.1節に従い、片方を勝手に選んだり、未確定の転送本文をそのまま送れるNext Queryにしたりしない。形成の出来事とHuman評価は[成功事例](references/success-cases/next-query-as-continuation-interface.md)を参照する。共通規定の運用原本は本節であり、事例を第二の指示原本にしない。
 
-判断表（Yes/No表）を出す・読む時だけ、[conventions/decision-answers.md](ai/agents/ai-to-ai-communication/conventions/decision-answers.md)を参照する。起動時の必読ではない。
-
-改善表（実際につまずいた事実から「何を直すか」を決める表）を出す・読む時だけ、[conventions/improve-table.md](ai/agents/ai-to-ai-communication/conventions/improve-table.md)を参照する。判断表は何を許すか、改善表は何を直すか。起動時の必読ではない。
+判断表（Yes/No 表）や改善表を出すとき、表や回答を読むときは、[共通原本 human-decisions.md](ai/agents/ai-to-ai-communication/conventions/human-decisions.md) を参照する。提案ごとに何を許すかは判断表（§3）、実際のつまずきから何を直すかは改善表（§4）で決める。起動時の必読ではない。
 
 <a id="thread-title"></a>
 
