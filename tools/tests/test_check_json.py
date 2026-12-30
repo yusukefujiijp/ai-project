@@ -1,23 +1,130 @@
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_json as cj  # noqa: E402
 
 
-def repo(files: dict[str, str]) -> tempfile.TemporaryDirectory:
+def repo(files: dict[str, str], *, use_git: bool = True) -> tempfile.TemporaryDirectory:
     tmp = tempfile.TemporaryDirectory()
     root = Path(tmp.name)
     for rel, content in files.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    if use_git:
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
     return tmp
+
+
+DAY = "records/2026/12/2026-12-31.jsonl"
+NEXT_DAY = "records/2027/01/2027-01-01.jsonl"
+FIRST_ID = "10000000-0000-4000-8000-00000000000a"
+SECOND_ID = "10000000-0000-4000-8000-00000000000b"
+MIDNIGHT = "2026-12-31T15:00:00Z"
+
+
+def activity(**changes) -> dict:
+    return {
+        "schema_version": 1,
+        "id": FIRST_ID,
+        "recorded_at": "2026-12-31T14:59:59Z",
+        "recorded_by": "test",
+        "summary": "Checked a sample.",
+        "sources": [{"locator": "example:sample", "supports": "sample result"}],
+        **changes,
+    }
+
+
+def jsonl(*rows) -> str:
+    return "".join(json.dumps(row) + "\n" for row in rows)
+
+
+class ActivityRecords(unittest.TestCase):
+    def test_only_daily_paths_require_activity_objects(self):
+        raw = jsonl({}, [], None).encode()
+        for rel in ("other/2026/12/2026-12-31.jsonl", "records/2026/12/notes.jsonl"):
+            self.assertEqual(cj.problems_in(rel, raw + b"\n"), [])
+        problems = cj.problems_in(DAY, raw)
+        for line in (1, 2, 3):
+            self.assertTrue(any(p.startswith(f"{DAY}:{line}:") for p in problems), problems)
+
+    def test_required_fields_and_types(self):
+        for field in activity():
+            with self.subTest(missing=field):
+                row = activity()
+                del row[field]
+                (problem,) = cj.problems_in(DAY, jsonl(row).encode())
+                self.assertIn(field, problem)
+        for field, invalid in {
+            "schema_version": [True, 1.0, "1", 2],
+            "id": [[], FIRST_ID.upper(), FIRST_ID.replace("-", ""), "bad"],
+            "recorded_at": [
+                None, "2026-02-29T00:00:00Z", "2026-12-31T1:00:00Z",
+                "2026-12-31T00:00:00+00:00", "2026-12-31T00:00:00.000Z",
+            ],
+            "recorded_by": [1, "  "],
+            "summary": [False, "\t"],
+            "sources": [
+                {}, [], ["text"], [{}], [{"locator": "x", "supports": 1}],
+                [activity()["sources"][0], {"locator": " ", "supports": "result"}],
+            ],
+        }.items():
+            for value in invalid:
+                with self.subTest(field=field, value=value):
+                    problems = cj.problems_in(DAY, jsonl(activity(**{field: value})).encode())
+                    self.assertTrue(any(field in p for p in problems), problems)
+
+    def test_tokyo_midnight_changes_file_and_directories(self):
+        before = jsonl(activity(extra={"preserved": True})).encode()
+        after = jsonl(activity(recorded_at=MIDNIGHT)).encode()
+        self.assertEqual(cj.problems_in(DAY, before), [])
+        self.assertEqual(cj.problems_in(NEXT_DAY, after), [])
+        for rel in (DAY, "records/2026/12/2027-01-01.jsonl"):
+            (problem,) = cj.problems_in(rel, after)
+            self.assertIn(NEXT_DAY, problem)
+            self.assertIn("recorded_at", problem)
+
+    def test_daily_lines_keep_syntax_checks_and_require_lf(self):
+        good = jsonl(activity()).encode()
+        for raw in (good.rstrip(), good + b"\n", good.replace(b"\n", b"\r\n"), b""):
+            with self.subTest(raw=raw):
+                self.assertTrue(cj.problems_in(DAY, raw))
+        problems = cj.problems_in(DAY, good + b'{"a":1,"a":2}\nNaN\n')
+        self.assertEqual([p.split(": ")[0] for p in problems], [f"{DAY}:2", f"{DAY}:3"])
+
+    def test_same_day_duplicate_and_correction_targets(self):
+        first = activity()
+        (problem,) = cj.problems_in(DAY, jsonl(first, first).encode())
+        self.assertTrue(problem.startswith(f"{DAY}:2:"))
+        self.assertIn(f"{DAY}:1", problem)
+        correction = activity(id=SECOND_ID, corrects=FIRST_ID)
+        self.assertEqual(cj.problems_in(DAY, jsonl(first, correction).encode()), [])
+        for target in (None, [], "bad", FIRST_ID, SECOND_ID):
+            with self.subTest(target=target):
+                (problem,) = cj.problems_in(DAY, jsonl(activity(corrects=target)).encode())
+                self.assertIn("corrects", problem)
+
+    def test_cross_day_duplicates_and_corrections(self):
+        files = {DAY: jsonl(activity()), NEXT_DAY: jsonl(activity(recorded_at=MIDNIGHT))}
+        with repo(files, use_git=False) as tmp, patch.object(cj, "tracked_json", return_value=sorted(files)):
+            root = Path(tmp)
+            (problem,) = cj.check(root)
+            self.assertTrue(problem.startswith(f"{NEXT_DAY}:1:"))
+            self.assertIn(f"{DAY}:1", problem)
+            correction = activity(id=SECOND_ID, recorded_at=MIDNIGHT, corrects=FIRST_ID)
+            (root / NEXT_DAY).write_text(jsonl(correction), encoding="utf-8")
+            (problem,) = cj.check(root)
+            self.assertIn("sources", problem)
+            correction["sources"][0]["locator"] = DAY + "#L1"
+            (root / NEXT_DAY).write_text(jsonl(correction), encoding="utf-8")
+            self.assertEqual(cj.check(root), [])
 
 
 class CheckJson(unittest.TestCase):

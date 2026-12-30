@@ -52,33 +52,36 @@ def stale_claims(root: Path) -> dict[tuple[str, str, str], str]:
     control = "ai/agents/muse/CONTROL.md"
     row = next(
         (l for l in (root / control).read_text(encoding="utf-8").splitlines() if l.startswith("| 経験の基盤")),
-        None,
+        "",
     )
-    claimed = re.search(r"feedback (\d+)／lessons (\d+)／success-cases (\d+)", row or "")
-    if not claimed and POINTER.search(row or ""):
-        pass
-    elif not claimed:
+    # The pointer permits omitted counts. Every explicit count still has to match.
+    claims = {pillar: re.findall(rf"(?<![A-Za-z0-9_-]){pillar}\s*(\d+)", row) for pillar in PILLARS}
+    if not all(claims.values()) and not POINTER.search(row):
         problems[(control, "sentence-missing", "")] = f"{control}: the 経験の基盤 row states neither 'feedback N／lessons N／success-cases N' nor the pointer '件数の原本は各 .jsonl ファイル'; update tools/check_count_claims.py"
-    else:
-        for pillar, said in zip(PILLARS, map(int, claimed.groups())):
-            actual = jsonl_records(root / PILLAR_DIR / pillar / f"{pillar}.jsonl")
+    for pillar, counts in claims.items():
+        if not counts:
+            continue
+        actual = jsonl_records(root / PILLAR_DIR / pillar / f"{pillar}.jsonl")
+        for said in map(int, counts):
             if said != actual:
                 problems[(control, pillar, str(said))] = f"{control}: states {pillar} {said} but {PILLAR_DIR}/{pillar}/{pillar}.jsonl has {actual} records; change the number or replace it with a pointer"
 
     hub = "skills/README.md"
     text = (root / hub).read_text(encoding="utf-8")
     section = text.partition("## 2. Available skills")[2].split("\n## ", 1)[0]
-    stated = re.search(r"掲載する共有Skillは(\d+)件([^。\n]*)", section)
-    if not stated:
+    # Keep breakdowns scoped to the count sentences, away from table descriptions.
+    sentences = "\n".join(re.findall(r"掲載する共有Skillは[^。\n]*", section))
+    totals = re.findall(r"掲載する共有Skillは\s*(\d+)\s*件", sentences)
+    if not totals:
         problems[(hub, "sentence-missing", "")] = f"{hub}: the '掲載する共有Skillは N件' sentence is gone; update tools/check_count_claims.py"
-    else:
-        active, legacy = hub_skill_counts(section)
-        total = active + legacy
-        if int(stated.group(1)) != total:
-            problems[(hub, "skills", stated.group(1))] = f"{hub}: states {stated.group(1)} skills but the §2 table links {total}; change the number or replace it with a pointer"
-        for label, actual in (("現用", active), (LEGACY_GUIDE, legacy)):
-            claim = re.search(rf"{label}(\d+)件", stated.group(2))
-            if claim and int(claim.group(1)) != actual:
+    active, legacy = hub_skill_counts(section)
+    total = active + legacy
+    for stated in totals:
+        if int(stated) != total:
+            problems[(hub, "skills", stated)] = f"{hub}: states {stated} skills but the §2 table links {total}; change the number or replace it with a pointer"
+    for label, actual in (("現用", active), (LEGACY_GUIDE, legacy)):
+        for claim in re.finditer(rf"{label}\s*(\d+)\s*件", sentences):
+            if int(claim.group(1)) != actual:
                 problems[(hub, label, claim.group(1))] = (
                     f"{hub}: states {claim.group()} but the §2 table has {label}{actual}件"
                 )

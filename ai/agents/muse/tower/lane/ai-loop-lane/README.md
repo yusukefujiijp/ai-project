@@ -1,13 +1,13 @@
 ---
 title: "ai-loop-lane/ ── AI-Loop LANE の家（入口と憲章）"
-version: "v016"
+version: "v017"
 canonical_path: "ai/agents/muse/tower/lane/ai-loop-lane/README.md"
 role: "Entrance and charter of the AI-Loop LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-04 with charter, on the day the lane was established by YusukeJP's seal in the TOWER; first records stored the same night"
 created: "2026-12-04"
-updated: "2026-12-15"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v016"
+expected_eof: "EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v017"
 ---
 
 # ai-loop-lane/ ── AI-Loop LANE の家
@@ -28,7 +28,9 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 
 我々は最先端から少し遅れている。それを好機と捉える ── 先行者は AI-Loop について既に数々の実験と検証結果を出している。車輪を再発明せず、検証済みの Best Practice（豊富な検証と専門家の評価に基づき、明確な目標・具体的手順・再現性の高い成果を体系的に統合した、実行可能で最適なアプローチ）を大いに学び、エレガントに工夫して活用する。目指す形は、自家薬籠中化（受肉化的再現性）── pstack LANE が Lauren Tan の実践で成し遂げた移植の型を、AI-Loop に向ける。
 
-2026-12-05、YusukeJP は次の段階の所有も本レーンに足した ── 最重要課題は Next Loop の先にある Next Graph（3 → 4 への移行）であり、TOWER は重要な任務が数多く未来の課題までカバーできないため、その斥候と研究は AI-Loop LANE の出番である。確定した方向は「TOWER は方向の Chief に専念し、実行は LANE へ、調整は地図と機構へ」。委任と設計対話の記録は artifacts の Next Graph 研究記録が持つ。
+本レーンは [Next Loop の方法](artifacts/next-loop-method.md) を所有する。[Next Graph の採用済み定義](artifacts/next-graph-definition.md) と研究は [AI-Graph LANE](../ai-graph-lane/README.md) が所有する。定義と[研究記録](artifacts/next-graph-study.md)は本レーンの artifacts/ に置き、改訂は AI-Graph LANE が担う。
+
+委任の経緯 ── 2026-12-05、TOWER が重要な任務を数多く抱えていたため、本レーンは最重要課題である Next Graph（3 → 4 への移行）の斥候と研究を委任された。設計対話で定まった方向は「TOWER は方向の Chief に専念し、実行は LANE へ、調整は地図と機構へ」。2026-12-06 に斥候と研究を新設の AI-Graph LANE へ引き継いだ（研究記録 §1・§11）。
 
 ### 憲章2. 仕事の4つ
 
@@ -85,5 +87,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v014（2026-12-08）: 現在地にペルソナ実験の開始と実験記録 v007 を記録。
 - v015（2026-12-11）: 現在地にペルソナ2 facet の常設化、Grok Build CLI の点灯、鎖形様式の採用を記録。
 - v016（2026-12-15）: 現在地に方法 v005（点火の用語・規則・提示形式の伝播の束）を記録。
+- v017（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。憲章1に Next Loop の方法と Next Graph の定義・研究の担当を明記し、委任から移譲までの経緯と研究記録の所在を整理した。
 
-EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v016
+EOF::AI_MAMMOTH_AI_LOOP_LANE_README::v017
