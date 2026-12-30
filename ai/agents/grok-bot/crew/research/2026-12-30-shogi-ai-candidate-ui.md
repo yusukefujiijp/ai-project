@@ -289,7 +289,7 @@ auto-merge.md の差分一致ルールをどう書きますか？
 - ［S31］Wikipedia「Automation bias」 https://en.wikipedia.org/wiki/Automation_bias
 - ［S32］Zhao et al.「Nudging effect of default options: A meta-analysis」Advances in Psychological Science, 2022 https://journal.psych.ac.cn/xlkxjz/EN/abstract/abstract6265.shtml
 - ［S33］Wikipedia「Default effect」 https://en.wikipedia.org/wiki/Default_effect
-- ［S34］人間に決めてもらうときの共通書式 human-decisions.md（v001） https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md
+- ［S34］人間に決めてもらうときの共通書式 human-decisions.md https://raw.githubusercontent.com/yusukefujiijp/ai-project/main/ai/agents/ai-to-ai-communication/conventions/human-decisions.md
 - ［S35］Frontiers in Psychology「Natural frequencies improve Bayesian reasoning in simple and complex inference tasks」（2015） https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2015.01473/full
 - ［S36］Kubo Ryosuke「ShogiHome v1.29.0 リリースと関連ニュース」 https://note.com/ryosuke_kubo/n/nf7ed92b3b3f8 （検索結果の抜粋で確認）
 
