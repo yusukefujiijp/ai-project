@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v013"
+version: "v014"
 created: "2026-12-15"
-updated: "2026-12-29"
+updated: "2026-12-30"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v013"
+expected_eof: "EOF::ARK_AUTO_MERGE::v014"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -104,6 +104,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v013"
   1. 人間（YusukeJP）の Yes か依頼から生まれた PR
   2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。決められたワークフロー名と Job 名の原本は .github/workflows/ である。
   3. 変更が .md ファイルだけ
+     例外（§3③）：初穂（ChatGPT Dots）の日報 ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html を1 PR につき1ファイルだけ新規追加する場合に限り、条件3を満たす。書き換え・削除は対象外。条件1・2・4・5・6と mergeable は引き続き確認する。
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
   6. マージ直前に、PR ブランチが最新 main に追従しており、その最新 head SHA で全必須 CI が緑である。main が進んでいて古い基準のままの PR はマージせず、「最新 main へ追従して再確認」で差し戻す
@@ -145,4 +146,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v013"
 
 改訂 v013（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。§5 と §8 を §4 にそろえ、権限文書の PR 作成時の承認待ち表記、確定 head SHA への承認、承認後の本文更新と SHA 変更時の再確認を明記した。
 
-EOF::ARK_AUTO_MERGE::v013
+改訂 v014（2026-12-30）: 本人の依頼で、§3③ の初穂の日報例外（v012、Decision-kaizen-20261229-4）を §8 の貼り付け用指示にも反映した。§3 の条件は変更していない。
+
+EOF::ARK_AUTO_MERGE::v014
