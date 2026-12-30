@@ -37,20 +37,48 @@ class Document(HTMLParser):
         return [attrs[key] for name, attrs in self.elements if name == tag and key in attrs]
 
 
-class AnchorTests(unittest.TestCase):
-    def transform(self, blocks):
+class TransformTests(unittest.TestCase):
+    def transform(self, blocks, *options):
         ast = {'pandoc-api-version': [1, 23], 'meta': {}, 'blocks': blocks}
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'source.md'
             source.write_text('', encoding='utf-8')
             output = source.with_suffix('.html')
-            with patch.object(sys, 'argv', [str(SCRIPT), str(source), '-o', str(output)]), \
+            with patch.object(sys, 'argv', [str(SCRIPT), str(source), '-o', str(output), *options]), \
                     patch.object(shutil, 'which', return_value='pandoc'), \
                     patch.object(render, 'run_pandoc', side_effect=[json.dumps(ast), '']) as pandoc, \
                     patch('builtins.print'):
                 render.main()
             return (json.loads(pandoc.call_args.args[1])['blocks'],
                     json.loads(output.with_suffix('.report.json').read_text()))
+
+    def test_parsed_query_parameters_survive_url_resolution(self):
+        links = ['https://example.org/search?q=one&page=2',
+                 'https://example.org/?id=3&copy=1',
+                 'https://example.org/?a=1&notices=2',
+                 'https://example.org/?q=a%26b%3Dc&literal=%26copy%3B',
+                 'https://example.org/?q=one&amp;two']
+        image = 'https://example.org/picture.png?w=100&copy=1'
+        relative = 'related.md?id=3&copy=1#section'
+        nodes = [{'t': 'Link', 'c': [['', [], []], [], [url, '']]} for url in [*links, relative]]
+        nodes.append({'t': 'Image', 'c': [['', [], []], [], [image, '']]})
+        blocks, report = self.transform([{'t': 'Para', 'c': nodes}],
+                                        '--source-url', 'https://example.org/docs/source.md')
+        self.assertEqual([node['c'][2][0] for node in blocks[0]['c']],
+                         [*links, 'https://example.org/docs/' + relative, image])
+        self.assertEqual(report['network_images'], [image])
+        self.assertEqual(report['warnings'], [])
+
+    def test_unsafe_urls_are_still_disabled(self):
+        nodes = [{'t': 'Link', 'c': [['', [], []], [], ['javascript:alert(1)', '']]},
+                 {'t': 'Link', 'c': [['', [], []], [], ['https://example.org/?a=1\n&copy=1', '']]},
+                 {'t': 'Image', 'c': [['', [], []], [], ['mailto:test@example.org', '']]}]
+        blocks, report = self.transform([{'t': 'Para', 'c': nodes}])
+        self.assertEqual([node['t'] for node in blocks[0]['c']], ['Span', 'Span', 'Str'])
+        self.assertEqual(report['network_images'], [])
+        self.assertCountEqual(report['warnings'], ['Disabled URL scheme: javascript',
+                                                   'Disabled URL scheme: mailto',
+                                                   'Unsafe control characters in a URL were disabled.'])
 
     def test_anchors_share_heading_ids_and_reconnect_forward_links(self):
         links = [{'t': 'Link', 'c': [['', [], []], [], ['#' + target, '']]}
@@ -282,6 +310,17 @@ print("<tag>")
         self.assertFalse(report['browser_verified'])
         self.assertIn('#mdhtml-ref-1-1', doc.attributes('a', 'href'))
         self.assertIn('#mdhtml-ref-1-2', doc.attributes('a', 'href'))
+
+    def test_html_link_and_image_queries(self):
+        self.source.write_text('[Source](related.md?id=3&amp;copy=1&q=a%26b)\n\n'
+                               '![Remote](https://example.org/picture.png?a=1&notices=2)\n',
+                               encoding='utf-8')
+        result = self.render('--source-url', 'https://example.org/docs/source.md')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        doc = Document(self.output.read_text())
+        self.assertIn('https://example.org/docs/related.md?id=3&copy=1&q=a%26b',
+                      doc.attributes('a', 'href'))
+        self.assertEqual(doc.attributes('img', 'src'), ['https://example.org/picture.png?a=1&notices=2'])
 
     def test_links_assets_and_unrendered_diagram_are_reported(self):
         self.source.write_text('''# Resources

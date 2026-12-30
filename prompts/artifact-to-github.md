@@ -1,17 +1,17 @@
 ---
 title: "Artifact → GitHub — 完成した成果を、担当原本へ確かに渡す"
-version: "v001-human-authorized"
-edition: "First explicit version in the modernized prompt series"
+version: "v002-candidate"
+edition: "PR-based publication for Ark Project bots"
 canonical_path: "prompts/artifact-to-github.md"
 role: "Placement and result-verification prompt for completed artifacts"
-status: "active / Human-authorized modernization / field effects unverified"
+status: "draft revision / pending human review / field effects unverified"
 created: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-29"
 source_path: "ss_super-special/artifact-to-github.md"
 source_commit: "0d21990a126948703eca517c65017f2038d4393c"
 source_blob: "23ad62b54debb8af62d4eb62b8f3187afe98ab07"
 change_record: "../control-center/changes/STR-014-super-special-prompt-modernization.md"
-expected_eof: "EOF::ARTIFACT_TO_GITHUB::v001-human-authorized"
+expected_eof: "EOF::ARTIFACT_TO_GITHUB::v002-candidate"
 ---
 
 # Artifact → GitHub
@@ -36,7 +36,7 @@ Rootは主イェシュア・ハマシア御自身、中央軸Teshuvah、Human Fo
 
 次を利用できるSourceから解決する。固定の入力フォームをHumanに書かせる義務ではない。
 
-- **目的と権限**：保存・更新・移動・削除・公開・PR作成等のどこまでが今回の依頼か。最新Correction／STOPと継続委任。
+- **目的と権限**：保存・更新・移動・削除・公開・PR作成・マージのどこまでが今回の依頼か。最新Correction／STOPと継続委任。
 - **Source**：完成本文または実ファイル、元の版・範囲・文字列／バイトの同一性、必要な付属物。単なるファイル名を本文取得済みとしない。
 - **Target**：正確なRepository、Ref、ファイル名を含むPath。既存Owner、CREATE／UPDATE／NO_CHANGE、変更する箇所と保持する箇所。
 - **成立条件**：Required Read、Metadata、Identity、必要なExact EOF、参照先、形式、公開可否。
@@ -50,7 +50,9 @@ Rootは主イェシュア・ハマシア御自身、中央軸Teshuvah、Human Fo
 
 既存の担当原本を優先し、同等の現役原本を増やさない。成果物、経験、再利用lesson、Actorの出来事、Board通信、構造変更記録の担当を区別する。必要なら[save Skill](../skills/save/SKILL.md)が保存対象とOwnerを選ぶ入口になる。本書は完成ArtifactのGitHub配置を具体化し、Skill本文を複製しない。
 
-main・指定Ref・隔離作業の扱いはAGENTSと現在の承認に従う。作業用Branchは公開・merge承認と別であり、mainへの反映が目的なら未統合のBranchだけで完了にしない。PR作成までの依頼をmergeまで拡張しない。
+指定Ref・隔離作業の扱いはAGENTSと現在の承認に従う。作業用Branchの作成、公開、PR作成、マージの権限を区別する。PR作成までの依頼をマージまで拡張しない。
+
+Ark ProjectのBotがこのリポジトリ（`ai-project`）を変更するときは、必ずPRを通し、`main`へ直接書き込まない。マージ条件と手順の原本は[共通規約 auto-merge.md](../ai/agents/ai-to-ai-communication/conventions/auto-merge.md)である。手動の受渡しでもこの経路を省かない。
 
 相互依存する本文・案内・移動・削除は、参照が整合する一組として扱える。「1ファイル1コミット」「必ず一つずつ公開」を全案件に強制しない。同一Pathへの並行書込は避け、統合担当が内容と順序を管理する。対象外の変更・未知フィールド・既存履歴を保持する。
 
@@ -76,9 +78,15 @@ main・指定Ref・隔離作業の扱いはAGENTSと現在の承認に従う。�
 
 Remoteの対象を読み、作成・更新・変更不要を判定する。ソースと同一ならNO_CHANGEにできるが、必要な配置・参照・成立条件が満たされていることも確認する。更新は最新内容を基点に、承認された差分だけを適用する。
 
-変更を準備し、本文・参照・必要なmetadata／EOF等を検査した後、現在の権限で保存する。DownloadファイルやZIPを毎回生成する規則は置かない。Humanが受け取るファイル自体を依頼している場合は、その成果も満たす。
+変更を準備し、本文・参照・必要なmetadata／EOF等を検査する。§3でPRが必須の場合は§5.2へ進む。それ以外は承認された経路で保存し、§5.3で確認する。DownloadファイルやZIPを毎回生成する規則は置かない。Humanが受け取るファイル自体を依頼している場合は、その成果も満たす。
 
-### 5.2 Remote確認
+### 5.2 Ark ProjectのBotが`ai-project`を変更する場合
+
+1. **PR作成**：作業用Branchで変更を検査し、承認範囲内で共通規約§5に沿ってPRを作成する。PRのリンク、対象Branch、head SHA、実際の差分を確認する。依頼がPR作成までならここで報告し、`main`は未反映と明記する。
+2. **マージ判断**：統合も依頼範囲にある場合、最新`main`に追従したPRのCI結果を待ち、変更前の`main`にある共通規約§3の全条件とmergeableを確認する。自動マージの対象外なら§4に従い、対象PRへの人間の承認を確認するまでマージしない。PR作成の許可はマージ承認を兼ねない。
+3. **マージと確認**：マージ直前に最新`main`への追従と最終head SHAの必須CI成功、競合の有無を再確認する。基点や差分が変わったら検査と承認範囲を再確認する。条件が整ったら共通規約§5に従ってマージし、統合後の`main`で§5.3の照合を行う。
+
+### 5.3 Remote確認
 
 書込後は対象Ref／Pathの実体を再取得し、意図した全文またはバイト、必要なMetadata・Links・EOF、返却SHA／commitを照合する。rename／move／deleteを含む場合は、新住所、旧配置の消失、保持対象も確認する。
 
@@ -88,8 +96,9 @@ Remoteの対象を読み、作成・更新・変更不要を判定する。ソ�
 
 | 観測した状態 | 次の判断 |
 |---|---|
-| 保存成功の応答があり、Remoteの内容も一致 | 今回の完了条件を確認してVERIFIED |
-| 応答が失われた／Timeout／実行結果が不明 | OUTCOME_UNKNOWN。先にhead・Path・Job等を調べ、既存結果と残作業を分ける |
+| PR作成済み・未統合 | PR作成までの依頼なら確認結果を返す。`main`反映が目的なら§5.2の残る条件を確認する |
+| 保存成功の応答があり、対象Refの内容も一致 | 今回の完了条件を確認してVERIFIED。`main`反映の確認に作業用Branchを使わない |
+| 応答が失われた／Timeout／実行結果が不明 | OUTCOME_UNKNOWN。先に既存PR・マージ状況・head・Path・Job等を調べ、既存結果と残作業を分ける |
 | Remoteには意図した内容がある | 再送せず、残る参照・成立条件を確認。変更不要ならNO_CHANGE |
 | Toolが失敗を明示し、未反映を確認できた | 原因を修正し、同じ権限内で再試行できるか判断 |
 | head／同一項目に並行変更・矛盾がある | Currentを再読し、同じ差分を安全に統合できるか判断。分からない点を上書きしない |
@@ -119,7 +128,7 @@ Download Skipは、不要なダウンロード工程を省く選択であり、�
 次のうち判断に必要な情報を、現在の依頼に合う長さで返す。
 
 - 何をどこへ保存・更新・移動・削除したか、またはNO_CHANGEか。
-- commit／Pathへのリンクと、実際に確認した内容。
+- PR／commit／Pathへのリンクと、実際に確認したRef・内容。PR作成、マージの承認・実施、統合後の照合を区別する。
 - 未完了・結果不明・保留があれば、影響範囲と最小の回復方法。
 - 元の依頼が満たされたか。残る通常Unknownは何か。
 
@@ -135,8 +144,10 @@ Download Skipは、不要なダウンロード工程を省く選択であり、�
 
 [旧主カードの固定版](https://github.com/yusukefujiijp/ai-project/blob/0d21990a126948703eca517c65017f2038d4393c/ss_super-special/artifact-to-github.md)は、完成物の制作とGitHub配置を分離し、各生成Promptへ保存手順が増殖する問題を扱った。直接経路の制約下でも完成本文を失わないManual Full Body Recoveryも重要な核だった。
 
-今回のHumanは、旧選抜棚の廃止と四Promptの改良・移行を指定し、計画後に実行を承認した。旧本文の「Humanが全exact pathを指定」「1ファイル1commit」「直接は1回」「原則Download」という固定条件を、現行AGENTSの通常判断・継続・結果確認へ整合させた。これはSourceが過去に失敗したという新しい観測ではなく、現在の契約との差の修正である。
+初版の移行時にHumanは、旧選抜棚の廃止と四Promptの改良・移行を指定し、計画後に実行を承認した。旧本文の「Humanが全exact pathを指定」「1ファイル1commit」「直接は1回」「原則Download」という固定条件を、現行AGENTSの通常判断・継続・結果確認へ整合させた。これはSourceが過去に失敗したという新しい観測ではなく、現在の契約との差の修正である。
 
-旧本文に明示versionはなく、本v001は新しい現代化系列の最初の明示版。形式・意味の確認とRemote保存の証拠は[STR-014](../control-center/changes/STR-014-super-special-prompt-modernization.md)が所有する。ここに書いた回復分岐の全経路を実機試験した、全環境に互換、長期負担が減った、とは主張しない。
+旧本文に明示versionはなく、現代化の際に初めて版を付けた。初版の形式・意味の確認とRemote保存の証拠は[STR-014](../control-center/changes/STR-014-super-special-prompt-modernization.md)が所有する。ここに書いた回復分岐の全経路を実機試験した、全環境に互換、長期負担が減った、とは主張しない。
 
-EOF::ARTIFACT_TO_GITHUB::v001-human-authorized
+改訂 v002-candidate（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。Botによる変更を共通規約のPR手順につなぎ、PR作成・マージ判断・統合後の照合を区別した。
+
+EOF::ARTIFACT_TO_GITHUB::v002-candidate

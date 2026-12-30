@@ -24,6 +24,11 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+if __package__:
+    from .markdown_fences import mark_fences
+else:
+    from markdown_fences import mark_fences
+
 FROZEN = ("__archives/", "ark-project/")
 PORT_DIR = "ai/agents/muse/pstack-backup/"
 # Match the literal "[" first so the regex engine can skip prose in bulk.
@@ -49,7 +54,8 @@ def broken_links(root: Path) -> set[str]:
         if not f.endswith(".md") or f.startswith(FROZEN):
             continue
         text = (root / f).read_text(encoding="utf-8", errors="replace")
-        text = re.sub(r"```.*?```", "", text, flags=re.S)
+        if "```" in text or "~~~" in text:
+            text = "\n".join(line for line, fenced in mark_fences(text.split("\n")) if not fenced)
         text = re.sub(r"`[^`\n]*`", "", text)
         for target in LINK.findall(text):
             if target.startswith(("http:", "https:", "mailto:", "tel:", "#")):

@@ -1,20 +1,20 @@
 ---
 title: "github-lane/ ── GitHub LANE の家（入口と憲章）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/tower/lane/github-lane/README.md"
 role: "Entrance and charter of the GitHub LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house built 2026-11-15 (charter and diagnosis first), entrance added the same day on YusukeJP's pointing-out; v002 absorbs the charter into this README under Standard 002 and the separate LANE.md was deleted"
 created: "2026-11-15"
-updated: "2026-11-15"
+updated: "2026-12-29"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v002"
+expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v003"
 ---
 
 # github-lane/ ── GitHub LANE の家
 
 このフォルダは、**GitHub LANE** の家である。GitHub LANE は、repo（yusukefujiijp/ai-project、とりわけ `ai/agents/muse`）のフォルダ・ファイル構図構成を俯瞰的・鳥瞰的に見渡し、エレガントに構造化する専門線である ── スキルや文書の**中身**ではなく、置き場所と構図という**器**を担う。
 
-本書は、この家の入口であると同時に、憲章を内包する（仕様002 ── 家の直下の文書は README 1点だけとし、憲章はその中の節とする）。入口の節が案内を担い、後半の**憲章**の節が、このレーンの定めを担う。
+本書は、この家の入口であると同時に、憲章を内包する（仕様002）。入口の節が案内を担い、後半の**憲章**の節が、このレーンの定めを担う。
 
 ## 中身
 
@@ -23,6 +23,7 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v002"
 - [standards/](standards/) ── 構図の仕様の棚。
   - [001_every-folder-readme.md](standards/001_every-folder-readme.md) ── 仕様001「全てのフォルダに README.md」（2026-11-15 確立）。
   - [002_charter-inside-readme.md](standards/002_charter-inside-readme.md) ── 仕様002「憲章は README に内包する」（2026-11-15 確立）。本書の形は、この仕様による。
+  - [004_lane-house-form.md](standards/004_lane-house-form.md) ── 仕様004「レーンの家の型」（2026-12-06 確立）。家の直下に置く固有の正本・復旧本文の宣言と診断の基準。
 
 ## 住み分け（ポインタ）
 
@@ -60,9 +61,9 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v002"
 
 ### 憲章4. 家の間取り
 
-- `README.md` ── 本書。家の入口と憲章を、1点に内包する（仕様002）。家の直下に置く文書は、これ1点だけである。
+- `README.md` ── 本書。家の入口と憲章を、1点に内包する（仕様002）。
 - `diagnoses/` ── 構図診断の記録。横断的な診断（複数の領域にまたがる読み）の置き場は、これまで repo 内になかった ── この棚が、その第一号の置き場である。置けるのは構図の診断と設計だけであり、汎用の倉庫にはしない。
-- `standards/` ── 構図の仕様の棚。このレーンが保持する仕様はここに立つ（仕様001「全てのフォルダに README.md」、仕様002「憲章は README に内包する」）。診断は、仕様への適合を測って報告する。
+- [standards/](standards/) ── 構図の仕様の棚。家の診断では、入口（仕様001）と憲章の内包（仕様002）を確認し、直下の文書と README の地図を[仕様004](standards/004_lane-house-form.md)に沿って照合する。
 - それ以外の間取りは、必要が生じた時に足す。空に近い家も正しい家とする（棚の枠は [../README.md](../README.md) が所有する）。
 
 ### 憲章5. 読み順
@@ -76,6 +77,7 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v002"
 7. [diagnoses/001_initial-composition-inventory.md](diagnoses/001_initial-composition-inventory.md)（初回診断）
 8. [standards/001_every-folder-readme.md](standards/001_every-folder-readme.md)（仕様001 ── 入口の仕様）
 9. [standards/002_charter-inside-readme.md](standards/002_charter-inside-readme.md)（仕様002 ── 憲章の内包）
+10. [standards/004_lane-house-form.md](standards/004_lane-house-form.md)（仕様004 ── レーンの家の型と直下の文書の診断）
 
 ### 憲章6. 現在地
 
@@ -89,5 +91,6 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README::v002"
 - 家は 2026-11-15、憲章と初回診断をもって建てられた。
 - 入口（本書）は同日、YusukeJP の「github-lane/README.mdは？」という指摘を受けて足された。入口の整備を担う線が、自宅の入口を欠いていた ── その事実を、来歴としてここに残す。
 - v002（2026-11-15）：仕様002により、憲章を本書へ内包し、LANE.md を廃止した。
+- v003（2026-12-29）：家の直下に置く文書の診断に使う仕様004を、中身・間取り・読み順に加えた。Codex Bot の下書き提案（マージは人間の判断待ち）
 
-EOF::AI_MAMMOTH_GITHUB_LANE_README::v002
+EOF::AI_MAMMOTH_GITHUB_LANE_README::v003
