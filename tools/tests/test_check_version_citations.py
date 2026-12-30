@@ -87,6 +87,25 @@ class VersionCitations(unittest.TestCase):
         line = "定義の正本は SKILL.md と方法 v001 です。"
         self.assertEqual(cvc.citations_in(f"~~~\n{line}\n~~~\n"), [(2, ["v001"], line)])
 
+    def test_fenced_heading_cannot_start_history_or_hide_citations(self):
+        text = (
+            "---\nversion: v001\n---\n"
+            "````markdown\n```\n# SKILL v002\n# History\nREADME v003\n````\n"
+            "CURRENT v004\n"
+        )
+        self.assertEqual(cvc.citations_in(text), [
+            (6, ["v002"], "# SKILL v002"),
+            (8, ["v003"], "README v003"),
+            (10, ["v004"], "CURRENT v004"),
+        ])
+
+    def test_fenced_heading_cannot_end_real_history(self):
+        text = (
+            "## 履歴\n~~~text\n# Example\nREADME v001\n~~~~\n"
+            "README v002\n## 本文\nREADME v003\n"
+        )
+        self.assertEqual(cvc.citations_in(text), [(8, ["v003"], "README v003")])
+
     def test_muse_and_historical_areas_are_not_scanned(self):
         files = {
             "ai/agents/muse/README.md": CITE,

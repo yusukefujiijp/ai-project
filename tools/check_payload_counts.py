@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fail when a paste payload's hand-typed character count differs from its text block.
+"""Fail when a paste payload's character count is stale or exceeds its limit.
 
 Files that set `payload_character_count` in front matter carry one ```text fence.
 The count is Unicode code points of that fence's body, including LF newlines
 inside the body, and excluding the fences and the newline that closes the fence.
 The prose before the fence must state the same number as N文字. `payload_limit`,
-when set, must appear as 上限N or 上限はN in that same prose.
+when set, must appear as 上限N or 上限はN in that same prose and must be at
+least the measured length of the block.
 
 A claim that is already stale is listed in tools/payload-counts-baseline.txt as
 `file<TAB>what<TAB>stated number`. A new mismatch fails. A baseline line whose
@@ -24,6 +25,9 @@ from pathlib import Path
 FENCE = re.compile(r"```text\n(.*?)\n```", re.S)
 COUNT = re.compile(r"^payload_character_count:\s*(\d+)\s*$", re.M)
 LIMIT = re.compile(r"^payload_limit:\s*(\d+)\s*$", re.M)
+# A limit ending in 文字 is not a second statement of the payload length.
+PROSE_COUNT = re.compile(r"(?<!上限)(?<!上限は)(?<!\d)(\d+)文字")
+PROSE_LIMIT = re.compile(r"上限は?(\d+)(?!\d)")
 
 
 def tracked_markdown(root: Path) -> list[str]:
@@ -64,16 +68,23 @@ def stale_payloads(root: Path) -> dict[tuple[str, str, str], str]:
                 "change the number or the paste"
             )
         prose = rest[: fence.start()]
-        if f"{count}文字" not in prose:
+        if count not in PROSE_COUNT.findall(prose):
             problems[(rel, "prose", count)] = (
                 f"{rel}: payload_character_count is {count} but the prose before the paste "
                 f"block does not say {count}文字; state that number there"
             )
-        limit = LIMIT.search(front)
-        if limit and f"上限{limit.group(1)}" not in prose and f"上限は{limit.group(1)}" not in prose:
-            problems[(rel, "limit", limit.group(1))] = (
-                f"{rel}: payload_limit is {limit.group(1)} but the prose before the paste "
-                f"block does not say 上限{limit.group(1)} or 上限は{limit.group(1)}"
+        declared_limit = LIMIT.search(front)
+        if not declared_limit:
+            continue
+        limit = declared_limit.group(1)
+        if actual > int(limit):
+            problems[(rel, "over-limit", limit)] = (
+                f"{rel}: the ```text block has {actual} characters, which exceeds payload_limit {limit}"
+            )
+        if limit not in PROSE_LIMIT.findall(prose):
+            problems[(rel, "limit", limit)] = (
+                f"{rel}: payload_limit is {limit} but the prose before the paste "
+                f"block does not say 上限{limit} or 上限は{limit}"
             )
     return problems
 

@@ -152,7 +152,8 @@ def main():
     metadata_text = front.group(1) if front else ''
 
     def safe_url(url, image=False):
-        clean = html.unescape(url).strip()
+        # Pandoc already decoded entities. Decoding again would turn &copy=1 into ©=1.
+        clean = url.strip()
         if any(ord(c) < 32 for c in clean):
             warnings.append('Unsafe control characters in a URL were disabled.')
             return ''
