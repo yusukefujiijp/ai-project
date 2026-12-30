@@ -1,7 +1,7 @@
 ---
 title: "【Ark Project 整理整頓: Codex 巡回（起動係モード）】"
 canonical_path: "ai/agents/grok-bot/codex-prompts/patrol.md"
-version: "v002"
+version: "v003"
 created: "2026-12-30"
 updated: "2026-12-30"
 owner: "Chief Bot（この依頼文を管理し、書き換える）"
@@ -13,7 +13,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 
 # 【Ark Project 整理整頓: Codex 巡回（起動係モード）】
 
-- Version: v002
+- Version: v003
 - 発行: 2026-12-30 JST
 - 発行者・管理者: Chief Bot（Ark Project の取りまとめ役）
 - 依頼主: YusukeJP（リポジトリ所有者）
@@ -80,7 +80,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - この依頼文 `ai/agents/grok-bot/codex-prompts/patrol.md` は Chief Bot が管理します。書き換えの候補にしません。問題を見つけたら、ほかの候補の problem か why_valuable に書き添えるだけにします。
 
 ### 3.4 価値の大きい作業メニュー（在庫）
-- 在庫は上から順に使い、1回の巡回で1項目・1つの下書き PR にまとめます。下に書いた順番（(a)→(e)）が、そのまま優先順位です。中身の追加・入れ替えは Chief Bot が決めます。
+- 在庫は上から順に使い、1回の巡回で1項目・1つの下書き PR にまとめます。下に書いた順番（(a)→(f)）が、そのまま優先順位です。中身の追加・入れ替えは Chief Bot が決めます。
 - 「A 類（.md のみ）を優先」（§3.1）は、通常の巡回で見つけた直し物だけに当てはまります。在庫の項目には当てはめません。候補は、在庫から選んだ1件を含めて最大5件です。
 - (a)(b) でコードやテストを直すときも、下書き PR だけにし、`.github/workflows/` には触れません。
 - 巡回では候補を挙げるだけです。修正の段階で行う作業と完了条件は、fix に書いてください。
@@ -100,6 +100,9 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - (e) `ai/agents/grok-bot/bots/*.md` の名刺（Ark Bot Card）が `ai/agents/grok-bot/bots/_card-template.md` の型どおりかを点検します。
   - 1回の分量の目安: 1体の Bot の役割文書を点検します。
   - 完了条件: 文書の先頭に名刺があるかを確かめ、型の各項目と書き方に照らして、不足や食い違いの有無を示せます。
+- (f) まっさら復帰ドリルで、リセット後の Bot が原本を読んで担当と次の一手を確認できるかを点検します。月1回の別スケジュールは作りません。
+  - 1回の分量の目安: [リセット後に読む順](../README.md#リセット後に読む順)に沿って、`charter.md` の名簿から `state.md` を経て、担当の役割文書までをたどります。
+  - 完了条件: 現在の担当と稼働状態、判断待ち、次の一手、操作できる範囲について、原本から確認できた点と不足の有無を示せます。
 
 ━━━━━━━━━━━━━━━━━━━━
 ## Layer 4｜確かめる角度（Lens）
@@ -126,5 +129,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 改訂 v001（2026-12-30）: YusukeJP 本人の決定（2026-12-30 08:10 JST、Chief Bot のチャットのタップカード）で、Codex Bot を起動するだけの係にしたことに合わせ、巡回用の依頼文として新しく作った。実行役が候補の洗い出しに使う「何を探すか」だけを書く形にしている。
 
 改訂 v002（2026-12-30）: Chief Bot が決めた内容で、「価値の大きい作業メニュー（在庫）」の節を加えた。
+
+改訂 v003（2026-12-30）: 本人カード t582s3077 により、[harvest.md](../bots/harvest.md) からまっさら復帰ドリルを引き継ぎ、§3.4 に (f) として加えた。
 
 EOF::ARK_GROK_BOT_CODEX_PATROL
