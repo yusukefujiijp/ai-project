@@ -1,0 +1,43 @@
+---
+title: "振り分け表（動詞 → 持ち主の Bot）"
+canonical_path: "ai/agents/grok-bot/bots/_routing-table.md"
+version: "v001"
+created: "2026-12-30"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
+---
+
+# 振り分け表（動詞 → 持ち主の Bot）
+
+- 仕事の動詞ごとに、持ち主の Bot を1つだけ書く
+- 根拠は、いまの `bots/*.md` に書いてあること。役割文書が `bots/` にない Bot は、ほかの Bot の役割文書の記述を根拠にし、「bots/*.md なし・他文書から」と書く
+- 同じ仕事に2つ以上の Bot がかかわるように読めるものは、きっかけや中身で動詞を分けて、それぞれ持ち主を1つにする
+- 出どころ：本人の Yes（Chief Bot のチャットのカード t550s2887、2026-12-30 10:03 JST「実装に進める」）
+- Bot の名簿の原本は [charter.md](../charter.md) の「体制」。この表は名簿ではなく、動詞と持ち主の対応だけを持つ
+
+## 動詞と持ち主
+
+| 動詞 | 持ち主の Bot | 根拠 |
+|---|---|---|
+| 受付・判断・カード | Chief Bot | [chief.md](chief.md)「役割（2026-12-30 から）：受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合」 |
+| 振り分け | Chief Bot | [chief.md](chief.md) 同じ行と「振り分け」の節。[crew.md](crew.md)「しないこと：判断・承認・振り分け（Chief Bot の仕事）」 |
+| 照合（12:00・18:00） | Chief Bot | [chief.md](chief.md)「12:00 と 18:00 のまとめ照合」。[crew.md](crew.md)「照合は Chief Bot が 12:00 と 18:00 にまとめて行う」 |
+| 手作業（指示あり） | Crew Bot | [crew.md](crew.md)「唯一の仕事：…臨時の働き手を起動して片付け…」「Crew Bot＝指示があったときに片付ける」 |
+| 頼まれ仕事の起動 | Crew Bot | [crew.md](crew.md)「仕分けの決まり：Crew Bot が … runner.py を … 直接起動する」 |
+| 頼まれ仕事の下書きPR | Crew Bot | [crew.md](crew.md)「成果を下書き PR か記録に残して」「Crew Bot＝指示があったときに片付ける」 |
+| 定時の整理整頓パトロール | Codex Bot | [codex.md](codex.md)「唯一の仕事：OpenAI Codex CLI で … 整理整頓し、下書き PR を開く」。[crew.md](crew.md)「Codex Bot＝定時の整理整頓パトロール」 |
+| 巡回の起動 | Codex Bot | [codex.md](codex.md)「道具：Codex CLI」「平日 12:30 JST：読み取り専用の整理整頓メニュー3つをすべて回す」 |
+| 巡回で見つけた直しの下書きPR | Codex Bot | [codex.md](codex.md)「下書き PR は開いてよい」。[crew.md](crew.md)「実行役 runner.py が Codex CLI で直して、下書き PR まで出す」 |
+| 承認済み PR のマージ | PR-Merge Bot | [pr-merge.md](pr-merge.md)「唯一の仕事：…PR を … マージまで運ぶ」。[chief.md](chief.md)「マージ｜PR-Merge Bot」。PR-Merge Bot は PR を作らない |
+| 会議記録 | Scribe Bot（bots/*.md なし・他文書から） | [chief.md](chief.md)「会議の記録｜Scribe Bot」。[crew.md](crew.md)「緊急会議の記録（Scribe Bot）」 |
+| 週次の第三者監査 | Kaizen Bot | [kaizen.md](kaizen.md)「第三者の目で、Ark Project の進め方を読み取り専用で点検する」「週1回の定期点検」。[crew.md](crew.md)「運用監査（Kaizen Bot）」 |
+| Bot 設計 | Egg Bot | [egg.md](egg.md)「Bot設計係」 |
+| PR 庭師 | samwise（bots/*.md なし・他文書から） | [pr-merge.md](pr-merge.md)「samwise：自分で見つけた雑草の PR を、自分で回す」 |
+| 使用枠の余りで待機メニューを回す | Harvest Bot | [harvest.md](harvest.md)「唯一の仕事：…事前承認済みの読み取り専用「待機メニュー」から作業を選んで余剰枠を成果物に変えて…」。監査ではない |
+| メール | Mail Bot | [mail.md](mail.md)「メール専任。メールの判断は、すべて Mail Bot のチャットで行う」 |
+
+## この文書の扱い
+
+- `bots/` の文書は権限文書。この文書の変更は、必ず人のカードで決めてからマージする
+
+EOF::ARK_GROK_BOT_ROUTING_TABLE

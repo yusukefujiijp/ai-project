@@ -1,10 +1,13 @@
 ---
 title: "Prompts"
 canonical_path: "prompts/README.md"
-status: "active / human-sealed"
+status: "active / PR guidance pending human review"
 scope: "Cross-AI self-contained Prompt Shelf"
 language_policy: "Japanese-first / English-anchor"
-last_updated: "2026-10-29"
+last_updated: "2026-12-29"
+bot_pr_guard:
+  date: "2026-12-29"
+  scope: "Codex Bot の下書き提案（マージは人間の判断待ち）。§5と成果物保存の手順をBotの共通PR規約に合わせる。"
 references_triad_prompt:
   date: "2026-10-27"
   path: "prompts/ai-references-three-pillars.md"
@@ -305,7 +308,7 @@ origin: "Parasha Kindle Compiler Frontier AI Reader experiment"
 
 ### 3.16 旧選抜棚から育て直した四Prompt
 
-旧`ss_super-special/`に置かれていた優秀な旧Ark Promptを、現在の協働・権限・保存方法へ整合し、本棚へ移した。Humanの訂正は、選抜棚そのものを廃止し、四本の価値を新版へ継承するというもの。旧READMEは本節の選択案内へ役割を渡す。各本文は現代化系列の最初の明示版`v001-human-authorized`であり、旧bootstrapの版番号と混同しない。
+旧`ss_super-special/`に置かれていた優秀な旧Ark Promptを、現在の協働・権限・保存方法へ整合し、本棚へ移した。Humanの訂正は、選抜棚そのものを廃止し、四本の価値を新版へ継承するというもの。旧READMEは本節の選択案内へ役割を渡す。各Promptの現行版はリンク先の本文で確認し、旧bootstrapの版番号と混同しない。
 
 | Prompt | 使う時 | 関係と境界 |
 |---|---|---|
@@ -350,7 +353,9 @@ AI間で通信する双方は[ai-to-ai-communicationの共通原本](../ai/agent
 
 ## 5. Mainline-First Mirror Guard
 
-`main`は、現行Prompt本体と利用案内を共有するCanonical GitHub Realityの基準である。直接main・Branch・Worktree等の作業方法と権限は[AGENTS.md](../AGENTS.md)第5節に従い、Current Request、明示Ref、利用可能なTool、競合、変更の性質から選ぶ。作業用の隔離先は第二の現役原本にせず、作業場所の選択と公開・mergeの承認を区別する。
+`main`は、現行Prompt本体と利用案内を共有するCanonical GitHub Realityの基準である。作業用Branch・Worktree等は[AGENTS.md](../AGENTS.md)第5節と現在の依頼・明示Refに従って選ぶ。作業用の隔離先は第二の現役原本にせず、作業場所の選択と公開・mergeの承認を区別する。
+
+Ark ProjectのBotがこのリポジトリ（`ai-project`）を変更するときは、必ずPRを通し、`main`へ直接書き込まない。マージ前に検査と承認を確認できるよう、[共通規約 auto-merge.md](../ai/agents/ai-to-ai-communication/conventions/auto-merge.md)の§3（自動マージ条件）、§4（人間の判断）、§5（手順）に従う。
 
 完了条件は現在の依頼に結びつける。PR作成までの依頼なら、その成果と確認範囲を返し、mergeへ自動で進まない。`main`への反映が承認された成果なら、重要な変更を未Merge Branchだけに残して完了とせず、統合・Remote再取得・確認まで行う。
 
