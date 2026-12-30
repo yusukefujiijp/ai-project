@@ -1,7 +1,7 @@
 ---
 title: "AI Living Graph Mode / analyze-living-graph"
-version: v001
-updated: 2026-10-20
+version: v002
+updated: 2026-12-30
 status: skill usage and invocation guide
 ---
 
@@ -15,6 +15,20 @@ status: skill usage and invocation guide
 
 ```text
 Use $analyze-living-graph to discover relation-native insight, preserve useful exploration, and choose a guarded next connection appropriate to the current request.
+```
+
+### コピー用Query
+
+受け手の導入状況にかかわらず、今回の対象・相談と一緒に次の全文を渡せます。
+
+```text
+$analyze-living-graph を使い、今回の対象の依存関係や価値の競合、Feedbackが判断にどう影響するかを説明してください。探索する価値のある案を残し、現在の目的・制約・権限に沿って次に何をするか、または何を保留するかを示してください。
+
+スキルを直接利用できない場合は、次の共有SKILL.mdを全文読んで適用してください。
+https://github.com/yusukefujiijp/ai-project/blob/main/skills/analyze-living-graph/SKILL.md
+
+同梱の参照資料は、SKILL.mdからの相対パスをたどり、今回の分析に必要なものだけを読んでください。
+取得・表示が途中で切れたら、未読箇所から末尾まで回収してください。指定された必須依存・読取順・Identity・Binding・Exact EOFを守ってください。必須資料を取得できない場合は、影響する操作だけを止め、該当するFailure契約に従って未確認範囲・影響・最小の回復方法を示してください。
 ```
 
 ## 使う場面と読む先
@@ -38,3 +52,5 @@ Use $analyze-living-graph to discover relation-native insight, preserve useful e
 このREADMEは説明・起動Query・形成と確認範囲を、[SKILL.md](SKILL.md)は実際の判断と手順を所有します。QueryはこのREADMEで管理し、別のQuery専用フォルダへ分けません。[表示設定](agents/openai.yaml)の標準起動文にはUI上の役割があるため、対応するQueryの変更時は意味の整合を確認します。READMEの全文を毎回の起動条件にはしません。
 
 2026-10-20のREADME整備では、現行本文・表示設定と[移管前Hubの固定版](https://github.com/yusukefujiijp/ai-project/blob/369b5f1f287d212848def6121a2ad374aa3e2d77/skills/README.md)を根拠に、このスキルの入口と記録を個別化しました。本文中の日付付きの確認は各時点の証拠であり、今回の文書移動による再試験や全環境の動作保証を意味しません。共有・導入の共通方針は[Skills Hub](../README.md#4-source-and-distribution)を参照します。
+
+2026-12-30、Codex Bot の下書き提案（マージは人間の判断待ち）。UI用標準起動文を保ち、共有原本URL、全文読解、参照資料の選び方と取得不足時の手順を含むコピー用Queryを追加しました。
