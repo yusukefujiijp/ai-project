@@ -1,11 +1,11 @@
 ---
 title: "ai-graph-lane/ ── AI-Graph LANE の家（入口と憲章）"
-version: "v040"
+version: "v041"
 canonical_path: "ai/agents/muse/tower/lane/ai-graph-lane/README.md"
 role: "Entrance and charter of the AI-Graph LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house created 2026-12-06 with charter, on the day the lane was established by YusukeJP's seal in the TOWER, on his proposal made in the AI-Loop LANE room"
 created: "2026-12-06"
-updated: "2026-12-26"
+updated: "2026-12-30"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_AI_GRAPH_LANE_README"
 ---
@@ -16,7 +16,7 @@ AI-Graph LANE の入口と憲章。この家は入口であり、成果物の倉
 
 ## 中身
 
-- 研究記録（next-graph-study）は、番人が本レーンにある ── ファイルの所在は [AI-Loop LANE の artifacts](../ai-loop-lane/artifacts/README.md) のまま変えず、改訂は本レーンが担う。移行の記録は同書 §11、斥候・第3回は同書 §10 に収蔵した。
+- Next Graph の定義と[研究記録](../ai-loop-lane/artifacts/next-graph-study.md)は [AI-Loop LANE の artifacts](../ai-loop-lane/artifacts/README.md) に置き、改訂は本レーンが担う。研究記録の §10 に斥候・第3回、§11 に番人の移行を収蔵した。
 
 ## 憲章
 
@@ -32,13 +32,13 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 
 ### 憲章2. 仕事
 
-1. 定義の育成 ── Next Graph の定義草案（G1〜G9、研究記録 next-graph-study §9 に収蔵済み）を、実践と照合で育てる。未知の世界なので、まず置いて、あとで修正改善しやすくする（YusukeJP の方針）。
+1. 定義の育成 ── 本レーンは Next Graph の定義と研究を所有する。[採用済みの定義（G1〜G9）](../ai-loop-lane/artifacts/next-graph-definition.md) を実践と照合で育てる。未知の世界なので、まず置いて、あとで修正改善しやすくする（YusukeJP の方針）。研究記録には、草案と追補（§9）、採用と定義文書への統合の経緯（§28・§29）を残す。
 2. 斥候と照合 ── 外部の最前線（グラフ型エージェントのフレームワーク、diagram-driven execution、Graph-of-Agents 等）を原本で読み、我々の核（地図の事前出力、封の層）と突き合わせる。
 3. 家内 Graph 実践の設計 ── 辺の意味論（ノード間の「完了」をどこまで信じられるか ── 家の答えは裏づけは成果物）、停止の伝播、合流（join）の規律を、実践の中で設計する。
 
 ### 憲章3. 境界
 
-- Next Loop の方法・実験記録・履修とスキルは AI-Loop LANE が所有し続ける。方法の番人は AI-Loop LANE のままである。Graph の定義が Loop の方法に触れる時は、そちらと擦り合わせる。
+- [Next Loop の方法](../ai-loop-lane/artifacts/next-loop-method.md)・実験記録・履修とスキルは AI-Loop LANE が所有し続ける。Graph の定義が Loop の方法に触れる時は、両レーンで擦り合わせる。
 - 判断は TOWER と YusukeJP の席に残る。本レーンは方向の研究と実践の設計を担い、正典化は YusukeJP の封による。
 - 変更境界は ai/agents/muse の内側のみ。外は YusukeJP の明示指示がある時だけ。
 
@@ -129,5 +129,6 @@ AI の進化の4段階 ── 1. AI-Chat → 2. AI-Agent → 3. AI-Loop → 4. A
 - v038（2026-12-11）: 鎖形の採用を現在地に記録。
 - v039（2026-12-11）: 共有版 第2版の発行を現在地に記録。
 - v040（2026-12-26）: 検査器改訂（paircheck v0.4）と共有版 第3版の発行を現在地に記録。
+- v041（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。憲章2で Next Graph の定義と研究の担当を明記し、採用済みの定義と草案の経緯を分けて案内した。憲章3から Next Loop の方法へリンクした。
 
 EOF::AI_MAMMOTH_AI_GRAPH_LANE_README
