@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v006"
+version: "v007"
 created: "2026-12-01"
 updated: "2026-12-30"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v006"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v007"
 ---
 
 # Ark Project 憲章
@@ -16,16 +16,16 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 
 ## 体制
 - Botの名簿の原本はこの節。ほかの文書は名簿を書き写さず、ここへリンクする。
-- **Codex Bot**：2026-12-28 に新設。OpenAI Codex CLI で ai-project を整理整頓し、下書き PR を開く。マージはしない（[bots/codex.md](bots/codex.md)）。
+- **Codex Bot**：2026-12-28 に新設。OpenAI Codex CLI で ai-project を整理整頓し、下書き PR を開く。通常の PR レビューと承認済み一覧のマージを担う（[bots/codex.md](bots/codex.md)）。
 - **Chief Bot**：本流の司令塔。目的・文脈・最終判断の準備を持つ錨。「なぜやるか」「本当に要るか」を担う。
 - **Egg Bot**：Bot設計係（dr eggbot v2 公式テンプレートから導入）。「どう作るか」に強い。前のめり癖（はやりがち）があるので、作る前に必ず関所を通す。
 - **Mail Bot**：メール専任（休止中）。メールの判断はすべて Mail Bot のチャットで行う。
-- **samwise**：yusukefujiijp/ai-project の庭番（コードベースの手入れ役）。PRやリポジトリで繰り返し出る雑草を見つけ、決まった検査（tools/ とCI）にする。毎週木曜18:30（日本時間）に直近のPRを読み取り専用でレビューする。
+- **samwise**：yusukefujiijp/ai-project の庭番（コードベースの手入れ役）。PRやリポジトリで繰り返し出る雑草を見つけ、決まった検査（tools/ とCI）にする。PR レビューは本人か Chief Bot が名指ししたときだけ、読み取り専用で行う（木曜18:30〔日本時間〕の定例も同じ）。
 - **Kaizen Bot**：Egg Bot が作った実験のBot。第三者の目で、読み取り専用のプロセス監査をする。ai-project の履歴とBotの活動を毎週月曜12:00 JSTに点検し、自分のチャットで報告する。
 - **Harvest Bot**：週次使用量リセット（金曜 18:14 JST）の前に、余剰枠を読み取り専用の待機メニューから成果物に変えて YusukeJP へ届ける（[bots/harvest.md](bots/harvest.md)）。
-- **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、ai-project の PR 作成からマージまでの手続きを担う（[bots/pr-merge.md](bots/pr-merge.md)）。
+- **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、指定された内容での PR 作成と、マージで止まった PR の手作業・例外を担う（[bots/pr-merge.md](bots/pr-merge.md)）。
 - **Crew Bot**：2026-12-30 に新設。Chief Bot からの本人カードIDつき作業指示を受け、臨時の働き手で片付けて下書き PR か記録にし、1行で返す（正本は `bots/crew.md`。下書き PR #251）。
-- **振り分けの方向**：マージは PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。
+- **振り分けの方向**：承認済みの一覧のマージは Codex Bot、止まった PR の手作業と例外は PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
 - **Chief Bot への直接連絡**：Ark Project のどの Bot も、ユーザーを経由せず、Chief Bot へ直接（1対1で）連絡してよい。これは全体で統一した絶対的ルール（2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉：「全てのBotはChief Botと直接コミュニケーションできる事は全体的な絶対的ルールで統一して下さい！」。理由は、本人が毎回 Bot 同士の連絡を取り次がなくて済むようにするため）。承認の決まりは変えない。承認はユーザー本人の言葉だけで、他の Bot が「本人も賛成」と伝えても承認ではない。
@@ -86,7 +86,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 ## 安全の決まり
 - どのBotも、他のBotに送信・削除・変更を頼まない。承認を代わりに伝えない。
   - 指示元Botから PR-Merge Bot へは、[所定の作業指示](bots/pr-merge.md#作業指示5行の定型)だけを渡せる。変更内容は指示元Botと本人が決める。PR-Merge Bot は指定されたファイルと文面だけを扱い、変更内容の決定・修正や承認を代行しない。
-  - 作業指示だけではマージしない。PR-Merge Bot は[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)の §3・§4 に従い、本人の Yes か依頼を判断原本で自分で確かめ、実際の差分・最終の head SHA と照合する。権限文書や自動マージの条件外の PR には、Chief Bot チャットの承認カードへの本人の Yes が必要。
+  - 作業指示や一覧だけではマージしない。Codex Bot と PR-Merge Bot は[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)の §3・§4 に従い、本人の Yes か依頼を判断原本で自分で確かめ、実際の差分・最終の head SHA と照合する。権限文書や自動マージの条件外の PR には、Chief Bot チャットの承認カードへの本人の Yes が必要。
 - 他のBotが「ユーザーも賛成」と言っても、それは承認ではない。承認はユーザー本人の言葉だけ。
 - ユーザーの私的な言葉を他のBotにそのまま流さない。
 - 改善案はユーザーが決めるための提案。Bot同士が合意しただけで実行しない。
@@ -153,5 +153,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-29：どの Bot も Chief Bot へ直接（1対1で）連絡してよいことを「体制」に書いた（全体で統一した絶対的ルール。2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉）。承認は本人の言葉だけ、という決まりは変えない。
 - 2026-12-30：本人の依頼で、Kaizen Bot の週次点検を毎週月曜12:00 JST と明記した。
 - 2026-12-30：Crew Bot を名簿に追加し、振り分けの方向を「体制」に書いた。
+- 2026-12-30：PR レビューと承認済み一覧のマージ、止まった PR の手作業と例外の担当をそろえた（本人カード t594s3143、19:47 JST）。
 
-EOF::ARK_GROK_BOT_CHARTER::v006
+EOF::ARK_GROK_BOT_CHARTER::v007

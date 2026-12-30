@@ -1,7 +1,7 @@
 ---
 title: "Chief Bot"
 canonical_path: "ai/agents/grok-bot/bots/chief.md"
-version: "v004"
+version: "v005"
 created: "2026-12-01"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
@@ -48,7 +48,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 
 | 仕事 | 振り分け先 |
 |---|---|
-| マージ | [PR-Merge Bot](pr-merge.md) |
+| 承認済みの一覧のマージ | [Codex Bot](codex.md) |
+| 止まった PR の手作業と例外 | [PR-Merge Bot](pr-merge.md) |
 | 指示で片付ける作業 | [Crew Bot](crew.md) |
 | Codex の報告と定時の整理整頓 | [Codex Bot](codex.md)（実行役 runner.py と依頼文 patrol.md） |
 | 会議の記録 | Scribe Bot |
@@ -60,10 +61,10 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 
 ## マージの頼み方
 
-- マージの依頼は、`#番号:head SHA 7桁 カードID 時刻` の一覧で PR-Merge Bot に渡す（例：`#211:a1a40a8 t517s2685 09:04`）
+- 本人が承認した PR の一覧（番号・head SHA 7桁・カードID・承認日時）を [`--approved` の形式](../../../../tools/merge_approved_README.md#承認リスト)で `merge-queue` に置く
 - マージ承認のカードには、必ず各 PR の head SHA 7桁を入れる
 - 差分一致の例外：承認のあとで head SHA が変わっても、理由が `main` への追従だけで、差分が承認時と完全に同じなら、再承認なしでマージしてよい。詳しくは [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5（本人のカード t504s2618 08:35、t517s2685 09:04）
-- 2026-12-30 から、マージは PR-Merge Bot がする
+- 承認済みの一覧は Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot に頼む
 - GitHub の自動マージ（ルールセット）は使わない。全 AI が同じアカウントで書き込んでいて、直接 push の例外を残すため（本人 08:13、カード「自動マージはどうしますか？」で「いまは B」）
 
 ## カード
@@ -83,5 +84,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 改訂 v004（2026-12-30）: YusukeJP 本人の Yes（Chief Bot のチャットのカード t550s2887、10:03 JST「実装に進める」）で、先頭に Chief Bot の名刺（Ark Bot Card）を足した。
 
 改訂 v003（2026-12-30）: YusukeJP 本人の依頼（Chief Bot のチャット、2026-12-30 09:32 JST、t528u）で、今日の姿に更新した。役割（受付・判断・カード・振り分けと 12:00・18:00 のまとめ照合、作業や待ちは手放す）、振り分け先、マージの頼み方と差分一致の例外、推薦度、GitHub の自動マージを使わないこと、Codex への直接の指示を Codex Bot に移したこと、Crew Bot を作ったことを足した。EOF を版なしの形にした。
+
+改訂 v005（2026-12-30）: 承認済みの一覧を merge-queue に置き、止まった PR の手作業と例外を PR-Merge Bot に回すようにした（本人カード t594s3143、19:47 JST）。
 
 EOF::ARK_GROK_BOT_CHIEF
