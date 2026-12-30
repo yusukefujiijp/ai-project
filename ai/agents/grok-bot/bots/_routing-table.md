@@ -1,7 +1,7 @@
 ---
 title: "振り分け表（動詞 → 持ち主の Bot）"
 canonical_path: "ai/agents/grok-bot/bots/_routing-table.md"
-version: "v001"
+version: "v002"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
@@ -28,7 +28,8 @@ expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
 | 定時の整理整頓パトロール | Codex Bot | [codex.md](codex.md)「唯一の仕事：OpenAI Codex CLI で … 整理整頓し、下書き PR を開く」。[crew.md](crew.md)「Codex Bot＝定時の整理整頓パトロール」 |
 | 巡回の起動 | Codex Bot | [codex.md](codex.md)「道具：Codex CLI」「平日 12:30 JST：読み取り専用の整理整頓メニュー3つをすべて回す」 |
 | 巡回で見つけた直しの下書きPR | Codex Bot | [codex.md](codex.md)「下書き PR は開いてよい」。[crew.md](crew.md)「実行役 runner.py が Codex CLI で直して、下書き PR まで出す」 |
-| 承認済み PR のマージ | PR-Merge Bot | [pr-merge.md](pr-merge.md)「唯一の仕事：…PR を … マージまで運ぶ」。[chief.md](chief.md)「マージ｜PR-Merge Bot」。PR-Merge Bot は PR を作らない |
+| 指定された内容での PR 作成 | PR-Merge Bot | 指示元 Bot から[所定の作業指示](pr-merge.md#作業指示5行の定型)を受けたときだけ、本人と指示元 Bot が決めたファイルと文面をそのまま使う。作成条件は [pr-merge.md「PR を作るとき」](pr-merge.md#pr-を作るとき)を参照 |
+| 承認済みの既存 PR のマージ | PR-Merge Bot | [chief.md「マージの頼み方」](chief.md#マージの頼み方)。作業指示だけではマージせず、[pr-merge.md「マージの承認は自分で確かめる」](pr-merge.md#マージの承認は自分で確かめる)に従う |
 | 会議記録 | Scribe Bot（bots/*.md なし・他文書から） | [chief.md](chief.md)「会議の記録｜Scribe Bot」。[crew.md](crew.md)「緊急会議の記録（Scribe Bot）」 |
 | 週次の第三者監査 | Kaizen Bot | [kaizen.md](kaizen.md)「第三者の目で、Ark Project の進め方を読み取り専用で点検する」「週1回の定期点検」。[crew.md](crew.md)「運用監査（Kaizen Bot）」 |
 | Bot 設計 | Egg Bot | [egg.md](egg.md)「Bot設計係」 |
@@ -39,5 +40,7 @@ expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
 ## この文書の扱い
 
 - `bots/` の文書は権限文書。この文書の変更は、必ず人のカードで決めてからマージする
+
+改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。PR-Merge Bot の担当を、所定の作業指示に基づく指定内容の PR 作成と、承認済みの既存 PR のマージに分けた。
 
 EOF::ARK_GROK_BOT_ROUTING_TABLE
