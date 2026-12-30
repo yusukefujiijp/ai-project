@@ -1,10 +1,10 @@
 ---
 title: Ark Harness — Repository Review
-version: 0.1.3
+version: 0.1.4
 implementation_version: 0.2.0
 status: initial-implementation
-updated: 2026-12-26
-updated_reason: 複数原本の取り込みでCLIの起動と固定treeの再検査が繰り返されるため、ingestに一括入力を追加。
+updated: 2026-12-29
+updated_reason: 全文読解と引用の検査で担当者をまたいで申告を合算しないことを明記。Codex Bot の下書き提案（マージは人間の判断待ち）
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -14,7 +14,7 @@ home_b_alignment:
 
 # Ark Harness
 
-本書の文書版はv0.1.3、Work Adapterの文書版はv0.1.2、実行実装はv0.2.0、交換schemaは1。`ingest`で複数の`--input`を指定すると、同じrunで固定treeと既存cacheの照合を一度にまとめられる。[Work Adapter §2.1](adapters/chatgpt-work/README.md#21-原本をデータとして受け渡す)に使用例がある。既存runの再開には、そのrunに記録された実装コードを使う。
+本書の文書版はv0.1.4、実行実装はv0.2.0、交換schemaは1。`ingest`で複数の`--input`を指定すると、同じrunで固定treeと既存cacheの照合を一度にまとめられる。[Work Adapter §2.1](adapters/chatgpt-work/README.md#21-原本をデータとして受け渡す)に使用例がある。既存runの再開には、そのrunに記録された実装コードを使う。
 
 依頼、固定した原本、読解範囲、検証、成果物を一件の仕事として接続する実行補助。初版は **ChatGPT Work + GitHub読取Connector + Python 3.12以降のPOSIX環境**を対象にする。レビュー方法の原本は[Repository Review Prompt](../repository-reviews/review-prompt.md)。Harnessはその方法を複製・移動せず、実行時に固定commitから取得する。
 
@@ -112,7 +112,9 @@ runディレクトリはソースRepositoryの**外**に新規作成する。名
 
 ## 検証と復旧
 
-JSONは未知の版・欄・重複キー・型変換を拒否する。原本はtreeのblob SHAとGit blob計算、byte数を照合する。EOFがあるだけでは全文一致と判定しない。取得済みsourceへの読解申告を範囲で記録し、結果の根拠行がその範囲内にあることを検査する。必読原本の全文申告が不足したまま`complete`にはできない。
+JSONは未知の版・欄・重複キー・型変換を拒否する。原本はtreeのblob SHAとGit blob計算、byte数を照合する。EOFがあるだけでは全文一致と判定しない。
+
+取得済みsourceごとに同じ`reviewer`の読解範囲をまとめ、引用ごとに一人の申告が根拠行の全体を覆うか検査する。`complete`にするには、全文読解が必須の原本それぞれについて、少なくとも一人が全文を読んだと申告している必要がある。
 
 `paused`は`resume`できる中断状態、`complete`／`partial`は終了状態である。`active`では現物を確認して未完の工程から続け、`resume`は使わない。`partial`の残点を続ける判断と、`paused`を再開する操作を混同しない。終了したrunでも、証跡化やHostによる永続保存が残っている場合は、現在の委任内でその工程を進められる。
 

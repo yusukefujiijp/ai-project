@@ -15,6 +15,12 @@ import sys
 
 sys.dont_write_bytecode = True
 
+script = Path(__file__).resolve()
+spec = importlib.util.spec_from_file_location("paths_snapshot_tools", script.with_name("check_snapshot_version.py"))
+snapshot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(snapshot)
+baseline = snapshot.load_module(script.with_name("run.py"), "paths_baseline_tools")
+
 VARIANT = "V2_BRANCH_001"
 REQUIRED_V2_SHA256 = "47f6663c6d19512ecec057add2ecbeee91b0e3d9ad8f93f7b3f84ce4f46de909"
 E5 = {
@@ -44,7 +50,7 @@ def digest(raw):
 
 
 def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return baseline.canonical_json(value).encode("utf-8")
 
 
 def prepare_input(v1, snapshot, baseline, commit, code_hash):
@@ -61,7 +67,7 @@ def prepare_input(v1, snapshot, baseline, commit, code_hash):
     nodes, edges = baseline.load_fixture(b"".join(lines[:10]))
     added = json.loads(lines[10], object_pairs_hook=baseline.unique_object,
                        parse_constant=baseline.reject_constant)
-    require(added == E5 and added["id"] not in nodes and added["id"] not in edges
+    require(baseline.json_equal(added, E5) and added["id"] not in nodes and added["id"] not in edges
             and added["from"] in nodes and added["to"] in nodes, "INVALID_E5_EXTENSION")
     edges[added["id"]] = added
     require(len(nodes) == 6 and len(edges) == 5, "INVALID_DERIVED_COUNTS")
@@ -216,8 +222,7 @@ def assess(bundle, frozen_reference, frozen_metadata):
     for row in rows:
         raw = {key: value for key, value in row.items() if key != "source_ref"}
         expected = reference.get(row["id"], {})
-        fields = sorted(key for key in raw.keys() | expected.keys() if raw.get(key) != expected.get(key)
-                        or (key in raw) != (key in expected))
+        fields = baseline.differing_fields(raw, expected)
         if fields:
             issues.append({"id": row["id"], "fields": fields})
     paths = [(row["proposal_id"], tuple(row["node_path"]), tuple(row["edge_path"])) for row in bundle["review_paths"]]
@@ -241,7 +246,7 @@ def assess(bundle, frozen_reference, frozen_metadata):
         "context_edge_ids_match": {row["id"] for row in bundle["relations"]} == EXPECTED_EDGES,
         "ten_unique_source_records": len(ids) == len(set(ids)) == 10 and set(ids) == expected_ids,
         "all_original_fields_match": not issues,
-        "source_metadata_matches": all(row["source_ref"] == metadata.get(row["id"]) for row in rows),
+        "source_metadata_matches": all(baseline.json_equal(row["source_ref"], metadata.get(row["id"])) for row in rows),
         "full_V2_C1_retained": actual_nodes.get("C1", {}).get("text") == reference["C1"]["text"],
         "day_one_scope_retained": actual_nodes.get("S1", {}).get("scope") == "Day 1 only",
         "proposals_remain_unadopted": all(actual_nodes.get(key, {}).get("status") == "proposed_not_adopted" for key in ("P1", "P2")),
@@ -257,14 +262,9 @@ def main():
     parser.add_argument("--base-source-commit", required=True, help="Caller-verified source commit; no network lookup")
     args = parser.parse_args()
     require(re.fullmatch(r"[0-9a-f]{40}", args.base_source_commit), "FULL_COMMIT_REQUIRED")
-    script = Path(__file__).resolve()
     names = ("fixture.jsonl", "run.py", "check_relation_swap.py", "check_snapshot_version.py",
              "check_evidence_snapshot.py", "check_evidence_recovery.py")
     originals = {name: script.with_name(name).read_bytes() for name in names}
-    spec = importlib.util.spec_from_file_location("paths_snapshot_tools", script.with_name("check_snapshot_version.py"))
-    snapshot = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(snapshot)
-    baseline = snapshot.load_module(script.with_name("run.py"), "paths_baseline_tools")
     code_hash = digest(script.read_bytes())
     derived, nodes, edges, provenance, reference, metadata = prepare_input(
         originals["fixture.jsonl"], snapshot, baseline, args.base_source_commit, code_hash)
@@ -278,7 +278,7 @@ def main():
         bundles[name] = query(supplied["nodes"], supplied["edges"])
         require(encode(supplied) == input_frozen, "QUERY_MODIFIED_INPUT: " + name)
         reports[name] = assess(bundles[name], reference, metadata)
-    equal = bundles["file"] == bundles["sqlite"]
+    equal = baseline.json_equal(bundles["file"], bundles["sqlite"])
     retained = all(script.with_name(name).read_bytes() == raw for name, raw in originals.items())
     require(retained, "BASE_FILES_CHANGED")
     passed = equal and all(report["matches_fixed_expectation"] for report in reports.values())

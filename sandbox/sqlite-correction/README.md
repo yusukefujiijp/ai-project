@@ -1,8 +1,8 @@
 ---
 title: "SQLite Correction — 訂正を次の判断へ届ける一件"
-version: "v006"
+version: "v007"
 created: "2026-11-07"
-updated: "2026-11-12"
+updated: "2026-12-29"
 case_id: "SQLITE-CORRECTION-001"
 status: "experimental / bounded recovery and multiple dependency paths observed / SQLite added value unconfirmed / Human value appraisal unconfirmed"
 scope: "One hand-authored case; not an operational Ark database"
@@ -508,6 +508,12 @@ SQLiteの再帰SQLで今回の拡張を表現できることは確認できま�
 条件付きの学びだけを共通lessonsへ残し、詳細は本節とコードが所有します。新しいFeedback・成功評価・常設DB・AI接続は作りません。次の試験や本体導入は自動開始しません。
 
 
+## 取得後のJSON型の照合
+
+原本の各フィールド、出典情報、二方式の取得内容を照合するときは、run.pyの共通処理でキー順をそろえたJSONを比較します。Pythonの通常の等値比較では同じになる真偽値と整数も区別します。原本との一致件数と不一致フィールドの一覧には、同じ差分を使います。
+
+[回帰テスト](../../tools/tests/test_sqlite_evidence.py)は、正常な取得結果のコピーでC1.syntheticを`true`から`1`へ、別のコピーでE1.schema_versionを`1`から`true`へ変えます。どちらも9件中8件が一致し、不一致の1件を特定して`WITHHELD`、`verified_evidence: null`となること、複数経路の照合でも同じ差分が出ることを確認します。出典の行番号だけが変わった場合は本文の一致件数を保ち、出典の不一致を理由に返却を止めます。
+
 ## 不足・訂正・撤回の扱い
 
 - **構造不備**：重複キー・ID、非JSON定数、参照切れ、未知のSchema・記録種別・フィールド等を拒否するコードがあります。一件専用の入力形も確認します。これらの異常入力は今回投入しておらず、失敗分岐を網羅検証したとは扱いません。
@@ -546,7 +552,11 @@ SQLiteの再帰SQLで今回の拡張を表現できることは確認できま�
 
 - 2026-11-12の複数経路比較承認：本README、共通lessons.jsonl、新規check_dependency_paths.pyの3ファイルに限定。前回保存commitは`e9fb03446908fae82cf9995e4479d6a470c27c32`、今回の取得基準は`edafa3c287bdf70cdb99335d95e047a5384d20b5`。V2へE5を一行だけ加えた派生入力を各方式一回取得し、全経路・原本の照合と実装負担の記録、GitHub保存・再取得確認を行います。既存入力・5本のコードと他領域は保持します。
 
+- 2026-12-29の型照合修正：Codex Bot の下書き提案（マージは人間の判断待ち）。根拠の照合でJSONの型を区別し、取得後に真偽値と整数を入れ替える回帰テストを追加しました。過去の実測値とコードのhashは当時の記録として保持します。
+
 ## 撤去方法
+
+実験の一部または全体を撤去するときは、tools/tests/test_sqlite_evidence.pyの対応するテストも対象に含めます。
 
 今回の複数経路比較だけを撤去する場合は、check_dependency_paths.pyと、本README内の対応する案内・比較節・来歴を対象にします。他の比較と共通Referencesを保持し、lessonの根拠には固定commitから戻ります。本体設定や外部サービスへの解除はありません。今回は撤去を行いません。
 

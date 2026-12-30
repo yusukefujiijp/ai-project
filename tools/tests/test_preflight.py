@@ -1,5 +1,6 @@
 import io
 import re
+import subprocess
 import sys
 import unittest
 from contextlib import redirect_stdout
@@ -31,6 +32,26 @@ class PreflightTests(unittest.TestCase):
         self.assertIn("bad link", output.getvalue())
         self.assertIn("clean", output.getvalue())
         self.assertIn("1/2 failed", output.getvalue())
+
+    def test_worker_errors_preserve_results_and_summary(self):
+        def fake_run(args, **kwargs):
+            if args[-1] == "launch":
+                raise OSError("cannot start process")
+            if args[-1] == "decode":
+                raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+            return subprocess.CompletedProcess(args, 0, "clean")
+
+        commands = [("launch",), ("decode",), ("good",)]
+        for jobs in ("1", "2"):
+            output = io.StringIO()
+            with self.subTest(jobs=jobs), patch.object(preflight, "COMMANDS", commands), \
+                    patch.object(subprocess, "run", fake_run), redirect_stdout(output):
+                self.assertEqual(preflight.main(["--jobs", jobs]), 1)
+                report = output.getvalue()
+                self.assertRegex(report, r"\[FAIL [\d.]+s\] launch\nOSError: cannot start process")
+                self.assertRegex(report, r"\[FAIL [\d.]+s\] decode\nUnicodeDecodeError: .*invalid start byte")
+                self.assertRegex(report, r"\[OK [\d.]+s\] good\nclean")
+                self.assertIn("2/3 failed", report.splitlines()[-1])
 
     def test_serial_success(self):
         with patch.object(preflight, "run_check", return_value=(0, "", .01)) as run, redirect_stdout(io.StringIO()):
