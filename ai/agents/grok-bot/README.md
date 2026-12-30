@@ -1,11 +1,11 @@
 ---
 title: "Grok Bot — Ark Projectチームの復元入口"
 canonical_path: "ai/agents/grok-bot/README.md"
-version: "v005"
+version: "v006"
 created: "2026-12-01"
 updated: "2026-12-30"
 role: "Grok Bot team save/restore after unexpected box reset"
-expected_eof: "EOF::ARK_GROK_BOT_HOME::v005"
+expected_eof: "EOF::ARK_GROK_BOT_HOME::v006"
 ---
 
 # Grok Bot
@@ -40,6 +40,7 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 | [bots/](bots/) | Botごとの役割と操作できる範囲 |
 | `crew/` | Crew Bot の控え：働き方の決まり・巡回・台帳ひな形・作業記録 |
 | `chief/` | Chief Bot の控え：働き方の決まり・その日の決定・記録 |
+| `slack/` | Slack Bot の手順書：#ark-codex での Codex Cloud 連携と読み取り試験 |
 | [routines/meeting.md](routines/meeting.md) | 毎日18:00の会議の運び |
 | [bridge/](bridge/README.md) | Grok（grok.com）との通り道。書き手別・月別の追記 |
 | [references/success-cases/](references/success-cases/README.md) | Grok Botチームの成功事例（想定内化 ほか） |
@@ -69,4 +70,6 @@ Grok（grok.com）は [state.md](state.md) を最初に読み、次に [bridge/]
 
 改訂 v005（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。ファイル一覧に `chief/` を追加した。
 
-EOF::ARK_GROK_BOT_HOME::v005
+改訂 v006（2026-12-30）: ファイル一覧に `slack/` を追加し、Slack 連携の手順書の場所を示した。
+
+EOF::ARK_GROK_BOT_HOME::v006
