@@ -11,11 +11,13 @@ from .sources import covers, file_sha256, json_bytes, local_path, now, read_cove
 
 
 def reference_checks(href: str, origin_id: str, snapshots: dict[str, Snapshot]) -> list[Check]:
-    """Check a supplied file reference. Fragments and external URLs are explicitly unverified."""
+    """Check the target path and any entry type required by the reference."""
     commit, origin = origin_id.split(":", 1)
     parsed = urlsplit(href)
-    if parsed.scheme or parsed.netloc:
-        parts = unquote(parsed.path).strip("/").split("/", 4)
+    path = unquote(parsed.path)
+    is_url = bool(parsed.scheme or parsed.netloc)
+    if is_url:
+        parts = path.strip("/").split("/", 4)
         if parsed.scheme != "https" or parsed.netloc != "github.com" or len(parts) < 5 or parts[2] != "blob":
             return [Check(code="link", status="not-checked", detail=f"external/unsupported URL: {href}")]
         repository, commit, target = "/".join(parts[:2]), parts[3], parts[4]
@@ -24,13 +26,18 @@ def reference_checks(href: str, origin_id: str, snapshots: dict[str, Snapshot]) 
             return [Check(code="link", status="not-checked", detail=f"unpinned or unavailable historical snapshot: {href}")]
     else:
         snap = snapshots.get(commit)
-        target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), unquote(parsed.path))) if parsed.path else origin
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(origin), path)) if path else origin
     if snap is None:
         return [Check(code="link", status="not-checked", detail="origin snapshot unavailable")]
     if target.startswith("/") or target == ".." or target.startswith("../") or "\\" in target:
         return [Check(code="link", status="fail", detail=f"reference escapes repository: {href}")]
-    exists = any(e.path == target for e in snap.entries)
-    result = [Check(code="link-path", status="pass" if exists else "fail", detail=f"{commit}:{target}")]
+    entry = next((e for e in snap.entries if e.path == target), None)
+    valid = (
+        entry is not None
+        and (not path.endswith("/") or entry.type == "tree")
+        and (not is_url or entry.type == "blob")
+    )
+    result = [Check(code="link-path", status="pass" if valid else "fail", detail=f"{commit}:{target}")]
     if parsed.fragment:
         result.append(Check(code="link-fragment", status="not-checked", detail=f"fragment semantics not checked: {parsed.fragment}"))
     return result
