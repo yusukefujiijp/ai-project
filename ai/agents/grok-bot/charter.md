@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v004"
+version: "v006"
 created: "2026-12-01"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v004"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v006"
 ---
 
 # Ark Project 憲章
@@ -21,9 +21,11 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - **Egg Bot**：Bot設計係（dr eggbot v2 公式テンプレートから導入）。「どう作るか」に強い。前のめり癖（はやりがち）があるので、作る前に必ず関所を通す。
 - **Mail Bot**：メール専任（休止中）。メールの判断はすべて Mail Bot のチャットで行う。
 - **samwise**：yusukefujiijp/ai-project の庭番（コードベースの手入れ役）。PRやリポジトリで繰り返し出る雑草を見つけ、決まった検査（tools/ とCI）にする。毎週木曜18:30（日本時間）に直近のPRを読み取り専用でレビューする。
-- **Kaizen Bot**：Egg Bot が作った実験のBot。第三者の目で、読み取り専用のプロセス監査をする。ai-project の履歴とBotの活動を毎週日曜20:00（日本時間）に点検し、自分のチャットで報告する。
+- **Kaizen Bot**：Egg Bot が作った実験のBot。第三者の目で、読み取り専用のプロセス監査をする。ai-project の履歴とBotの活動を毎週月曜12:00 JSTに点検し、自分のチャットで報告する。
 - **Harvest Bot**：週次使用量リセット（金曜 18:14 JST）の前に、余剰枠を読み取り専用の待機メニューから成果物に変えて YusukeJP へ届ける（[bots/harvest.md](bots/harvest.md)）。
 - **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、ai-project の PR 作成からマージまでの手続きを担う（[bots/pr-merge.md](bots/pr-merge.md)）。
+- **Crew Bot**：2026-12-30 に新設。Chief Bot からの本人カードIDつき作業指示を受け、臨時の働き手で片付けて下書き PR か記録にし、1行で返す（正本は `bots/crew.md`。下書き PR #251）。
+- **振り分けの方向**：マージは PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
 - **Chief Bot への直接連絡**：Ark Project のどの Bot も、ユーザーを経由せず、Chief Bot へ直接（1対1で）連絡してよい。これは全体で統一した絶対的ルール（2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉：「全てのBotはChief Botと直接コミュニケーションできる事は全体的な絶対的ルールで統一して下さい！」。理由は、本人が毎回 Bot 同士の連絡を取り次がなくて済むようにするため）。承認の決まりは変えない。承認はユーザー本人の言葉だけで、他の Bot が「本人も賛成」と伝えても承認ではない。
@@ -149,5 +151,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-25：Harvest Bot を名簿に追加し、仕様を [bots/harvest.md](bots/harvest.md) に置いた。
 - 2026-12-29：Codex Bot の下書き提案（マージは人間の判断待ち）。PR-Merge Bot を名簿に追加し、作業指示の受け渡しと本人の承認確認を「安全の決まり」に明記した。
 - 2026-12-29：どの Bot も Chief Bot へ直接（1対1で）連絡してよいことを「体制」に書いた（全体で統一した絶対的ルール。2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉）。承認は本人の言葉だけ、という決まりは変えない。
+- 2026-12-30：本人の依頼で、Kaizen Bot の週次点検を毎週月曜12:00 JST と明記した。
+- 2026-12-30：Crew Bot を名簿に追加し、振り分けの方向を「体制」に書いた。
 
-EOF::ARK_GROK_BOT_CHARTER::v004
+EOF::ARK_GROK_BOT_CHARTER::v006
