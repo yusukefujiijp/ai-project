@@ -218,7 +218,7 @@ class FixAndPrune(unittest.TestCase):
         import contextlib, io, os
         os.chdir(self.root)
         try:
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            with contextlib.redirect_stdout(io.StringIO()) as self.stdout, contextlib.redirect_stderr(io.StringIO()):
                 try:
                     return cdv.main(["--root", str(self.root), *args])
                 except SystemExit as e:
@@ -244,6 +244,57 @@ class FixAndPrune(unittest.TestCase):
         self.assertTrue(self.text("trail.md").endswith("EOF::T\n"))
         self.assertTrue(self.text("html.md").endswith("<!-- H_EOF -->\n\n"))
         self.assertEqual(self.text("date.md"), doc("v001", "EOF::D::20261003", "EOF::D::20261003"))
+
+    def test_fix_never_truncates_prose_or_partial_markers(self):
+        path = self.root / "prose.md"
+        for last in ("末尾の例は A_EOF_v003 です。", "example A_EOF_v003", "EOF::A::v003 is an example",
+                     "END::A::v003.", "<!-- A_EOF_v003 note -->"):
+            with self.subTest(last=last):
+                original = f"body\n{last}\n".encode()
+                path.write_bytes(original)
+                self.assertEqual(self.run_main("--fix", path.name), 1)
+                self.assertIn("prose.md: skipped", self.stdout.getvalue())
+                self.assertEqual(path.read_bytes(), original)
+
+    def test_fix_preserves_yaml_comments_quotes_and_line_endings_on_rerun(self):
+        path = self.root / "commented.md"
+        for quote in ('"', "'", ''):
+            for newline in ("\n", "\r\n"):
+                with self.subTest(quote=quote, newline=newline):
+                    template = newline.join([
+                        "---" if quote else "--- # metadata", "version: v003 # retain",
+                        f"expected_eof:  {quote}{{marker}}{quote}\t # was A_EOF_v003  ",
+                        "---", "history A_EOF_v003", "  {marker}  ", "", "",
+                    ])
+                    original = template.format(marker="A_EOF_v003")
+                    expected = template.format(marker="A_EOF")
+                    path.write_bytes(original.encode())
+                    self.assertEqual(cdv.inspect_doc(original), ([], "A_EOF_v003"))
+                    self.assertEqual(self.run_main("--fix", path.name), 0)
+                    self.assertEqual(path.read_bytes(), expected.encode())
+                    self.assertEqual(cdv.inspect_doc(expected), ([], ""))
+                    with patch.object(Path, "write_bytes") as write:
+                        self.assertEqual(self.run_main("--fix", path.name), 0)
+                        write.assert_not_called()
+
+    def test_fix_skips_unsafe_pairs_without_partial_writes_and_continues(self):
+        path = self.root / "unsafe.md"
+        for declaration, last in [
+            ('expected_eof: "EOF::A::v003', "EOF::A::v003"),
+            ("expected_eof: |\n  EOF::A::v003", "EOF::A::v003"),
+            ("expected_eof: EOF::A::v003\n  more text", "EOF::A::v003"),
+            ('{expected_eof: "EOF::A::v003"}', "EOF::A::v003"),
+            ("expected_eof: EOF::A::v003\ntitle: A\nexpected_eof: EOF::B::v003", "EOF::A::v003"),
+            ("expected_eof: EOF::A::v003", "EOF::B::v003"),
+            ("expected_eof: EOF::A::v003", "last paragraph"),
+        ]:
+            with self.subTest(declaration=declaration, last=last):
+                original = f"---\n{declaration}\n---\nbody\n{last}".encode()
+                path.write_bytes(original)
+                self.assertEqual(self.run_main("--fix", path.name, "quoted.md"), 1)
+                self.assertIn("unsafe.md: skipped", self.stdout.getvalue())
+                self.assertEqual(path.read_bytes(), original)
+                self.assertEqual(self.text("quoted.md"), doc("v005", "EOF::Q", "EOF::Q"))
 
     def test_fix_is_idempotent(self):
         names = ["quoted.md", "plain.md", "under.md", "trail.md", "html.md", "date.md", "clean.md"]

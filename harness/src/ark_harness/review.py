@@ -260,6 +260,8 @@ def bundle(root: Path, destination: Path) -> dict:
                             read_model(root, "profile.json", Profile), run, sources, result)
     if not prior.passed or not fresh.passed or prior.result_sha256 != fresh.result_sha256:
         raise ValueError("result/output changed after validation; bundle refused")
+    if prior.checks != fresh.checks:
+        raise ValueError("saved validation checks differ from revalidation; bundle refused")
     if destination.resolve().is_relative_to(root.resolve()):
         raise ValueError("bundle destination must be outside the run directory")
     if destination.resolve().is_relative_to(Path(__file__).resolve().parents[3]):
