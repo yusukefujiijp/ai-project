@@ -395,6 +395,42 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "readback failed"):
             _verify_bundle(destination, self.run_root, [name])
 
+    def finish_partial_with_warnings(self):
+        result = self.result(outcome="partial")
+        result.findings = []  # No citations or required sources available.
+        validation = finish(self.run_root, result)
+        self.assertTrue(validation.passed)
+        self.assertEqual(sum(c.code == "required-read" and c.status == "warning"
+                             for c in validation.checks), 2)
+        return validation.to_dict()
+
+    def test_bundle_preserves_partial_warnings_across_check_times(self):
+        saved = self.finish_partial_with_warnings()
+        with patch("ark_harness.checks.now", return_value="2099-01-01T00:00:00Z"):
+            receipt = bundle(self.run_root, self.root / "partial.zip")
+        self.assertTrue(receipt["readback_verified"])
+        with zipfile.ZipFile(receipt["path"]) as archive:
+            self.assertEqual(json.loads(archive.read("validation.json")), saved)
+
+    def test_bundle_rejects_changed_checks_before_creating_zip(self):
+        saved = self.finish_partial_with_warnings()
+        checks = saved["checks"]
+        warning = next(c for c in checks if c["status"] == "warning")
+        cases = {
+            "empty": [],
+            "missing warning": [c for c in checks if c != warning],
+            "duplicate": checks + [warning],
+        }
+        for field, value in (("code", "other"), ("status", "pass"), ("detail", "edited")):
+            cases[field] = [c | {field: value} if c == warning else c for c in checks]
+        for change, altered in cases.items():
+            with self.subTest(change=change):
+                (self.run_root / "validation.json").write_bytes(json_bytes(saved | {"checks": altered}))
+                destination = self.root / f"{change}.zip"
+                with self.assertRaisesRegex(ValueError, "checks"):
+                    bundle(self.run_root, destination)
+                self.assertFalse(destination.exists())
+
     def test_complete_html_and_readback_bundle(self):
         self.populate()
         self.assertTrue(finish(self.run_root, self.result()).passed)
