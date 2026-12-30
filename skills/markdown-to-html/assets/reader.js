@@ -9,22 +9,46 @@
       if (window.matchMedia('(max-width:800px)').matches) toc.open = false;
     });
   });
+  function showDefinition(fig, index, reason) {
+    fig.dataset.rendered = 'false';
+    fig.querySelector('.diagram-view').textContent = '';
+    fig.querySelector('.diagram-status').textContent = '図 ' + (index + 1) + '：' + reason + '定義を表示しています。';
+    fig.querySelector('details').open = true;
+  }
   async function renderDiagrams() {
     var figures = Array.from(document.querySelectorAll('.diagram'));
-    if (!figures.length || !window.mermaid) return;
-    window.mermaid.initialize({
-      startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true,
-      theme: 'base', layout: 'dagre', look: 'classic', htmlLabels: false,
-      fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
-      themeVariables: { primaryColor: '#eaf3ec', primaryTextColor: '#243b36', primaryBorderColor: '#51836c', lineColor: '#60726b', secondaryColor: '#f5f1e6', tertiaryColor: '#fffefa' }
-    });
-    for (var i = 0; i < figures.length; i += 1) {
-      var fig = figures[i], source = fig.querySelector('pre code').textContent, status = fig.querySelector('.diagram-status');
+    if (!figures.length) return;
+    var initFailure;
+    if (!window.mermaid) {
+      initFailure = 'Mermaid が読み込まれていません。';
+    } else {
       try {
+        await window.mermaid.initialize({
+          startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true,
+          theme: 'base', layout: 'dagre', look: 'classic', htmlLabels: false,
+          fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
+          themeVariables: { primaryColor: '#eaf3ec', primaryTextColor: '#243b36', primaryBorderColor: '#51836c', lineColor: '#60726b', secondaryColor: '#f5f1e6', tertiaryColor: '#fffefa' }
+        });
+      } catch (error) {
+        initFailure = 'Mermaid の初期化に失敗しました。';
+      }
+    }
+    for (var i = 0; i < figures.length; i += 1) {
+      var fig = figures[i];
+      if (initFailure) {
+        showDefinition(fig, i, initFailure);
+        continue;
+      }
+      try {
+        var source = fig.querySelector('pre code').textContent, status = fig.querySelector('.diagram-status');
         var result = await window.mermaid.render('mdhtml-graph-' + i, source);
-        fig.querySelector('.diagram-view').innerHTML = result.svg;
+        fig.querySelector('.diagram-view').innerHTML = result && typeof result.svg === 'string' ? result.svg : '';
         var svg = fig.querySelector('.diagram-view svg');
-        if (svg && svg.viewBox.baseVal.width) {
+        if (!svg) {
+          showDefinition(fig, i, 'SVG が生成されませんでした。');
+          continue;
+        }
+        if (svg.viewBox && svg.viewBox.baseVal.width) {
           svg.style.width = svg.viewBox.baseVal.width + 'px';
           svg.style.maxWidth = 'none';
           var fitButton = document.createElement('button');
@@ -40,15 +64,13 @@
               control.textContent = fit ? '文字を大きく表示' : '図全体を表示';
             };
           }(svg, fitButton)));
-          fig.querySelector('.diagram-status').after(fitButton);
+          status.after(fitButton);
         }
         fig.dataset.rendered = 'true';
         status.textContent = '図 ' + (i + 1) + '：収まらない部分は横にスクロールできます。';
         fig.querySelector('details').open = false;
       } catch (error) {
-        fig.dataset.rendered = 'false';
-        status.textContent = '図 ' + (i + 1) + '：描画できませんでした。定義を表示しています。';
-        fig.querySelector('details').open = true;
+        showDefinition(fig, i, '描画できませんでした。');
       }
     }
     document.documentElement.dataset.diagramsComplete = 'true';
