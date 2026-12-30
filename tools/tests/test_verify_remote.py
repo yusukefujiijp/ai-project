@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import sys
 import unittest
@@ -38,7 +39,39 @@ class ReadbackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 vr.fetch(COMMIT, ["a.md"], None)
 
+    def test_byte_size_requires_a_nonnegative_integer(self):
+        for text, invalid_sizes in (("", [False, 0.0, -1, None]), ("x", [True, 1.0, "1"])):
+            file = blob(text)
+            expected = {"file": file["oid"]}
+            vr.verify(COMMIT, expected, {"f0": file}, None)
+            for size in invalid_sizes:
+                with self.subTest(text=text, size=size), self.assertRaisesRegex(ValueError, "byteSize"):
+                    vr.verify(COMMIT, expected, {"f0": file | {"byteSize": size}}, None)
+
+    def test_malformed_response_is_unverified(self):
+        argv = ["verify_remote.py", COMMIT, "a.md", "b", "--branch", "main"]
+        responses = [
+            ["invalid"], {"data": "invalid"}, {"data": {"repository": [1]}},
+            {"data": {"repository": self.remote | {"ref": True}}},
+            {"data": {"repository": self.remote | {"ref": {"target": "invalid"}}}},
+            {"data": {"repository": self.remote | {"f0": [1]}}},
+        ]
+        for response in responses:
+            with (
+                self.subTest(response=response),
+                patch.object(sys, "argv", argv),
+                patch.object(vr, "local_blobs", return_value=self.expected),
+                patch("subprocess.check_output", return_value=json.dumps(response).encode()),
+                patch("sys.stderr", new_callable=io.StringIO) as err,
+                patch("sys.stdout", new_callable=io.StringIO) as out,
+            ):
+                self.assertEqual(vr.main(), 1)
+                self.assertTrue(err.getvalue().startswith("unverified: "))
+                self.assertEqual(out.getvalue(), "")
+
     def test_missing_moved_or_invalid(self):
+        with self.assertRaises(ValueError):
+            vr.verify(COMMIT, self.expected, [], None)
         for change in ({"ref": None}, {"ref": {"target": {"oid": "2" * 40}}}, {"f1": None},
                        {"f1": self.remote["f0"]}, {"f0": blob("other")}):
             with self.subTest(change=change), self.assertRaises(ValueError):

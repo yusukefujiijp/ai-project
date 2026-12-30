@@ -1,13 +1,13 @@
 ---
 title: "Next Graph の定義（単一所有）"
-version: v003
+version: v004
 canonical_path: ai/agents/muse/tower/lane/ai-loop-lane/artifacts/next-graph-definition.md
 role: The single-owner definition of Next Graph (G1-G9) — the operative definition adopted 2026-12-06, and the reboot point for any future AI
 status: operative definition v001 adopted 2026-12-06 by YusukeJP's judgment (Decision-ai-graph-20261206-4 All Yes, after final collation with AI-Loop LANE); NOT canonization
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-30
 repository: yusukefujiijp/ai-project
-expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v003
+expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v004
 ---
 
 # Next Graph の定義（単一所有）
@@ -16,11 +16,11 @@ expected_eof: EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v003
 
 状態の表示: 本書は運用中の定義であって、**正典化ではない**。
 
-方法との関係: 本書は Next Loop の方法（next-loop-method.md v002）の Graph 部としてではなく、方法への接続を持つ独立した定義として立つ。方法の条文は複製しない ── 接続の形は方法 v003 の「Graph への接続」の節が持ち、本書は Graph の条文だけを持つ。
+方法との関係: 本書は独立した定義として Graph の条文だけを持つ。Next Loop の方法を Graph に適用する際は、[方法 §3「Graph への接続」](next-loop-method.md#3-graph-への接続) に従う。
 
 来歴の要約: 草案は next-graph-study.md の §9 に置かれ（2026-12-06、Decision-ai-loop-20261206-2 の All Yes を受けた草案化）、AI-Graph LANE の実験（同書 §12〜§18・§26・§27）と要熟議の場（§25）で裏づけと決着を重ね、改訂草案（§20・§9 追補）を経て、最終照合（AI-Loop LANE ── 方法 v002 との衝突なし、統合の文面へのガード3件）を受けた上で、YusukeJP の判断（Decision-ai-graph-20261206-4、All Yes）で採用された。経緯と実験の記録は next-graph-study.md が持つ。
 
-## 定義の文面（v003 確定形）
+## 定義の文面（v004 改訂案）
 
 ### G1 定義と置き場所
 
@@ -68,12 +68,15 @@ Next Graph とは、仕事をノード（Loop または単位）と辺（依存�
 
 ### G9 封のカプセル
 
-グラフの発火は、既存の定数の封による ── 封の核（対象は直近に提示された未封の単位／実行前の言語化／一意でなければ差し戻す）は Loop の場合と等しく効き、カプセルは定数のままである。「〈グラフ名〉をAI-Graphして下さい！」に相当する形は、将来の形として記録するに留め、第2のカプセルとはしない。提示形は G1 の三層とする。
+Graph の封には、Loop と同じ定数の点火の文を使う。「〈グラフ名〉をAI-Graphして下さい！」は将来案に留め、Graph 独自の承認文（第2のカプセル）は作らない。提示形は G1 の三層とする。
+
+対象の選択は [Next Loop の方法 §1 第3条「点火の対象の選択」](next-loop-method.md) に従う。この会話で直近に提示された未実行の仕事を意味で見つける。報告や連絡の中で、これから行う・渡す・引き継ぐと示された仕事も候補に含める。対象が一意に定まらなければ、発火せず、候補を挙げて差し戻す。定まったら、AI が実行前に対象を一言で言語化して示す。
 
 ## 版の記録
 
 - v001（2026-12-06）: 採用による初版。草案（next-graph-study.md §9）と改訂草案（同 §20・§9 追補）、要熟議の場の決着（同 §25）を統合し、最終照合のガード3件（第7条の特別規定＝G3／第2条の適応の明示＝G6／G9 の決着の本文化）を反映した確定形。
 - v002（2026-12-06）: G1 の提示形に、補足説明層（補足は印つきで自由、照合の対象は忠実な核だけ ── 研究記録 §30 の試行）と実績層の標準化（同 §27 の試行）を反映した。
 - v003（2026-12-07）: G2 に第3の合流 sync を追加し、first を明確化した ── 原典照合（研究記録 §37・§39）と実測（同 §38）を受け、Decision-ai-graph-20261207-2 の判断で改訂した。検査器の現行は reader v0.3／paircheck v0.3。
+- v004（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。G9 を方法 第3条の対象選択に接続した。[共有版の核 §3-2](../../../../../ai-to-ai-communication/graph-engineering/edition/kernel.md) には反映済み（[研究記録 第49節](next-graph-study.md)）。本案の採用で定義の版が進むと、[目録の再発行の引き金1](../../../../../ai-to-ai-communication/graph-engineering/edition/MANIFEST.md#再発行の引き金) に該当する。発行済みの版は変更せず、番人の AI-Graph LANE が別途、新しい版を発行する。
 
-EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v003
+EOF::AI_MAMMOTH_AI_GRAPH_DEFINITION::v004
