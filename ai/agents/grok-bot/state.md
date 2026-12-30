@@ -1,15 +1,15 @@
 ---
 title: "いまの状態（公開してよい範囲）"
 canonical_path: "ai/agents/grok-bot/state.md"
-version: "v002"
+version: "v003"
 created: "2026-12-01"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_STATE::v002"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_STATE::v003"
 ---
 
 # いまの状態
 
-更新: 2026-12-29（日本時間）。公開してよいことだけを書く。詳細なメール作業や私的な言葉は載せない。
+更新: 2026-12-30（日本時間）。公開してよいことだけを書く。詳細なメール作業や私的な言葉は載せない。
 
 ## 体制
 
@@ -18,7 +18,8 @@ expected_eof: "EOF::ARK_GROK_BOT_STATE::v002"
   - Chief Bot：司令塔。毎日 18:00（日本時間）の定例を進行する
   - samwise：コードベースの庭番
   - Egg Bot：Bot設計係
-  - Kaizen Bot：第三者の監査。週1回 月曜 12:00（日本時間）の点検とダッシュボード
+  - [Kaizen Bot](bots/kaizen.md)：第三者の目でプロセスを監査する（読み取り専用）。定期点検の曜日・時刻は[憲章の「体制」](charter.md#体制)に従う
+    - 実際の稼働時刻は未確認。各回の実施状況は Kaizen Bot の報告や稼働ログで確かめる
   - PR-Merge Bot：本人の Yes がある PR を、[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)に沿ってマージする
   - Harvest Bot：週次使用量リセット（金曜 18:14 JST）の前に、木曜 20:00 と金曜 13:00 に使用量を確認し、使用済み 90% 未満なら事前承認済みの読み取り専用メニューを回す
   - Codex Bot：2026-12-28 に新設。OpenAI Codex CLI（`/home/box/.local/bin/codex`）で ai-project を整える。平日 12:30（日本時間）に3つのメニューをすべて回し、下書き PR を開く（[bots/codex.md](bots/codex.md)）
@@ -64,4 +65,6 @@ expected_eof: "EOF::ARK_GROK_BOT_STATE::v002"
 - 会議のあと、このファイルの公開できる部分を更新する
 - Codex Bot の下書き PR の仕分けと、文書の手入れを続ける
 
-EOF::ARK_GROK_BOT_STATE::v002
+改訂 v003（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。Kaizen Bot の点検予定は憲章、担当の詳細は bots/kaizen.md を参照するようにし、予定と実施状況を区別した。
+
+EOF::ARK_GROK_BOT_STATE::v003
