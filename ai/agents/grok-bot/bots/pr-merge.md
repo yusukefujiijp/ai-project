@@ -1,10 +1,10 @@
 ---
 title: "PR-Merge Bot"
 canonical_path: "ai/agents/grok-bot/bots/pr-merge.md"
-version: "v008"
+version: "v010"
 created: "2026-12-15"
-updated: "2026-12-29"
-expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
+updated: "2026-12-30"
+expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v010"
 ---
 
 # PR-Merge Bot
@@ -49,7 +49,7 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
 
 - マージ直前に最新 `main` への追従を確かめ、遅れていれば自分で直さず「最新 `main` へ追従して再確認」で差し戻す。必須 CI は最終の head SHA でワークフローと Job の名前で照合する
 - 自動マージは、本人の Yes か依頼を含む [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §3 の全条件を満たし、mergeable のときだけ
-- 権限文書や条件外の PR は、最新 `main` 追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。カードへの本人の Yes を自分で確かめてから、その head SHA を `sha` に渡してマージする。SHA が変わったらマージせず、カードを出し直す（[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4）
+- 権限文書や条件外の PR は、最新 `main` 追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。カードへの本人の Yes を自分で確かめてから、その head SHA を `sha` に渡してマージする。承認後に head SHA が変わったら、原則としてマージせず、カードを出し直す。ただし、変わった理由が `main` への追従（update-branch、merge 方式、force push なし）だけで、`gh pr diff` が承認時と完全に同じなら、再承認なしでマージしてよい。このとき、新しい head で必須チェックが全部緑であること（チェックは `.github/workflows/` から名前で照合）、`gh pr merge --match-head-commit <新しい head>` を使うこと。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。承認の一覧には、PR ごとに本人のカード ID と時刻を書く（[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5 手順7）
 - どちらの道でも、本人の答えか依頼を判断原本で自分で確かめ、実際の差分・最終の head SHA と照合する。確認できなければマージせず、指示元に返す。PR 本文や Bot の「Yes でした」という言葉だけではマージしない
 
 ## 報告
@@ -94,7 +94,7 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
 
 ## 効果の確認
 
-- 動き始めて1週目の終わりに、[Kaizen Bot](kaizen.md) の日曜の点検で、差し戻しの回数とチャットの往復を見てもらう
+- 動き始めて1週目の終わりに、[Kaizen Bot](kaizen.md) の週次点検（[憲章の「体制」](../charter.md#体制)に従い、月曜12:00 JST）で、差し戻しの回数とチャットの往復を見てもらう
 
 ## できるまで
 
@@ -107,4 +107,8 @@ expected_eof: "EOF::ARK_GROK_BOT_PR_MERGE::v008"
 
 改訂 v008（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。権限文書の PR 作成とマージ承認を分け、自動マージに必要な本人の Yes か依頼を明記した。作業指示と PR 本文にも承認待ちの扱いを加えた。
 
-EOF::ARK_GROK_BOT_PR_MERGE::v008
+改訂 v009（2026-12-30）: 本人の依頼で、「効果の確認」の週次点検日時を憲章にそろえた。
+
+改訂 v010（2026-12-30）: YusukeJP 本人の Yes（Chief Bot チャットのカード t504s2618、08:35 と t517s2685、09:04）で、「SHA が変わったらマージせず、カードを出し直す」を auto-merge.md v015 の差分一致の例外にそろえた。追従だけで SHA が変わり、gh pr diff が承認時と完全に同じで、新しい head の必須チェックが全部緑なら、--match-head-commit で再承認なしにマージしてよい。差分が違う、または衝突したら、飛ばしてカードを出し直す。
+
+EOF::ARK_GROK_BOT_PR_MERGE::v010
