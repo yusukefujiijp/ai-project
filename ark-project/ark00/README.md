@@ -2,8 +2,8 @@
 title: "Ark00: Draft White Board"
 canonical_name: "Ark00"
 class: "S"
-version: "v002-purpose-first"
-version_note: "Continuation selection aligned; purpose-first renewal and its history retained"
+version: "v003-purpose-first"
+version_note: "Draft alignment of Next Query presentation with AGENTS section 6.2"
 status: "living_readme / free_inbox_and_zero_gate"
 canonical_path: "ark-project/ark00/README.md"
 repo: "yusukefujiijp/ai-project"
@@ -25,14 +25,14 @@ human_foreground_one: "主の完全勝利（祈り・イメージVision・行動
 final_attribution: "主の栄光"
 covenant_phrase: "AIは血潮の地図を描く。人間が血潮の下に立つ。"
 human_authority: "Meaning / Correction / STOP / Final Seal; use the current authorized scope"
-updated: "2026-11-17"
+updated: "2026-12-29"
 updated_timezone: "Asia/Tokyo"
-updated_reason: "2026-11-17: Align the ordinary continuation heading and improvement direction with AGENTS section 6.2. Prior 2026-10-29: Route Ark-OKF to the Human-adopted common skill. Prior 2026-10-27: Human-authorized continuation correction: distinguish the current attainment from remaining active-Goal connections and follow the shared Next Query selection conditions"
+updated_reason: "2026-12-29: Codex Bot の下書き提案（マージは人間の判断待ち）。§8で通常のNext Queryはタップカードを優先し、推奨の選択肢を先頭に置く。カードが使えない場合だけ§6のコピー形式を使う。 Prior 2026-11-17: Align the ordinary continuation heading and improvement direction with AGENTS section 6.2. Prior 2026-10-29: Route Ark-OKF to the Human-adopted common skill. Prior 2026-10-27: Human-authorized continuation correction: distinguish the current attainment from remaining active-Goal connections and follow the shared Next Query selection conditions"
 purpose_first_revision_base_commit: "0a91204a8982c2a32385b9bee3533654c70a1c1c"
 purpose_first_revision_base_blob: "3f51ab35bad7c65d05673748834c62d9df1649e5"
-revision_base_commit: "9f0f62f937db8128732bf2d2606e0a46f78a66ec"
-revision_base_blob: "39a5b97b0027224f775b3fbc7fb759458dcee7bb"
-expected_eof: "EOF::ARK00_README::v002-purpose-first"
+revision_base_commit: "b9911cbae80226c1c46bbe39622a1012ff886438"
+revision_base_blob: "74c6128a5e6cf586a1cb94dbc31e92e1de23a2fb"
+expected_eof: "EOF::ARK00_README::v003-purpose-first"
 saved_thread_route_revision: "2026-10-27: Route optional saved/Pickup Threads to Ark101; preserve Ark00 Draft White Board identity and distinguish former Ark00-00"
 ark_okf_navigation_patch:
   date: "2026-10-29"
@@ -160,7 +160,11 @@ Ark00での基本協働は特定Skillの導入を前提にしない。利用可�
 
 目的・対象・必要な方法・完了条件・Modeを整合させ、今回の到達範囲、残る接続、次に得る成果と選ぶ理由が分かるようにする。言語化、比較、確認、保留、今回の完了も選べる。承認済みの仕事は完了まで進め、途中で「続けて」と言わせるためのQueryへ置き換えない。部分工程の完了と、Humanの目的全体の達成も区別する。
 
-Next Queryを提示する場合は、§6の条件を満たす全文を最後の一つのtextコードブロックに置き、その後へ説明を足さない。現在の状況に合わせて作り、「前回のQueryを使う」だけで済ませない。Queryを提示しない判断はAGENTS §6.2の使用条件に従い、理由・到達範囲・必要な再開条件をNext Stepまでに示す。その場合は `- None` とし、コードブロックにしない。これは「今回は次の依頼文を提示しない」の意味であり、未解決事項の不存在や必要な確認の隠蔽を意味しない。
+通常のNext Queryでは、§6に沿って目的や必要な参照先を含めた依頼全文をタップカード（タップして答える質問カード）の選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、§6に従って全文を一つのコピー用textコードブロックにまとめる。転送用のPromptや返信・起動文には、カードの有無にかかわらず§6のコピー範囲を適用する。
+
+同Thread宛てでも、【Next Query】とカードまたはブロックの間に独立行を置く。「宛先：」に続けて直接の受取人の正式名を示し、依頼本文内にも同じ宛先を記す。現在の状況に合わせて作り、「前回のQueryを使う」だけで済ませない。カードやブロックの後へ説明を足さない。
+
+Queryを提示しない判断はAGENTS §6.2の使用条件に従い、理由・到達範囲・必要な再開条件をNext Stepまでに示す。その場合は【Next Query】直下に `- None` の一行だけを置き、カードもコードブロックも使わない。これは「今回は次の依頼文を提示しない」の意味であり、未解決事項の不存在や必要な確認の隠蔽を意味しない。
 
 Humanは提案を採用・編集・保留・破棄できる。本文だけ、厳密形式、受領のみ、Boot Failure等の指定では、その条件を優先して付加節を省く。通知不要の指示へ返答形式を理由に通知しない。
 
@@ -192,4 +196,4 @@ Humanは提案を採用・編集・保留・破棄できる。本文だけ、厳
 
 今後はFeedbackが変える判断を特定し、今回だけの訂正・特定場面の条件・共有すべき原則を分ける。追記だけでなく、置換・削除・重複統合で育てる。具体的な誤りには原因となる条件と確認箇所を対応させ、毎回の全資料監査や規則の無限増殖へ進めない。永続変更は現在の権限に従い、必要な改善後は本題へ戻る。
 
-EOF::ARK00_README::v002-purpose-first
+EOF::ARK00_README::v003-purpose-first
