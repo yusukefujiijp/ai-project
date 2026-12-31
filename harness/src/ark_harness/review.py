@@ -97,11 +97,16 @@ def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
 
 
 def check_link(root: Path, source_id: str, href: str) -> list[Check]:
+    return check_links(root, source_id, [href])[0]
+
+
+def check_links(root: Path, source_id: str, hrefs: list[str]) -> list[list[Check]]:
+    """Check references from one source against one freshly verified run."""
     trees = snapshots(root, load_run(root))
     sources = _verified_sources(root, trees)
     if not any(s.source_id == source_id for s in sources.sources):
         raise ValueError("origin must be a verified source")
-    return reference_checks(href, source_id, trees)
+    return [reference_checks(href, source_id, trees) for href in hrefs]
 
 
 def active(root: Path) -> Run:

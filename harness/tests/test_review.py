@@ -262,6 +262,7 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             (("status",), None),
             (("show", "--source-id", record.source_id), None),
             (("check-link", "--source-id", record.source_id, "--href", "README.md"), None),
+            (("check-links", "--source-id", record.source_id, "--href", "README.md", "--href", "AGENTS.md"), None),
             (("ingest", "--input", "-"), json_bytes(source(record.path))),
             (("finish", "--input", "-"), json_bytes(partial)),
         ]
@@ -501,6 +502,56 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
             self.assertEqual(emit.call_args.args[0][0]["detail"], historical + ":README.md")
             assert_trees_read_once(read)
 
+    def test_check_links_matches_individual_checks_and_verifies_once(self):
+        historical = "a" * 40
+        add_tree(self.run_root, snapshot(commit=historical))
+        sid = ingest(self.run_root, source())
+        ingest(self.run_root, source("AGENTS.md"))
+        args = ("--run", str(self.run_root), "--source-id", sid)
+        hrefs = ["README.md#section", "missing.md", "https://example.org/",
+                 f"https://github.com/{FIXTURE['repository']}/blob/{historical}/AGENTS.md",
+                 "README.md#section"]
+        before = self.business_files()
+        expected = []
+        for href in hrefs:
+            single = self.cli("check-link", *args, "--href", href)
+            self.assertEqual(single.returncode, int(href == "missing.md"), single.stderr)
+            expected.append({"href": href, "checks": json.loads(single.stdout)})
+        with patch.object(review, "snapshots", wraps=review.snapshots) as trees, \
+                patch.object(review, "verify_source", wraps=review.verify_source) as verify:
+            batch = self.cli("check-links", *args, *(arg for href in hrefs for arg in ("--href", href)))
+        self.assertEqual(batch.returncode, 1, batch.stderr)
+        self.assertEqual(json.loads(batch.stdout), expected)
+        trees.assert_called_once()
+        self.assertEqual(verify.call_count, 2)
+        self.assertEqual(self.business_files(), before)
+
+        unchecked = self.cli("check-links", *args, "--href", hrefs[2])
+        self.assertEqual(unchecked.returncode, 0, unchecked.stderr)
+        self.assertEqual(json.loads(unchecked.stdout), [expected[2]])
+        self.assertEqual(expected[2]["checks"][0]["status"], "not-checked")
+
+        malformed = self.cli("check-links", *args, "--href", "README.md", "--href", "https://[")
+        self.assertEqual(malformed.returncode, 2)
+        self.assertEqual(malformed.stdout, "")
+
+    def test_check_links_rejects_unknown_origin_and_rechecks_all_objects(self):
+        sid = ingest(self.run_root, source())
+        other = source("AGENTS.md")
+        ingest(self.run_root, other)
+        args = ("check-links", "--run", str(self.run_root), "--href", "README.md",
+                "--href", "AGENTS.md", "--source-id")
+        unknown = self.cli(*args, f"{FIXTURE['commit']}:missing.md")
+        self.assertEqual(unknown.returncode, 2)
+        self.assertIn("verified source", unknown.stderr)
+        self.assertEqual(unknown.stdout, "")
+        self.assertEqual(self.cli(*args, sid).returncode, 0)
+        (self.run_root / "objects" / other.blob_sha).write_bytes(b"changed")
+        corrupt = self.cli(*args, sid)
+        self.assertEqual(corrupt.returncode, 2)
+        self.assertIn("Git blob mismatch", corrupt.stderr)
+        self.assertEqual(corrupt.stdout, "")
+
     def test_historical_snapshot_keeps_own_version(self):
         historical = "a" * 40
         add_tree(self.run_root, snapshot(commit=historical))
@@ -528,7 +579,8 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         with (self.run_root / ".writer-lock").open("a+b") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             for args in (("note", "--kind", "fetch-failed", "--detail", "unavailable source"),
-                         ("status",), ("show", "--source-id", source_id)):
+                         ("status",), ("show", "--source-id", source_id),
+                         ("check-links", "--source-id", source_id, "--href", "README.md")):
                 with self.subTest(command=args[0]):
                     result = self.cli_process(args[0], "--run", str(self.run_root), *args[1:])
                     self.assertEqual(result.returncode, 2)
