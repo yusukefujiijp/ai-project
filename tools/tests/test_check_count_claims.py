@@ -2,6 +2,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_count_claims as cc  # noqa: E402
@@ -28,6 +29,24 @@ def build(root: Path, success_cases_claim: int, hub_claim: int, row_tail: str | 
 
 
 class CountClaims(unittest.TestCase):
+    def test_cli_defaults_and_independent_overrides(self):
+        root = Path("fixture").resolve()
+        script = str(root / "tools/check_count_claims.py")
+        baseline = root / "tools/count-claims-baseline.txt"
+        for flags, expected_root, expected_baseline in (
+            ([], root, baseline),
+            (["--root", "other"], Path("other"), baseline),
+            (["--baseline", "known.txt"], root, Path("known.txt")),
+        ):
+            with (
+                self.subTest(flags=flags),
+                patch.object(cc, "__file__", script),
+                patch.object(sys, "argv", [script, *flags]),
+                patch.object(cc, "check", return_value=[]) as check,
+            ):
+                self.assertEqual(cc.main(), 0)
+                check.assert_called_once_with(expected_root, expected_baseline)
+
     def run_check(self, success_cases: int, hub: int, baseline_text: str = "", row_tail: str | None = None) -> list[str]:
         with tempfile.TemporaryDirectory() as tmp:
             build(Path(tmp), success_cases, hub, row_tail)
