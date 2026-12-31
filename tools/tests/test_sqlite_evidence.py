@@ -22,6 +22,33 @@ def row_by_id(bundle, group, identifier):
     return next(row for row in bundle[group] if row["id"] == identifier)
 
 
+class SQLiteObserver(unittest.TestCase):
+    def test_only_baseline_reads_the_swapped_fixture(self):
+        original = FIXTURE.read_bytes()
+        swapped, _ = observer.derive_swap(original)
+        runner = Path(run.__file__)
+        main = run.main
+
+        def check_reads():
+            self.assertEqual(FIXTURE.read_bytes(), original)
+            self.assertEqual(run.Path(runner).read_bytes(), runner.read_bytes())
+            return main()
+
+        with patch.object(run, "main", check_reads):
+            report = observer.observe(run, FIXTURE, swapped, "swapped")
+        self.assertIs(run.Path, Path)
+        self.assertEqual(report["sqlite_candidates"], observer.PREDICTED_SWAP)
+        edge = row_by_id(report["evidence_bundle"], "relations", "E3")
+        self.assertEqual(edge["source_ref"]["input_sha256"], observer.digest(swapped))
+
+    def test_observer_restores_path_and_stdout_on_input_error(self):
+        stdout = sys.stdout
+        with self.assertRaisesRegex(run.InputError, "EMPTY_JSONL_LINE"):
+            observer.observe(run, FIXTURE, b"\n", "invalid")
+        self.assertIs(run.Path, Path)
+        self.assertIs(sys.stdout, stdout)
+
+
 class SQLiteEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

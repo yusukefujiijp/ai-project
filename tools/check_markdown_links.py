@@ -22,6 +22,8 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from collections.abc import Iterator
+from itertools import chain
 from pathlib import Path
 
 if __package__:
@@ -31,6 +33,9 @@ else:
 
 FROZEN = ("__archives/", "ark-project/")
 PORT_DIR = "ai/agents/muse/pstack-backup/"
+BULK_READ_LIMIT = 256 * 1024
+CHUNK_CHARS = 64 * 1024
+INLINE_CODE = re.compile(r"`[^`\n]*`")
 # Match the literal "[" first so the regex engine can skip prose in bulk.
 # At this point the two-character lookbehind excludes image openers "![".
 LINK = re.compile(r"\[(?<!!\[)[^\]\n]*\]\(([^)\s]+)\)")
@@ -39,6 +44,27 @@ LINK = re.compile(r"\[(?<!!\[)[^\]\n]*\]\(([^)\s]+)\)")
 def tracked_files(root: Path) -> list[str]:
     out = subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True)
     return [f for f in out.splitlines() if f]
+
+
+def link_targets(path: Path) -> Iterator[str]:
+    with path.open(encoding="utf-8", errors="replace") as source:
+        if os.fstat(source.fileno()).st_size > BULK_READ_LIMIT:
+            # Whole lines keep link matches intact across chunks. Once a fence
+            # is possible, track its state in one iterator through EOF.
+            while text := source.read(CHUNK_CHARS):
+                if not text.endswith("\n"):
+                    text += source.readline()
+                if "```" in text or "~~~" in text:
+                    for line, fenced in mark_fences(chain(text.split("\n"), source)):
+                        if not fenced and "[" in line:
+                            yield from LINK.findall(INLINE_CODE.sub("", line))
+                    return
+                yield from LINK.findall(INLINE_CODE.sub("", text))
+            return
+        text = source.read()
+    if "```" in text or "~~~" in text:
+        text = "\n".join(line for line, fenced in mark_fences(text.split("\n")) if not fenced)
+    yield from LINK.findall(INLINE_CODE.sub("", text))
 
 
 def broken_links(root: Path) -> set[str]:
@@ -53,11 +79,7 @@ def broken_links(root: Path) -> set[str]:
     for f in files:
         if not f.endswith(".md") or f.startswith(FROZEN):
             continue
-        text = (root / f).read_text(encoding="utf-8", errors="replace")
-        if "```" in text or "~~~" in text:
-            text = "\n".join(line for line, fenced in mark_fences(text.split("\n")) if not fenced)
-        text = re.sub(r"`[^`\n]*`", "", text)
-        for target in LINK.findall(text):
+        for target in link_targets(root / f):
             if target.startswith(("http:", "https:", "mailto:", "tel:", "#")):
                 continue
             path = urllib.parse.unquote(re.split(r"[#?]", target, maxsplit=1)[0])
