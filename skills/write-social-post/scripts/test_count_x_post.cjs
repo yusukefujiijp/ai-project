@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { test } = require("node:test");
+const vm = require("node:vm");
 
 const script = path.join(__dirname, "count_x_post.cjs");
 const parserVersion = require("twitter-text/package.json").version;
@@ -54,6 +55,33 @@ test("batch preserves input order and duplicates and uses the configured limit",
   const batch = (...files) => JSON.parse(run(["--batch", "--limit", "4000", ...files], 0));
   assert.deepEqual(batch(b, a, b), [second, first, second]);
   assert.deepEqual(batch(a), [first]);
+});
+
+test("batch reuses only exact matches within cache bounds and rereads changed paths", t => {
+  const boundary = "😀".repeat(2048); // 4096 UTF-16 code units.
+  const longer = boundary + "b";
+  const others = Array.from({ length: 15 }, (_, i) => String(i));
+  const [first, ...files] = drafts(t, boundary, boundary, longer, longer,
+    ...others, "extra", "extra", boundary);
+  const parsed = [];
+  const twitterText = {
+    configs: { defaults: {} },
+    parseTweet(text) {
+      parsed.push(text);
+      if (parsed.length === 1) fs.writeFileSync(first, "changed");
+      return { weightedLength: text.length, valid: true };
+    },
+  };
+  const cli = {
+    argv: [process.execPath, script, "--batch", "--limit", "5000", first, ...files, first],
+    stdout: { write() {} }, stderr: process.stderr,
+  };
+  // Observe parser calls without replacing process globals or starting another CLI.
+  vm.runInNewContext(fs.readFileSync(script, "utf8"), {
+    process: cli, require: id => id === "twitter-text" ? twitterText : require(id),
+  });
+  assert.equal(cli.exitCode, 0);
+  assert.deepEqual(parsed, [boundary, longer, longer, ...others, "extra", "extra", "changed"]);
 });
 
 test("batch returns every count on invalid posts, including invalid ones within the limit", t => {
