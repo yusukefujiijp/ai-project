@@ -80,11 +80,15 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     items = index_by_id(portal.get("items"), f"{ITEMS}: items", errors)
 
     @cache
-    def load_record(path: str):
-        record = read_object(root, path)
+    def load_record(path: str) -> tuple[dict, dict, dict] | str:
+        # Cache validation messages for this check only. Let later references retry I/O errors.
+        try:
+            record = read_object(root, path)
+        except ValueError as exc:
+            return str(exc)
         context = record.get("source_context", {})
         if not isinstance(context, dict) or context.get("canonical_path", path) != path:
-            raise ValueError("path differs from source_context.canonical_path")
+            return "path differs from source_context.canonical_path"
         nodes = index_by_id(record.get("nodes"), f"{path}: nodes", errors)
         sources = index_by_id(record.get("sources"), f"{path}: sources", errors)
         return record, nodes, sources
@@ -97,10 +101,13 @@ def check(root: Path) -> tuple[list[str], list[str]]:
                 continue
             where = f"{where} -> {path}"
             try:
-                record, nodes, sources = load_record(path)
-            except (OSError, ValueError, RuntimeError) as exc:
-                errors.append(f"{where}: {exc}")
+                loaded = load_record(path)
+            except (OSError, RuntimeError) as exc:
+                loaded = str(exc)
+            if isinstance(loaded, str):
+                errors.append(f"{where}: {loaded}")
                 continue
+            record, nodes, sources = loaded
             record_id = ref.get("record_id")
             if not valid_id(record_id) or record_id != record.get("record_id"):
                 errors.append(f"{where}: record_id {record_id!r} does not match {record.get('record_id')!r}")
