@@ -1,6 +1,6 @@
 # Codex Bot 実行役（runner）の正本
 
-このフォルダの `runner.py` が正本です。実際に動くのは box の `/workspace/codex-bot/runner.py` で、リポジトリの外にあります。直すときはここを直し、マージのあとで box へ反映します。
+実装の正本はこのフォルダの [runner.py](runner.py)（起動・待ち行列）と [append_mode.py](append_mode.py)（追記処理）です。直すときはここを直し、マージ後に両方を box の `/workspace/codex-bot/` へ反映します。
 
 ## 待ち行列（2026-12-30 追加）
 
@@ -15,14 +15,21 @@
 
 ## 追記モードの入口
 
-- `--append-pr <N> --expect-head <sha>` は、同じフォルダの `append_mode.py` を呼びます。`append_mode.py` がないときは「append_mode.py がありません」と出して終了コード 2 で止まります。
-- `append_mode.py` は別の PR（追記モード）で足します。
+通常の修正では、新しい `codex/YYYYMMDD-...` ブランチに push して下書き PR を作ります。追記モードでは、既存の下書き PR に1コミットだけ足します。起動には次の3引数が必須です。
+
+`python3 /workspace/codex-bot/runner.py --append-pr <N> --expect-head <sha> --jobs <jobs.json>`
+
+- `--append-pr` には、同じリポジトリの `codex/` ブランチから `main` に向けて開いている下書き PR の番号を指定します。fork は対象外です。
+- `--expect-head` には、事前に確認した PR の head SHA（先頭から16進数で7〜40桁）を指定します。開始時に PR とリモートの head を照合し、push 直前にも下書き状態・ブランチ・head が変わっていないか確かめます。不一致なら push しません。
+- `--jobs` には、空でない `prompt` を持つジョブ1件だけを入れた JSON ファイルを指定します（例：`[{"prompt":"README の誤字を直す"}]`）。`auto` は使えません。
+
+検査に通ると、確認した head を唯一の親とする1コミットを作り、対象ブランチへ fast-forward で push します。push 後はリモートの head が新しいコミットと一致し、PR が下書きのままかを確認します。
 
 ## 安全の決まり（変わらないもの）
 
-- マージしない。main に push しない。PR は下書きだけ。既存ブランチの上書きや強制 push はしない（通常の push は新しい `codex/YYYYMMDD-...` ブランチだけ）。
+- どちらのモードでもマージしない。`main` への push と強制 push は禁止。PR は下書きだけ。
 - Codex 使用率 90% 以上で止まる。Codex にトークンやサンドボックスのネットワークは渡さない。
-- 開いている PR が触っているファイルには手を出さない。
+- 開いている PR が触っているファイルには手を出さない。追記モードでは追記先の PR だけを除く。
 
 ## テスト
 
@@ -34,8 +41,29 @@ python3 -m unittest discover -s ai/agents/grok-bot/codex-bot/tests
 
 ## box への反映手順
 
-1. この PR がマージされたあと、`/workspace/codex-bot/state/runner.lock` が空くのを待ちます（`flock -n /workspace/codex-bot/state/runner.lock true` が成功すれば空き）。動いている runner は止めません。
-2. 古い runner を退避します：`cp -p /workspace/codex-bot/runner.py /workspace/codex-bot/runner.py.bak-$(date +%Y%m%d-%H%M)`
-3. マージ済みの main から写します：`git -C <repo> show origin/main:ai/agents/grok-bot/codex-bot/runner.py > /workspace/codex-bot/runner.py.new && mv /workspace/codex-bot/runner.py.new /workspace/codex-bot/runner.py && chmod +x /workspace/codex-bot/runner.py`
-4. 文法を確かめます：`python3 -m py_compile /workspace/codex-bot/runner.py && python3 /workspace/codex-bot/runner.py --queue-status`
-5. `state/`、バックアップ、トークンは写しません。
+マージ済みの変更が `origin/main` にあることを確認し、リポジトリのルートで次を実行します。動いている runner は止めず、ロックが空くまで待ちます。すでにあるファイルを退避してから、両ファイルを同じコミットから反映します。`state/`、バックアップ、トークンはコピーしません。
+
+```bash
+(
+  set -e
+  repo=$PWD
+  rev=$(git log -1 --format=%H origin/main)
+  mkdir -p /workspace/codex-bot/state
+  cd /workspace/codex-bot
+  exec 9>state/runner.lock
+  flock 9
+  backup=$(mktemp -d ./backup.XXXXXXXX)
+  for file in runner.py append_mode.py; do
+    if [ -f "$file" ]; then cp -p "$file" "$backup/"; fi
+    git -C "$repo" show "$rev:ai/agents/grok-bot/codex-bot/$file" > "$file.new"
+  done
+  chmod +x runner.py.new
+  mv append_mode.py.new append_mode.py
+  mv runner.py.new runner.py
+  python3 -m py_compile runner.py append_mode.py
+  python3 -c 'from append_mode import run'
+  python3 runner.py --queue-status
+)
+```
+
+両ファイルの文法検査と追記処理の読み込みが成功し、待ち行列が JSON で表示されれば確認完了です。`--queue-status` だけでは `append_mode.py` を読み込みません。追記処理が「append_mode.py がありません」（終了コード 2）で止まったら、両ファイルが同じフォルダにあるか確認します。
