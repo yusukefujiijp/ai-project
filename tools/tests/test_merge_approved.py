@@ -166,7 +166,7 @@ class MergeApprovedTests(unittest.TestCase):
         with patch.object(ma, "gh", self.fake_gh):
             pairs = ma.required_checks(REPO, BASE)
         self.assertCountEqual([name for _, name in pairs], [
-            "count-claims", "doc-versions", "json", "markdown-links", "payload-counts",
+            "count-claims", "doc-versions", "json", "markdown-links", "overlap", "payload-counts",
             "skill-structure", "test", "version-citations"])
 
     def test_draft_update_wait_and_squash_new_head(self):
