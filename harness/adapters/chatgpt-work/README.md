@@ -1,12 +1,12 @@
 ---
-version: 0.1.3
-updated: 2026-12-29
-updated_reason: 担当者ごとの読解申告と引用範囲の判定を明記。Codex Bot の下書き提案（マージは人間の判断待ち）
+version: 0.1.4
+updated: 2026-12-30
+updated_reason: 同じ原本のリンクをまとめて検査する check-links の使い方と結果を追記
 ---
 
-# ChatGPT Work Adapter — 文書 v0.1.3
+# ChatGPT Work Adapter — 文書 v0.1.4
 
-対象実行実装は`ark-harness` v0.2.0、交換schemaは1。複数の取得済み原本を一回の`ingest`で照合し、登録できる。
+対象実行実装は`ark-harness` v0.3.0、交換schemaは1。複数の取得済み原本を一回の`ingest`で照合し、登録できる。
 
 このAdapterは**Hostが実行する接続手順**。PythonからWorkのTool registryを呼ぶプラグインではない。[Harness入口](../../README.md)・現行AGENTS・現在の依頼を適用し、レビュー方法は`repository-reviews/review-prompt.md`の原本から読む。ここへ方法本文を写さない。
 
@@ -137,6 +137,16 @@ PYTHONPATH=harness/src python3 -m ark_harness ingest \
 同じblobを同じ作業文脈で全文読解済みなら、commit/path/blobの一致を確認して読解記録を再利用できるが、別AIの記録を自身の理解の証明へ読み替えない。関連範囲だけ読んだ長い文書を全文既読にしない。
 
 既存原本にある必読依存・Identity・STOPはHostが解決する。方法の参照一覧を無条件に全資料の新必読にはしない。必要な固定履歴は、そのcommitの完全treeを`add-tree`し、同じ方法で取得する。現用リンクと固定履歴を混ぜない。`check-link --href ...`は指定ファイル参照の存在を検査し、anchor・外部URL等の未検査は別に返す。
+
+同じ原本からのリンクをまとめて検査するには、`check-links`でリンクごとに`--href`を指定する。次は照合済みの`AGENTS.md`を起点にした例。
+
+```sh
+PYTHONPATH=harness/src python3 -m ark_harness check-links \
+  --run /absolute/path/outside-repository/review-run \
+  --source-id '<commit>:AGENTS.md' --href README.md --href 'README.md#ark-identity'
+```
+
+一度のロック中に固定treeと全登録原本を照合し、入力順に重複も含めて`href`と`checks`の組を配列で返す。各`checks`は単件の`check-link`と同じ形式になる。`fail`が一件でもあれば終了コード1、それ以外は0。外部URLやアンカーの意味など、`not-checked`の項目は未検査のまま残る。実行エラーや原本の不一致では終了コード2となり、一部だけの結果は出さない。
 
 ## 4. 中断・再開と読取専用の境界
 

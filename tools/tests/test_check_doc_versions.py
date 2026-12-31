@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,24 @@ def doc(version: str, expected: str, last: str) -> str:
 
 
 class DocVersions(unittest.TestCase):
+    def test_git_prefilter_keeps_nested_docs_under_pathspec_overrides(self):
+        files = {name: "" for name in (
+            "a.md", "docs/nested/b.md", "docs/c.MD", "data.csv",
+            "__archives/d.md", "ark-project/e.md", "ark-project-old/f.md",
+        )}
+        expected = ["a.md", "ark-project-old/f.md", "docs/nested/b.md"]
+        modes = ("GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS")
+        with repo(files) as tmp, patch.dict(os.environ):
+            for mode in modes:
+                os.environ.pop(mode, None)
+            root = Path(tmp)
+            with patch.object(cdv, "tracked_files", wraps=cdv.tracked_files) as listing:
+                self.assertEqual(cdv.live_docs(root), expected)
+                listing.assert_called_once_with(root, "*.md")
+            for mode in modes:
+                with self.subTest(mode=mode), patch.dict(os.environ, {mode: "1"}):
+                    self.assertEqual(cdv.live_docs(root), expected)
+
     def test_only_tracked_documents_are_checked(self):
         with repo({"tracked.md": "EOF::X::v001"}) as tmp:
             root = Path(tmp)

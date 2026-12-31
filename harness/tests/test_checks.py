@@ -1,13 +1,49 @@
 import unittest
+from unittest.mock import patch
 
-from ark_harness.checks import reference_checks
-from ark_harness.contracts import Evidence, LineRange, ReadMark, Result, TreeEntry
-from ark_harness.review import finish, ingest, load_run, mark_read
+from ark_harness.checks import reference_checks, validate_result
+from ark_harness.contracts import Evidence, LineRange, Profile, ReadMark, RequiredSource, Result, TreeEntry
+from ark_harness.review import finish, ingest, load_run, mark_read, verified_sources
+from ark_harness.sources import merged_ranges, read_model
 from test_review import ReviewFixture
 from test_sources import FIXTURE, snapshot, source
 
 
 class CheckTests(ReviewFixture, unittest.TestCase):
+    def test_validation_reuses_each_reviewers_ranges_only_within_one_call(self):
+        self.populate()
+        sources = verified_sources(self.run_root, self.run)
+        profile = read_model(self.run_root, "profile.json", Profile)
+        self.request.required_sources = [RequiredSource(path="README.md")]
+        record = next(s for s in sources.sources if s.path == "README.md")
+        first = LineRange(start=1, end=2)
+        last = LineRange(start=2, end=3)
+        whole = LineRange(start=1, end=3)
+        record.read_marks = [
+            ReadMark(source_id=record.source_id, reviewer="A", ranges=[first], note="first two"),
+            ReadMark(source_id=record.source_id, reviewer="B", ranges=[last], note="last two"),
+        ]
+        result = self.result()
+        evidence = [Evidence(source_id=record.source_id, lines=lines, supports="fixture")
+                    for lines in (first, whole, last)]
+        evidence.append(Evidence(source_id=f"{self.run.snapshot_commit}:missing.md", lines=first,
+                                 supports="missing source"))
+        result.findings[0].evidence = evidence
+
+        with patch("ark_harness.sources.merged_ranges", wraps=merged_ranges) as merge:
+            validation = validate_result(self.run_root, self.request, profile, self.run, sources, result)
+            self.assertEqual(merge.call_count, 4)  # A, B, and one reviewer for each profile source
+        self.assertFalse(validation.passed)
+        self.assertEqual([c.status for c in validation.checks if c.code == "required-read"],
+                         ["fail", "pass", "pass"])
+        self.assertEqual([c.status for c in validation.checks if c.code == "citation"],
+                         ["pass", "fail", "pass", "fail"])
+
+        evidence.pop()
+        record.read_marks.append(ReadMark(source_id=record.source_id, reviewer="A", ranges=[last],
+                                          note="finished reading"))
+        self.assertTrue(validate_result(self.run_root, self.request, profile, self.run, sources, result).passed)
+
     def test_citation_outside_declared_reading_fails(self):
         self.populate()
         result = self.result()
