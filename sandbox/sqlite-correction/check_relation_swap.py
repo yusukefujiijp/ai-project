@@ -12,7 +12,6 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
-from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
@@ -57,16 +56,19 @@ def derive_swap(raw):
 
 
 def observe(baseline, fixture, raw, name):
-    # Supply bytes at the existing read boundary, never by rewriting the fixture.
-    # This also runs the ORIGINAL seven expectations in run.main(), unchanged.
-    read_bytes = Path.read_bytes
-
-    def input_bytes(path):
-        return raw if path.resolve() == fixture else read_bytes(path)
+    # Override only the loaded runner's Path, leaving pathlib and the fixture intact.
+    class FixturePath(type(fixture)):
+        def read_bytes(self):
+            return raw if self.resolve() == fixture else super().read_bytes()
 
     output = io.StringIO()
-    with patch.object(baseline.Path, "read_bytes", input_bytes), redirect_stdout(output):
-        exit_code = baseline.main()
+    original_path = baseline.Path
+    try:
+        baseline.Path = FixturePath
+        with redirect_stdout(output):
+            exit_code = baseline.main()
+    finally:
+        baseline.Path = original_path
     report = json.loads(output.getvalue())
     require(report["fixture_sha256"] == digest(raw), "SUPPLIED_INPUT_HASH_MISMATCH")
     nodes, edges = report["input_counts"]["nodes"], report["input_counts"]["edges"]

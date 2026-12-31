@@ -19,6 +19,11 @@ def pr(number, day=1, draft=False, count=1):
                 isDraft=draft, changedFiles=count)
 
 
+def inline_pr(number, *names, day=1, draft=False, change="MODIFIED"):
+    nodes = [dict(path=name, changeType=change) for name in names]
+    return pr(number, day, draft, len(nodes)) | {"files": dict(totalCount=len(nodes), nodes=nodes)}
+
+
 def page(*nodes, total=None, more=False):
     info = dict(hasNextPage=more, endCursor="next" if more else None)
     connection = dict(nodes=nodes, totalCount=len(nodes) if total is None else total, pageInfo=info)
@@ -105,6 +110,60 @@ class OverlapTests(unittest.TestCase):
         renamed = dict(status="renamed", filename="new.md", previous_filename="old.md")
         result = self.run_check(["--files", "old.md"], [page(pr(9))], [[renamed]])
         self.assertEqual(result, (1, ["#9｜ready｜29日｜old.md"]))
+
+    def test_complete_graphql_pages_need_no_rest_and_keep_output_order(self):
+        prs = [page(inline_pr(9, "docs/z", "docs/a", "docs-old/b", day=2, change="ADDED"),
+                    inline_pr(6, "docs/x", draft=True, change="DELETED"), total=4, more=True),
+               page(inline_pr(5, LESSONS), inline_pr(8), total=4)]
+        result = self.run_check(["--files", "docs", LESSONS], prs)
+        self.assertEqual(result, (1, [f"WARN #5｜ready｜29日｜{LESSONS}", "#6｜draft｜29日｜docs/x",
+                                     "#9｜ready｜28日｜docs/a", "#9｜ready｜28日｜docs/z"]))
+        self.assertIn("files(first: 20) { totalCount nodes { path changeType } }", self.commands[0][8])
+
+    def test_inline_target_checks_only_earlier_prs(self):
+        prs = [page(pr(11, 3), inline_pr(9, "a", day=2), pr(2, 2), inline_pr(7, "a", "a/b"))]
+        self.assertEqual(self.run_check(["--pr", "9"], prs), (1, ["#7｜ready｜29日｜a"]))
+
+    def test_renamed_target_and_candidate_include_both_names_via_rest(self):
+        prs = [page(inline_pr(7, "new.md", change="RENAMED"),
+                    inline_pr(9, "new.md", day=2, change="RENAMED"))]
+        renamed = [[dict(status="renamed", filename="new.md", previous_filename="old.md")]]
+        result = self.run_check(["--pr", "9"], prs, renamed, renamed)
+        self.assertEqual(result, (1, ["#7｜ready｜29日｜new.md", "#7｜ready｜29日｜old.md"]))
+        self.assertIn("/pulls/9/files?", self.commands[1][-1])
+        self.assertIn("/pulls/7/files?", self.commands[2][-1])
+
+    def test_only_truncated_pr_needs_all_rest_pages(self):
+        names = [f"p{i}" for i in range(20)]
+        full = inline_pr(7, *names)
+        large = inline_pr(8, *names, "last")
+        large["files"]["nodes"].pop()
+        result = self.run_check(["--files", "last"], [page(full, large)], [files(*names), files("last")])
+        self.assertEqual(result, (1, ["#8｜ready｜29日｜last"]))
+        self.assertIn("/pulls/8/files?", self.commands[1][-1])
+
+    def test_unusable_inline_files_are_replaced_by_rest(self):
+        item = dict(path="a", changeType="MODIFIED")
+        for data in (None, [], {}, dict(totalCount=True, nodes=[item]), dict(totalCount=2, nodes=[item]),
+                     dict(totalCount=1, nodes=None), dict(totalCount=1, nodes=[]),
+                     dict(totalCount=1, nodes=[None]), dict(totalCount=1, nodes=[item | {"path": ""}]),
+                     dict(totalCount=1, nodes=[item | {"path": 42}]),
+                     dict(totalCount=1, nodes=[item | {"changeType": "COPIED"}]),
+                     dict(totalCount=1, nodes=[item | {"changeType": []}])):
+            with self.subTest(data=data):
+                result = self.run_check(["--files", "b"], [page(pr(7) | {"files": data})], [files("b")])
+                self.assertEqual(result, (1, ["#7｜ready｜29日｜b"]))
+        duplicate = inline_pr(7, "a", "a")
+        result = self.run_check(["--files", "b"], [page(duplicate)], [files("a", "b")])
+        self.assertEqual(result, (1, ["#7｜ready｜29日｜b"]))
+
+    def test_fallback_timeout_or_missing_rename_fails_after_inline_warning(self):
+        prs = [page(inline_pr(7, LESSONS), inline_pr(8, "x", change="RENAMED"))]
+        for response in (subprocess.TimeoutExpired("gh", 120), [[dict(filename="x", status="renamed")]]):
+            with self.subTest(response=response):
+                result = self.run_check(["--files", LESSONS], prs, response)
+                self.assertEqual(result, (1, [f"WARN #7｜ready｜29日｜{LESSONS}"]))
+                self.assertIn("failed", self.errors)
 
     def test_api_errors_and_partial_pr_lists_fail(self):
         for response in (subprocess.CalledProcessError(1, "gh"), subprocess.TimeoutExpired("gh", 120),
