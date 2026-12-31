@@ -13,11 +13,34 @@ or large responses, verify through the original per-file route.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+
+
+def _ls_tree(commit: str, paths: list[str]) -> bytes:
+    git = ["git", "--no-replace-objects"]
+    # Matching many pathspecs can cost more than a full walk. Git also rejects
+    # literal mode with global glob or case-insensitive matching enabled.
+    if len(paths) <= 128 and not {"GIT_GLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"}.intersection(os.environ):
+        # Match the tree decoder even under non-UTF-8 locales. Skip aliases Git
+        # would normalize or reject. The caller still checks every original path.
+        specs = [
+            p.encode("utf-8", errors="surrogateescape") for p in paths
+            if "\0" not in p and not {"", ".", ".."}.intersection(p.split("/"))
+        ]
+        if not specs:
+            return b""
+        try:
+            return subprocess.check_output([*git, "--literal-pathspecs", "ls-tree", "-z", commit, "--", *specs])
+        except OSError as exc:
+            if exc.errno != errno.E2BIG:
+                raise
+    return subprocess.check_output([*git, "ls-tree", "-rz", commit])
 
 
 def local_blobs(commit: str, paths: list[str]) -> dict[str, str]:
@@ -27,7 +50,7 @@ def local_blobs(commit: str, paths: list[str]) -> dict[str, str]:
         raise ValueError("supply distinct repository-relative paths")
     if subprocess.check_output(["git", "--no-replace-objects", "cat-file", "-t", commit]) != b"commit\n":
         raise ValueError("expected a commit object")
-    tree = subprocess.check_output(["git", "--no-replace-objects", "ls-tree", "-rz", commit])
+    tree = _ls_tree(commit, paths)
     expected = {}
     for row in tree.split(b"\0"):
         if not row:
