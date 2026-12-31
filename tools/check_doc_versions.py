@@ -46,6 +46,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -67,8 +68,8 @@ FIX_HINT = "strip the version suffix to use versionless EOF::NAME (run: python3 
 VERSIONED_BASELINE = "tools/versioned-eof-baseline.txt"
 
 
-def tracked_files(root: Path) -> list[str]:
-    out = subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True)
+def tracked_files(root: Path, *pathspec: str) -> list[str]:
+    out = subprocess.check_output(["git", "-C", str(root), "ls-files", "--", *pathspec], text=True)
     return [f for f in out.splitlines() if f]
 
 
@@ -176,7 +177,11 @@ def hint(problem: str) -> str:
 
 
 def live_docs(root: Path) -> list[str]:
-    return [f for f in tracked_files(root) if f.endswith(".md") and not f.startswith(FROZEN)]
+    # Git's default '*' crosses directories. Global pathspec options can make
+    # it literal or restrict it to a single directory, so keep the full scan there.
+    overrides = {"GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"}
+    files = tracked_files(root) if overrides.intersection(os.environ) else tracked_files(root, "*.md")
+    return [f for f in files if f.endswith(".md") and not f.startswith(FROZEN)]
 
 
 def read(root: Path, f: str) -> str:

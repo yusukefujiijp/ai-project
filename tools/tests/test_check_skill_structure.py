@@ -184,6 +184,18 @@ class NewLocation(unittest.TestCase):
         (problem,) = self.run_check({"a/SKILL.md": skill})
         self.assertTrue(problem.startswith("name-collision"))
 
+    def test_unindexed_invalid_old_skill_still_collides_by_folder_name(self):
+        problems = self.run_check({"n/SKILL.md": NEW_GOOD}, skills={"n": GOOD})
+        self.assertEqual(self.rules(problems), ["frontmatter", "name-collision", "unindexed"])
+
+    def test_reserved_old_folder_still_gets_structure_checks(self):
+        problems = self.run_check({"_drafts/SKILL.md": NEW_GOOD}, skills={"_drafts": GOOD})
+        self.assertEqual(self.rules(problems), ["frontmatter", "misplaced", "unindexed"])
+
+    def test_indexed_old_folder_without_skill_md_does_not_collide(self):
+        problems = self.run_check({"a/SKILL.md": GOOD["SKILL.md"]}, skills={"a": {"README.md": "r\n"}})
+        self.assertEqual(problems, [])
+
     def test_baseline_entry_for_new_root_matches_and_goes_stale(self):
         baseline = "new-skill-md\t.agents/skills/n\tlegacy\n"
         self.assertEqual(self.run_check({"n/notes.md": "x\n"}, baseline_text=baseline), [])
