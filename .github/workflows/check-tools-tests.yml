@@ -14,3 +14,18 @@ jobs:
       - name: Run all checks and tests on main
         if: github.event_name == 'push'
         run: bash tools/run_checks.sh
+
+  overlap:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      pull-requests: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check overlap with earlier open PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/check_overlap.py --pr ${{ github.event.pull_request.number }}

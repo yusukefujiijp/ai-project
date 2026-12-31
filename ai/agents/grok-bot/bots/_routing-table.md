@@ -1,7 +1,7 @@
 ---
 title: "振り分け表（動詞 → 持ち主の Bot）"
 canonical_path: "ai/agents/grok-bot/bots/_routing-table.md"
-version: "v003"
+version: "v004"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
@@ -22,6 +22,7 @@ expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
 | 受付・判断・カード | Chief Bot | [chief.md](chief.md)「役割（2026-12-30 から）：受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合」 |
 | 振り分け | Chief Bot | [chief.md](chief.md) 同じ行と「振り分け」の節。[crew.md](crew.md)「しないこと：判断・承認・振り分け（Chief Bot の仕事）」 |
 | 照合（12:00・18:00） | Chief Bot | [chief.md](chief.md)「12:00 と 18:00 のまとめ照合」。[crew.md](crew.md)「照合は Chief Bot が 12:00 と 18:00 にまとめて行う」 |
+| 大きな仕事を部下の Bot に分けて渡す | Engineering Lead Bot | [engineering-lead.md](engineering-lead.md)「呼ぶとき」。部下の Bot が2体以上要る仕事、PR が2本以上に分かれる仕事、または本人が「Lead へ」と言った仕事を Chief Bot から受ける |
 | 手作業（指示あり） | Crew Bot | [crew.md](crew.md)「唯一の仕事：…臨時の働き手を起動して片付け…」「Crew Bot＝指示があったときに片付ける」 |
 | 頼まれ仕事の起動 | Crew Bot | [crew.md](crew.md)「仕分けの決まり：Crew Bot が … runner.py を … 直接起動する」 |
 | 頼まれ仕事の下書きPR | Crew Bot | [crew.md](crew.md)「成果を下書き PR か記録に残して」「Crew Bot＝指示があったときに片付ける」 |
@@ -47,5 +48,7 @@ expected_eof: "EOF::ARK_GROK_BOT_ROUTING_TABLE"
 改訂 v002（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。PR-Merge Bot の担当を、所定の作業指示に基づく指定内容の PR 作成と、承認済みの既存 PR のマージに分けた。
 
 改訂 v003（2026-12-30）: PR レビューの既定と承認済み一覧のマージを Codex Bot に移し、例外を分けた（本人カード t594s3143、19:47 JST）。
+
+改訂 v004（2026-12-30）: Engineering Lead Bot の担当と呼ぶ条件を追加した（本人 t130u・Chief t638s3320）。
 
 EOF::ARK_GROK_BOT_ROUTING_TABLE

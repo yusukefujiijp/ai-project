@@ -17,6 +17,11 @@ class PreflightTests(unittest.TestCase):
         for workflow in (preflight.ROOT / ".github/workflows").glob("check-*.yml"):
             # Each current check has one literal Python step. A change needs review.
             steps = re.findall(r"^[ \t]*(?:- )?run: python3 (.+)$", workflow.read_text(), re.M)
+            if workflow.name == "check-tools-tests.yml":
+                # Online overlap detection needs GitHub and is excluded from offline preflight.
+                online = "tools/check_overlap.py --pr ${{ github.event.pull_request.number }}"
+                self.assertEqual(steps.count(online), 1, workflow)
+                steps.remove(online)
             self.assertEqual(len(steps), 1, workflow)
             commands.append(tuple(steps[0].split()))
         self.assertCountEqual(preflight.COMMANDS, commands)
