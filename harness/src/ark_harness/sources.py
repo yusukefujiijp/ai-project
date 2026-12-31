@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 import tempfile
-from collections.abc import Iterator
+from bisect import bisect_right
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -83,25 +83,36 @@ def merged_ranges(ranges: list[LineRange]) -> list[tuple[int, int]]:
     return merged
 
 
-def _reviewer_ranges(record: SourceRecord) -> Iterator[tuple[int, int]]:
-    """Yield contiguous ranges declared by a single reviewer, across marks."""
-    by_reviewer: dict[str, list[LineRange]] = {}
-    for mark in record.read_marks:
-        by_reviewer.setdefault(mark.reviewer, []).extend(mark.ranges)
-    for ranges in by_reviewer.values():
-        yield from merged_ranges(ranges)
+class DeclaredReading:
+    """Snapshot of one source's declarations, merging marks only within each reviewer."""
+
+    def __init__(self, record: SourceRecord):
+        by_reviewer: dict[str, list[LineRange]] = {}
+        for mark in record.read_marks:
+            by_reviewer.setdefault(mark.reviewer, []).extend(mark.ranges)
+        self._ranges = [merged_ranges(ranges) for ranges in by_reviewer.values()]
+        if not record.read_marks:
+            self.coverage = "not-declared"
+        elif record.line_count == 0 or any((1, record.line_count) in ranges for ranges in self._ranges):
+            self.coverage = "full-declared"
+        else:
+            self.coverage = "partial-declared"
+
+    def covers(self, lines: LineRange) -> bool:
+        for ranges in self._ranges:
+            # Disjoint per reviewer: only the last range starting at or before the citation can cover it.
+            i = bisect_right(ranges, lines.start, key=lambda pair: pair[0])
+            if i and lines.start <= lines.end <= ranges[i - 1][1]:
+                return True
+        return False
 
 
 def read_coverage(record: SourceRecord) -> str:
-    if not record.read_marks:
-        return "not-declared"
-    if record.line_count == 0 or (1, record.line_count) in _reviewer_ranges(record):
-        return "full-declared"
-    return "partial-declared"
+    return DeclaredReading(record).coverage
 
 
 def covers(record: SourceRecord, lines: LineRange) -> bool:
-    return any(start <= lines.start <= lines.end <= end for start, end in _reviewer_ranges(record))
+    return DeclaredReading(record).covers(lines)
 
 
 def check_mark(record: SourceRecord, mark: ReadMark) -> None:
