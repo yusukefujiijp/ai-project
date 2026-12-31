@@ -1,4 +1,4 @@
-// Run the bundled reader offline with only the DOM used by diagram rendering.
+// Run the bundled reader offline with a minimal DOM.
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -8,6 +8,51 @@ const vm = require('node:vm');
 
 const reader = fs.readFileSync(path.join(__dirname, '../assets/reader.js'), 'utf8');
 const diagram = '<svg viewBox="0 0 320 100"><path d="M0 0L10 10"/></svg>';
+
+test('one TOC listener handles links and their children, leaving the summary alone', () => {
+  const links = Array.from({ length: 1000 }, () => ({
+    closest(selector) { return selector === 'a' ? this : null; },
+    setAttribute(name, value) { this[name] = value; },
+    removeAttribute(name) { delete this[name]; }
+  }));
+  const listeners = [];
+  const toc = {
+    addEventListener(type, listener) {
+      assert.equal(type, 'click');
+      listeners.push(listener);
+    },
+    contains: target => links.includes(target),
+    querySelectorAll(selector) {
+      assert.equal(selector, 'a[aria-current]');
+      return links.filter(link => 'aria-current' in link);
+    }
+  };
+  const document = {
+    querySelector: selector => selector === '.toc' ? toc : null,
+    querySelectorAll: selector => selector === '.toc a' ? links : []
+  };
+  let narrow = false;
+  const window = { matchMedia: query => ({ matches: query === '(max-width:800px)' ? narrow : !narrow }) };
+  vm.runInNewContext(reader, { document, window });
+  assert.equal(listeners.length, 1);
+  const [click] = listeners;
+  assert.equal(toc.open, true);
+  click({ target: links[0] });
+  assert.equal(links[0]['aria-current'], 'location');
+  assert.equal(toc.open, true);
+
+  narrow = true;
+  click({ target: { closest: () => null } });
+  click({ target: { closest: () => ({}) } }); // An enclosing link outside the TOC.
+  assert.equal(toc.open, true);
+  assert.equal(links[0]['aria-current'], 'location');
+  links[1].setAttribute('aria-current', 'page');
+  const last = links.at(-1);
+  click({ target: { closest: () => last } });
+  assert.equal(last['aria-current'], 'location');
+  assert.deepEqual(toc.querySelectorAll('a[aria-current]'), [last]);
+  assert.equal(toc.open, false);
+});
 
 function figure() {
   const view = {};
