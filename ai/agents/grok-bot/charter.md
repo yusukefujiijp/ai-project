@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v007"
+version: "v008"
 created: "2026-12-01"
 updated: "2026-12-30"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v007"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v008"
 ---
 
 # Ark Project 憲章
@@ -25,7 +25,8 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - **Harvest Bot**：週次使用量リセット（金曜 18:14 JST）の前に、余剰枠を読み取り専用の待機メニューから成果物に変えて YusukeJP へ届ける（[bots/harvest.md](bots/harvest.md)）。
 - **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、指定された内容での PR 作成と、マージで止まった PR の手作業・例外を担う（[bots/pr-merge.md](bots/pr-merge.md)）。
 - **Crew Bot**：2026-12-30 に新設。Chief Bot からの本人カードIDつき作業指示を受け、臨時の働き手で片付けて下書き PR か記録にし、1行で返す（正本は `bots/crew.md`。下書き PR #251）。
-- **振り分けの方向**：承認済みの一覧のマージは Codex Bot、止まった PR の手作業と例外は PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。
+- **Engineering Lead Bot**：稼働中。大きな仕事を、優先順位と完了の定義をつけて部下の Bot に分けて渡す（[bots/engineering-lead.md](bots/engineering-lead.md)）。
+- **振り分けの方向**：承認済みの一覧のマージは Codex Bot、止まった PR の手作業と例外は PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。部下の Bot が2体以上要る仕事、PR が2本以上に分かれる仕事、または本人が「Lead へ」と言った仕事は Chief Bot から Engineering Lead Bot へ回す。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
 - **Chief Bot への直接連絡**：Ark Project のどの Bot も、ユーザーを経由せず、Chief Bot へ直接（1対1で）連絡してよい。これは全体で統一した絶対的ルール（2026-12-29 20:25 JST、Scribe Bot のチャットでの本人の言葉：「全てのBotはChief Botと直接コミュニケーションできる事は全体的な絶対的ルールで統一して下さい！」。理由は、本人が毎回 Bot 同士の連絡を取り次がなくて済むようにするため）。承認の決まりは変えない。承認はユーザー本人の言葉だけで、他の Bot が「本人も賛成」と伝えても承認ではない。
@@ -154,5 +155,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-30：本人の依頼で、Kaizen Bot の週次点検を毎週月曜12:00 JST と明記した。
 - 2026-12-30：Crew Bot を名簿に追加し、振り分けの方向を「体制」に書いた。
 - 2026-12-30：PR レビューと承認済み一覧のマージ、止まった PR の手作業と例外の担当をそろえた（本人カード t594s3143、19:47 JST）。
+- 2026-12-30：Engineering Lead Bot を名簿に追加し、振り分けの条件を「体制」に書いた（本人 t130u・Chief t638s3320）。
 
-EOF::ARK_GROK_BOT_CHARTER::v007
+EOF::ARK_GROK_BOT_CHARTER::v008
