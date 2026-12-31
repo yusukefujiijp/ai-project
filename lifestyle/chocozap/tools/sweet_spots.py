@@ -125,7 +125,7 @@ def validate_data(data):
             "timezone is required")
     require(isinstance(data.get("records"), list), "records must be an array")
     record_ids = set()
-    sessions, snapshots = {}, {}
+    sessions, snapshots = {}, defaultdict(dict)
     total = 0
     for record in data["records"]:
         require(isinstance(record, dict), "each record must be an object")
@@ -275,11 +275,11 @@ def validate_data(data):
             require(all(a is None or b is None or a == b for a, b in zip(prior, identity)),
                     loc + ": session identity changed; reconcile the source record")
             sessions[session] = tuple(a if a is not None else b for a, b in zip(prior, identity))
-            snapshot_key = (session, as_of)
+            session_snapshots = snapshots[session]
             state = (exited, status)
-            require(snapshot_key not in snapshots or snapshots[snapshot_key] == state,
+            require(as_of not in session_snapshots or session_snapshots[as_of] == state,
                     loc + ": conflicting states at the same snapshot time")
-            snapshots[snapshot_key] = state
+            session_snapshots[as_of] = state
         covered_months = set()
         for coverage in record.get("visit_coverage", []):
             require(isinstance(coverage, dict), rid + ": coverage must be an object")
@@ -377,9 +377,8 @@ def validate_data(data):
             entry_key = (visit["location"], entered)
             require(entry_key not in entries, session + ": same arrival has multiple session IDs")
             entries.add(entry_key)
-        states = sorted((as_of, state) for (sid, as_of), state in snapshots.items() if sid == session)
         has_exit = False
-        for _, (exited, status) in states:
+        for _, (exited, status) in sorted(snapshots[session].items()):
             require(not has_exit or status == "exited",
                     session + ": later snapshot loses known exit; reconcile the source record")
             has_exit = has_exit or status == "exited"
@@ -402,12 +401,15 @@ def validate_data(data):
                 return item.get("kg", item.get("kg_sequence", [None])[0])
             require(kg(obs) == kg(prior), ref + ": reaffirmation differs from previous value")
         links[ref] = previous
+    # A path that ended without a cycle is safe to join from another observation.
+    checked = set()
     for ref in links:
         seen = set()
-        while ref in links:
+        while ref in links and ref not in checked:
             require(ref not in seen, ref + ": cyclic previous_ref")
             seen.add(ref)
             ref = links[ref]
+        checked.update(seen)
     return {"records": len(data["records"]), "observations": total,
             "visits": len(sessions)}
 
@@ -587,6 +589,10 @@ def latest(data):
 
 def fingerprint(data, evidence):
     _, entities = indices(data)
+    return _fingerprint_from_entities(entities, evidence)
+
+
+def _fingerprint_from_entities(entities, evidence):
     payload = []
     for ref in sorted(evidence):
         require(ref in entities, "unresolved evidence: " + str(ref))
@@ -616,6 +622,7 @@ def validate_analyses(data, analyses):
             analyses.get("data_schema_version") == 2, "invalid analyses schema")
     require(isinstance(analyses.get("findings"), list), "findings must be an array")
     ids = set()
+    entities = None
     for finding in analyses["findings"]:
         require(isinstance(finding, dict), "finding must be an object")
         fid = finding.get("id")
@@ -642,7 +649,9 @@ def validate_analyses(data, analyses):
             require(isinstance(revision, dict) and revision.get("on") and revision.get("reason"),
                     fid + ": each revision needs on and reason")
             check_date(revision["on"], fid + "/revision")
-        expected = fingerprint(data, finding["evidence"])
+        if entities is None:
+            _, entities = indices(data)
+        expected = _fingerprint_from_entities(entities, finding["evidence"])
         actual = finding.get("evidence_fingerprint", "")
         require(isinstance(actual, str) and re.fullmatch(r"[0-9a-f]{64}", actual),
                 fid + ": invalid evidence_fingerprint")
@@ -796,6 +805,17 @@ class RegressionTests(unittest.TestCase):
             data["records"].append(record)
             with self.assertRaises(ValueError):
                 validate_data(data)
+
+    def test_snapshot_order_is_checked_per_session(self):
+        data = self.visit_fixture()
+        record = data["records"][0]
+        first, second = record["visits"]
+        earlier = [dict(v, as_of="2026-01-02T07:45+09:00") for v in (first, second)]
+        data["records"].append(dict(record, id="r2", spots=[], visits=earlier))
+        self.assertEqual(validate_data(data)["visits"], 2)
+        earlier[1].update(status="exited")
+        with self.assertRaisesRegex(ValueError, "session2: later snapshot loses known exit"):
+            validate_data(data)
 
     def test_missing_exit_is_not_ongoing_without_human_source(self):
         data = self.visit_fixture()
@@ -1121,6 +1141,17 @@ class RegressionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_data(data)
 
+    def test_shared_previous_refs_and_separate_cycle(self):
+        data = fixture()
+        spots = data["records"][0]["spots"]
+        for oid, previous in (("o2", "o1"), ("o3", "o2"), ("o4", "o2")):
+            spots.append(dict(spots[0], id=oid, previous_ref="r1/" + previous))
+        self.assertEqual(validate_data(data)["observations"], 4)
+        for oid, previous in (("o5", "o6"), ("o6", "o7"), ("o7", "o6")):
+            spots.append(dict(spots[0], id=oid, previous_ref="r1/" + previous))
+        with self.assertRaisesRegex(ValueError, "r1/o6: cyclic previous_ref"):
+            validate_data(data)
+
     def test_invalid_date_rejected(self):
         data = fixture()
         data["records"][0]["observed_date"] = "2026-02-30"
@@ -1128,20 +1159,39 @@ class RegressionTests(unittest.TestCase):
             validate_data(data)
 
     def test_analysis_detects_changed_or_missing_evidence(self):
+        class CountingRecords(list):
+            scans = 0
+
+            def __iter__(self):
+                self.scans += 1
+                return super().__iter__()
+
         data = fixture()
         finding = {"id": "a1", "as_of": "2026-01-02", "status": "active",
                    "kind": "descriptive", "claim": "test", "evidence": ["r1/o1"],
                    "reasoning": ["test"], "limits": ["test"], "review_when": ["test"],
                    "revisions": [{"on": "2026-01-02", "reason": "test"}],
                    "evidence_fingerprint": fingerprint(data, ["r1/o1"])}
-        analyses = {"schema_version": 1, "data_schema_version": 2, "findings": [finding]}
-        validate_analyses(data, analyses)
-        data["records"][0]["spots"][0]["kg"] = 25
-        with self.assertRaises(ValueError):
+        source = dict(finding, id="a2", evidence=["r1/s1"],
+                      evidence_fingerprint=fingerprint(data, ["r1/s1"]))
+        analyses = {"schema_version": 1, "data_schema_version": 2, "findings": [source, finding]}
+        data["records"] = CountingRecords(data["records"])
+        self.assertEqual(validate_analyses(data, analyses)["findings"], 2)
+        self.assertEqual(data["records"].scans, 1)
+        spots = data["records"][0]["spots"]
+        spots[0] = dict(spots[0], kg=25)
+        with self.assertRaisesRegex(ValueError, "a1: evidence changed"):
             validate_analyses(data, analyses)
         finding["evidence"] = ["r1/missing"]
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "unresolved evidence: r1/missing"):
             validate_analyses(data, analyses)
+
+    def test_no_index_needed_before_first_valid_finding(self):
+        analyses = {"schema_version": 1, "data_schema_version": 2, "findings": []}
+        self.assertEqual(validate_analyses({}, analyses)["findings"], 0)
+        analyses["findings"].append(None)
+        with self.assertRaisesRegex(ValueError, "finding must be an object"):
+            validate_analyses({}, analyses)
 
     def test_csv_roundtrip_and_formula_safety(self):
         data = fixture()
