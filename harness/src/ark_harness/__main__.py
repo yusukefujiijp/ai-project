@@ -9,10 +9,9 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .contracts import ReadMark, Request, Result, Snapshot, SourceInput, json_loads
-from .review import (active, add_tree, bundle, check_link, code_digest, event, finish, ingest, load_run,
-                     mark_read, pause, resume, start, verified_sources)
+from .review import (active, add_tree, bundle, check_link, check_links, code_digest, event, finish,
+                     ingest, ingest_many, load_run, mark_read, pause, resume, start, verified_sources)
 from .sources import local_path, read_coverage
-from .review import ingest_many
 
 
 def incoming(name: str, model):
@@ -60,7 +59,7 @@ def parser():
             cmd.add_argument("--input", action="append", help="one source JSON file per --input, or - for stdin")
         else:
             cmd.add_argument("--input", default="-", help="JSON filename or - for stdin")
-    for name in ("status", "pause", "resume", "bundle", "show", "check-link", "note"):
+    for name in ("status", "pause", "resume", "bundle", "show", "check-link", "check-links", "note"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--run", type=Path, required=True)
         if name == "pause":
@@ -73,9 +72,12 @@ def parser():
             cmd.add_argument("--source-id", required=True)
             cmd.add_argument("--start", type=int, default=1)
             cmd.add_argument("--end", type=int)
-        elif name == "check-link":
+        elif name in ("check-link", "check-links"):
             cmd.add_argument("--source-id", required=True)
-            cmd.add_argument("--href", required=True)
+            if name == "check-links":
+                cmd.add_argument("--href", required=True, action="append", help="repeat for each reference")
+            else:
+                cmd.add_argument("--href", required=True)
         elif name == "note":
             cmd.add_argument("--kind", choices=("fetch-failed", "scope-note", "correction", "verification-note"), required=True)
             cmd.add_argument("--detail", required=True)
@@ -138,6 +140,11 @@ def main(argv=None):
                 checks = check_link(args.run, args.source_id, args.href)
                 emit([c.to_dict() for c in checks])
                 return 1 if any(c.status == "fail" for c in checks) else 0
+            elif args.command == "check-links":
+                groups = check_links(args.run, args.source_id, args.href)
+                emit([{"href": href, "checks": [c.to_dict() for c in checks]}
+                      for href, checks in zip(args.href, groups, strict=True)])
+                return 1 if any(c.status == "fail" for checks in groups for c in checks) else 0
             else:
                 run = load_run(args.run)
                 sources = verified_sources(args.run, run)
