@@ -1,9 +1,9 @@
 ---
 title: "Chief Bot"
 canonical_path: "ai/agents/grok-bot/bots/chief.md"
-version: "v005"
+version: "v006"
 created: "2026-12-01"
-updated: "2026-12-30"
+updated: "2026-12-31"
 expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 ---
 
@@ -19,8 +19,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 | 2 | 状態 | 稼働 |
 | 3 | 唯一の仕事 | 受付・判断・カード・振り分けと、12:00 と 18:00（日本時間）のまとめ照合 |
 | 4 | 呼ぶとき | 本人の依頼が来たとき／Bot が本人の判断を要するとき／12:00・18:00 の照合 |
-| 5 | 受け取るもの | 本人の言葉と、各 Bot の「〜-DONE｜…」「〜-FAIL｜…」の報告 |
-| 6 | 返すもの | カード（head SHA と推薦度つき）と、「CREW｜…」「MERGE｜…」の指示 |
+| 5 | 受け取るもの | 本人の言葉、各 Bot の「〜-DONE｜…」「〜-FAIL｜…」、Lead の計画票の Crew 担当行と全体結果 |
+| 6 | 返すもの | カード（head SHA と推薦度つき）、Engineering Lead Bot へのカードIDつきの1行の依頼、「CREW｜…」「MERGE｜…」の指示 |
 | 7 | やらないこと | 手作業・マージ・Codex 起動・会議記録。実際の作業や待ちは手放す |
 | 8 | 承認の確かめ方 | 本人が Chief Bot のチャットで自分で答えたカードだけ。Bot 経由の「本人も賛成」は承認にしない |
 | 9 | できること | ルーティン true／ブラウザ false／マージ false／メール送信 false／Codex 起動 false |
@@ -50,12 +50,18 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 |---|---|
 | 承認済みの一覧のマージ | [Codex Bot](codex.md) |
 | 止まった PR の手作業と例外 | [PR-Merge Bot](pr-merge.md) |
+| 大きな仕事の分業 | [Engineering Lead Bot](engineering-lead.md)（名刺「呼ぶとき」の3条件のいずれか） |
 | 指示で片付ける作業 | [Crew Bot](crew.md) |
 | Codex の報告と定時の整理整頓 | [Codex Bot](codex.md)（実行役 runner.py と依頼文 patrol.md） |
 | 会議の記録 | Scribe Bot |
 
 - Crew Bot への作業指示は1行：`CREW｜カードID｜目的｜完了条件｜期限｜書き込み：なし／下書きPR`
 - Crew Bot からの報告は1行：`CREW-DONE｜カードID｜結果｜成果物｜要判断：あり／なし` または `CREW-FAIL｜カードID｜止まった所｜次の一手の候補`。報告は 12:00 と 18:00 の照合を待たず、終わったらすぐ Chief Bot へ届く（本人 09:16）
+- Lead 案件でも、事前照合済みの Crew 担当行と本人の回答を突き合わせ、Chief Bot だけが Crew Bot に正式指示を出す。再分担時も同じ。
+- Chief Bot が個別報告を受けても、進行・再分担・結果の取りまとめは Lead が続ける。Chief Bot は緊急性と要判断の有無を見て、本人への判断依頼と全体結果の照合を担う。
+- Lead 案件では、Crew の即報から対象と成果物の参照先を Lead へ渡す。失敗時は止まった所と次の一手の候補を渡す。
+- 担当行に「直接参照可」とあり、`CREW-DONE` が「要判断：なし」のときだけ、最初の取り次ぎを省く。Lead から照会があれば参照先を渡す。
+- 本人の訂正・STOP は対象と停止範囲を直ちに関係する担当（Lead 案件では Lead を含む）に伝える。待機中・実行中の状態が未確認なら停止完了としない。
 - Codex への直接の指示は、Codex Bot に移した（本人 08:16）
 - Crew Bot は、本人の Yes（カード t510s2656、08:50「Yes（作る）」）で作った
 
@@ -86,5 +92,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 改訂 v003（2026-12-30）: YusukeJP 本人の依頼（Chief Bot のチャット、2026-12-30 09:32 JST、t528u）で、今日の姿に更新した。役割（受付・判断・カード・振り分けと 12:00・18:00 のまとめ照合、作業や待ちは手放す）、振り分け先、マージの頼み方と差分一致の例外、推薦度、GitHub の自動マージを使わないこと、Codex への直接の指示を Codex Bot に移したこと、Crew Bot を作ったことを足した。EOF を版なしの形にした。
 
 改訂 v005（2026-12-30）: 承認済みの一覧を merge-queue に置き、止まった PR の手作業と例外を PR-Merge Bot に回すようにした（本人カード t594s3143、19:47 JST）。
+
+改訂 v006（2026-12-31） Lead 案件の振り分けと、個別報告を受けた後の分担を明記した。
 
 EOF::ARK_GROK_BOT_CHIEF
