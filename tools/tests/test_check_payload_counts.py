@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_payload_counts as pc  # noqa: E402
@@ -37,6 +38,36 @@ class PayloadCounts(unittest.TestCase):
     def test_matching_count_passes(self):
         # Count Unicode code points, including the newline, even outside the BMP.
         self.assertEqual(self.run_check(3, "文\n𠮷"), [])
+
+    def test_large_appendix_is_discarded_after_the_decision(self):
+        with repo(4, "文\n𠮷") as tmp:
+            path = Path(tmp) / REL
+            payload = path.read_text(encoding="utf-8")
+            for start in ("# Report\n", "---\n\n---\n", "---\ntitle: 📋\n---\n", payload):
+                with self.subTest(start=start):
+                    path.write_text(start + "x" * (2 * pc.READ_CHARS) + payload, encoding="utf-8")
+                    self.assertLessEqual(len(pc.read_payload_text(path)), pc.READ_CHARS)
+                    expected = {(REL, "payload", "4")} if start == payload else set()
+                    self.assertEqual(set(pc.stale_payloads(Path(tmp))), expected)
+
+    def test_split_header_or_fence_preserves_crlf_and_unicode_counts(self):
+        with repo(4, "文\n𠮷", limit=2) as tmp:
+            path = Path(tmp) / REL
+            text = path.read_text(encoding="utf-8")
+            path.write_bytes(text.replace("\n", "\r\n").encode())
+            expected = {(REL, "payload", "4"), (REL, "over-limit", "2")}
+            with patch.object(pc, "tracked_markdown", return_value=[REL]):
+                for size in range(4, len(text) + 1):
+                    with self.subTest(size=size), patch.object(pc, "READ_CHARS", size):
+                        self.assertEqual(set(pc.stale_payloads(Path(tmp))), expected)
+
+    def test_invalid_utf8_in_ignored_suffix_still_fails(self):
+        with repo(3, "abc") as tmp:
+            path = Path(tmp) / REL
+            with path.open("ab") as stream:
+                stream.write(b"x" * (2 * pc.READ_CHARS) + b"\xff")
+            with self.assertRaises(UnicodeDecodeError):
+                pc.stale_payloads(Path(tmp))
 
     def test_stale_payload_count_is_named(self):
         (problem,) = self.run_check(4, "abc", prose="本文は**4文字／上限5000文字**。")
