@@ -57,6 +57,7 @@ class VersionCitations(unittest.TestCase):
 
     def test_non_citations_are_ignored(self):
         cases = {
+            "empty": "",
             "plain link": "書式は [decision-answers.md](decision-answers.md) が所有する。",
             "no document": "この手順は v004 で採用した。",
             "file names": "'ai-plan-mode-v005.md' と single-prompt-v005.md と 2026-12-08-v001-restatement.md を移した。",
@@ -68,6 +69,27 @@ class VersionCitations(unittest.TestCase):
         for kind, text in cases.items():
             with self.subTest(kind=kind):
                 self.assertEqual(cvc.citations_in(text), [])
+
+    def test_only_version_starts_inside_markers_are_excluded(self):
+        mixed = """README v001 'EOF::A::v002,v003' v004-candidate|"END::B::v005"|v001 A1_EOF_::v006 v007"""
+        cases = {
+            mixed: ["v001", "v004-candidate", "v001", "v007"],
+            # The suffix overlaps a marker, but the version starts before it.
+            "AGENTS v008-tag_EOF_::v009 | v010_EOF_::v011 | v012": ["v008-tag", "v012"],
+            "SKILL EOF::v001 END:v002 _EOF_::v003 eof::DOC::v004 v005.md": ["v001", "v002", "v003", "v004"],
+        }
+        for line, versions in cases.items():
+            with self.subTest(line=line):
+                self.assertEqual(cvc.citations_in(line), [(1, versions, line)])
+
+    def test_many_versions_share_one_marker_scan(self):
+        versions = [f"v{i:03d}" for i in range(32)]
+        for separator in (" ", " EOF::A::v100 END::B::v200 "):
+            line = "README " + separator.join(versions)
+            with self.subTest(separator=separator):
+                with patch.object(cvc, "MARKER_TAIL", wraps=cvc.MARKER_TAIL) as markers:
+                    self.assertEqual(cvc.citations_in(line), [(1, versions, line)])
+                    self.assertLessEqual(markers.finditer.call_count, 1)
 
     def test_history_sections_and_own_history_lines_are_skipped(self):
         text = (

@@ -1,11 +1,11 @@
 ---
 title: "herd-cards/VERSIONS.md ── 群れカードの版の索引"
-version: "v003"
+version: "v004"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/VERSIONS.md"
 role: "Single owner of herd-cards version information: which version is current, what each version changed, its device verdict, and where each version lives"
 status: "active — created 2026-12-20 (Decision-shortvideo-20261219-3, bundle A: additions only)"
 created: "2026-12-20"
-updated: "2026-12-29"
+updated: "2026-12-31"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 ---
@@ -16,11 +16,14 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 
 ## 現在の採用形
 
-- **[herd-cards.html](herd-cards.html)**（このフォルダ、版番号なしの正規名）── 実験デッキ **v029** と同一内容。1,797,404 bytes、SHA-256 `832afb9b425b3b7aaf1548818214b01349d1e05fad6f04de1079521b52c79eae`、git blob `1b834f60`。2026-12-07 に採用が確定した形（Decision-tower-20261207-3 行1 の All Yes）。新しい版が採用されるたび、この正規名の中身が指す版を本索引で更新する。
+`herd-cards.html` は版番号なしの正規名。新しい版が採用されるたび、この正規名の中身が指す版を本索引で更新する。
+
+- 2026-12-07 に採用が確定した実験デッキ **v029**（Decision-tower-20261207-3 行1 の All Yes）の[採用時の原本](https://github.com/yusukefujiijp/ai-project/blob/03083903ce9f3c598fb477b38da85c43bd2c7fc1/ai/agents/muse/artifacts/herd-cards/herd-cards.html)は 1,797,404 bytes、SHA-256 `832afb9b425b3b7aaf1548818214b01349d1e05fad6f04de1079521b52c79eae`、git blob `1b834f60`。
+- [herd-cards.html](herd-cards.html) は v029 の No.6 で軌跡の描画を必要な間だけ動かす修正案。1,797,717 bytes、SHA-256 `6480e16fbb68428255a16fe65737f51054991f40008f5caeba513326065cbc5a`、git blob `2ad3c2bb`。2026-12-31 の提案時点で、修正案の採用判断と実機確認は未実施。
 
 ## 置き場の見方
 
-- **現存** ── このフォルダの採用形と `brushup/` の単体版4件。
+- **現存** ── このフォルダの `herd-cards.html` と `brushup/` の単体版4件。
 - **Git 履歴** ── 2026-12-26 の整理（Decision-shortvideo-20261226-1）で削除した HTML 26件（本編3件・実験版19件・単体版4件）。削除前のコミットとパスは [旧版の取り出し方](#旧版の取り出し方) を参照する。
 - **ローカル限定** ── 制作時のローカル保存記録だけがあり、このリポジトリには収蔵していない。
 - **未収蔵** ── HTML を収蔵しなかった版。発行の記録もない番号は **欠番** とした。
@@ -66,7 +69,7 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 | v026 | ローカル限定 | ── / 1,796,689 | 判断Task 12 の双方向スライダーを実装（中央＝現在、左＝過去、右端＋離す＝覚醒確定。差分は No.0 の結線のみ） | 実機の感触の判定は YusukeJP の目に残置（Task 12 は 2026-12-06 に完遂として閉鎖） |
 | v027 | 未収蔵（検証後に削除） | ── / 1,798,520 | Task 6 の初回構築 ── 検証で FAIL（復活後のボタンラベル残留）を検出し、未提示のままファイル削除 | なし |
 | v028 | ローカル限定 | ── / 1,798,516 | 判断Task 6 ── No.2 の自動再生（▶ で約3秒の消失、復活ボタンで帰還）を実装。Next Graph 試行の最初の単位 | **採用**（2026-12-06 実機 Feedback、101/100 ── 「大きな歯の生えた姿はストーリー的に必須」） |
-| v029 | 現存（`herd-cards.html`） | `1b834f60` / 1,797,404 | 鎖の実験・第1鎖 ── No.2 の歯の強調（強 +60%）を消失フレーム2点に統合（変わった画像は2点のみ） | **現在の採用形**（2026-12-07、Decision-tower-20261207-3 行1 の All Yes） |
+| v029 | [採用時の原本](#現在の採用形) | `1b834f60` / 1,797,404 | 鎖の実験・第1鎖 ── No.2 の歯の強調（強 +60%）を消失フレーム2点に統合（変わった画像は2点のみ） | **現在の採用形**（2026-12-07、Decision-tower-20261207-3 行1 の All Yes） |
 
 ## B. 収蔵線（本編デッキ）
 
@@ -121,6 +124,7 @@ out=$(mktemp -d) &&
 
 ## 版と変更
 
+- v004（2026-12-31）: v029 採用時の原本を固定コミットで参照できるようにし、No.6 の描画処理の修正案と区別して記録した。
 - v003（2026-12-29）: 2026-12-26 の整理に合わせ、各版の置き場を訂正し、削除前のコミットから旧版を取り出す手順を追加した。Codex Bot の下書き提案（マージは人間の判断待ち）。
 - v002（2026-12-26）: EOF 記法を現行ルール（版数なし）へ移行 ── expected_eof と末尾 EOF から版サフィックスを除去した。本文の版情報に変更はない。PR #98 マージ（42f506c）で main が赤化した（doc-versions / test）ことへの是正で、YusukeJP の 2026-12-26 の是正指示による。
 - v001（2026-12-20）: 新設。Decision-shortvideo-20261219-3（束A ── 追加だけの束）の実施として、現在の採用形 `herd-cards.html` の収蔵と同時に、版情報の所有を本索引へ一本化した。各版の変更と判定は、収蔵 README の更新記録・judgment-tasks.md・Herd LANE の判断記録から照合して転記した。
