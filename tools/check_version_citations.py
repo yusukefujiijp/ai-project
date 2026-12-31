@@ -78,8 +78,23 @@ def body_start(lines: list[str]) -> int:
     return 0 if end is None else end + 1
 
 
-def in_marker(line: str, pos: int) -> bool:
-    return any(m.start() <= pos < m.end() for m in MARKER_TAIL.finditer(line))
+def cited_versions(line: str) -> list[str]:
+    if "EOF" not in line and "END" not in line:
+        return VERSION.findall(line)
+    if not VERSION.search(line):
+        return []
+
+    # Both iterators advance left to right. Skip markers ending before this
+    # token and exclude it only if its start is inside the remaining marker.
+    markers = MARKER_TAIL.finditer(line)
+    marker = next(markers, None)
+    versions = []
+    for token in VERSION.finditer(line):
+        while marker and marker.end() <= token.start():
+            marker = next(markers, None)
+        if marker is None or token.start() < marker.start():
+            versions.append(token.group(0))
+    return versions
 
 
 def citations_in(text: str) -> list[tuple[int, list[str], str]]:
@@ -99,7 +114,7 @@ def citations_in(text: str) -> list[tuple[int, list[str], str]]:
             continue
         if in_history or "v" not in line or SKIP_LINE.match(line):
             continue
-        versions = [m.group(0) for m in VERSION.finditer(line) if not in_marker(line, m.start())]
+        versions = cited_versions(line)
         if not versions or not DOC_REF.search(line):
             continue
         found.append((n + 1, versions, line.strip()))
