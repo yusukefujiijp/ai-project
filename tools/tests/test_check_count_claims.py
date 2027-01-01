@@ -57,6 +57,22 @@ class CountClaims(unittest.TestCase):
     def test_matching_claims_pass(self):
         self.assertEqual(self.run_check(3, 2), [])
 
+    def test_jsonl_counts_nonblank_records_across_splitlines_boundaries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "records.jsonl"
+            for sep in ("\n", "\r", "\r\n", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"):
+                with self.subTest(separator=sep):
+                    text = sep.join(["{}", " \t\u3000", "", "{}", "{}"])
+                    path.write_bytes(text.encode("utf-8"))
+                    self.assertEqual(cc.jsonl_records(path), 3)
+
+    def test_jsonl_rejects_invalid_utf8_after_valid_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "records.jsonl"
+            path.write_bytes(b"{}\n" * 4096 + b"\xff")
+            with self.assertRaises(UnicodeDecodeError):
+                cc.jsonl_records(path)
+
     # Good regression cases: stale success-cases (#23) and lessons (#68, #73).
     def test_stale_pillar_count_is_named(self):
         (problem,) = self.run_check(2, 2)
