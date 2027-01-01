@@ -135,17 +135,52 @@ def required_checks(repo, base):
     return required
 
 
-def workflow_path(check, head, paths):
+def workflow_run_id(check):
+    if check["__typename"] == "StatusContext":
+        return None
     # gh pr view exposes the Actions run URL, not the workflow file path.
     match = re.fullmatch(rf"https://github\.com/{re.escape(REPO)}/actions/runs/(\d+)(?:/job/\d+)?",
                          check.get("detailsUrl") or "")
-    if not match:
+    return match[1] if match else None
+
+
+def listed_runs(head, missing):
+    if len(missing) < 2:
+        return {}
+    # Bound the response even when many other runs share this head.
+    per_page = min(100, len(missing))
+    try:
+        response = gh("api", f"repos/{REPO}/actions/runs?head_sha={head}&per_page={per_page}")
+    except (OSError, subprocess.CalledProcessError):
+        return {}  # Still require an exact lookup for every missing run.
+    runs = json.loads(response)["workflow_runs"]
+    if not isinstance(runs, list):
+        raise Skip("invalid_response")
+    listed = {}
+    for run in runs:
+        if type(run["id"]) is not int:
+            raise Skip("invalid_response")
+        run_id = str(run["id"])
+        if run_id in missing:
+            if run_id in listed:
+                raise Skip("ambiguous_checks")
+            listed[run_id] = run
+    return listed
+
+
+def workflow_path(run_id, head, paths, listed):
+    if not run_id:
         return ""  # External checks cannot satisfy an Actions requirement.
-    run_id = match[1]
     if run_id not in paths:
-        run = json.loads(gh("api", f"repos/{REPO}/actions/runs/{run_id}"))
+        run = listed.get(run_id)
+        if run is None:  # A recent run may be missing or on another page.
+            run = json.loads(gh("api", f"repos/{REPO}/actions/runs/{run_id}"))
+            if type(run["id"]) is not int or str(run["id"]) != run_id:
+                raise Skip("invalid_response")
         if run["head_sha"] != head:
             raise Skip("head_mismatch")
+        if not isinstance(run["path"], str) or not run["path"].strip():
+            raise Skip("invalid_response")
         paths[run_id] = run["path"]
     return paths[run_id]
 
@@ -154,14 +189,17 @@ def checks_passed(checks, required, record, paths):
     successful = set()
     pending = set()
     seen = set()
-    for check in checks:
+    rollup = [(check, workflow_run_id(check)) for check in checks]
+    missing = {run_id for _, run_id in rollup if run_id and run_id not in paths}
+    listed = listed_runs(record["head"], missing)
+    for check, run_id in rollup:
         if check["__typename"] == "StatusContext":
             if check["state"] in ("ERROR", "FAILURE"):
                 raise Skip("check_failed")
             if check["state"] != "SUCCESS":
                 pending.add(("StatusContext", check.get("context", "")))
             continue
-        path = workflow_path(check, record["head"], paths)
+        path = workflow_path(run_id, record["head"], paths, listed)
         pair = (path, check["name"])
         if path and pair in seen:
             raise Skip("ambiguous_checks")
