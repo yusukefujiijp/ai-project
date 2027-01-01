@@ -39,6 +39,17 @@ class PayloadCounts(unittest.TestCase):
         # Count Unicode code points, including the newline, even outside the BMP.
         self.assertEqual(self.run_check(3, "文\n𠮷"), [])
 
+    def test_fence_newlines_must_be_distinct_even_for_empty_payloads(self):
+        self.assertIsNone(pc.first_payload("```text\n```"))
+        self.assertIsNone(pc.first_payload("```text\nabc\n``"))
+        self.assertEqual(pc.first_payload("```text\n\n```"), (0, 0))
+
+    def test_first_opener_and_first_following_closer_bound_the_payload(self):
+        body = "文```text\n𠮷"
+        first = f"注記```text\n{body}\n```"
+        second = "```text\nother\n```"
+        self.assertEqual(pc.first_payload(first + second), (2, len(body)))
+
     def test_large_appendix_is_discarded_after_the_decision(self):
         with repo(4, "文\n𠮷") as tmp:
             path = Path(tmp) / REL

@@ -68,6 +68,9 @@ def json_loads(text: str):
 
 
 def _value(annotation, value):
+    # Exact types need no typing introspection. Annotated rules still run on the outer call.
+    if type(value) is annotation:
+        return value
     origin, args = get_origin(annotation), get_args(annotation)
     if origin is Annotated:
         value = _value(args[0], value)
@@ -104,9 +107,7 @@ def _value(annotation, value):
         if isinstance(value, annotation):
             return value
         return annotation.from_dict(value)
-    if type(value) is not annotation:
-        raise ValueError(f"expected {annotation.__name__}; coercion is disabled")
-    return value
+    raise ValueError(f"expected {annotation.__name__}; coercion is disabled")
 
 
 def _schema(annotation):
