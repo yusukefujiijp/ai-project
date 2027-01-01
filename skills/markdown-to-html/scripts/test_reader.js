@@ -55,7 +55,10 @@ test('one TOC listener handles links and their children, leaving the summary alo
 });
 
 function figure() {
-  const view = {};
+  const view = {
+    tabindex: '0',
+    removeAttribute(name) { delete this[name]; }
+  };
   const status = { after(button) { this.button = button; } };
   const details = { open: true };
   const code = { textContent: 'graph TD\nA --> B' };
@@ -86,6 +89,7 @@ async function runReader(mermaid, count) {
 function assertFallback(fig, reason) {
   assert.equal(fig.dataset.rendered, 'false');
   assert.equal(fig.details.open, true);
+  assert.equal(fig.querySelector('.diagram-view').tabindex, undefined);
   assert.equal(fig.code.textContent, 'graph TD\nA --> B');
   assert.match(fig.status.textContent, reason);
   assert.equal(fig.status.button, undefined);
@@ -128,6 +132,7 @@ test('only an inserted SVG closes the definition, even after earlier failures', 
   const success = figures[4];
   assert.equal(success.dataset.rendered, 'true');
   assert.equal(success.details.open, false);
+  assert.equal(success.querySelector('.diagram-view').tabindex, '0');
   assert.equal(success.svg.style.width, '320px');
   assert.equal(success.status.button.className, 'diagram-fit');
 });
