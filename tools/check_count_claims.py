@@ -28,7 +28,9 @@ POINTER = re.compile(r"件数の原本は各\s*`?\.jsonl`?\s*ファイル")
 
 
 def jsonl_records(path: Path) -> int:
-    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    with path.open(encoding="utf-8") as stream:
+        # Keep splitlines() boundaries such as U+2028 within each physical line.
+        return sum(1 for physical in stream for line in physical.splitlines() if line.strip())
 
 
 def hub_skill_counts(section: str) -> tuple[int, int]:
