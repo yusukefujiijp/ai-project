@@ -10,7 +10,7 @@ owner: "Ark27:08"
 repository: "yusukefujiijp/ai-project"
 branch: "main"
 research_base_commit: "7516f4c029b43df99633fbe1b38d4469f79a5a36"
-expected_eof: "EOF::STR_013_GITHUB_PLAN_ARCHIVE_RELOCATION::v001"
+expected_eof: "EOF::STR_013_GITHUB_PLAN_ARCHIVE_RELOCATION"
 ---
 
 # STR-013 — GitHubの計画・アーカイブ案件を専門領域へ置く
@@ -96,4 +96,4 @@ Humanは「homeにはhomepage的な意味合いもある」と指摘し、house�
 
 実装commit `32f3d95d20c020808af91dc784aeebf95e96920e`、Tree `3a5a33617f5a460ccd1db0f606eee669015df960`をmainへ公開した。新住所と更新した四文書をmainから全文再取得し、準備内容・blob・必要なEOFとの一致を確認した。公開commitが指すTreeで旧home配置の消失、houseへの同一blob移動、対象外474 blobとmodeの保持を確認した。現在の案内はhouseへ接続し、過去のhome作成という事実は履歴として保持した。家の整理計画や生活上の実行・効果は今回の成果に含めない。
 
-EOF::STR_013_GITHUB_PLAN_ARCHIVE_RELOCATION::v001
+EOF::STR_013_GITHUB_PLAN_ARCHIVE_RELOCATION
