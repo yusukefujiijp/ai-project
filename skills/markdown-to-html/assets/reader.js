@@ -13,7 +13,9 @@
   }
   function showDefinition(fig, index, reason) {
     fig.dataset.rendered = 'false';
-    fig.querySelector('.diagram-view').textContent = '';
+    var view = fig.querySelector('.diagram-view');
+    view.textContent = '';
+    view.removeAttribute('tabindex');
     fig.querySelector('.diagram-status').textContent = '図 ' + (index + 1) + '：' + reason + '定義を表示しています。';
     fig.querySelector('details').open = true;
   }
