@@ -1,4 +1,5 @@
 import sys
+import tracemalloc
 import unittest
 from pathlib import Path
 
@@ -25,6 +26,35 @@ class MarkdownFences(unittest.TestCase):
                 lines = ["   ````py\r\n", line, "本文", "  ````` \t\r\n", "outside"]
                 flags = [True, True, True, True, False]
                 self.assertEqual(list(mark_fences(iter(lines))), list(zip(lines, flags)))
+
+    def test_last_character_of_long_info_and_closing_lines_matters(self):
+        opener = "```" + "x" * 65536
+        closer = "```" + " \t" * 32768
+        lines = [opener + "`", opener, closer + "x", "inside", closer + "\r\n", "outside"]
+        self.assertEqual([flag for _, flag in mark_fences(lines)],
+                         [False, True, True, True, True, False])
+
+    def test_indentation_does_not_count_toward_marker_length(self):
+        marker = "~" * 65536
+        lines = [" " + marker + "a`b", "   " + marker[:-1], "inside", marker, "outside"]
+        self.assertEqual([flag for _, flag in mark_fences(lines)],
+                         [True, True, True, True, False])
+
+    def test_long_markers_and_suffixes_are_not_copied(self):
+        if tracemalloc.is_tracing():
+            self.skipTest("Preserve the existing trace")
+        size = 256 * 1024
+        marker = "~" * size
+        lines = [" " + marker + "x" * size, marker + " " * size, "outside"]
+        # Build the input first. Even one marker or suffix copy would exceed this bound.
+        tracemalloc.start()
+        try:
+            flags = [flag for _, flag in mark_fences(lines)]
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        self.assertEqual(flags, [True, True, False])
+        self.assertLess(peak, size)
 
     def test_yields_without_reading_ahead(self):
         lines = iter(["first", "second"])
