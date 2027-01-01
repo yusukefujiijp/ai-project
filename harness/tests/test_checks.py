@@ -1,8 +1,11 @@
+import shutil
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from ark_harness.checks import reference_checks, validate_result
-from ark_harness.contracts import Evidence, LineRange, Profile, ReadMark, RequiredSource, Result, TreeEntry
+from ark_harness.contracts import Evidence, LineRange, Profile, ReadMark, Request, RequiredSource, Result, TreeEntry
 from ark_harness.review import finish, ingest, load_run, mark_read, verified_sources
 from ark_harness.sources import merged_ranges, read_model
 from test_review import ReviewFixture
@@ -10,8 +13,29 @@ from test_sources import FIXTURE, snapshot, source
 
 
 class CheckTests(ReviewFixture, unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Build the populated run once, keeping its cleanup with the class.
+        template = ReviewFixture()
+        template.addCleanup = cls.addClassCleanup
+        template.setUp()
+        template.populate()
+        cls.template = template.run_root
+        cls.addClassCleanup(delattr, cls, "template")
+
+    def setUp(self):
+        if not hasattr(self, "template"):  # TestCase.run() without a suite
+            super().setUp()
+            self.populate()
+            return
+        # finish() writes to the run, and validation tests can edit the models.
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.run_root = self.root / "run"
+        shutil.copytree(self.template, self.run_root)
+        self.run = load_run(self.run_root)
+        self.request = read_model(self.run_root, "request.json", Request)
+
     def test_validation_reuses_each_reviewers_ranges_only_within_one_call(self):
-        self.populate()
         sources = verified_sources(self.run_root, self.run)
         profile = read_model(self.run_root, "profile.json", Profile)
         self.request.required_sources = [RequiredSource(path="README.md")]
@@ -45,11 +69,25 @@ class CheckTests(ReviewFixture, unittest.TestCase):
         self.assertTrue(validate_result(self.run_root, self.request, profile, self.run, sources, result).passed)
 
     def test_citation_outside_declared_reading_fails(self):
-        self.populate()
         result = self.result()
         result.findings[0].evidence[0].lines = LineRange(start=2, end=4)
         self.assertFalse(finish(self.run_root, result).passed)
 
+    def test_wrong_run_identity_blocks_completion(self):
+        result = self.result()
+        result.run_id = "some-other-run"
+        self.assertFalse(finish(self.run_root, result).passed)
+
+    def test_main_drift_is_explicit_not_silent_repin(self):
+        result = self.result()
+        result.end_ref_commit = "b" * 40
+        result.ref_change_assessment = "report remains about the starting snapshot; newer changes not reviewed"
+        validation = finish(self.run_root, result)
+        self.assertTrue(validation.passed)
+        self.assertTrue(any(c.code == "main-drift" and c.status == "warning" for c in validation.checks))
+
+
+class InitialRunCheckTests(ReviewFixture, unittest.TestCase):
     def test_partial_result_can_preserve_missing_required_source(self):
         sid = ingest(self.run_root, source())
         mark_read(self.run_root, ReadMark(source_id=sid, ranges=[LineRange(start=1, end=1)],
@@ -59,21 +97,12 @@ class CheckTests(ReviewFixture, unittest.TestCase):
         self.assertEqual(load_run(self.run_root).state, "partial")
         self.assertTrue(any(c.code == "required-read" and c.status == "warning" for c in validation.checks))
 
-    def test_wrong_run_identity_blocks_completion(self):
-        self.populate()
-        result = self.result()
-        result.run_id = "some-other-run"
-        self.assertFalse(finish(self.run_root, result).passed)
+    def test_unknown_result_fields_do_not_silently_disappear(self):
+        with self.assertRaises(ValueError):
+            Result.from_dict(self.result().to_dict() | {"new_schema_meaning": True})
 
-    def test_main_drift_is_explicit_not_silent_repin(self):
-        self.populate()
-        result = self.result()
-        result.end_ref_commit = "b" * 40
-        result.ref_change_assessment = "report remains about the starting snapshot; newer changes not reviewed"
-        validation = finish(self.run_root, result)
-        self.assertTrue(validation.passed)
-        self.assertTrue(any(c.code == "main-drift" and c.status == "warning" for c in validation.checks))
 
+class ReferenceCheckTests(unittest.TestCase):
     def test_fixed_history_not_resolved_against_main(self):
         checks = reference_checks("https://github.com/example/repository/blob/" + "a" * 40 + "/README.md",
                                   FIXTURE["commit"] + ":README.md", {FIXTURE["commit"]: snapshot()})
@@ -122,10 +151,6 @@ class CheckTests(ReviewFixture, unittest.TestCase):
         self.assertEqual([c.status for c in checks], ["pass", "not-checked"])
         self.assertEqual(reference_checks("missing.md", origin, snapshots)[0].status, "fail")
         self.assertEqual(reference_checks("../../escape", origin, snapshots)[0].status, "fail")
-
-    def test_unknown_result_fields_do_not_silently_disappear(self):
-        with self.assertRaises(ValueError):
-            Result.from_dict(self.result().to_dict() | {"new_schema_meaning": True})
 
 
 if __name__ == "__main__":
