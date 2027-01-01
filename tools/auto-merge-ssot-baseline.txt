@@ -1,0 +1,7 @@
+# Existing live docs that restate auto-merge.md §3 conditions: `file -> rule`.
+# Replace the restated condition with a link to ai/agents/ai-to-ai-communication/conventions/auto-merge.md §3, then delete the line.
+# Do not add lines without owner approval.
+ai/agents/grok-bot/bots/pr-merge.md -> no-structure-change
+ai/agents/grok-bot/codex-prompts/patrol.md -> md-only
+ai/agents/grok-bot/codex-prompts/patrol.md -> no-delete
+ai/agents/grok-bot/codex-prompts/patrol.md -> no-structure-change

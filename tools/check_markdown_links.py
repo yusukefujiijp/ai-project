@@ -59,11 +59,16 @@ def link_targets(path: Path) -> Iterator[str]:
                         if not fenced and "[" in line:
                             yield from LINK.findall(INLINE_CODE.sub("", line))
                     return
-                yield from LINK.findall(INLINE_CODE.sub("", text))
+                if "[" in text:
+                    yield from LINK.findall(INLINE_CODE.sub("", text))
             return
         text = source.read()
+    if "[" not in text:
+        return
     if "```" in text or "~~~" in text:
-        text = "\n".join(line for line, fenced in mark_fences(text.split("\n")) if not fenced)
+        text = "\n".join(
+            line for line, fenced in mark_fences(text.split("\n")) if not fenced and "[" in line
+        )
     yield from LINK.findall(INLINE_CODE.sub("", text))
 
 
@@ -79,13 +84,15 @@ def broken_links(root: Path) -> set[str]:
     for f in files:
         if not f.endswith(".md") or f.startswith(FROZEN):
             continue
+        directory = os.path.dirname(f)
         for target in link_targets(root / f):
             if target.startswith(("http:", "https:", "mailto:", "tel:", "#")):
                 continue
-            path = urllib.parse.unquote(re.split(r"[#?]", target, maxsplit=1)[0])
+            # Strip literal suffixes before decoding escaped filename characters.
+            path = urllib.parse.unquote(target.partition("#")[0].partition("?")[0])
             if not path:
                 continue
-            resolved = path[1:] if path.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(f), path))
+            resolved = path[1:] if path.startswith("/") else os.path.normpath(os.path.join(directory, path))
             if resolved.rstrip("/") not in known:
                 broken.add(f"{f} -> {target}")
     return broken

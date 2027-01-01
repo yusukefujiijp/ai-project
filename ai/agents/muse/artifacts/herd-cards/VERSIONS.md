@@ -1,6 +1,6 @@
 ---
 title: "herd-cards/VERSIONS.md ── 群れカードの版の索引"
-version: "v004"
+version: "v005"
 canonical_path: "ai/agents/muse/artifacts/herd-cards/VERSIONS.md"
 role: "Single owner of herd-cards version information: which version is current, what each version changed, its device verdict, and where each version lives"
 status: "active — created 2026-12-20 (Decision-shortvideo-20261219-3, bundle A: additions only)"
@@ -19,7 +19,8 @@ expected_eof: "EOF::AI_MAMMOTH_HERD_CARDS_VERSIONS"
 `herd-cards.html` は版番号なしの正規名。新しい版が採用されるたび、この正規名の中身が指す版を本索引で更新する。
 
 - 2026-12-07 に採用が確定した実験デッキ **v029**（Decision-tower-20261207-3 行1 の All Yes）の[採用時の原本](https://github.com/yusukefujiijp/ai-project/blob/03083903ce9f3c598fb477b38da85c43bd2c7fc1/ai/agents/muse/artifacts/herd-cards/herd-cards.html)は 1,797,404 bytes、SHA-256 `832afb9b425b3b7aaf1548818214b01349d1e05fad6f04de1079521b52c79eae`、git blob `1b834f60`。
-- [herd-cards.html](herd-cards.html) は v029 の No.6 で軌跡の描画を必要な間だけ動かす修正案。1,797,717 bytes、SHA-256 `6480e16fbb68428255a16fe65737f51054991f40008f5caeba513326065cbc5a`、git blob `2ad3c2bb`。2026-12-31 の提案時点で、修正案の採用判断と実機確認は未実施。
+- [No.6 の修正案](https://github.com/yusukefujiijp/ai-project/blob/b5cf29af982ba5e226fda481ac86a99d128a230b/ai/agents/muse/artifacts/herd-cards/herd-cards.html)は v029 の軌跡の描画を必要な間だけ動かす。1,797,717 bytes、SHA-256 `6480e16fbb68428255a16fe65737f51054991f40008f5caeba513326065cbc5a`、git blob `2ad3c2bb`。2026-12-31 の提案時点で、修正案の採用判断と実機確認は未実施。
+- [herd-cards.html](herd-cards.html) は No.6 の修正案を引き継ぎ、No.0 と No.5 で字幕が変わるときだけ書き換える修正案。1,797,829 bytes、SHA-256 `ab51f83282829d4df80a3a3e7d354fcd1b6640a9932882ea63992e5f46dea6de`、git blob `f9e76fb2`。2026-12-31 の提案時点で、修正案の採用判断と実機確認は未実施。
 
 ## 置き場の見方
 
@@ -124,6 +125,7 @@ out=$(mktemp -d) &&
 
 ## 版と変更
 
+- v005（2026-12-31）: No.6 の修正案を固定コミットで参照できるようにし、No.0 と No.5 の字幕更新を見直した修正案を追記した。
 - v004（2026-12-31）: v029 採用時の原本を固定コミットで参照できるようにし、No.6 の描画処理の修正案と区別して記録した。
 - v003（2026-12-29）: 2026-12-26 の整理に合わせ、各版の置き場を訂正し、削除前のコミットから旧版を取り出す手順を追加した。Codex Bot の下書き提案（マージは人間の判断待ち）。
 - v002（2026-12-26）: EOF 記法を現行ルール（版数なし）へ移行 ── expected_eof と末尾 EOF から版サフィックスを除去した。本文の版情報に変更はない。PR #98 マージ（42f506c）で main が赤化した（doc-versions / test）ことへの是正で、YusukeJP の 2026-12-26 の是正指示による。

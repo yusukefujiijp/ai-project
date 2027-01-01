@@ -33,6 +33,23 @@ class MarkdownLinks(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
+    def test_strip_query_and_fragment_before_decoding_filename(self):
+        files = {
+            "docs/index.md": (
+                "[relative](a%23b.txt?q#part) [absolute](/docs/a%23b.txt#part?q)\n"
+                "[query only](?q#part) [missing](ok.txt%3Fmore?q#part)\n"
+            ),
+            "docs/a#b.txt": "",
+            "docs/ok.txt": "",
+        }
+        self.assertEqual(self.run_check(files), [
+            cml.dead_link_message("docs/index.md -> ok.txt%3Fmore?q#part"),
+        ])
+
+    def test_inline_code_removal_can_join_label_and_target(self):
+        text = "plain\n~~~\n[hidden](hidden.md)\n~~~\n[visible]`code`(visible.md)\n"
+        self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> visible.md")])
+
     def test_only_prose_links_survive_fence_boundaries(self):
         text = (
             "   ~~~text\n[example](tilde.md)\n~~~text\n[example](trailing-text.md)\n   ~~~~ \t\n"
@@ -77,6 +94,10 @@ class MarkdownLinks(unittest.TestCase):
             cml.dead_link_message("a.md -> after.md"),
             cml.dead_link_message("a.md -> before.md"),
         ])
+
+    def test_fence_in_bracket_free_chunk_applies_to_later_links(self):
+        text = "~~~\n" + "plain\n" * 50000 + "[hidden](hidden.md)\n~~~\n[visible](visible.md)"
+        self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> visible.md")])
 
     def test_large_file_preserves_replacement_decoding_and_line_boundaries(self):
         with repo({"a.md": ""}) as tmp:
