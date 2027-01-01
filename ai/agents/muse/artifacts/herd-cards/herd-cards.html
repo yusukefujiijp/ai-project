@@ -338,7 +338,8 @@
       imgs0[i].style.opacity = (i === idx) ? '1' : '0';
       imgs0[i].style.zIndex = (i === idx) ? '3' : '1';
     }
-    cap0.textContent = v > 53 ? '未来 ── 右端まで引いて、指を離すと覚醒します' : (idx === 0 ? '第1層 ── 生きている姿' : (idx === 1 ? '第2層 ── 骨の兆し' : '第3層 ── 化石（骨格標本）'));
+    var caption = v > 53 ? '未来 ── 右端まで引いて、指を離すと覚醒します' : (idx === 0 ? '第1層 ── 生きている姿' : (idx === 1 ? '第2層 ── 骨の兆し' : '第3層 ── 化石（骨格標本）'));
+    if (cap0.textContent !== caption) cap0.textContent = caption;
   }
   s0.addEventListener('input', upd0); s0.addEventListener('change', upd0); upd0();
   s0.addEventListener('pointerdown', function(){
@@ -676,9 +677,10 @@
     flockOn = v >= 85;
     stk5.style.opacity = flockOn ? Math.min(1, (v - 80) / 15) : 0;
     img5.style.opacity = flockOn ? 0 : 1;
-    cap5.textContent = v === 0 ? '一羽だけ ── マーサ、シンシナティ動物園' :
-                       v < 40 ? '群れが痩せていく' :
-                       v < 85 ? '群れは流れを保っている' : '空の川 ── 絵を押し続けると、流れが進む';
+    var caption = v === 0 ? '一羽だけ ── マーサ、シンシナティ動物園' :
+                  v < 40 ? '群れが痩せていく' :
+                  v < 85 ? '群れは流れを保っている' : '空の川 ── 絵を押し続けると、流れが進む';
+    if (cap5.textContent !== caption) cap5.textContent = caption;
   }
   s5.addEventListener('input', upd5); upd5();
   var flowIdx = 0, flowTimer = null, flowSeq = [0, 1, 2, 1];
