@@ -38,11 +38,13 @@ class Document(HTMLParser):
 
 
 class TransformTests(unittest.TestCase):
-    def transform(self, blocks, *options):
+    def transform(self, blocks, *options, assets=None):
         ast = {'pandoc-api-version': [1, 23], 'meta': {}, 'blocks': blocks}
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'source.md'
             source.write_text('', encoding='utf-8')
+            for name, data in (assets or {}).items():
+                (source.parent / name).write_bytes(data)
             output = source.with_suffix('.html')
             with patch.object(sys, 'argv', [str(SCRIPT), str(source), '-o', str(output), *options]), \
                     patch.object(shutil, 'which', return_value='pandoc'), \
@@ -51,6 +53,13 @@ class TransformTests(unittest.TestCase):
                 render.main()
             return (json.loads(pandoc.call_args.args[1])['blocks'],
                     json.loads(output.with_suffix('.report.json').read_text()))
+
+    def test_local_image_payload_stays_out_of_pandoc_json(self):
+        image = {'t': 'Image', 'c': [['', [], []], [], ['figure.png', '']]}
+        blocks, report = self.transform([{'t': 'Para', 'c': [image]}],
+                                        assets={'figure.png': b'x' * 65536})
+        self.assertEqual(report['embedded_images'], 1)
+        self.assertLess(len(blocks[0]['c'][0]['c'][2][0]), 128)
 
     def test_parsed_query_parameters_survive_url_resolution(self):
         links = ['https://example.org/search?q=one&page=2',
@@ -188,6 +197,36 @@ class RenderTests(unittest.TestCase):
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2aYAAAAASUVORK5CYII='))
         self.source.write_text('# Image\n\n![Pixel](pixel.png)\n', encoding='utf-8')
         self.assert_rejected_without_writes(('--report', image), extra=(image,))
+
+    def test_embedded_images_in_alt_text_links_and_repeated_notes(self):
+        (self.root / 'first.png').write_bytes(b'first')
+        (self.root / 'second.gif').write_bytes(b'second')
+        literal = 'mdhtml-image-' + '0' * 32 + '-0'
+        self.source.write_text(f'''{literal} `{literal}`
+
+![outer ![inner](second.gif)](first.png "title")
+[![again](first.png)](https://example.org/{literal})
+
+Notes[^a] and again[^a].
+
+[^a]: ![note](second.gif)
+''', encoding='utf-8')
+        result = self.render()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        html = self.output.read_text()
+        doc = Document(html)
+        first = 'data:image/png;base64,Zmlyc3Q='
+        second = 'data:image/gif;base64,c2Vjb25k'
+        self.assertEqual(doc.attributes('img', 'src'), [first, first, second])
+        self.assertEqual(doc.attributes('img', 'alt'), ['outer inner', 'again', 'note'])
+        self.assertEqual(doc.attributes('img', 'title'), ['title'])
+        self.assertEqual(''.join(doc.text).count(literal), 2)
+        self.assertIn('https://example.org/' + literal, doc.attributes('a', 'href'))
+        self.assertNotIn('mdhtml-image-', html.replace(literal, ''))
+        report = json.loads(self.output.with_suffix('.report.json').read_text())
+        self.assertEqual(report['embedded_images'], 4)
+        self.assertEqual(report['network_images'], [])
+        self.assertEqual(report['warnings'], [])
 
     def test_forward_fragments_and_heading_collisions(self):
         self.source.write_text('''# Document
