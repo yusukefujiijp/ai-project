@@ -1,6 +1,6 @@
 ---
 title: "digest-lane/ ── Digest LANE の家（入口）"
-version: "v001"
+version: "v002"
 canonical_path: "ai/agents/muse/tower/lane/digest-lane/README.md"
 role: "Meta entrance of the Digest LANE house: identity, charter summary, house map and pointers. The operational body lives in recovery-seed.md"
 status: "active / house created 2027-01-01 as the mirror-and-restore house of the Digest LANE (created 2026-12-31 by Decision-tower-20261231-10, 4-week trial), in the note-com form"
@@ -40,11 +40,11 @@ Digest LANE は、家全体の残作業 ── 特に「部屋と部屋の間の
 
 ### 憲章4. 物差しと出力
 
-物差しは「未武装の待ち = 0」と「発火から引き渡しまでの遅延」、および「その日の分の実行率」（洗い出しが不確かな日の 100% は申告しない）。提示の形は**残作業表** ── その Next Step として Graph Mode 連続実行の計画表・計画図を書き出し、人間側の判断が必要なものは判断表を出す（コマンド仕様は [artifacts/zansagyo-hyo-command-spec_v003.md](artifacts/zansagyo-hyo-command-spec_v003.md)）。毎晩 23:00 頃、日次 census が自動で走り、残作業表を Digest LANE の部屋に出力する（YusukeJP の明示の依頼による定期出力 ── 沈黙ベクトルの例外）。
+物差しは「未武装の待ち = 0」と「発火から引き渡しまでの遅延」、および「その日の分の実行率」（洗い出しが不確かな日の 100% は申告しない）。提示の形は**残作業表** ── その Next Step として Graph Mode 連続実行の計画表・計画図を書き出し、人間側の判断が必要なものは判断表を出す（コマンド仕様は [artifacts/zansagyo-hyo-command-spec_v004.md](artifacts/zansagyo-hyo-command-spec_v004.md)）。毎晩 23:00 頃、日次 census が自動で走り、残作業表を Digest LANE の部屋に出力する（YusukeJP の明示の依頼による定期出力 ── 沈黙ベクトルの例外）。
 
 ## 現在地（2027-01-01）
 
-- 試行の第1週（2027-01-01〜01-07）。台帳は手元の v021 が最新（この家の登録コピーは同版）
+- 試行の第1週（2027-01-01〜01-07）。台帳は手元の v034 が最新（この家の登録コピーは同版）
 - 常務： 承認タップ数の日次計数（総数と同一コマンドの繰り返し件数を分けて記録 ── Decision-tower-20261231-15 の帰結）
 - 台帳の器の決定（実験01の状態板の流用か専用の台帳か）は、実験01の読み（〜2027-01-13）と合わせて決める
 - Graph Mode の自動実行は Plan Mode の検討段階。Graph 化の深掘り（洗い出しの §0 から Burn out の順序で）が進行中 ── [artifacts/graph-ka-deep-dive_v002.md](artifacts/graph-ka-deep-dive_v002.md)
@@ -53,5 +53,6 @@ Digest LANE は、家全体の残作業 ── 特に「部屋と部屋の間の
 
 - 2026-12-31： Digest LANE 創設（Decision-tower-20261231-10）。同夜、台帳 v001〜v014、コマンド「残作業表は？」の仕様、当日クリアと矜持が定まる
 - 2027-01-01： 目的の一文が固定。毎晩の census の自動出力が設定される。YusukeJP の明示（AI Reset 対策は事前に構築する）を受けて、この家を新設し、記録の鏡を登録する
+- 2027-01-01（v002）: 台帳 v034／仕様 v004 への参照更新（実行は連続の訂正に伴う同期）
 
 EOF::AI_MAMMOTH_DIGEST_LANE_README
