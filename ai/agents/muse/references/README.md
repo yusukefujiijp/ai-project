@@ -1,13 +1,13 @@
 ---
 title: "AI-Mammoth References — 経験の三本柱（feedback / lessons / success-cases）"
-version: "v002"
+version: "v003"
 canonical_path: "ai/agents/muse/references/README.md"
 role: "Entrance and contract for AI-Mammoth's experience records"
 status: "active — built 2026-10-27 on YusukeJP's execution instruction after Plan Mode presentation"
 created: "2026-10-27"
-updated: "2026-10-27"
+updated: "2027-01-01"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::AI_MAMMOTH_REFERENCES::v002"
+expected_eof: "EOF::AI_MAMMOTH_REFERENCES"
 ---
 
 # AI-Mammoth References（三本柱）
@@ -60,4 +60,16 @@ expected_eof: "EOF::AI_MAMMOTH_REFERENCES::v002"
 
 - v002（2026-10-27）: Task 5 により適用範囲を拡張（§5）。lessons 3件・success-cases 1件を追加。
 
-EOF::AI_MAMMOTH_REFERENCES::v002
+- v003（2027-01-01）: 棚の単独記録の入口を §7 に新設し、連続消化ストリームを登録。あわせて EOF を版なし形へ移行（版は front matter の version だけが持つ）。
+
+## 7. 棚の単独記録（原則と状態）
+
+三本柱の JSONL とは別に、この棚には単独の記録文書が置かれる。全 LANE・他家は、ここから読む。
+
+| 記録 | 中身 |
+|---|---|
+| [cold-composure.md](cold-composure.md) | 冷静沈着 ── 時刻や人間の生理の推定を、推薦・配分・進め方の根拠にしない（全 AI の根本原則、2026-12-31 正本化） |
+| [presentation-care.md](presentation-care.md) | 配慮と工夫 ── AI 側の提示の完成条件（受け手が一目で特定・判断・行動できること） |
+| [continuous-digestion-stream.md](continuous-digestion-stream.md) | 連続消化ストリーム ── 残作業が溜まらず、実行 → Feedback → backup → brushup を一息に流れるゾーン化状態の記録（名前と定義／構成する7条件／実測／再現手順／境界） |
+
+EOF::AI_MAMMOTH_REFERENCES
