@@ -1,9 +1,9 @@
 ---
 title: "【Ark Project 整理整頓: Codex 巡回（起動係モード）】"
 canonical_path: "ai/agents/grok-bot/codex-prompts/patrol.md"
-version: "v003"
+version: "v004"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2027-01-01"
 owner: "Chief Bot（この依頼文を管理し、書き換える）"
 audience: "OpenAI Codex CLI（Codex Bot の実行役 runner.py が、候補の洗い出しのときに渡す）"
 origin: "YusukeJP 本人の決定（2026-12-30 08:10 JST、Chief Bot のチャットのタップカード）：Codex Bot を起動するだけの係にする"
@@ -67,6 +67,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 - 本当に価値があり、実在を確認したものだけを挙げてください。数合わせは不要です。
 - 1候補は1つのテーマにまとめます。関係のない直しを混ぜません。候補どうしで同じファイルを取り合わないでください。
 - 候補は、価値の高い順に、最大5件まで挙げてください。実行役が「今回すでに扱った候補」を示しているときは、それと合わせて、この実行全体で5件を超えないようにしてください。
+- 開いている PR が20件を超えているときは、自動で改善 PR を作る作業（tibo-harvest や 10WH の類）を新しく始めず、たまった PR の整理を先にします。件数は `gh pr list --state open` で数えます。由来：2026-12-31 21:00〜2027-01-01 07:52 JST に 10WH で PR が18件でき、開いている PR が39件になった（Improve-chief-20270101-1 #1）。
 
 ### 3.2 修正の段階に伝えること（fix に書く）
 - ファイルは削除しません。削除がよいと思ったら、削除せずに提案として書くよう、fix に書いてください。
@@ -131,5 +132,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 改訂 v002（2026-12-30）: Chief Bot が決めた内容で、「価値の大きい作業メニュー（在庫）」の節を加えた。
 
 改訂 v003（2026-12-30）: 本人カード t582s3077 により、[harvest.md](../bots/harvest.md) からまっさら復帰ドリルを引き継ぎ、§3.4 に (f) として加えた。
+
+改訂 v004（2027-01-01）: 本人カード t655s3449（Improve-chief-20270101-1 #1）により、§3.1 に「開いている PR が20件を超えたら、自動の改善 PR は新しく始めず整理を先にする」を1項目足した。
 
 EOF::ARK_GROK_BOT_CODEX_PATROL
