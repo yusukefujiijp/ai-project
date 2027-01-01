@@ -66,6 +66,7 @@ VERSIONED_MARKER = re.compile(
 GUIDANCE = "新規・更新は版数なし EOF::名前 を推奨"
 FIX_HINT = "strip the version suffix to use versionless EOF::NAME (run: python3 tools/check_doc_versions.py --fix <file>)"
 VERSIONED_BASELINE = "tools/versioned-eof-baseline.txt"
+SCAN_CHARS = 64 * 1024
 
 
 def tracked_files(root: Path, *pathspec: str) -> list[str]:
@@ -129,14 +130,23 @@ def trailing_index(lines: list[str]) -> int | None:
     return None
 
 
+def last_nonblank_line(text: str) -> str:
+    end = len(text.rstrip())
+    if not end:
+        return ""
+    # splitlines also recognizes Unicode line separators within the final physical line.
+    start = text.rfind("\n", 0, end) + 1
+    return text[start:end].splitlines()[-1].strip()
+
+
 def inspect_doc(text: str) -> tuple[list[str], str]:
     """Return mismatches and the versioned marker from the same document."""
-    block = front_matter(text)
+    return inspect_markers(front_matter(text), last_nonblank_line(text))
+
+
+def inspect_markers(block: str | None, last: str) -> tuple[list[str], str]:
     expected = field(block, "expected_eof") if block is not None else None
     token = version_token(expected) if expected else ""
-    lines = text.splitlines()
-    i = trailing_index(lines)
-    last = lines[i].strip() if i is not None else ""
     marker = expected if token else ""
     if not marker and is_eof_marker(last) and version_token(marker_body(last)):
         marker = last
@@ -184,15 +194,30 @@ def live_docs(root: Path) -> list[str]:
     return [f for f in files if f.endswith(".md") and not f.startswith(FROZEN)]
 
 
-def read(root: Path, f: str) -> str:
-    return (root / f).read_text(encoding="utf-8", errors="replace")
+def inspect_file(path: Path) -> tuple[list[str], str]:
+    """Scan complete lines in chunks, retaining only the header and last nonblank chunk."""
+    with path.open(encoding="utf-8", errors="replace") as source:
+        text = source.read(SCAN_CHARS)
+        if len(text) < SCAN_CHARS:
+            return inspect_doc(text)
+        # Complete the line so a prefix like "---" cannot masquerade as a fence.
+        text += source.readline()
+        block = front_matter(text)
+        if block is None and FENCE.match(text.removeprefix("\ufeff")):
+            # The header may be unusually long or unterminated.
+            return inspect_doc(text + source.read())
+        while chunk := source.read(SCAN_CHARS):
+            chunk += source.readline()
+            if not chunk.isspace():
+                text = chunk
+        return inspect_markers(block, last_nonblank_line(text))
 
 
 def scan(root: Path) -> tuple[set[str], dict[str, str]]:
     mismatches = set()
     versioned = {}
     for f in live_docs(root):
-        problems, marker = inspect_doc(read(root, f))
+        problems, marker = inspect_file(root / f)
         mismatches.update(f"{f} -> {p}" for p in problems)
         if marker:
             versioned[f] = marker
@@ -304,7 +329,7 @@ def prune_baseline(root: Path, versioned_baseline: Path) -> int:
     header, entries = lines[:first_entry], [l for l in lines[first_entry:] if l and not l.startswith("#")]
     # Pruning can only remove listed paths. New violations belong to the full check.
     candidates = set(entries).intersection(live_docs(root))
-    still = {f for f in candidates if versioned_eof(read(root, f))}
+    still = {f for f in candidates if inspect_file(root / f)[1]}
     removed = [l for l in entries if l not in still]
     kept = sorted(l for l in entries if l in still)
     versioned_baseline.write_text("".join(f"{l}\n" for l in header + kept), encoding="utf-8")
