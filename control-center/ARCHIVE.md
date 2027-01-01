@@ -7,7 +7,7 @@ status: "navigation-only"
 updated: "2026-10-06"
 canonical_target: "control-center/github/ARCHIVE.md"
 change_record: "changes/STR-013-github-plan-and-archive-relocation.md"
-expected_eof: "EOF::AI_PROJECT_ARCHIVE_RELOCATION_ROUTE::v001"
+expected_eof: "EOF::AI_PROJECT_ARCHIVE_RELOCATION_ROUTE"
 ---
 
 # GitHub ARCHIVEの移設先
@@ -64,4 +64,4 @@ Humanの対象別整理方針に基づき、2026-10-06に本文をGitHub専門�
 
 [2026-09-22の三群実施記録 → 現在の原本](github/ARCHIVE.md#archive-batch-2026-09-22)
 
-EOF::AI_PROJECT_ARCHIVE_RELOCATION_ROUTE::v001
+EOF::AI_PROJECT_ARCHIVE_RELOCATION_ROUTE

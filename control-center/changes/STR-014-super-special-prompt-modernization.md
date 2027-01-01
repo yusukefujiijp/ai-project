@@ -10,7 +10,7 @@ repository: "yusukefujiijp/ai-project"
 branch: "main"
 research_base_commit: "0d21990a126948703eca517c65017f2038d4393c"
 research_base_tree: "cc870a544966d3384bde55d758fadae70065b717"
-expected_eof: "EOF::STR_014_SUPER_SPECIAL_PROMPT_MODERNIZATION::v001"
+expected_eof: "EOF::STR_014_SUPER_SPECIAL_PROMPT_MODERNIZATION"
 ---
 
 # STR-014 — 旧選抜棚の四Promptを育て直し、promptsへ継承する
@@ -144,4 +144,4 @@ AGENTSの第2節以降、Prompt棚の第4節以降、PLANのdiagnosis-history以
 
 今回の完了条件は、四本の改訂と意味保持、現在の案内、旧配置の除去、由来への接続、承認範囲の公開とRemote照合である。実際の使いやすさ・自然選択・別AIの理解・長期の協働効果は、実利用の観測から判断する。保存確認後はHuman Reviewへ返し、別候補を自動開始しない。
 
-EOF::STR_014_SUPER_SPECIAL_PROMPT_MODERNIZATION::v001
+EOF::STR_014_SUPER_SPECIAL_PROMPT_MODERNIZATION
