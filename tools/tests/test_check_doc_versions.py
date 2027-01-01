@@ -1,3 +1,5 @@
+import io
+import os
 import subprocess
 import sys
 import tempfile
@@ -26,12 +28,68 @@ def doc(version: str, expected: str, last: str) -> str:
 
 
 class DocVersions(unittest.TestCase):
+    def test_git_prefilter_keeps_nested_docs_under_pathspec_overrides(self):
+        files = {name: "" for name in (
+            "a.md", "docs/nested/b.md", "docs/c.MD", "data.csv",
+            "__archives/d.md", "ark-project/e.md", "ark-project-old/f.md",
+        )}
+        expected = ["a.md", "ark-project-old/f.md", "docs/nested/b.md"]
+        modes = ("GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS")
+        with repo(files) as tmp, patch.dict(os.environ):
+            for mode in modes:
+                os.environ.pop(mode, None)
+            root = Path(tmp)
+            with patch.object(cdv, "tracked_files", wraps=cdv.tracked_files) as listing:
+                self.assertEqual(cdv.live_docs(root), expected)
+                listing.assert_called_once_with(root, "*.md")
+            for mode in modes:
+                with self.subTest(mode=mode), patch.dict(os.environ, {mode: "1"}):
+                    self.assertEqual(cdv.live_docs(root), expected)
+
     def test_only_tracked_documents_are_checked(self):
         with repo({"tracked.md": "EOF::X::v001"}) as tmp:
             root = Path(tmp)
             (root / "draft.md").write_text("EOF::X::v001", encoding="utf-8")
             (problem,) = cdv.check(root, root / "none.txt")
             self.assertIn("tracked.md -> versioned-eof", problem)
+
+    def test_scan_reads_long_body_in_chunks_and_keeps_marker_before_blank_chunks(self):
+        class BoundedReader(io.StringIO):
+            def read(self, size=-1):
+                if not 0 < size <= cdv.SCAN_CHARS:
+                    raise AssertionError("unbounded read")
+                return super().read(size)
+
+        text = "---\nexpected_eof: EOF::A\n---\n" + "本文\n" * cdv.SCAN_CHARS
+        source = BoundedReader(text + "EOF::A::v002\n" + " \t\n" * cdv.SCAN_CHARS)
+        with patch.object(cdv, "live_docs", return_value=["a.md"]), patch.object(Path, "open", return_value=source):
+            self.assertEqual(cdv.scan(Path(".")), (
+                {"a.md -> eof-mismatch (expected_eof EOF::A, last line EOF::A::v002)"},
+                {"a.md": "EOF::A::v002"},
+            ))
+
+    def test_chunk_boundary_cannot_close_a_partial_or_unterminated_header(self):
+        prefix = "---\nversion: v002\n---"
+        header = prefix + " not a fence\nexpected_eof: EOF::A::v001\n"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(cdv, "SCAN_CHARS", len(prefix)):
+            path = Path(tmp) / "a.md"
+            path.write_text(header + "---\nEOF::A::v001", encoding="utf-8")
+            self.assertEqual(cdv.inspect_file(path), (
+                ["version-mismatch (version v002, expected_eof v001)"], "EOF::A::v001",
+            ))
+            path.write_text(header + "body\nEOF::A::v003", encoding="utf-8")
+            self.assertEqual(cdv.inspect_file(path), ([], "EOF::A::v003"))
+
+    def test_streamed_tail_preserves_decoding_and_splitlines_boundaries(self):
+        header = "\ufeff--- # metadata\r\nexpected_eof: EOF::A\r---\n"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(cdv, "SCAN_CHARS", 64):
+            path = Path(tmp) / "a.md"
+            for sep in ("\r", "\r\n", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"):
+                with self.subTest(sep=sep):
+                    path.write_bytes(header.encode() + b"x\n" * 100 + b"\xff" + sep.encode() + b"EOF::A")
+                    self.assertEqual(cdv.inspect_file(path), ([], ""))
+            path.write_bytes(b"body\n" * 50 + b"<!-- A_EOF_v002 -->\r\n")
+            self.assertEqual(cdv.inspect_file(path), ([], "<!-- A_EOF_v002 -->"))
 
     def run_check(self, files, baseline_text="", versioned_text=None):
         with repo(files, use_git=False) as tmp, patch.object(cdv, "tracked_files", return_value=sorted(files)):

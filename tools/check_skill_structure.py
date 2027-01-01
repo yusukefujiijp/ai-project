@@ -142,8 +142,11 @@ def violations(root: Path) -> set[tuple[str, str]]:
             targets.extend(f"{name}/SKILL.md" for name in sorted(procedures))
             found.add(("row-mismatch", ", ".join(targets)))
 
+    old_names: set[str] = set()
     for skill_md in sorted((root / "skills").glob("*/SKILL.md")):
         name = skill_md.parent.name
+        if not name.startswith("_"):
+            old_names.add(name)
         if name not in indexed:
             found.add(("unindexed", name))
         head = front_matter(skill_md)
@@ -152,7 +155,6 @@ def violations(root: Path) -> set[tuple[str, str]]:
             found.add(("frontmatter", name))
         if not (skill_md.parent / "README.md").exists():
             found.add(("readme", name))
-    old_names = {m.parent.name for m in (root / "skills").glob("*/SKILL.md") if not m.parent.name.startswith("_")}
     return found | new_root_violations(root, old_names)
 
 
