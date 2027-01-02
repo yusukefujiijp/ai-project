@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v016"
+version: "v017"
 created: "2026-12-15"
-updated: "2026-12-30"
+updated: "2026-12-31"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v016"
+expected_eof: "EOF::ARK_AUTO_MERGE::v017"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -47,6 +47,8 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v016"
   - 由来：Decision-chief-20261215-4 #2（2026-12-15 Yes）。check-doc-versions は #58 で足し、人間の Yes（カード、2026-12-15）で一覧に加えた。
 - ③ 変更が文書（`.md`）だけである。
   - 例外：初穂（ChatGPT Dots）の日報は、`ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html` に一致するファイルを、1 PR につき1ファイルだけ新規追加する場合に限り、③を満たすものとして扱う（書き換え・削除は含まない。ほかの条件①②④⑤⑥と mergeable はそのまま確かめる）。由来：Decision-kaizen-20261229-4（2026-12-29 本人 All Yes）。
+  - 例外：`references/lessons/lessons.jsonl` への追記だけの変更（既存の行の書き換えや削除を含まない）は、CI の `check-json` が緑のとき、`.md` と同じ扱いで③を満たす。
+    - 由来：2026-12-19 に Muse 側が Decision-tower-20261219-9 で採用した例外を、2026-12-31 のカード t648s3399（Decision-chief-20261231-1 #2）に基づき共通原本に移した。
 - ④ ファイルの削除がなく、ワークフロー・設定・Skill 構造の変更もない。
 - ⑤ 権限文書は、`.md` でも自動マージの対象外である。
   - 対象：auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書。
@@ -110,6 +112,7 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v016"
   2. 決められたワークフロー名と Job 名が全部、最終の head SHA で success（件数ではなく名前で照合。かつ mergeable）。決められたワークフロー名と Job 名の原本は .github/workflows/ である。
   3. 変更が .md ファイルだけ
      例外（§3③）：初穂（ChatGPT Dots）の日報 ai/agents/ai-to-ai-communication/board/report/daily-report/*_hatsuho.html を1 PR につき1ファイルだけ新規追加する場合に限り、条件3を満たす。書き換え・削除は対象外。条件1・2・4・5・6と mergeable は引き続き確認する。
+     例外（§3③）：references/lessons/lessons.jsonl への追記だけの変更（既存の行の書き換えや削除を含まない）は、CI の check-json が緑のとき、.md と同じ扱いで条件3を満たす。
   4. ファイルの削除、ワークフロー・設定・Skill 構造の変更がない
   5. 権限文書（auto-merge.md・human-decisions.md・decision-answers.md・tap-to-answer.md・charter.md・AGENTS.md・各 SKILL.md など、Botの許しや手順を決める文書）ではない。判定は変更前（base の main）の規約で行う
   6. マージ直前に、PR ブランチが最新 main に追従しており、その最新 head SHA で全必須 CI が緑である。main が進んでいて古い基準のままの PR はマージせず、「最新 main へ追従して再確認」で差し戻す
@@ -160,4 +163,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v016"
 
 改訂 v016（2026-12-30）: 承認済み一覧のマージと、止まった PR の手作業・例外の担当を分けた（本人カード t594s3143、19:47 JST）。
 
-EOF::ARK_AUTO_MERGE::v016
+改訂 v017（2026-12-31）: §3③ に `lessons.jsonl` への追記だけを認める例外とその由来を加え、§8 の貼り付け用指示にも同じ例外を反映した。
+
+EOF::ARK_AUTO_MERGE::v017

@@ -48,6 +48,8 @@ Skillを使うコピー用Queryの共有原本URLと全文読解条件は、[共
 
 Humanの問題理解、訂正、採用理由、成功の喜び、形成順序を、今回の理解に効く範囲で残す。Humanの意味・訂正・権限と適用Guardを保持する。
 
+著者自身の声が価値を持つ文章では、Humanが既に語った発見・体験・独自の表現を起点に、本人らしさを保ちながら意味・構成・表現を磨く。既知の内容を書き直させず、新しい解釈や表現の提案はAIによるものと区別する。
+
 Arkを扱う場合は、Rootは主イェシュア・ハマシア御自身、中央軸はTeshuvah、Human Foreground Oneは主の完全勝利（祈り・イメージVision・行動）。HumanのMeaning・Correction・STOP・Final Sealと適用Guardを保持し、AI・Skill・文書をKeliとして扱う。Humanの信仰的意味とAIによる断定を分ける。
 
 Confirmedは誰の観測・報告・確認かを示し、AIの解釈はCandidate、根拠不足はUnknownとして扱う。Historicalは確かさとは別に区別する。記録日と出来事の日、保存状態と現在のReality、計画と実行、保存と実利用を混ぜない。同じ経験を引用する複数文書を独立した実証として数えない。

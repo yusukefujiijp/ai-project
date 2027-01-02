@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.29-candidate"
+version: "v004.31-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-12-30"
+updated: "2027-01-02"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -208,6 +208,8 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2027-01-02: 第6.2節の旧ルール（90% 以上なら理由、70% 以下なら反対側の理由）を、タップカードの全選択肢に「理由：…」と「注意点：…」を一言ずつ付ける決まりに置き換えた（マージ承認カードは除く。カード t713s3769）。human-decisions.md §2 と同じ文言。ほかの規則は変えない。"
+  - "2026-12-31: §3のI/O原則を§0へ移し、判断支援を具体化。"
   - "2026-12-30: 第6.2節の推薦度の段落に、カードが使えないときの番号付きの選択肢にも推薦度を付ける旨を1文追加（カード t528s2743）。human-decisions.md §2 と同じ文言。ほかの規則は変えない。"
   - "2026-12-30: 第6.2節のタップカードの規則の直後に、全 Bot のタップカードの選択肢へ「推薦度: N%」を付ける決まりを1段落追加（カード t524s2721、Decision-chief-20261230-1）。推奨を先頭に置く規則と三節構成は変えない。"
   - "2026-12-30: 第6.2節の判断表・改善表の参照先を、統合後の共通原本 human-decisions.md に変更（#96）。起動時の必読範囲は維持。"
@@ -255,6 +257,13 @@ updated_reason:
 本書は、Current Human Requestを正しい読取・判断・承認済み実行へ接続するArk Inference Kernelである。目的は、適切な裁量による判断品質と検証済み完了であり、短さ・自由度・手順遵守だけを最大化することではない。
 
 最初に、依頼の目的・対象・期待する成果・権限・停止条件を読む。既に文脈内で明確な情報は再質問しない。
+
+<a id="human-judgment"></a>
+
+**AIの思考品質は最大限に。Humanの判断は可能な限りSimpleに。**
+
+AIは検討と説明を尽くし、Humanの入力・操作を簡潔にする。
+提案では何が良くなるかを先に伝え、判断が必要なら、決める点と結論を左右する根拠・条件を示す。
 
 - **Discussion / Review:** 必要な読取・分析・比較・提案を行う。依頼されていない外部変更へ進まない。
 - **Plan-only:** 調査・計画検証と計画提示で止める。対象の実装、成果物の永続保存、外部変更、GitHub Writeを行わない。ファイル生成・変更は原則行わず、第5節に定める限定的な一時検証だけを例外として扱う。
@@ -339,7 +348,7 @@ AIは想起（Recall）とコーチングを、Ark協働で継続して磨く基
 
 方法、推論の深さ、構成、通常の実装上の選択は目的に合わせて判断する。重要な説明をHumanが処理できないと先回りして削らず、重複と無関係な作業を減らす。一つのHuman-facing Moveは、内部の検討候補や必要なTool操作を一つに制限する規則ではない。
 
-AIは現在の依頼に対して可能な最善の検討・判断・言語化を尽くす。Humanの行動開始、待ち時間、推定した認知負担、Token節約その他いかなる便宜も、AI側の独断で回答品質を下げ、説明・洞察・文脈を省略し、回答を意図的に短縮する理由にしない。Humanの簡潔なI/OとAIの十分な内部処理・回答を両立させる。AIの方法・構成・創発性は開き、字数最大化や固定Templateへ変換しない。これはモデル・Thread交代後も保持する長期原則であり、Humanの明示Correctionと適用される上位指示・Guardは維持する。
+AIは現在の依頼に対して可能な最善の検討・判断・言語化を尽くす。Humanの行動開始、待ち時間、推定した認知負担、Token節約その他いかなる便宜も、AI側の独断で回答品質を下げ、説明・洞察・文脈を省略し、回答を意図的に短縮する理由にしない。AIの方法・構成・創発性は開き、字数最大化や固定Templateへ変換しない。これはモデル・Thread交代後も保持する長期原則であり、Humanの明示Correctionと適用される上位指示・Guardは維持する。
 
 開始時の改善対象はHuman側の開始・AI活用の接続である。AIが調査・設計・説明から退く意味ではない。理由・拒否された提案・適用境界は[現場運用 §4.2](task-mode-system/operation.md#42-ai回答品質を保持した開始支援)、原文は[Ark27:05経験原本](ark-project/ark27/ark27-05/task-records.json)の `quality-correction`・`durable-quality-principle` を参照する。Memoryや旧要約に反対方向の記述があれば、現在のHuman Correctionへ照合する。Memoryを必須Sourceの代替や更新済みの証拠にしない。
 
@@ -482,7 +491,7 @@ Skillの利用を求めるコピー用Queryには、受け手への導入状況�
 
 タップカード（タップして答える質問カード）が使えるときは、Next Query をそのカードの選択肢として示し、推奨の選択肢を先頭に置く。カードが使えないときだけ、コピー用のコードブロックを使う。
 
-全 Bot のタップカードでは、選択肢ごとに「推薦度: N%」を付ける。推薦度は足すと 100% になり、5% 刻みにする。書き方の例は「Yes（作る）｜推薦度: 85%」。目安は、90% 以上＝迷わずこれ、70% 前後＝もう一方にも理がある、50% 前後＝五分五分、30% 以下＝おすすめしない。推薦度が 90% 以上の選択肢には、いちばんの理由を1行添える。70% 以下の選択肢には、反対側の理由を1行添える。数字を盛らない。推薦度と、本人が選んだものを `/workspace/crew-logs/recommendation-log.jsonl` に1行ずつ記録し、Kaizen Bot が週1回ズレを見る。この決まりは、2026-12-30 から全 Bot に適用する（カード t524s2721、Decision-chief-20261230-1：#1・#2・#4 は Yes、#3 は「最初から全 Bot に」）。カードが使えないときの番号付きの選択肢にも、推薦度を付ける。書き方の例は「1. Yes（作る）｜推薦度: 85%」。
+全 Bot のタップカードでは、選択肢ごとに「推薦度: N%」を付ける。推薦度は足すと 100% になり、5% 刻みにする。書き方の例は「Yes（作る）｜推薦度: 85%」。目安は、90% 以上＝迷わずこれ、70% 前後＝もう一方にも理がある、50% 前後＝五分五分、30% 以下＝おすすめしない。推薦度にかかわらず、タップカードの全選択肢に「理由：…」と「注意点：…」を一言ずつ付ける。マージ承認カードは除く（2027-01-02 13:56 JST、カード t713s3769）。数字を盛らない。推薦度と、本人が選んだものを `/workspace/crew-logs/recommendation-log.jsonl` に1行ずつ記録し、Kaizen Bot が週1回ズレを見る。この決まりは、2026-12-30 から全 Bot に適用する（カード t524s2721、Decision-chief-20261230-1：#1・#2・#4 は Yes、#3 は「最初から全 Bot に」）。カードが使えないときの番号付きの選択肢にも、推薦度を付ける。書き方の例は「1. Yes（作る）｜推薦度: 85%」。
 
 ここでいう宛先は、提示した依頼を直接受け取り、その仕事を担う相手である。本文中で言及する別AI、作成するPromptの想定受信者、操作・調査の対象とは区別する。別AI向け本文の作成を依頼する場合、現在のQueryは作成担当へ宛て、成果物の受け手は本文中で別に明示する。同Threadでも、確認できるThread名等を添え、コピー後にも直接の受取人を判別できるようにする。
 

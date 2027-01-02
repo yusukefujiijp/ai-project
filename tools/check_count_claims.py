@@ -15,7 +15,6 @@ Usage: python3 tools/check_count_claims.py [--root DIR] [--baseline FILE]
 """
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path
@@ -29,7 +28,9 @@ POINTER = re.compile(r"件数の原本は各\s*`?\.jsonl`?\s*ファイル")
 
 
 def jsonl_records(path: Path) -> int:
-    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    with path.open(encoding="utf-8") as stream:
+        # Keep splitlines() boundaries such as U+2028 within each physical line.
+        return sum(1 for physical in stream for line in physical.splitlines() if line.strip())
 
 
 def hub_skill_counts(section: str) -> tuple[int, int]:
@@ -102,12 +103,18 @@ def check(root: Path, baseline: Path) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    default_root = Path(__file__).resolve().parents[1]
-    parser.add_argument("--root", type=Path, default=default_root)
-    parser.add_argument("--baseline", type=Path, default=default_root / "tools/count-claims-baseline.txt")
-    args = parser.parse_args()
-    problems = check(args.root, args.baseline)
+    root = Path(__file__).resolve().parents[1]
+    baseline = root / "tools/count-claims-baseline.txt"
+    if len(sys.argv) > 1:
+        import argparse
+
+        parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+        parser.add_argument("--root", type=Path, default=root)
+        parser.add_argument("--baseline", type=Path, default=baseline)
+        args = parser.parse_args()
+        root, baseline = args.root, args.baseline
+
+    problems = check(root, baseline)
     for p in problems:
         print(f"count-claim: {p}")
     return 1 if problems else 0

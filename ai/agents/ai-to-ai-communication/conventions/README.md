@@ -1,12 +1,12 @@
 ---
 title: "Conventions — 全AI共通の書式"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/README.md"
-version: "v007"
+version: "v008"
 created: "2026-12-05"
-updated: "2026-12-29"
+updated: "2027-01-01"
 change_record: "../../../../control-center/changes/STR-028-decision-answers-convention.md"
 role: "Shelf of one-file promises shared by every AI-Agent"
-expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v007"
+expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS"
 ---
 
 # Conventions
@@ -16,6 +16,7 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v007"
 今ある約束:
 
 - [人間に決めてもらうときの共通書式（タップカード・判断表・改善表）](human-decisions.md) — 正本
+- [計画表（Plan Table）](plan-table.md) — Goalまでの工程・現在地・次の一手を可視化する基本Commandの原本。
 - [ゆっくり三問](three-questions.md) — 答えにくいことを聞く前に、判断表とタップカードで本人の合意を得る。自由記述で1問ずつ、合計3問まで。複数問を同時に出す例外の採否は人間が決める。
 - [判断表（Yes/No表）](decision-answers.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
 - [判断表を使うための指示文（どのAIにも貼れる）](decision-answers-prompt.md) — redirect stub（[human-decisions.md](human-decisions.md) へ）
@@ -45,4 +46,6 @@ expected_eof: "EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v007"
 
 改訂 v007（2026-12-29）: Codex Bot の下書き提案（マージは人間の判断待ち）。「ゆっくり三問」の用途と事前合意の条件、同時に複数問を出す例外の判断者を一覧に加えた。
 
-EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS::v007
+改訂 v008（2027-01-01）: YusukeJP本人の依頼で、計画表の基本Command原本への案内を1行追加。既存の約束は変更なし。EOFは版数なしの形式へ更新。
+
+EOF::ARK_AI_TO_AI_COMMUNICATION_CONVENTIONS
