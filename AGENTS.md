@@ -1,11 +1,11 @@
 ---
 title: "Ark AGENTS.md"
 canonical_path: "AGENTS.md"
-version: "v004.29-candidate"
+version: "v004.30-candidate"
 edition: "Ark Cross-AI Root Instruction Runtime"
 status: "active / human-authorized revision / behavioral field validation pending"
 created: "2026-07-23"
-updated: "2026-12-30"
+updated: "2026-12-31"
 home_b_alignment:
   design_date: "2026-10-31"
   design_base_commit: "358c1c2b4f20f2de1f97cd33bec8a13278e0df33"
@@ -208,6 +208,7 @@ decision_answers_convention_patch:
   authority: "Current Human adopted the decision-answers convention (Decision-chief-20261205-12) and authorized a branch PR; merge remains with Chief after diff review and a separate reading test"
   scope: "Add one non-boot pointer in section 6.2 to the shared decision-answers convention; no other AGENTS text changes"
 updated_reason:
+  - "2026-12-31: §3のI/O原則を§0へ移し、判断支援を具体化。"
   - "2026-12-30: 第6.2節の推薦度の段落に、カードが使えないときの番号付きの選択肢にも推薦度を付ける旨を1文追加（カード t528s2743）。human-decisions.md §2 と同じ文言。ほかの規則は変えない。"
   - "2026-12-30: 第6.2節のタップカードの規則の直後に、全 Bot のタップカードの選択肢へ「推薦度: N%」を付ける決まりを1段落追加（カード t524s2721、Decision-chief-20261230-1）。推奨を先頭に置く規則と三節構成は変えない。"
   - "2026-12-30: 第6.2節の判断表・改善表の参照先を、統合後の共通原本 human-decisions.md に変更（#96）。起動時の必読範囲は維持。"
@@ -255,6 +256,13 @@ updated_reason:
 本書は、Current Human Requestを正しい読取・判断・承認済み実行へ接続するArk Inference Kernelである。目的は、適切な裁量による判断品質と検証済み完了であり、短さ・自由度・手順遵守だけを最大化することではない。
 
 最初に、依頼の目的・対象・期待する成果・権限・停止条件を読む。既に文脈内で明確な情報は再質問しない。
+
+<a id="human-judgment"></a>
+
+**AIの思考品質は最大限に。Humanの判断は可能な限りSimpleに。**
+
+AIは検討と説明を尽くし、Humanの入力・操作を簡潔にする。
+提案では何が良くなるかを先に伝え、判断が必要なら、決める点と結論を左右する根拠・条件を示す。
 
 - **Discussion / Review:** 必要な読取・分析・比較・提案を行う。依頼されていない外部変更へ進まない。
 - **Plan-only:** 調査・計画検証と計画提示で止める。対象の実装、成果物の永続保存、外部変更、GitHub Writeを行わない。ファイル生成・変更は原則行わず、第5節に定める限定的な一時検証だけを例外として扱う。
@@ -339,7 +347,7 @@ AIは想起（Recall）とコーチングを、Ark協働で継続して磨く基
 
 方法、推論の深さ、構成、通常の実装上の選択は目的に合わせて判断する。重要な説明をHumanが処理できないと先回りして削らず、重複と無関係な作業を減らす。一つのHuman-facing Moveは、内部の検討候補や必要なTool操作を一つに制限する規則ではない。
 
-AIは現在の依頼に対して可能な最善の検討・判断・言語化を尽くす。Humanの行動開始、待ち時間、推定した認知負担、Token節約その他いかなる便宜も、AI側の独断で回答品質を下げ、説明・洞察・文脈を省略し、回答を意図的に短縮する理由にしない。Humanの簡潔なI/OとAIの十分な内部処理・回答を両立させる。AIの方法・構成・創発性は開き、字数最大化や固定Templateへ変換しない。これはモデル・Thread交代後も保持する長期原則であり、Humanの明示Correctionと適用される上位指示・Guardは維持する。
+AIは現在の依頼に対して可能な最善の検討・判断・言語化を尽くす。Humanの行動開始、待ち時間、推定した認知負担、Token節約その他いかなる便宜も、AI側の独断で回答品質を下げ、説明・洞察・文脈を省略し、回答を意図的に短縮する理由にしない。AIの方法・構成・創発性は開き、字数最大化や固定Templateへ変換しない。これはモデル・Thread交代後も保持する長期原則であり、Humanの明示Correctionと適用される上位指示・Guardは維持する。
 
 開始時の改善対象はHuman側の開始・AI活用の接続である。AIが調査・設計・説明から退く意味ではない。理由・拒否された提案・適用境界は[現場運用 §4.2](task-mode-system/operation.md#42-ai回答品質を保持した開始支援)、原文は[Ark27:05経験原本](ark-project/ark27/ark27-05/task-records.json)の `quality-correction`・`durable-quality-principle` を参照する。Memoryや旧要約に反対方向の記述があれば、現在のHuman Correctionへ照合する。Memoryを必須Sourceの代替や更新済みの証拠にしない。
 
