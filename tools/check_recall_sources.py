@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Container
 from functools import cache
 from pathlib import Path
 
@@ -60,7 +61,7 @@ def index_by_id(rows, where: str, errors: list[str]) -> dict:
     return index
 
 
-def check_ids(ids, targets: dict, where: str, errors: list[str]) -> None:
+def check_ids(ids, targets: Container[str], where: str, errors: list[str]) -> None:
     if not isinstance(ids, list) or not ids:
         errors.append(f"{where}: expected a non-empty array of IDs")
         return
@@ -80,7 +81,7 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     items = index_by_id(portal.get("items"), f"{ITEMS}: items", errors)
 
     @cache
-    def load_record(path: str) -> tuple[dict, dict, dict] | str:
+    def load_record(path: str) -> tuple[object, object, frozenset[str], frozenset[str]] | str:
         # Cache validation messages for this check only. Let later references retry I/O errors.
         try:
             record = read_object(root, path)
@@ -89,9 +90,10 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         context = record.get("source_context", {})
         if not isinstance(context, dict) or context.get("canonical_path", path) != path:
             return "path differs from source_context.canonical_path"
-        nodes = index_by_id(record.get("nodes"), f"{path}: nodes", errors)
-        sources = index_by_id(record.get("sources"), f"{path}: sources", errors)
-        return record, nodes, sources
+        # Keep only lookup fields, so the cache doesn't retain record bodies or rows.
+        nodes = frozenset(index_by_id(record.get("nodes"), f"{path}: nodes", errors))
+        sources = frozenset(index_by_id(record.get("sources"), f"{path}: sources", errors))
+        return record.get("record_id"), record.get("revision"), nodes, sources
 
     def check_refs(owner: dict, location: str) -> None:
         for where, ref in objects(owner.get("source_refs"), f"{location}.source_refs", errors):
@@ -107,14 +109,14 @@ def check(root: Path) -> tuple[list[str], list[str]]:
             if isinstance(loaded, str):
                 errors.append(f"{where}: {loaded}")
                 continue
-            record, nodes, sources = loaded
+            current_id, current, nodes, sources = loaded
             record_id = ref.get("record_id")
-            if not valid_id(record_id) or record_id != record.get("record_id"):
-                errors.append(f"{where}: record_id {record_id!r} does not match {record.get('record_id')!r}")
+            if not valid_id(record_id) or record_id != current_id:
+                errors.append(f"{where}: record_id {record_id!r} does not match {current_id!r}")
                 continue
             check_ids(ref.get("node_ids"), nodes, f"{where} node_ids", errors)
             check_ids(ref.get("source_ids"), sources, f"{where} source_ids", errors)
-            reviewed, current = ref.get("reviewed_revision"), record.get("revision")
+            reviewed = ref.get("reviewed_revision")
             if any(type(n) is not int or n < 1 for n in (reviewed, current)):
                 errors.append(f"{where}: reviewed_revision and revision must be positive integers")
             elif reviewed > current:

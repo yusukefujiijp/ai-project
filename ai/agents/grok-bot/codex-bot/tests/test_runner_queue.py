@@ -6,17 +6,24 @@ RUNNER_SRC = Path(__file__).resolve().parents[1] / "runner.py"
 
 FAKE_CODEX = r'''#!/usr/bin/env python3
 import json, os, sys, time
+from pathlib import Path
 args = sys.argv[1:]
 out = args[args.index("-o") + 1]
 cwd = args[args.index("-C") + 1]
 prompt = sys.stdin.read()
-delay = float(os.environ.get("FAKE_CODEX_DELAY", "0"))
-time.sleep(delay)
-with open(os.environ["FAKE_CODEX_LOG"], "a") as f:
-    f.write(json.dumps({"cwd": cwd, "prompt": prompt[:2000]}) + "\n")
+log = Path(os.environ["FAKE_CODEX_LOG"])
+with log.open("a") as f:
+    f.write(json.dumps({"cwd": cwd, "prompt": prompt}) + "\n")
+hold = log.with_suffix(".hold")
+if hold.exists():
+    log.with_suffix(".ready").touch()
+    deadline = time.monotonic() + 30
+    while hold.exists():
+        if time.monotonic() >= deadline:
+            sys.exit("fake codex timed out waiting for the queue test")
+        time.sleep(0.01)
 if "--output-schema" in args:
     name = "job-" + str(int(time.time() * 1000) % 100000) + "-" + str(os.getpid())
-    Path = __import__("pathlib").Path
     (Path(cwd) / (name + ".md")).write_text("fake change\n")
     res = {"title": "偽の修正 " + name, "location": name, "mismatch": "m", "fix": "f", "blind_spot": "b",
            "base_sha": "x", "summary": "s"}
@@ -103,8 +110,13 @@ class QueueTest(unittest.TestCase):
     def tearDown(self):
         for p in self.procs:
             if p.poll() is None:
-                p.kill()
-                p.wait()
+                p.terminate()
+                try:
+                    p.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait(timeout=5)
+            p.stdout.close()
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def git(self, cwd, *args):
@@ -138,28 +150,15 @@ class QueueTest(unittest.TestCase):
         d = self.root / "state" / "queue" / sub
         return sorted(p.name for p in d.glob("*.json")) if d.exists() else []
 
-    def wait_locked(self, timeout=30):
-        end = time.time() + timeout
-        while time.time() < end:
-            f = self.hold_lock_probe()
-            if f is False:
-                return
-            time.sleep(0.1)
-        self.fail("runner did not take the lock")
-
-    def hold_lock_probe(self):
-        path = self.root / "state" / "runner.lock"
-        if not path.exists():
-            return True
-        f = open(path, "a+")
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            f.close()
-            return False
-        fcntl.flock(f, fcntl.LOCK_UN)
-        f.close()
-        return True
+    def wait_for_codex(self, runner, timeout=30):
+        deadline = time.monotonic() + timeout
+        while not (self.tmp / "codex.ready").exists():
+            if runner.poll() is not None:
+                out, _ = runner.communicate(timeout=5)
+                self.fail(f"runner exited before fake codex started ({runner.returncode}): {out}")
+            if time.monotonic() >= deadline:
+                self.fail("timed out waiting for fake codex to start")
+            time.sleep(0.01)
 
     def remote_branches(self):
         out = subprocess.run(["git", "--git-dir", str(self.remote), "for-each-ref", "--format=%(refname:short)", "refs/heads/"],
@@ -184,16 +183,22 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(self.remote_branches(), [])
 
     def test_queue_drains_in_fifo_after_current_run(self):
-        self.env["FAKE_CODEX_DELAY"] = "3"
-        first = self.runner("--mode", "fix", "--jobs", self.jobs("first"), "--label", "first", background=True)
-        self.wait_locked()
-        time.sleep(0.5)
-        labels = []
-        for name in ("second", "third"):
-            r = self.runner("--mode", "fix", "--jobs", self.jobs(name), "--label", name)
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("queued", r.stdout)
-            labels.append(name)
+        # Keep the first job inside fake codex until both requests are pending.
+        hold = self.tmp / "codex.hold"
+        hold.touch()
+        try:
+            first = self.runner("--mode", "fix", "--jobs", self.jobs("first"), "--label", "first", background=True)
+            self.wait_for_codex(first)
+            with (self.root / "state" / "runner.lock").open("r+") as lock:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            for name in ("second", "third"):
+                r = self.runner("--mode", "fix", "--jobs", self.jobs(name), "--label", name)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("queued", r.stdout)
+            self.assertEqual(len(self.q("pending")), 2)
+        finally:
+            hold.unlink()
         out, _ = first.communicate(timeout=180)
         self.assertEqual(first.returncode, 0, out)
         self.assertEqual(self.q("pending"), [])
@@ -201,6 +206,11 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(len(done), 2, done)
         got = [json.loads((self.root / "state" / "queue" / "done" / n).read_text())["label"] for n in done]
         self.assertEqual(got, ["second", "third"])
+        # Sorted done filenames alone cannot tell us the execution order.
+        calls = (self.tmp / "codex.log").read_text().splitlines()
+        self.assertEqual(len(calls), 3)
+        for call, name in zip(calls, ("first", "second", "third")):
+            self.assertIn(f"prompt {name}", json.loads(call)["prompt"].splitlines())
         self.assertEqual(len(self.remote_branches()), 3)
         prs = json.loads((self.tmp / "gh.json").read_text())["prs"]
         self.assertEqual(len(prs), 3)
