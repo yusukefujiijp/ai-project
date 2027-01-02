@@ -3,6 +3,7 @@
 
 import argparse
 import re
+import sys
 from urllib.parse import parse_qs, quote, unquote, urlsplit, urlunsplit
 
 VIEWER_HOST = "view.officeapps.live.com"
@@ -61,11 +62,20 @@ def viewer_url(value: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use %(prog)s --batch URL [URL ...] to print one result per line "
+               "in input order after all URLs pass validation.",
+    )
     parser.add_argument("url", help="Public GitHub PPTX URL (main or full commit SHA)")
-    args = parser.parse_args()
+    if sys.argv[1:2] == ["--batch"]:
+        urls = sys.argv[2:]
+        if not urls:
+            parser.error("--batch requires at least one URL")
+    else:
+        urls = [parser.parse_args().url]
     try:
-        print(viewer_url(args.url))
+        print("\n".join(viewer_url(url) for url in urls))
     except ValueError as exc:
         parser.error(str(exc))
 

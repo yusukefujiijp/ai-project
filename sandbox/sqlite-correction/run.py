@@ -44,6 +44,10 @@ def canonical_json(value):
 
 
 def json_equal(left, right):
+    # Exact built-in strings and booleans have the same equality as their JSON encodings.
+    kind = type(left)
+    if (kind is str or kind is bool) and type(right) is kind:
+        return left == right
     # Python equality conflates true with 1 and false with 0, even in nested values.
     return canonical_json(left) == canonical_json(right)
 
