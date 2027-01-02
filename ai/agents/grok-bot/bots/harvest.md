@@ -1,9 +1,9 @@
 ---
 title: "Harvest Bot"
 canonical_path: "ai/agents/grok-bot/bots/harvest.md"
-version: "v005"
+version: "v006"
 created: "2026-12-25"
-updated: "2026-12-30"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 ---
 
@@ -24,6 +24,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 
 - ①外部の刺激リサーチ（`@poteto` 等の最新発信・AIエージェント運用知見の深掘り）
 - ②可視化・整理レポート（Page・1枚見取り図）
+- ③pstack（@poteto）の更新を確かめ、Ark に合う新しいスキルや原則があれば Chief へ1行で知らせる
 - Grok Build での PR 作成は、読み取り専用で運用が安定してから第2段階として本人承認のうえ解禁
 
 ## ルーティン
@@ -58,5 +59,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 改訂 v004（2026-12-30）: 本人カード t582s3077 により、待機メニュー②（リポジトリ・運用監査）を外し、③可視化・整理レポートを②に繰り上げた。まっさら復帰ドリルの担当を Codex Bot の巡回（[patrol.md](../codex-prompts/patrol.md) §3.4）へ移した。
 
 改訂 v005（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にし、軽メニューの区分を 70〜94% に広げた（Decision-kaizen-20261230-2、カード t85s342）。
+
+改訂 v006（2027-01-02）: 本人カード t697s3699 により、待機メニューに③「pstack（@poteto）の更新を確かめ、Ark に合う新しいスキルや原則があれば Chief へ1行で知らせる」を足した。
 
 EOF::ARK_GROK_BOT_HARVEST
