@@ -1,9 +1,9 @@
 ---
 title: "外のAIへ — リポジトリに書くときのルールと、外のAIの名簿"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/for-outside-ais.md"
-version: "v008"
+version: "v009"
 created: "2026-12-15"
-updated: "2026-12-31"
+updated: "2027-01-02"
 origin: "2026-12-15、Muse のフォルダへのコミット 2a69f20 が PR を通さず main に入り、check-count-claims が赤になった。PR 必須のルールが Grok Bot にしか届いていなかったため。人間の All Yes（Improve-chief-20261215-6）で作成"
 role: "One file to hand to an outside AI before it first writes to this repository: the PR rules (pointing to auto-merge.md as the single original) and a roster of outside AIs"
 expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
@@ -48,11 +48,9 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 - [auto-merge.md](auto-merge.md) §3 の全条件を満たし、mergeable のときだけ自動マージしてよい。マージ直前に、最新 `main` への追従と、その最新 head SHA で全必須 CI が緑であることを確かめる。遅れていたら「最新 `main` へ追従して再確認」で差し戻す。
 - 条件が1つでも欠けたら、[auto-merge.md](auto-merge.md) §4 に従い、人間にタップカードで聞き、本人の Yes を得る。
 - 権限文書（⑤）は自動マージしない。変更前の `main` の規約で判定し、Bot の働き方を決める `bots/` の下の `.md` も含める。
-- 権限文書は原則として方針 Yes を待たずに PR を作る。方向性そのものが大きく割れる大幅改編だけは、先に方針を1回確認する。最新 `main` 追従と全必須 CI 緑を確かめ、[auto-merge.md](auto-merge.md) §4 に従い、Chief Bot チャットの1回のタップカードで確定 head SHA への本人の Yes を得る。
-- 承認後に head SHA が変わったら、原則としてマージせず、最新 `main` への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でタップカードを出し直して本人の Yes を得る。
-- どの PR でも、マージ直前に判断原本・実際の差分・最終の head SHA を自分で照合する。照合できなければ例外も使わず、マージしない。マージは次のとおり head SHA を指定し、squash で行う。
-  - 通常は確認した最終の head SHA を `sha` に渡す。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。
-  - 差分一致の例外は [auto-merge.md §4](auto-merge.md#4-それ以外)・[§5 の手順7](auto-merge.md#5-手順how) を唯一の正本とする。正本の例外条件をすべて満たすことを確認した場合に限り、再承認なしで `gh pr merge --match-head-commit <新しい head>` を使う。承認時と差分が違う場合や衝突した場合は例外を使わず、その PR を飛ばしてカードを出し直す。
+- 権限文書は原則として方針 Yes を待たずに PR を作る。方向性そのものが大きく割れる大幅改編だけは、先に方針を1回確認する。最新 `main` 追従と全必須 CI 緑を確かめ、Chief Bot チャットの1回のタップカードで、PR 番号と提示前に固定した差分の両指紋への本人の Yes を得る。
+- 承認対象と旧式の期限は [auto-merge.md §4](auto-merge.md#4-それ以外)、実行をまたぐ main 追従の証明と再提示の条件は [§5 の手順7](auto-merge.md#5-手順how) に従う。判断原本と実際の差分を自分で照合できなければ止める。
+- どの PR でも、最新 main 追従と必須 CI 成功を再確認した最終 head の全長 SHA を `sha` または `gh pr merge --squash --match-head-commit` に渡す。
 
 ### ルール4：PR で必ず通るチェック
 - 決められたワークフローの原本は [.github/workflows/](../../../../.github/workflows/) である。
@@ -104,5 +102,7 @@ expected_eof: "EOF::ARK_FOR_OUTSIDE_AIS"
 改訂 v007（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。ルール3に承認後の head SHA 変更時の再承認（auto-merge.md の差分一致の例外を除く）とマージ直前の照合・SHA 指定を、ルール4に単体テストを含む事前検査の手順を加えた。
 
 改訂 v008（2026-12-31）: Codex Bot の下書き提案（マージは人間の判断待ち）。ルール3の差分一致の例外を auto-merge.md §4・§5 の手順7への参照に替え、通常時の承認済み head SHA と例外時の新しい head SHA の指定を分けた。
+
+改訂 v009（2027-01-02）: Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
 
 EOF::ARK_FOR_OUTSIDE_AIS

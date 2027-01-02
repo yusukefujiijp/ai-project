@@ -1,7 +1,7 @@
 ---
 title: "Codex Bot"
 canonical_path: "ai/agents/grok-bot/bots/codex.md"
-version: "v007"
+version: "v008"
 created: "2026-12-29"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CODEX"
@@ -32,7 +32,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX"
 - 下書き PR は開いてよい
 - [Usage Bot](usage.md) から、重い一度きりの作業の依頼を受ける。本人のカード ID つきの依頼に限る
 - Chief Bot が `merge-queue` に置いた承認済みの一覧だけを、[自動マージの決まり](../../ai-to-ai-communication/conventions/auto-merge.md)に従い [`merge_approved.py --apply`](../../../../tools/merge_approved_README.md) でマージする。`main` へ直接書かない
-- `merge-queue` を回す前に、Chief Bot のチャット記録で本人のカード回答（PR 番号:SHA）を自分で確かめる。SHA がずれたら止め、結果は merged／skipped を1行で返す（2026-12-30、カード t594s3143 の実施方法）
+- 実行前に Chief Bot のチャットで本人の Yes と提示時の固定記録を直接確かめ、カード ID・日時・PR 番号・両指紋と SHA 固定の指定を照合する。キューとは独立した確認記録を用意し、[手順](../../../../tools/merge_approved_README.md)に従う。実行をまたぐ main 追従も正本 §4・§5 の証明が必要。差分・更新経路が不明なら止め、CI と squash は最終 head の全長 SHA に固定する。結果は merged／skipped を1行で返す
 - 開いている PR の先着優先など、全 AI 共通の決まりは [AGENTS.md](../../../../AGENTS.md) §5.1「開いている PR の先着優先」を見る
 - runner には順番待ち（`state/queue`）がある。`--enqueue` を指定したときや、ロック中に起動したときは、待ち行列へ入れて終了コード 0 で戻る。`--append-pr N --expect-head sha` で既存の PR に追記できる（2026-12-30、カード t84s332、Decision-kaizen-20261230-1）
 
@@ -56,5 +56,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX"
 
 
 改訂 v007（2027-01-02）: カード t680s3591・t685s3622 により、Codex Bot の記憶から、承認の根拠がある決まり4件（Web 検索、Grok 側の停止線、runner の順番待ちと追記、マージ前の確認）を足し、権限と巡回の古い記述2件を直した。
+
+改訂 v008（2027-01-02）: Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
 
 EOF::ARK_GROK_BOT_CODEX
