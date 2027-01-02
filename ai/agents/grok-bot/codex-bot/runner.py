@@ -18,6 +18,7 @@ CODEX = os.environ.get("CODEX_BOT_CODEX") or "/home/box/.local/bin/codex"  # 差
 WEB_SEARCH = os.environ.get("CODEX_WEB_SEARCH", "live")
 JST = timezone(timedelta(hours=9))
 STOP_PCT = 90.0
+USAGE_TAIL_BYTES = 32 * 1024
 BRANCH_RE = re.compile(r"^codex/\d{8}-[a-z0-9][a-z0-9-]{0,80}$")
 AUTHOR = ("yusukefujiijp", "108225412+yusukefujiijp@users.noreply.github.com")
 APPROVAL = "YusukeJP 本人の Go（Codex Bot チャット t15u、2026-12-29 18:22 JST）。下書き PR の作成まで。マージは未承認"
@@ -123,13 +124,36 @@ def session_files():
 def last_rate_limits(path):
     try:
         with open(path, "rb") as fh:
-            fh.seek(0, 2)
-            size = fh.tell()
+            size = fh.seek(0, os.SEEK_END)
+            if size > USAGE_TAIL_BYTES:
+                fh.seek(size - USAGE_TAIL_BYTES)
+                # The seek may split a record or UTF-8 character. Only trust lines
+                # after the first LF. On a miss, retry the original window.
+                tail = fh.read().partition(b"\n")[2]
+                recent = _parse_rate_limits(tail)
+                if recent:
+                    return recent
             fh.seek(max(0, size - 4_000_000))
-            data = fh.read().decode("utf-8", "replace")
+            data = fh.read()
     except OSError:
         return None
-    for line in reversed(data.splitlines()):
+    return _parse_rate_limits(data)
+
+
+def _rate_limit_lines(data):
+    # Decode only candidate JSONL records, even on a long lookback. Keep
+    # splitlines() for the other separators the old reader accepted.
+    end = len(data)
+    while (marker := data.rfind(b'"rate_limits"', 0, end)) >= 0:
+        start = data.rfind(b"\n", 0, marker) + 1
+        stop = data.find(b"\n", marker, end)
+        record = data[start:stop if stop >= 0 else end]
+        yield from reversed(record.decode("utf-8", "replace").splitlines())
+        end = start
+
+
+def _parse_rate_limits(data):
+    for line in _rate_limit_lines(data):
         if '"rate_limits"' not in line:
             continue
         try:
