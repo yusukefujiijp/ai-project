@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v009"
+version: "v010"
 created: "2026-12-01"
 updated: "2027-01-02"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v009"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v010"
 ---
 
 # Ark Project 憲章
@@ -50,6 +50,13 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 
 ## Botの増やし方
 公式Botは厳選し、文脈を練って練って練り上げてから作る。使い捨ての実験は気軽でよいが、合わなければ消す。
+
+## Botの命名
+
+1. 形は「〇〇 Bot」にそろえる。
+2. 名前は仕事より広くしない。名前を見れば何をそこへ貼ればいいかわかるようにする（きっかけ：2027-01-02 Lens Bot → pstack Bot 改名、カード t705s3736）。
+3. どの AI にも通じるふつうの言葉を使う。
+4. 1つの相手を扱う Bot は相手の名前（例：Mail、Slack、Codex、pstack）、いくつもの相手にまたがる Bot は役割の名前（例：Chief、Crew、Scribe、Digest）にする。
 
 ## 退役
 
@@ -161,5 +168,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-30：PR レビューと承認済み一覧のマージ、止まった PR の手作業と例外の担当をそろえた（本人カード t594s3143、19:47 JST）。
 - 2026-12-30：Engineering Lead Bot を名簿に追加し、振り分けの条件を「体制」に書いた（本人 t130u・Chief t638s3320）。
 - 2027-01-02：「退役」の節を新しく作り、休止・削除の前に Bot の記憶にある決まりを repo へ回収する、と書いた（本人カード t680s3591）。
+- 2027-01-02：「Botの命名」の節を新しく作り、命名の筋4つを書いた（本人カード t715s3782）。
 
-EOF::ARK_GROK_BOT_CHARTER::v009
+EOF::ARK_GROK_BOT_CHARTER::v010
