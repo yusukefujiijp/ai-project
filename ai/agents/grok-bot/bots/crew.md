@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v010"
+version: "v011"
 created: "2026-12-30"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
@@ -43,6 +43,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 経緯：案A は t537s2804・t537s2808（2026-12-30 09:47〜09:48 JST）で始め、t594s3143（19:47 JST）で executor の既定を codex にした。
 
+- 働き手を起動する前に、必ず box の `/workspace/codex-bot/crew_pick.py --card <カードID>`（Web・コネクタ・判断・本人の名指しが要るときは `--need web|connector|judgment|user-named` を付ける）を呼び、その答え（codex か grok）に従う。理由と読んだ値は crew_pick.py が台帳 `/workspace/crew-logs/ledger.json` の `crew_pick_log` に書く（根拠：カード t594s3143・t758s4007）
 - 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
 - Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、Codex の `used_percent` が 80% 以上のときだけ。runner が使用中でも Grok には回さない（下の待ち行列）
 - Grok では Crew Bot のサブエージェントかブラウザ係で片付ける
@@ -132,6 +133,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は自動マージせず、[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4 に従い、本人がカードで承認してからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v011（2027-01-02）: 仕分けの決まりに、働き手の起動前に crew_pick.py を呼び、その答えに従う1行を足した（本人カード t758s4007、根拠 t594s3143）。控えの crew/rules.md にも同じ1行を足した（#316 のマージ後）。Codex Bot の下書き提案（マージは人間の判断待ち）。
 
 改訂 v010（2027-01-02） Engineering Lead Bot からほかの Bot への直接依頼を、3つの条件つきで常設にした（カード t687s3635・t747s3956）。
 
