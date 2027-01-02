@@ -149,11 +149,14 @@ def check(root: Path, baseline: Path) -> list[str]:
     for e, n in hits:
         where.setdefault(e, []).append(n)
     problems = []
-    for e in sorted((found - allowed).elements()):
+    for e, count in sorted((found - allowed).items()):
         at = ",".join(str(n) for n in where[e])
-        problems.append(f"new-citation: {e.split(SEP, 1)[0]} (line {at}); remove the version number and link to the document instead; do not add it to {baseline.name}")
-    for e in sorted((allowed - found).elements()):
-        problems.append(f"stale-baseline: '{e}' is fixed or gone; delete it from {baseline.name}")
+        message = (f"new-citation: {e.split(SEP, 1)[0]} (line {at}); "
+                   f"remove the version number and link to the document instead; do not add it to {baseline.name}")
+        problems.extend([message] * count)
+    for e, count in sorted((allowed - found).items()):
+        message = f"stale-baseline: '{e}' is fixed or gone; delete it from {baseline.name}"
+        problems.extend([message] * count)
     return problems
 
 
