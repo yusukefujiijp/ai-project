@@ -10,7 +10,7 @@ repository: "yusukefujiijp/ai-project"
 ref: "main"
 actor: "Ark27:08 / Work"
 base_commit: "fb5f1d2bae683154ed87ffbb8e03acada780f18e"
-expected_eof: "EOF::STR_012_CONTROL_CENTER_DOMAIN_ENTRIES::v001"
+expected_eof: "EOF::STR_012_CONTROL_CENTER_DOMAIN_ENTRIES"
 ---
 
 # STR-012 — control-centerの共通入口とGitHub専門入口
@@ -80,4 +80,4 @@ AIが自由に構成・方法を判断し、Humanが意味・優先順位・Corr
 
 ここまでで、承認された入口・判断盤面・必要な案内の整合とRemote検証を完了した。全原本の物理移設、他領域への実利用、長期効果、UI／個人Skillへの反映は成果に含めない。本追記は実際の確認を保存する記録更新であり、別Taskの開始ではない。追記自身の最終SHAは埋め込まず、記録commitと保存後再取得で最終本文を確認する。次の接続はHuman Reviewとし、新しい入力が既にあればその依頼へ戻る。
 
-EOF::STR_012_CONTROL_CENTER_DOMAIN_ENTRIES::v001
+EOF::STR_012_CONTROL_CENTER_DOMAIN_ENTRIES

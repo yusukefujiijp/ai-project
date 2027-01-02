@@ -338,7 +338,8 @@
       imgs0[i].style.opacity = (i === idx) ? '1' : '0';
       imgs0[i].style.zIndex = (i === idx) ? '3' : '1';
     }
-    cap0.textContent = v > 53 ? '未来 ── 右端まで引いて、指を離すと覚醒します' : (idx === 0 ? '第1層 ── 生きている姿' : (idx === 1 ? '第2層 ── 骨の兆し' : '第3層 ── 化石（骨格標本）'));
+    var caption = v > 53 ? '未来 ── 右端まで引いて、指を離すと覚醒します' : (idx === 0 ? '第1層 ── 生きている姿' : (idx === 1 ? '第2層 ── 骨の兆し' : '第3層 ── 化石（骨格標本）'));
+    if (cap0.textContent !== caption) cap0.textContent = caption;
   }
   s0.addEventListener('input', upd0); s0.addEventListener('change', upd0); upd0();
   s0.addEventListener('pointerdown', function(){
@@ -676,9 +677,10 @@
     flockOn = v >= 85;
     stk5.style.opacity = flockOn ? Math.min(1, (v - 80) / 15) : 0;
     img5.style.opacity = flockOn ? 0 : 1;
-    cap5.textContent = v === 0 ? '一羽だけ ── マーサ、シンシナティ動物園' :
-                       v < 40 ? '群れが痩せていく' :
-                       v < 85 ? '群れは流れを保っている' : '空の川 ── 絵を押し続けると、流れが進む';
+    var caption = v === 0 ? '一羽だけ ── マーサ、シンシナティ動物園' :
+                  v < 40 ? '群れが痩せていく' :
+                  v < 85 ? '群れは流れを保っている' : '空の川 ── 絵を押し続けると、流れが進む';
+    if (cap5.textContent !== caption) cap5.textContent = caption;
   }
   s5.addEventListener('input', upd5); upd5();
   var flowIdx = 0, flowTimer = null, flowSeq = [0, 1, 2, 1];
@@ -762,15 +764,24 @@
     cv.width = r.width; cv.height = r.height;
   }
   sizeCanvas(); window.addEventListener('resize', sizeCanvas);
-  function pos6(e){
-    var r = art6.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
+  var drawPending6 = false;
+  function requestDraw6(){
+    if (!ctx || drawPending6) return;
+    drawPending6 = true;
+    requestAnimationFrame(draw6);
   }
-  art6.addEventListener('pointerdown', function(e){ drawing = true; pts.push(pos6(e)); swimStart(); });
+  function addPoint6(e){
+    var r = art6.getBoundingClientRect();
+    var p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
+    pts.push(p);
+    requestDraw6();
+    return p;
+  }
+  art6.addEventListener('pointerdown', function(e){ drawing = true; addPoint6(e); swimStart(); });
   window.addEventListener('pointerup', function(){ drawing = false; swimStop(); });
   art6.addEventListener('pointermove', function(e){
     if (!drawing) return;
-    var p = pos6(e); pts.push(p);
+    var p = addPoint6(e);
     var r = art6.getBoundingClientRect();
     fishes.forEach(function(f){
       if (f.seen) return;
@@ -782,10 +793,13 @@
       }
     });
   });
-  if (ctx) (function draw(){
+  function draw6(){
+    drawPending6 = false;
     var now = performance.now();
     ctx.clearRect(0, 0, cv.width, cv.height);
     pts = pts.filter(function(p){ return now - p.t < 2600; });
+    // One point cannot draw a segment. The next pointer event resumes the loop.
+    if (pts.length < 2) return;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
@@ -796,8 +810,8 @@
       ctx.shadowColor = 'rgba(53,196,232,.8)'; ctx.shadowBlur = 7;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
-    requestAnimationFrame(draw);
-  })();
+    requestDraw6();
+  }
   cv.addEventListener('pointerdown', function(){ __UNAWAKEN__('card-no6'); });
   document.getElementById('reset6').addEventListener('click', function(){ __UNAWAKEN__('card-no6'); }, true);
   (window.__EVT__ = window.__EVT__ || {})['card-no6'] = {
