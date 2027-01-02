@@ -1,17 +1,21 @@
 (function () {
   'use strict';
   var toc = document.querySelector('.toc');
-  if (toc) toc.open = window.matchMedia('(min-width:801px)').matches;
-  document.querySelectorAll('.toc a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      document.querySelectorAll('.toc a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+  if (toc) {
+    toc.open = window.matchMedia('(min-width:801px)').matches;
+    toc.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (!link || !toc.contains(link)) return;
+      toc.querySelectorAll('a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
       link.setAttribute('aria-current', 'location');
       if (window.matchMedia('(max-width:800px)').matches) toc.open = false;
     });
-  });
+  }
   function showDefinition(fig, index, reason) {
     fig.dataset.rendered = 'false';
-    fig.querySelector('.diagram-view').textContent = '';
+    var view = fig.querySelector('.diagram-view');
+    view.textContent = '';
+    view.removeAttribute('tabindex');
     fig.querySelector('.diagram-status').textContent = '図 ' + (index + 1) + '：' + reason + '定義を表示しています。';
     fig.querySelector('details').open = true;
   }

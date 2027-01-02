@@ -1,13 +1,15 @@
+import io
 import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "skills/create-viewable-slides/scripts"
 sys.path.insert(0, str(SCRIPTS))
-from viewer_url import direct_pptx_url, viewer_url  # noqa: E402
+from viewer_url import direct_pptx_url, main, viewer_url  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/example/slides"
 GITHUB = "https://github.com/example/slides"
@@ -41,6 +43,39 @@ class ViewerUrlTests(unittest.TestCase):
             for ref in ("dev", "refs/heads/dev", "refs/tags/main", "abcdef0"):
                 with self.subTest(prefix=prefix, ref=ref), self.assertRaises(ValueError):
                     direct_pptx_url(f"{prefix}/{ref}/deck.pptx")
+
+
+class ViewerUrlCliTests(unittest.TestCase):
+    def cli(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with patch.multiple(sys, argv=["viewer_url.py", *args], stdout=out, stderr=err):
+            try:
+                main()
+            except SystemExit as exc:
+                return exc.code, out.getvalue(), err.getvalue()
+        return 0, out.getvalue(), err.getvalue()
+
+    def test_batch_preserves_order_and_duplicates(self):
+        first = f"{GITHUB}/blob/refs/heads/main/資料 1.pptx"
+        second = viewer_url(f"{RAW}/main/deck%202.pptx")
+        urls = [first, second, first, second]
+        expected = "".join(viewer_url(url) + "\n" for url in urls)
+        self.assertEqual(self.cli("--batch", first), self.cli(first))
+        self.assertEqual(self.cli("--batch", *urls), (0, expected, ""))
+
+    def test_batch_reports_single_url_error_without_partial_output(self):
+        good, bad = f"{RAW}/main/deck.pptx", f"{RAW}/main/deck.pdf"
+        error = self.cli(bad)
+        self.assertEqual(error[:2], (2, ""))
+        self.assertIn("The file must end in .pptx.", error[2])
+        self.assertEqual(self.cli("--batch", good, bad), error)
+        self.assertEqual(self.cli("--batch", good, bad, good), error)
+
+    def test_batch_requires_exact_flag_and_at_least_one_url(self):
+        url = f"{RAW}/main/deck.pptx"
+        for args in [("--batch",), ("--bat", url), (url, url), (url, "--batch", url)]:
+            with self.subTest(args=args):
+                self.assertEqual(self.cli(*args)[:2], (2, ""))
 
 
 class IphoneShortcutTests(unittest.TestCase):
