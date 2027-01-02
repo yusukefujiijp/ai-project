@@ -1,7 +1,7 @@
 ---
 title: "Crew Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/crew/rules.md"
-version: "v006"
+version: "v007"
 created: "2026-12-30"
 updated: "2026-12-30"
 expected_eof: "EOF::ARK_GROK_BOT_CREW_RULES"
@@ -66,7 +66,7 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 
 ## ブレーキと失敗
 
-- Grok 側の週次使用量が 90% 以上なら、新しい指示を受けずに `CREW-FAIL｜…｜使用量` で返す。急ぎの指示だけは Chief Bot の判断で例外にできる
+- Grok 側の週次使用量が 95% 以上なら、新しい指示を受けずに `CREW-FAIL｜…｜使用量` で返す。急ぎの指示だけは Chief Bot の判断で例外にできる
 - 再試行は1回まで。駄目なら `CREW-FAIL` を返して止める
 - 途中までの変更は、下書き PR のまま残すか、閉じて記録だけ残す
 - 競合判断の正本は [AGENTS.md](../../../../AGENTS.md) §5.1「開いている PR の先着優先」。Codex でも Grok でも、作業前に GitHub で開いているすべての PR の変更ファイルと作業対象を照合する。担当者や下書きかどうかを問わず、レビュー待ちの PR も含める
@@ -78,6 +78,8 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - マージ、下書き PR をレビュー待ちに上げること、`main` への直接 push
 - 定時の整理整頓パトロール（Codex Bot）、緊急会議の記録（Scribe Bot）、運用監査（Kaizen Bot）
 - 外部への送信や公開、購入。他の Bot への変更依頼
+
+改訂 v007（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にした（Decision-kaizen-20261230-2、カード t85s342）。
 
 改訂 v006（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。正本に合わせ、runner が使用中のときは Grok に回さず Codex の待ち行列で待つようにした（Decision-kaizen-20261230-1、カード t84s332、19:59 JST）。
 

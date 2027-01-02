@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import posixpath
+from functools import cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .contracts import Check, Profile, Request, Result, Run, Snapshot, SourceIndex, Validation
-from .sources import covers, file_sha256, json_bytes, local_path, now, read_coverage, sha256
+from .sources import DeclaredReading, file_sha256, json_bytes, local_path, now, sha256
 
 
 def reference_checks(href: str, origin_id: str, snapshots: dict[str, Snapshot]) -> list[Check]:
@@ -53,21 +54,26 @@ def validate_result(root: Path, request: Request, profile: Profile, run: Run,
     check("identity", result.run_id == run.run_id and result.snapshot_commit == run.snapshot_commit,
           "result must name this run and its primary snapshot")
     index = {s.source_id: s for s in sources.sources}
+
+    @cache
+    def reading(source_id: str) -> DeclaredReading | None:
+        source = index.get(source_id)
+        return DeclaredReading(source) if source is not None else None
+
     required = {s.path: s.read for s in request.required_sources}
     required[profile.review_entry] = "full"
     required[profile.review_method] = "full"
     for path, mode in required.items():
-        source = index.get(f"{run.snapshot_commit}:{path}")
-        valid = source is not None and read_coverage(source) != "not-declared"
-        if mode == "full":
-            valid = valid and read_coverage(source) == "full-declared"
+        declared = reading(f"{run.snapshot_commit}:{path}")
+        coverage = declared.coverage if declared is not None else "not-declared"
+        valid = coverage == "full-declared" if mode == "full" else coverage != "not-declared"
         check("required-read", valid, f"{path}: required {mode}; declarations are not proof of comprehension",
               "warning" if result.outcome == "partial" else "fail")
     for finding in result.findings:
         check("finding-evidence", finding.certainty == "unknown" or bool(finding.evidence), finding.id)
         for evidence in finding.evidence:
-            source = index.get(evidence.source_id)
-            check("citation", source is not None and covers(source, evidence.lines),
+            declared = reading(evidence.source_id)
+            check("citation", declared is not None and declared.covers(evidence.lines),
                   f"{finding.id}: {evidence.source_id}: {evidence.lines.start}-{evidence.lines.end}")
     for output in result.outputs:
         try:

@@ -69,6 +69,8 @@ class SourceTests(unittest.TestCase):
         check_mark(record, mark)
         record.read_marks.append(mark)
         self.assertEqual(read_coverage(record), "partial-declared")
+        self.assertTrue(covers(record, LineRange(start=3, end=3)))
+        self.assertFalse(covers(record, LineRange(start=2, end=2)))
         self.assertFalse(covers(record, LineRange(start=1, end=3)))
         record.read_marks.append(ReadMark(source_id=record.source_id, ranges=[LineRange(start=2, end=2)],
                                            reviewer="test", note="remaining line"))

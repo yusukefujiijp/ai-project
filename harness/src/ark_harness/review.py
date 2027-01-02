@@ -15,7 +15,7 @@ from .contracts import SourceRecord
 from . import __version__
 from .checks import reference_checks, validate_result
 from .contracts import Check, Profile, ReadMark, Request, Result, Run, Snapshot, SourceIndex, SourceInput, Validation
-from .sources import (atomic_bytes, build_source, check_mark, json_bytes, local_path, now,
+from .sources import (SourceTree, atomic_bytes, build_source, check_mark, json_bytes, local_path, now,
                       file_sha256, read_model, sha256, verify_source, write_json)
 
 
@@ -80,11 +80,15 @@ def snapshots(root: Path, run: Run) -> dict[str, Snapshot]:
     return result
 
 
+def _source_trees(trees: dict[str, Snapshot]) -> dict[str, SourceTree]:
+    return {commit: SourceTree(tree) for commit, tree in trees.items()}
+
+
 def verified_sources(root: Path, run: Run) -> SourceIndex:
-    return _verified_sources(root, snapshots(root, run))
+    return _verified_sources(root, _source_trees(snapshots(root, run)))
 
 
-def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
+def _verified_sources(root: Path, trees: dict[str, SourceTree]) -> SourceIndex:
     """Share parsed trees within one command, rechecking every stored source."""
     sources = read_model(root, "sources.json", SourceIndex)
     if len({s.source_id for s in sources.sources}) != len(sources.sources):
@@ -97,11 +101,16 @@ def _verified_sources(root: Path, trees: dict[str, Snapshot]) -> SourceIndex:
 
 
 def check_link(root: Path, source_id: str, href: str) -> list[Check]:
+    return check_links(root, source_id, [href])[0]
+
+
+def check_links(root: Path, source_id: str, hrefs: list[str]) -> list[list[Check]]:
+    """Check references from one source against one freshly verified run."""
     trees = snapshots(root, load_run(root))
-    sources = _verified_sources(root, trees)
+    sources = _verified_sources(root, _source_trees(trees))
     if not any(s.source_id == source_id for s in sources.sources):
         raise ValueError("origin must be a verified source")
-    return reference_checks(href, source_id, trees)
+    return [reference_checks(href, source_id, trees) for href in hrefs]
 
 
 def active(root: Path) -> Run:
@@ -130,7 +139,7 @@ def add_tree(root: Path, snapshot: Snapshot) -> None:
 
 def ingest(root: Path, incoming: SourceInput) -> str:
     run = active(root)
-    trees = snapshots(root, run)
+    trees = _source_trees(snapshots(root, run))
     if incoming.commit not in trees:
         raise ValueError("register this commit's complete tree before ingesting sources")
     record, data = build_source(trees[incoming.commit], incoming)
@@ -146,7 +155,7 @@ def ingest(root: Path, incoming: SourceInput) -> str:
 
 def ingest_many(root: Path, inputs: Iterable[SourceInput]) -> list[str]:
     """Validate the whole batch under the caller's run lock before writing new sources."""
-    trees = snapshots(root, active(root))
+    trees = _source_trees(snapshots(root, active(root)))
     sources = _verified_sources(root, trees)
     known = {s.source_id: s for s in sources.sources}
     ids = []
