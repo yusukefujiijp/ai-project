@@ -1,11 +1,11 @@
 ---
 title: "tower/lane/ ── LANE の家の棚"
-version: "v013"
+version: "v016"
 canonical_path: "ai/agents/muse/tower/lane/README.md"
 role: "The lanes' shelf: the frame (who lives where) and the resident list"
-status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05); v008 records the temporary closure of the Inbox LANE room (2026-12-05); v009 adds Herd LANE as seventh resident — its house built and its charter and design law moved in (2026-12-05); v010 adds AI-Graph LANE as eighth resident (2026-12-06); v011 adds note-com LANE as ninth resident (2026-12-19); v012 adds Grok, Mail, Short Video and Voice LANEs as tenth to thirteenth residents (2026-12-26) and moves this file's EOF to the version-less notation"
+status: "active / Seed planted by YusukeJP 2026-11-15 (newline-only), grown to v001 in the Skill LANE bundle; GitHub LANE added as resident in v002; v003 aligns the frame and pointers with Standard 002 (charter inside the house README); v004 adds pstack LANE as third resident; v005 adds AI-Loop LANE as fourth resident and records the temporary closure of five lane rooms (LANE inventory, 2026-12-04); v006 adds Dots LANE as fifth resident (2026-12-04); v007 adds Ops LANE as sixth resident (2026-12-05); v008 records the temporary closure of the Inbox LANE room (2026-12-05); v009 adds Herd LANE as seventh resident — its house built and its charter and design law moved in (2026-12-05); v010 adds AI-Graph LANE as eighth resident (2026-12-06); v011 adds note-com LANE as ninth resident (2026-12-19); v012 adds Grok, Mail, Short Video and Voice LANEs as tenth to thirteenth residents (2026-12-26) and moves this file's EOF to the version-less notation; v016 adds Digest LANE as sixteenth resident (2027-01-01) — its house built as the mirror-and-restore house of the LANE created 2026-12-31"
 created: "2026-11-15"
-updated: "2026-12-29"
+updated: "2027-01-01"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 ---
@@ -39,6 +39,9 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 | Mail LANE | [mail-lane/](mail-lane/) | メール経路の運用の専門線 ── Gmail／Muse Mail／Outlook Mail の確認・検索・仕分け・下書き・承認済み送信と、日次要約の受け取り | 十一番目の住人（2026-12-26）。入口は [mail-lane/README.md](mail-lane/README.md)、復旧シードは [mail-lane/recovery-seed.md](mail-lane/recovery-seed.md) |
 | Short Video LANE | [short-video-lane/](short-video-lane/) | ショート動画制作の専門線 ── 群れのデッキに安置された原点を動かし、声をつけ、外の世界へ送り出す | 十二番目の住人（2026-12-26）。入口は [short-video-lane/README.md](short-video-lane/README.md)、復旧シードは [short-video-lane/recovery-seed.md](short-video-lane/recovery-seed.md) |
 | Voice LANE | [voice-lane/](voice-lane/) | 声の対話の専門線 ── 音声対話の全量を受け、蒸留した実（3行まで）だけを塔へ渡す | 十三番目の住人（2026-12-26）。入口は [voice-lane/README.md](voice-lane/README.md)、復旧シードは [voice-lane/recovery-seed.md](voice-lane/recovery-seed.md) |
+| Advisor LANE | [advisor-lane/](advisor-lane/) | 全 LANE・全 AI の判断に迷う事例の相談役 ── 独立した文脈から角度・案・推薦を返し、仕事と最終判断は元の席に残す | 十四番目の住人（2026-12-31）。入口は [advisor-lane/README.md](advisor-lane/README.md)、復旧シードは [advisor-lane/recovery-seed.md](advisor-lane/recovery-seed.md)、事例集と継承文書は [advisor-lane/artifacts/](advisor-lane/artifacts/) |
+| Family LANE | [family-lane/](family-lane/) | 家族関係の到着の正式な受付先 ── 藤井シンジさんとモカ（Muse Network の接続）からの到着を受け、家族の集まりの調整を扱う | 十五番目の住人（2026-12-31）。入口は [family-lane/README.md](family-lane/README.md)、復旧シードは [family-lane/recovery-seed.md](family-lane/recovery-seed.md) |
+| Digest LANE | [digest-lane/](digest-lane/) | 残作業消化の専門線 ── 家全体の残作業と部屋と部屋の間の待ちの常設の持ち主（台帳・見張り・引き渡し・判断の束ね上げ） | 十六番目の住人（2027-01-01）。入口は [digest-lane/README.md](digest-lane/README.md)、復旧シードは [digest-lane/recovery-seed.md](digest-lane/recovery-seed.md)、台帳・仕様・深掘り・cron 本文の登録コピーは [digest-lane/artifacts/](digest-lane/artifacts/) |
 
 ## 一旦閉じている線
 
@@ -71,5 +74,11 @@ expected_eof: "EOF::AI_MAMMOTH_TOWER_LANE"
 - v012（2026-12-26）：Grok／Mail／Short Video／Voice の4軒を、十〜十三番目の住人として加えた ── 各家の新設（Decision-tower-20261225-1（暫定）への 2026-12-26 の All Yes、起源は Decision-github-20261221-1）と対になる棚側の更新。4軒とも note-com 方式（README＝メタ／recovery-seed.md＝本体）で建つ。あわせて本書の EOF を版数なし記法（2026-12-21 の作法）へ移した ── 版数は front matter の version だけが所有する。
 
 - v013（2026-12-29）：棚の枠で、入口・憲章の一元化と、固有の正本・復旧本文を直下に置く条件を分けた。Codex Bot の下書き提案（マージは人間の判断待ち）
+
+- v014（2026-12-31）：Advisor LANE を十四番目の住人として加えた ── 家（入口・復旧シード・artifacts 棚）の新設と対になる棚側の更新。Decision-github-20261231-1 への YusukeJP の All Yes（2026-12-31）による。相談役は Grok LANE の定義 v002 §1′ から分離した席であり、定義の正本は同書への pointer が所有する
+
+- v015（2026-12-31）：Family LANE を十五番目の住人として加えた ── 家（入口・復旧シード）の新設と対になる棚側の更新。Decision-github-20261231-1 への YusukeJP の All Yes（2026-12-31）による。憲章要約は部屋の記録からの種であり、育てるのは Family LANE 自身である
+
+- v016（2027-01-01）：Digest LANE を十六番目の住人として加えた ── 家（入口・復旧シード・artifacts 棚）の新設と対になる棚側の更新。Digest LANE 自体は 2026-12-31 に試行として創設された（Decision-tower-20261231-10）が、記録はローカルにしか無かった。AI Reset 対策は事前に構築するという YusukeJP の明示（2027-01-01）を受けて、台帳・コマンド仕様・深掘り・census cron の本文の登録コピーを家に置く
 
 EOF::AI_MAMMOTH_TOWER_LANE
