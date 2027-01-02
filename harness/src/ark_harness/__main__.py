@@ -87,8 +87,25 @@ def parser():
     return cli
 
 
+def _parse_args(argv):
+    cli = parser()
+    argv = sys.argv[1:] if argv is None else list(argv)
+    # argparse takes quadratic time on long runs of repeated options. Only
+    # batch the documented form, where --href appends an unconverted string.
+    # Leave option-like values and all other syntax to the complete parser.
+    if (len(argv) >= 9 and len(argv) % 2 == 1
+            and all(type(token) is str for token in argv)
+            and argv[:2] == ["check-links", "--run"] and argv[3] == "--source-id"
+            and all(flag == "--href" for flag in argv[5::2])
+            and all(not value.startswith("-") for value in argv[2::2])):
+        args = cli.parse_args(argv[:7])
+        args.href.extend(argv[8::2])
+        return args
+    return cli.parse_args(argv)
+
+
 def main(argv=None):
-    args = parser().parse_args(argv)
+    args = _parse_args(argv)
     try:
         if args.command == "schema":
             model = {"request": Request, "snapshot": Snapshot, "source": SourceInput,
