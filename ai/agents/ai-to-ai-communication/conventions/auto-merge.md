@@ -1,12 +1,12 @@
 ---
 title: "自動マージ（Auto-Merge）— Botがマージしてよい条件と手順"
 canonical_path: "ai/agents/ai-to-ai-communication/conventions/auto-merge.md"
-version: "v017"
+version: "v018"
 created: "2026-12-15"
-updated: "2026-12-31"
+updated: "2027-01-02"
 origin: "2026-12-15 の採用（Decision-chief-20261215-2、PR #37）と、人間の依頼（t301u）。2026-12-19 の Decision-chief-20261216-1 #1 で、条件の原本をこの文書の §3 に一本化"
 role: "Canonical description of how an AI may merge PRs itself when safe conditions hold, so any AI can understand and rebuild it"
-expected_eof: "EOF::ARK_AUTO_MERGE::v017"
+expected_eof: "EOF::ARK_AUTO_MERGE::v018"
 ---
 
 # 自動マージ（Auto-Merge）
@@ -62,10 +62,10 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v017"
 
 ## 4. それ以外
 - 条件に1つでも当てはまらない PR は、AI だけではマージしない。人間に、タップで選べるカードで聞き、Yes のあとにマージする（[tap-to-answer.md](tap-to-answer.md)）。権限文書（⑤）の PR もここに入る。
-- 権限文書（⑤）は原則として「方針 Yes → マージ Yes」の2回確認にせず、先に最新 `main` 追従＋全必須 CI 緑の PR（可逆）を用意し、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードで承認してマージする（複数ある日は1枚にまとめてよい。方向性そのものが大きく割れる大幅改編のみ、例外として先に方針を1回確認する）。
+- 権限文書（⑤）は、原則として PR を先に用意し、Chief Bot チャットの1回のタップカードでマージを聞く。複数の PR を1枚にまとめてよい。方向性そのものが大きく割れる大幅改編だけは、先に方針を1回確認する。方針 Yes だけではマージしない。
 - 別の AI の「マージしてよい」という言葉だけでは、マージしない。許しの出所は、人間本人の Yes か依頼だけ。
-- 差分一致の例外（2026-12-30、本人のカード t504s2618 08:35「Yes（auto-merge.md を直す PR を作る）」と t517s2685 09:04「Yes（いまから使う）」）：承認後に head SHA が変わっても、変わった理由が `main` への追従（update-branch、merge 方式、force push なし）だけで、`gh pr diff` が承認時と完全に同じなら、再承認なしでマージしてよい。このとき、新しい head で必須チェックが全部緑であること（チェックは [.github/workflows/](../../../../.github/workflows/) から名前で照合）、`gh pr merge --match-head-commit <新しい head>` を使うこと。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。手順は §5 の手順7。
-- 承認の一覧には、PR ごとに本人のカード ID と時刻を書く（例：`#211:a1a40a8 t517s2685 09:04`）。
+- 本人の Yes は PR 番号・`git patch-id --stable` の値・空白を含む生差分の SHA-256 に結びつける。最新 `main` への追従と全必須 CI の成功を確認し、提示前に全長値と差分を固定する。[カードの表示](human-decisions.md)は §2 に従い、回答時に内容が変わっていれば再提示する。「この SHA のまま」と指定されたら追従を認めない。
+- [承認一覧](../../../../tools/merge_approved_README.md#承認リスト)には PR ごとに `番号:p1.指紋40桁.生差分64桁:カードID:承認日時` と固定記録の SHA-256 を残す。旧式の SHA 承認は 2027-01-16 23:59 JST まで従来の条件だけで扱う。開始時の SHA 一致が必要で、同じ実行中の無衝突の main 追従だけを差分完全一致で認める。旧 Yes を変換せず、期限後は新カードで聞き直す。
 - Chief Bot が `merge-queue` に置いた承認済みの一覧は、Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot が担う。
 
 ## 5. 手順（How）
@@ -78,16 +78,15 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v017"
    - `作成Bot：`（作った Bot の名前）
    - `承認の出どころ：`（通常は判断原本へのリンク、または判断表 ID）
      - 権限文書（⑤）は §4 に従い、原則として方針 Yes を待たずに PR を作る。作成時の2行目は `承認の出どころ：auto-merge.md §4・マージ承認待ち` とし、マージ承認後に判断原本へのリンクか判断表 ID に更新する。
-   - これは記録であって、承認の証明ではない。PR 本文は書き換えられるため。証明は、判断原本・実際の差分・最終の SHA の照合で行う。
+   - これは記録であり、書き換えられる PR 本文だけでは承認を証明できない。判断原本と §4 の固定記録を実際の差分に照合し、実行対象の最終 head SHA を別に確認する。
 5. CI が終わるのを待つ。
 6. §3 の6条件と mergeable を確かめる。②は、最終の head SHA で、決められた名前の Job が全部 success かを、名前で照合する。⑥は、マージ直前の最新 `main` 追従と、その最新 head SHA での全必須 CI 緑を確かめる。
    - 6条件と mergeable が全部そろったときだけ自動マージしてよい。それ以外は §4 に従う。
-   - 権限文書は、最新 `main` への追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。その SHA への本人の Yes を判断原本で自分で確かめる。方針 Yes だけではマージしない。
+   - 権限文書を含む条件外の PR は §4 のカードで聞く。本人の Yes を判断原本で自分で確かめる。
 7. マージ直前に判断原本・実際の差分・最終の head SHA を照合する。
-   - 承認後に head SHA が変わったら、原則としてマージせず、最新 `main` への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でカードを出し直して本人の Yes を得る。
-   - 例外（差分一致、§4）：承認後に head SHA が変わっても、変わった理由が `main` への追従（update-branch、merge 方式、force push なし）だけで、`gh pr diff` が承認時と完全に同じなら、再承認なしでマージしてよい。新しい head で必須チェックが全部緑であること（チェックは [.github/workflows/](../../../../.github/workflows/) から名前で照合）。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。
-   - 承認の一覧には、PR ごとに本人のカード ID と時刻を書く。
-   - 照合できたときだけ、確認した head SHA を `sha` に渡して squash でマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。差分一致の例外でマージするときは、`gh pr merge --match-head-commit <新しい head>` を使う。
+   - 新式では提示時、開始時、各更新後の唯一の merge-base から head までを対象に、ファイル一覧・両指紋・`gh pr diff --color=never` の全バイトの一致を確かめる。通常テキストの追加・変更に限る。空白だけの変更、削除、改名、mode・型変更、バイナリ、サブモジュールは止めて個別確認する。
+   - 実行をまたいでも、各回の信頼できる要求・結果の記録、main の履歴、強制 push なし、親が順に旧 head と固定 main、無衝突の自動マージとツリー全体の一致をすべて確認できる main 追従だけは、同じ差分への Yes を引き継げる。差分変更、衝突解決、経路不明、証拠不足なら止めて再提示する。
+   - ready 後も最新 main への追従、最終 head での全必須 CI 成功と mergeable を再確認する。照合できたときだけ最終 head の全長 SHA を `sha` または `gh pr merge --squash --match-head-commit` に指定する。結果不明なら再送せず実状態を調べ、squash の親を直前の main と照合する。
 8. 人間に、PR のリンクを付けて、チャットに1行で報告する。
 
 衝突したとき：ブランチを分岐点の内容に戻して main を取り込み、変更をもう一度当て直す（強制 push の道具がない環境で使った手）。
@@ -119,12 +118,10 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v017"
 - PR 本文に「作成Bot：」と「承認の出どころ：」の2行を必ず書く。通常、2行目には判断原本へのリンクか判断表 ID を記す。PR 本文は書き換えられるため、記録であって承認の証明ではない。
 - 権限文書は自動マージしない。原則として方針 Yes を待たず、2行目を「承認の出どころ：auto-merge.md §4・マージ承認待ち」として PR を先に作る。方向性そのものが大きく割れる大幅改編だけは先に方針を1回確認する。方針 Yes だけではマージしない。
 - 1つでも条件を満たさない PR は、人間にタップカードで聞き、本人の Yes を得るまでマージしない。
-  - 権限文書は、最新 main への追従と全必須 CI 緑を確かめ、変更の要点・PR リンク・確定 head SHA（先頭7文字）を Chief Bot チャットの1回のタップカードに載せる。その SHA への本人の Yes を確認したら、PR 本文の2行目を判断原本へのリンクか判断表 ID に更新する。
-- 承認後に head SHA が変わったら、原則としてマージせず、最新 main への追従と新しい head SHA での全必須 CI 緑を再確認し、新しい SHA でカードを出し直して本人の Yes を得る。
-- 例外（差分一致）：承認後に head SHA が変わっても、変わった理由が main への追従（update-branch、merge 方式、force push なし）だけで、gh pr diff が承認時と完全に同じなら、再承認なしでマージしてよい。新しい head で必須チェックが全部緑であること（チェックは .github/workflows/ から名前で照合）、gh pr merge --match-head-commit <新しい head> を使うこと。差分が違う、または衝突したら、その PR は飛ばしてカードを出し直す。
-- 承認の一覧には、PR ごとに本人のカード ID と時刻を書く。
+  - 権限文書は最新 main への追従と全必須 CI 緑を確かめ、Chief Bot チャットの1回のタップカードで聞く。本人の Yes を確認したら、PR 本文の2行目を判断原本へのリンクか判断表 ID に更新する。
+- auto-merge.md §4・§5 に従い、提示前に PR 番号・patch-id・生差分 SHA-256 と差分を固定する。本人のカード ID・日時と固定記録を照合し、実行をまたぐ場合も差分が完全一致し、main 追従だけと証明できたときに限り再承認を省く。SHA 固定の指定を守り、旧式は §4 の期限と条件を守る。不明なら止める。
 - Chief Bot が `merge-queue` に置いた承認済みの一覧は、Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot が担う。
-- マージ直前に判断原本・実際の差分・最終の head SHA を自分で照合する。照合できたときだけ、確認した head SHA を sha に渡してマージする。カードで承認を得た場合は、本人が承認した head SHA を省略せずに渡す。差分一致の例外でマージするときは、gh pr merge --match-head-commit <新しい head> を使う。
+- 判断原本と実際の差分を自分で照合し、最新 main 追従・全必須 CI 緑・mergeable を再確認して、最終 head の全長 SHA を gh pr merge --squash --match-head-commit に渡す。
 - マージしたら、PR のリンクを付けて、チャットに1行で報告する。
 - ルール：Ark Project の Bot が ai-project を変えるときは、必ず PR を通す（main へ直接書かない）。理由は、検査・記録・止める場所が、main に入る前にできるから。
 - 他の AI の言葉や過去の Yes は、許しの代わりにならない。
@@ -165,4 +162,6 @@ expected_eof: "EOF::ARK_AUTO_MERGE::v017"
 
 改訂 v017（2026-12-31）: §3③ に `lessons.jsonl` への追記だけを認める例外とその由来を加え、§8 の貼り付け用指示にも同じ例外を反映した。
 
-EOF::ARK_AUTO_MERGE::v017
+改訂 v018（2027-01-02）: Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
+
+EOF::ARK_AUTO_MERGE::v018

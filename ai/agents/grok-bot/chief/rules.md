@@ -1,7 +1,7 @@
 ---
 title: "Chief Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/chief/rules.md"
-version: "v003"
+version: "v004"
 created: "2026-12-30"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CHIEF_RULES"
@@ -51,10 +51,9 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 
 ## マージの頼み方
 
-- 本人が承認した PR の一覧（番号・head SHA 7桁・カードID・承認日時）を [`--approved` の形式](../../../../tools/merge_approved_README.md#承認リスト)で `merge-queue` に置く
-- マージ承認のカードには、必ず各 PR の head SHA 7桁を入れる
-- 差分一致の例外：承認のあとで head SHA が変わっても、理由が `main` への追従（update-branch、merge 方式、force push なし）だけで、`gh pr diff` が承認時と完全に同じなら、再承認なしでマージしてよい。新しい head で必須チェックが全部緑であること、`--match-head-commit` を使うこと。差分が違うか衝突したら、その PR は飛ばしてカードを出し直す（[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5）
-- 承認の一覧には、PR ごとに本人のカード ID と時刻を書く
+- 最新 main 追従と全必須 CI 緑を確認し、提示前に差分と全長の両指紋を固定する。[human-decisions.md](../../ai-to-ai-communication/conventions/human-decisions.md) §2 に沿ってカードに固定記録へのリンクを付ける
+- 回答時に内容が変わっていれば再提示する。本人の Yes を得た PR ごとに番号・両指紋・カード ID・承認日時と固定記録の SHA-256 を[承認リストの形式](../../../../tools/merge_approved_README.md#承認リスト)で `merge-queue` に置く
+- 実行をまたぐ main 追従の証明、再提示、旧式の期限は [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5 に従う
 - 承認済みの一覧は Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot に頼む
 - GitHub の自動マージ（ルールセット）は使わない。全 AI が同じアカウントで書き込んでいて、直接 push の例外を残すため（本人 08:13）
 
@@ -73,5 +72,7 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 改訂 v002（2026-12-30）: 承認済み一覧の渡し方とマージの分担を正本にそろえた（本人カード t594s3143、19:47 JST）。
 
 改訂 v003（2027-01-02）: 90% 以上なら理由、70% 以下なら反対側の理由を添える旧ルールを、タップカードの全選択肢に「理由：…」と「注意点：…」を一言ずつ付ける決まりに置き換えた（マージ承認カードは除く。本人カード t713s3769、13:56 JST）。
+
+改訂 v004（2027-01-02）: Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
 
 EOF::ARK_GROK_BOT_CHIEF_RULES

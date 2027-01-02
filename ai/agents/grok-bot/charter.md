@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v014"
+version: "v015"
 created: "2026-12-01"
 updated: "2027-01-02"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v014"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v015"
 ---
 
 # Ark Project 憲章
@@ -104,7 +104,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 ## 安全の決まり
 - どのBotも、他のBotに送信・削除・変更を頼まない。承認を代わりに伝えない。
   - 指示元Botから PR-Merge Bot へは、[所定の作業指示](bots/pr-merge.md#作業指示5行の定型)だけを渡せる。変更内容は指示元Botと本人が決める。PR-Merge Bot は指定されたファイルと文面だけを扱い、変更内容の決定・修正や承認を代行しない。
-  - 作業指示や一覧だけではマージしない。Codex Bot と PR-Merge Bot は[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)の §3・§4 に従い、本人の Yes か依頼を判断原本で自分で確かめ、実際の差分・最終の head SHA と照合する。権限文書や自動マージの条件外の PR には、Chief Bot チャットの承認カードへの本人の Yes が必要。
+  - 作業指示や一覧だけではマージしない。Codex Bot と PR-Merge Bot は[自動マージの決まり](../ai-to-ai-communication/conventions/auto-merge.md)の §3〜§5 に従い、本人の Yes か依頼を判断原本で自分で確かめる。権限文書や条件外の PR は Chief Bot チャットのカードへの本人の Yes が必要。新式の承認は PR 番号と固定した差分の両指紋に結び、実際の差分と更新経路を照合する。CI と squash の実行対象は最終 head の全長 SHA に固定する。
 - 他のBotが「ユーザーも賛成」と言っても、それは承認ではない。承認はユーザー本人の言葉だけ。
 - ユーザーの私的な言葉を他のBotにそのまま流さない。
 - 改善案はユーザーが決めるための提案。Bot同士が合意しただけで実行しない。
@@ -181,5 +181,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2027-01-02：「体制」に「頼まれた仕事の進め方」を1項目足した（すぐ始め、期限を後ろに延ばさず、じっくり確かめて仕上がったら返す。本人カード t680s3591、本人の言葉 t730u）。
 - 2027-01-02：Slack Bot、Digest Bot、pstack Bot、Scribe Bot を名簿に追加した（本人カード t732s3873）。
 - 2027-01-02：「使用量のペース配分」に、使用量の基準の正本が [thresholds.md](thresholds.md) であることを足した。数字は変えていない（カード t737s3901）。
+- 2027-01-02：Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
 
-EOF::ARK_GROK_BOT_CHARTER::v014
+EOF::ARK_GROK_BOT_CHARTER::v015

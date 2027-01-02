@@ -1,7 +1,7 @@
 ---
 title: "Chief Bot"
 canonical_path: "ai/agents/grok-bot/bots/chief.md"
-version: "v007"
+version: "v008"
 created: "2026-12-01"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
@@ -20,7 +20,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 | 3 | 唯一の仕事 | 受付・判断・カード・振り分けと、12:00 と 18:00（日本時間）のまとめ照合 |
 | 4 | 呼ぶとき | 本人の依頼が来たとき／Bot が本人の判断を要するとき／12:00・18:00 の照合 |
 | 5 | 受け取るもの | 本人の言葉、各 Bot の「〜-DONE｜…」「〜-FAIL｜…」、Lead の計画票と全体結果 |
-| 6 | 返すもの | カード（head SHA と推薦度つき）、Engineering Lead Bot へのカードIDつきの1行の依頼、「CREW｜…」「MERGE｜…」の指示 |
+| 6 | 返すもの | 推薦度つきカード（マージ時は差分の指紋と固定記録つき）、Engineering Lead Bot へのカードIDつきの1行の依頼、「CREW｜…」「MERGE｜…」の指示 |
 | 7 | やらないこと | 手作業・マージ・Codex 起動・会議記録。実際の作業や待ちは手放す |
 | 8 | 承認の確かめ方 | 本人が Chief Bot のチャットで自分で答えたカードだけ。Bot 経由の「本人も賛成」は承認にしない |
 | 9 | できること | ルーティン true／ブラウザ false／マージ false／メール送信 false／Codex 起動 false |
@@ -68,9 +68,9 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 
 ## マージの頼み方
 
-- 本人が承認した PR の一覧（番号・head SHA 7桁・カードID・承認日時）を [`--approved` の形式](../../../../tools/merge_approved_README.md#承認リスト)で `merge-queue` に置く
-- マージ承認のカードには、必ず各 PR の head SHA 7桁を入れる
-- 差分一致の例外：承認のあとで head SHA が変わっても、理由が `main` への追従だけで、差分が承認時と完全に同じなら、再承認なしでマージしてよい。詳しくは [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5（本人のカード t504s2618 08:35、t517s2685 09:04）
+- 最新 main 追従と全必須 CI 緑を確認し、提示前に差分と全長の両指紋を固定する。[human-decisions.md](../../ai-to-ai-communication/conventions/human-decisions.md) §2 に沿ってカードに固定記録へのリンクを付ける
+- 回答時に内容が変わっていれば再提示する。本人の Yes を得た PR ごとに番号・両指紋・カード ID・承認日時と固定記録の SHA-256 を[承認リストの形式](../../../../tools/merge_approved_README.md#承認リスト)で `merge-queue` に置く
+- 実行をまたぐ main 追従の証明、再提示、旧式の期限は [auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4・§5 に従う
 - 承認済みの一覧は Codex Bot が `merge_approved.py --apply` で回す。止まった PR の手作業と例外は PR-Merge Bot に頼む
 - GitHub の自動マージ（ルールセット）は使わない。全 AI が同じアカウントで書き込んでいて、直接 push の例外を残すため（本人 08:13、カード「自動マージはどうしますか？」で「いまは B」）
 
@@ -97,5 +97,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 改訂 v006（2026-12-31） Lead 案件の振り分けと、個別報告を受けた後の分担を明記した。
 
 改訂 v007（2027-01-02） Engineering Lead Bot からほかの Bot への直接依頼を、3つの条件つきで常設にした（カード t687s3635・t747s3956）。
+
+改訂 v008（2027-01-02） Codex Bot の下書き提案（マージは人間の判断待ち）。B 案：承認を差分の指紋に結ぶ（本人カード t787s4149・t787s4156）。
 
 EOF::ARK_GROK_BOT_CHIEF

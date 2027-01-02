@@ -1,3 +1,5 @@
+from datetime import datetime
+import hashlib
 import io
 import json
 import subprocess
@@ -31,7 +33,15 @@ def check(name, run=1, status="COMPLETED", conclusion="SUCCESS"):
                 status=status, conclusion=conclusion)
 
 
-class MergeApprovedTests(unittest.TestCase):
+class MergeFixture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Exercise legacy behavior inside the transition window, even in future CI.
+        clock = patch.object(ma, "datetime", wraps=datetime)
+        cls.clock = clock.start()
+        cls.addClassCleanup(clock.stop)
+        cls.clock.now.return_value = datetime(2027, 1, 2, tzinfo=ma.JST)
+
     def setUp(self):
         self.entries = [workflow("ci.yaml", "name: CI\njobs:\n  build:\n    name: 'Build app'\n"
                                             "  test:\n    steps:\n      - name: Run tests\n")]
@@ -173,6 +183,22 @@ class MergeApprovedTests(unittest.TestCase):
             self.assertEqual(self.exit_code, int(skipped))
             return report["results"]
 
+    def fail_first_main(self):
+        """Raise gh_error on the first main read, then behave normally."""
+        calls = {"n": 0}
+        original = self.fake_gh
+
+        def wrapped(*args, **kwargs):
+            if args[:2] == ("api", f"repos/{REPO}/git/ref/heads/main"):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise subprocess.CalledProcessError(1, args)
+            return original(*args, **kwargs)
+
+        return wrapped, calls
+
+
+class MergeApprovedTests(MergeFixture):
     def test_current_workflow_jobs(self):
         self.entries = [workflow(p.name, p.read_text(encoding="utf-8"))
                         for p in (ROOT / ".github/workflows").iterdir() if p.is_file()]
@@ -637,20 +663,6 @@ class MergeApprovedTests(unittest.TestCase):
                 ma.main(["--repo", REPO, "--apply", "--approved", APPROVAL + "," + bad])
             gh.assert_not_called()
 
-    def fail_first_main(self):
-        """Raise gh_error on the first main read, then behave normally."""
-        calls = {"n": 0}
-        original = self.fake_gh
-
-        def wrapped(*args, **kwargs):
-            if args[:2] == ("api", f"repos/{REPO}/git/ref/heads/main"):
-                calls["n"] += 1
-                if calls["n"] == 1:
-                    raise subprocess.CalledProcessError(1, args)
-            return original(*args, **kwargs)
-
-        return wrapped, calls
-
     def test_gh_error_before_any_change_retries_once_and_merges(self):
         wrapped, calls = self.fail_first_main()
         with patch.object(self, "fake_gh", wrapped):
@@ -725,3 +737,426 @@ class MergeApprovedTests(unittest.TestCase):
         self.assertEqual(record["reason"], "diff_changed")
         self.assertTrue(record["gh_error_retried"])
         self.assertEqual(self.writes, [])
+
+
+class FingerprintTests(MergeFixture):
+    earlier = "1" * 40
+    patch_id = "2" * 40
+    src = "3" * 40
+    dst = "4" * 40
+    tree = b"5" * 40 + b"\n"
+    raw = (b"diff --git a/test b/test\nindex 3333333..4444444 100644\n"
+           b"--- a/test\n+++ b/test\n@@ -1 +1 @@\n-old\n+new  \r\n")
+    key = f"p1.{patch_id}.{hashlib.sha256(raw).hexdigest()}"
+    item = APPROVAL.replace("bbbbbbb", key)
+
+    def setUp(self):
+        super().setUp()
+        self.diffs = [self.raw]
+        self.git_tree = self.tree
+        self.events_count = 0
+        self.patch_inputs = []
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.evidence = self.root / "trusted"
+        self.folder = self.evidence / "t501s2599"
+        self.folder.mkdir(parents=True)
+        self.snapshot = self.folder / "168.json"
+        self.answer = self.folder / "168.yes.json"
+        self.journal = self.folder / "168.updates.jsonl"
+        self.queue = self.root / "queue.json"
+        self.report = self.root / "output.json"
+        self.flags = ["--repo", REPO, "--queue", str(self.queue), "--evidence-dir",
+                      str(self.evidence), "--out", str(self.report), "--timeout", "1"]
+        for mock in (patch.object(ma, "git", self.fake_git), patch.object(ma, "gh", self.fake_gh),
+                     patch.object(ma.time, "sleep", self.sleep),
+                     patch.object(ma.time, "monotonic", lambda: self.now)):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def fake_gh(self, *args, **kw):
+        if args == ("--version",):
+            return b"gh version 1\n"
+        if args[:2] == ("api", "graphql") and "timelineItems" in args[3]:
+            return json.dumps({"data": {"repository": {"pullRequest": {
+                "timelineItems": {"totalCount": self.events_count}}}}})
+        return super().fake_gh(*args, **kw)
+
+    def fake_git(self, directory, *args, data=b""):
+        if args[0] in ("init", "fetch"):
+            return b""
+        if args == ("--version",):
+            return b"git version 1\n"
+        if args == ("patch-id", "--stable"):
+            self.patch_inputs.append(data)
+            return f"{self.patch_id} {'0' * 40}\n".encode()
+        if args[0] == "merge-base":
+            self.assertEqual(args[1], "--all")
+            main, head = args[2:]
+            base = self.earlier if main == BASE and head == OLD and self.behind else main
+            return (base + "\n").encode()
+        if args[:2] == ("diff", "--raw"):
+            return f":100644 100644 {self.src} {self.dst} M\0test\0".encode()
+        if args[:2] == ("diff", "--full-index"):
+            return self.raw.replace(b"3333333..4444444", f"{self.src}..{self.dst}".encode())
+        if args[0] == "cat-file":
+            return {self.src: b"old\n", self.dst: b"new  \r\n"}[args[-1]]
+        if args == ("show", "-s", "--format=%P", NEW):
+            return f"{OLD} {BASE}\n".encode()
+        if args == ("show", "-s", "--format=%T", NEW):
+            return self.git_tree
+        if args == ("merge-tree", "--write-tree", OLD, BASE):
+            return self.tree
+        self.fail(args)
+
+    def make_snapshot(self):
+        with redirect_stdout(io.StringIO()):
+            return ma.main(["--repo", REPO, "--snapshot", "168", "--out", str(self.snapshot)])
+
+    def prepare(self, behind=False, head_only=False):
+        if behind:
+            self.refs = [self.earlier]
+            self.base = self.earlier
+        self.assertEqual(self.make_snapshot(), 0)
+        self.assertFalse(self.writes)
+        self.refs = [BASE]
+        self.base = BASE
+        self.behind = behind
+        self.digest = hashlib.sha256(self.snapshot.read_bytes()).hexdigest()
+        self.answer.write_text(json.dumps(dict(repo=REPO, number=168, card="t501s2599",
+                                               approved_time="2026-12-30T08:23:00+09:00",
+                                               answer="Yes", chat="Chief Bot", head_only=head_only,
+                                               snapshot=self.digest)))
+        self.queue.write_text(json.dumps(dict(card="t501s2599", chat="Chief Bot", answer="Yes",
+                                              approved=[self.item], snapshots={"168": self.digest})))
+
+    def execute(self, apply=True):
+        with redirect_stdout(io.StringIO()):
+            result = ma.main(self.flags + (["--apply"] if apply else []))
+        record, = json.loads(self.report.read_bytes())["results"]
+        self.assertEqual(result, int(record["status"] == "skipped" or record.get("parent_matches_main") is False))
+        return record
+
+    def test_legacy_end_is_exclusive_and_based_on_execution_time(self):
+        with patch.object(ma, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime.fromisoformat("2027-01-16T23:59:59.999999+09:00")
+            self.assertEqual(ma.approvals(APPROVAL)[0]["method"], "legacy")
+            clock.now.return_value = datetime.fromisoformat("2027-01-17T00:00:00+09:00")
+            with self.assertRaises(ma.argparse.ArgumentTypeError):
+                ma.approvals(APPROVAL)
+            self.assertEqual(ma.approvals(self.item)[0]["method"], "p1")
+            clock.now.assert_called_with(ma.JST)
+
+    def test_strict_keys_batch_and_duplicates(self):
+        mixed = [APPROVAL.replace("168:", "170:"), self.item]
+        self.assertEqual([r["number"] for r in ma.approvals(json.dumps(mixed))], [170, 168])
+        for bad in (self.key.upper(), self.key.replace("p1.", "p2."), self.key[:-1],
+                    self.key.replace(self.patch_id, self.patch_id[:7]), "p1..", self.key + "0"):
+            with self.subTest(bad=bad), self.assertRaises(ma.argparse.ArgumentTypeError):
+                ma.approvals(self.item.replace(self.key, bad))
+        with self.assertRaises(ma.argparse.ArgumentTypeError):
+            ma.approvals([APPROVAL, self.item])
+
+    def test_preflight_rejects_tampering_before_first_legacy_write(self):
+        self.prepare()
+        queue = json.loads(self.queue.read_bytes())
+        queue["approved"].insert(0, APPROVAL.replace("168:", "170:"))
+        self.queue.write_text(json.dumps(queue))
+        for path, field, value in (
+                (self.queue, "answer", "No"), (self.queue, "card", "t1s1"),
+                (self.queue, "snapshots", {"168": "0" * 64}),
+                (self.queue, "approved", [self.item.replace(self.patch_id, OLD)]),
+                (self.queue, "approved", [self.item.replace(self.key[-64:], "f" * 64)]),
+                (self.answer, "snapshot", BASE), (self.answer, "number", 169),
+                (self.answer, "head_only", "false"), (self.answer, "approved_time", "other"),
+                (self.snapshot, "repo", "other"), (self.snapshot, None, None)):
+            original = path.read_bytes()
+            if field:
+                path.write_text(json.dumps(dict(json.loads(original), **{field: value})))
+            else:
+                path.unlink()
+            with self.subTest(field=field), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                self.execute()
+            self.assertFalse(self.writes)
+            path.write_bytes(original)
+
+    def test_snapshot_requires_green_ci_and_current_main(self):
+        self.rollups = [[]]
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.make_snapshot()
+        self.rollups = [self.green]
+        self.behind = True
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.make_snapshot()
+        self.assertFalse(self.snapshot.exists())
+
+    def test_update_ready_merge_and_checkpoint(self):
+        self.prepare(behind=True)
+        self.state["isDraft"] = True
+        record = self.execute()
+        self.assertEqual(record["head"], NEW)
+        self.assertEqual(record["approved_head"], OLD)
+        self.assertEqual(record["approved_main"], self.earlier)
+        self.assertEqual(record["comparisons"][0]["merge_base"], self.earlier)
+        self.assertEqual(record["comparisons"][1]["merge_base"], BASE)
+        self.assertEqual(self.writes, ["update-branch", "ready", "merge"])
+        self.assertEqual([json.loads(line)["event"] for line in self.journal.read_text().splitlines()],
+                         ["request", "updated", "merge"])
+        self.assertTrue(all(data == self.raw for data in self.patch_inputs))
+        self.assertEqual(self.execute()["reason"], "merge_unconfirmed")
+        self.assertEqual(self.writes.count("merge"), 1)
+
+    def test_resume_after_ci_timeout_verifies_each_update(self):
+        self.prepare(behind=True)
+        self.rollups = [[]]
+        stopped = self.execute()
+        self.assertIn("CI", stopped["message"])
+        self.assertEqual(self.writes, ["update-branch"])
+        self.rollups = [self.green]
+        self.git_tree = b"6" * 40 + b"\n"
+        self.assertEqual(self.execute()["reason"], "merge_tree_mismatch")
+        self.git_tree = self.tree
+        self.assertEqual(self.execute()["status"], "merged")
+        self.assertEqual(self.writes, ["update-branch", "merge"])
+
+    def test_no_update_without_history_even_if_diff_identical(self):
+        self.prepare(behind=True)
+        self.state["headRefOid"] = NEW
+        self.assertEqual(self.execute()["reason"], "unknown_history")
+        self.assertEqual(self.writes, [])
+
+    def test_unconfirmed_update_is_not_repeated(self):
+        self.prepare(behind=True)
+        self.delay = 10
+        self.assertEqual(self.execute()["branch_updated"], "unknown")
+        self.assertEqual(self.execute()["reason"], "unknown_history")
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_head_only_blocks_following_main(self):
+        self.prepare(behind=True, head_only=True)
+        self.assertEqual(self.execute()["reason"], "head_only")
+        self.assertFalse(self.writes)
+
+    def test_force_push_or_main_movement(self):
+        self.prepare()
+        self.events_count = 1
+        self.assertEqual(self.execute()["reason"], "ref_history_changed")
+        self.events_count = 0
+        self.refs = [BASE, BASE, NEW]
+        self.assertEqual(self.execute()["reason"], "main_changed")
+        self.assertFalse(self.writes)
+
+    def test_update_stops_for_altered_merge_tree(self):
+        self.prepare(behind=True)
+        self.git_tree = b"0" * 40 + b"\n"
+        self.assertEqual(self.execute()["reason"], "merge_tree_mismatch")
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_dry_run_does_not_claim_post_update_proof(self):
+        self.prepare(behind=True)
+        self.assertEqual(self.execute(False)["post_update_verification"], "未確認")
+        self.assertFalse(self.journal.exists())
+        self.assertFalse(self.writes)
+
+    def test_whitespace_drift_even_with_same_patch_id(self):
+        self.prepare()
+        for changed in (b"\tnew  \r\n", b"  new  \r\n", b"    new  \r\n", b"new\r\n",
+                        b"new  \n", b"new  "):
+            with self.subTest(changed=changed):
+                self.diffs = [self.raw.replace(b"new  \r\n", changed)]
+                record = self.execute()
+                self.assertEqual(record["mismatch"], ["raw_sha256"])
+                self.assertIn("a/test", record["differences"][0]["files"][0])
+                self.assertNotIn("new", str(record["differences"]))
+        self.assertFalse(self.writes)
+
+    def test_patch_id_alone_changed_and_drift_after_update(self):
+        self.prepare(behind=True)
+        original = ma.fingerprints
+        with patch.object(ma, "fingerprints", side_effect=[
+                original(None, self.raw), dict(original(None, self.raw), patch_id=BASE)]):
+            self.assertEqual(self.execute()["mismatch"], ["patch_id"])
+        self.diffs = [self.raw, self.raw + b"\n"]
+        self.assertEqual(self.execute()["reason"], "diff_changed")
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_gh_retry_keeps_fingerprints_and_snapshot(self):
+        self.prepare()
+        wrapped, _ = self.fail_first_main()
+        with patch.object(ma, "gh", wrapped):
+            record = self.execute()
+        self.assertEqual(record["snapshot"], self.digest)
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(record["status"], "merged")
+
+    def test_lost_squash_response_reads_state_instead_of_resending(self):
+        self.prepare()
+        self.fail_merge = True
+        self.assertEqual(self.execute()["status"], "merged")
+        self.assertEqual(self.writes, ["merge"])
+
+    def test_final_checks_after_ready_undo(self):
+        self.prepare()
+        self.state["isDraft"] = True
+        self.rollups = [self.green, [check("test", conclusion="FAILURE")]]
+        self.assertEqual(self.execute()["reason"], "check_failed")
+        self.assertEqual(self.writes, ["ready", "ready --undo"])
+
+    def test_empty_multiple_ids_non_unique_base_and_incomplete_diff(self):
+        line = f"{OLD} {BASE}\n".encode()
+        for output in (b"", line * 2, b"1234567\n"):
+            with patch.object(ma, "git", return_value=output), self.assertRaisesRegex(ma.Skip, "invalid_patch_id"):
+                ma.fingerprints(None, self.raw)
+        with self.assertRaisesRegex(ma.Skip, "empty_diff"):
+            ma.fingerprints(None, b"")
+        with patch.object(ma, "git", return_value=line.replace(b" ", b"\n")), \
+                self.assertRaisesRegex(ma.Skip, "ambiguous_merge_base"):
+            ma.merge_base(None, BASE, OLD)
+        for diff in (self.raw[:-1], self.raw.replace(b"3333333", b"7777777"), self.raw * 2):
+            with self.assertRaisesRegex(ma.Skip, "incomplete_diff"):
+                ma.verify_body(None, BASE, OLD, diff, 1)
+
+    def test_text_additions_and_excluded_changes(self):
+        for kind, old, new in (("D", "100644", "000000"), ("R100", "100644", "100644"),
+                               ("M", "100644", "100755"), ("T", "100644", "120000"),
+                               ("M", "160000", "160000")):
+            header = f":{old} {new} {self.src} {self.dst} {kind}\0test\0".encode()
+            with patch.object(ma, "git", return_value=header), self.assertRaisesRegex(ma.Skip, "unsupported_change"):
+                ma.files_changed(None, BASE, OLD)
+        header = self.fake_git(None, "diff", "--raw")
+        for content in (b" \told \r\n", b"\0", b"\xff"):
+            with patch.object(ma, "git", side_effect=[header, b"old\n", content]), self.assertRaises(ma.Skip):
+                ma.files_changed(None, BASE, OLD)
+        added = f":000000 100644 {'0'*40} {self.dst} A\0test\0".encode()
+        with patch.object(ma, "git", side_effect=[added, b"new\n"]):
+            self.assertEqual(ma.files_changed(None, BASE, OLD)[0]["kind"], "A")
+
+    def test_direct_mixed_approvals_keep_order(self):
+        self.prepare()
+        mixed = [APPROVAL.replace("168:", "170:"), self.item]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(ma.main(["--repo", REPO, "--approved", json.dumps(mixed),
+                                      "--digests", json.dumps({"168": self.digest}),
+                                      "--evidence-dir", str(self.evidence), "--out", str(self.report)]), 0)
+        records = json.loads(self.report.read_bytes())["results"]
+        self.assertEqual([r["method"] for r in records], ["legacy", "p1"])
+        self.assertFalse(self.writes)
+
+    def test_conflict_at_last_read_before_update(self):
+        self.prepare(behind=True)
+        views = 0
+
+        def conflict(*args, **kwargs):
+            nonlocal views
+            if args[:2] == ("pr", "view"):
+                views += 1
+                if views == 4:
+                    self.state["mergeable"] = "CONFLICTING"
+            return self.fake_gh(*args, **kwargs)
+
+        with patch.object(ma, "gh", conflict):
+            self.assertEqual(self.execute()["reason"], "conflict")
+        self.assertFalse(self.writes)
+        self.assertEqual(self.journal.read_text(), "")
+
+    def test_locked_journal_stops_concurrent_execution(self):
+        self.prepare()
+        with self.journal.open("a+") as handle:
+            ma.fcntl.flock(handle, ma.fcntl.LOCK_EX)
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                self.execute()
+        self.assertFalse(self.writes)
+
+    def test_reject_forged_snapshot_even_with_matching_digests(self):
+        self.prepare()
+        original = json.loads(self.snapshot.read_bytes())
+        for field, value in (("number", 169), ("repo", "other"), ("files", []),
+                             ("merge_base", NEW), ("versions", {}), ("base", "other"),
+                             ("patch_id", NEW), ("diff_base64", "AA==")):
+            self.snapshot.write_text(json.dumps(dict(original, **{field: value})))
+            digest = hashlib.sha256(self.snapshot.read_bytes()).hexdigest()
+            self.answer.write_text(json.dumps(dict(json.loads(self.answer.read_bytes()), snapshot=digest)))
+            self.queue.write_text(json.dumps(dict(json.loads(self.queue.read_bytes()), snapshots={"168": digest})))
+            with self.subTest(field=field), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                self.execute()
+        self.assertFalse(self.writes)
+
+    def test_replayed_update_checks_parents_and_main_ancestry(self):
+        self.prepare(behind=True)
+        self.rollups = [[]]
+        self.assertEqual(self.execute()["reason"], "timeout")
+        self.rollups = [self.green]
+
+        def different_parents(directory, *args, **kwargs):
+            if args == ("show", "-s", "--format=%P", NEW):
+                return f"{BASE} {OLD}\n".encode()
+            return self.fake_git(directory, *args, **kwargs)
+
+        with patch.object(ma, "git", different_parents):
+            self.assertEqual(self.execute()["reason"], "unexpected_update")
+        original = ma.merge_base
+
+        def unrelated(directory, main, head):
+            if (main, head) == (self.earlier, BASE):
+                return "9" * 40
+            return original(directory, main, head)
+
+        with patch.object(ma, "merge_base", unrelated):
+            self.assertEqual(self.execute()["reason"], "unknown_history")
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_reject_file_list_and_head_changes_at_fixed_diff(self):
+        self.prepare()
+        original = ma.files_changed
+        files = original(None, BASE, OLD)
+        with patch.object(ma, "files_changed", side_effect=[files, [dict(files[0], path="other")]]):
+            self.assertEqual(self.execute()["reason"], "file_list_changed")
+
+        def move(*args, **kwargs):
+            if args[:2] == ("pr", "diff"):
+                self.state["headRefOid"] = NEW
+            return self.fake_gh(*args, **kwargs)
+
+        with patch.object(ma, "gh", move):
+            self.assertEqual(self.execute()["reason"], "head_mismatch")
+        self.assertFalse(self.writes)
+
+    def test_only_final_head_run_can_pass_after_update(self):
+        self.prepare(behind=True)
+        self.run_head = OLD
+        self.assertEqual(self.execute()["reason"], "head_mismatch")
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_modern_wrong_base_or_repo(self):
+        self.prepare()
+        self.state["baseRefName"] = "other"
+        self.assertEqual(self.execute()["reason"], "not_open_on_main")
+        self.state.update(baseRefName="main", isCrossRepository=True)
+        self.assertEqual(self.execute()["reason"], "cross_repository")
+        self.assertFalse(self.writes)
+
+    def test_unconfirmed_merge_cannot_be_replayed(self):
+        self.prepare()
+        self.fail_merge = True
+        self.merge_state = "OPEN"
+        for _ in range(2):
+            self.assertEqual(self.execute()["reason"], "merge_unconfirmed")
+        self.assertEqual(self.writes, ["merge"])
+
+
+class GitVerificationTests(unittest.TestCase):
+    def test_git_receives_exact_bytes(self):
+        raw = b"+\tline  \r\n+last"
+        with patch.object(subprocess, "check_output", return_value=f"{OLD} {BASE}\n".encode()) as command:
+            self.assertEqual(ma.fingerprints("isolated", raw),
+                             dict(patch_id=OLD, raw_sha256=hashlib.sha256(raw).hexdigest()))
+        self.assertEqual(command.call_args.args[0], ["git", "patch-id", "--stable"])
+        self.assertEqual(command.call_args.kwargs["input"], raw)
+        self.assertEqual(command.call_args.kwargs["cwd"], "isolated")
+
+    def test_conflicted_merge_tree_never_accepts_printed_tree(self):
+        for code, reason in ((1, "conflict"), (128, "git_verification_failed")):
+            failure = subprocess.CalledProcessError(code, "git", output=f"{OLD}\n".encode())
+            with patch.object(subprocess, "check_output", side_effect=failure), self.assertRaisesRegex(ma.Skip, reason):
+                ma.git("isolated", "merge-tree", "--write-tree", OLD, BASE)
