@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v010"
+version: "v011"
 created: "2026-12-01"
 updated: "2027-01-02"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v010"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v011"
 ---
 
 # Ark Project 憲章
@@ -26,6 +26,7 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - **PR-Merge Bot**：稼働中。指示元Botから作業指示を受けたときだけ、指定された内容での PR 作成と、マージで止まった PR の手作業・例外を担う（[bots/pr-merge.md](bots/pr-merge.md)）。
 - **Crew Bot**：2026-12-30 に新設。Chief Bot からの本人カードIDつき作業指示を受け、臨時の働き手で片付けて下書き PR か記録にし、1行で返す（正本は `bots/crew.md`。下書き PR #251）。
 - **Engineering Lead Bot**：稼働中。大きな仕事を、優先順位と完了の定義をつけて部下の Bot に分けて渡す（[bots/engineering-lead.md](bots/engineering-lead.md)）。
+- **Usage Bot**：2027-01-02 に Egg Bot が作成。2027-01-08 まで試行。Grok Bot の週の使用率、Codex の残量、ChatGPT のクレジットを毎晩見張ってダッシュボードを更新し、異常を Chief Bot へ1行で知らせる（[bots/usage.md](bots/usage.md)）。
 - **振り分けの方向**：承認済みの一覧のマージは Codex Bot、止まった PR の手作業と例外は PR-Merge Bot、指示で片付ける作業は Crew Bot、Codex の報告と定時の整理整頓は Codex Bot、会議の記録は Scribe Bot。Chief Bot は受付・判断・カード・振り分けと、12:00 と 18:00 のまとめ照合。部下の Bot が2体以上要る仕事、PR が2本以上に分かれる仕事、または本人が「Lead へ」と言った仕事は Chief Bot から Engineering Lead Bot へ回す。
 - **会議**：毎日 18:00（日本時間、前後15分）の1回だけ（2026-12-05に恒久化。理由は「想定内化」）。Chief Bot が各Botへ1対1で送り、相手Botの発言を要約せず原文に近い引用（例：「Egg Botより：『…』」）で橋渡しして対話を続ける。ユーザーの私的な言葉は他のBotに流さない。旧グループチャット「Ark Project 会議室」は読み取り専用の過去ログとしてだけ使う。
 - **会議の印**：1対1の会議メッセージと報告は、先頭行を👥【会議室: YYYY/MM/DD HH:MM】にする（例：👥【会議室: 2026/12/01 0:00】）。普通の会話と見分けるため。
@@ -169,5 +170,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-30：Engineering Lead Bot を名簿に追加し、振り分けの条件を「体制」に書いた（本人 t130u・Chief t638s3320）。
 - 2027-01-02：「退役」の節を新しく作り、休止・削除の前に Bot の記憶にある決まりを repo へ回収する、と書いた（本人カード t680s3591）。
 - 2027-01-02：「Botの命名」の節を新しく作り、命名の筋4つを書いた（本人カード t715s3782）。
+- 2027-01-02：Usage Bot を名簿に追加した（本人カード t718s3802）。
 
-EOF::ARK_GROK_BOT_CHARTER::v010
+EOF::ARK_GROK_BOT_CHARTER::v011

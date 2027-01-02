@@ -1,9 +1,9 @@
 ---
 title: "Codex Bot"
 canonical_path: "ai/agents/grok-bot/bots/codex.md"
-version: "v004"
+version: "v005"
 created: "2026-12-29"
-updated: "2027-01-01"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CODEX"
 ---
 
@@ -11,11 +11,12 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX"
 
 - 名前：Codex Bot
 - 状態：**稼働中**（2026-12-28 に新設）
-- 仕事：OpenAI Codex CLI で yusukefujiijp/ai-project を整理整頓し、下書き PR を開く。PR レビューは Codex（runner の `--mode audit`）が既定。samwise は本人か Chief Bot が名指ししたときだけ
+- 唯一の仕事：Codex の起動係。OpenAI Codex CLI を起動して yusukefujiijp/ai-project を整理整頓し、下書き PR を開く。PR レビューは Codex（runner の `--mode audit`）が既定。samwise は本人か Chief Bot が名指ししたときだけ
 
 ## ルーティン
 
 - 平日 12:30 JST：読み取り専用の整理整頓メニュー3つをすべて回す
+- 毎晩 20:00 JST の Grok 使用量ダッシュボードと Codex 残量ダッシュボードの更新は、Codex Bot の仕事ではない。[Usage Bot](usage.md) が担う
 
 ## 道具
 
@@ -43,5 +44,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX"
 改訂 v003（2026-12-30）: PR レビューの既定を Codex にし、承認済み一覧のマージを加えた（本人カード t594s3143、19:47 JST）。
 
 改訂 v004（2027-01-01）: 本人カード t655s3449（Improve-chief-20270101-1 #2）により、権限の節に「起動の前に観測台帳の最新値も読み、新しい方で判断する」を1項目足した。runner.py には触れていない（#282 が先着）。
+
+改訂 v005（2027-01-02）: 本人カード t718s3802 により、唯一の仕事を「Codex の起動係」とし、毎晩のダッシュボード更新を Usage Bot の担当とした。
 
 EOF::ARK_GROK_BOT_CODEX
