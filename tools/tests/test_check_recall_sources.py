@@ -12,6 +12,51 @@ import check_json
 import check_recall_sources as recall
 
 
+class IndexById(unittest.TestCase):
+    def test_indexes_multiple_rows_by_id(self):
+        first = {"id": "n1", "label": "first"}
+        second = {"id": "n2", "label": "second"}
+        errors = []
+        index = recall.index_by_id([first, second], "nodes", errors)
+        self.assertEqual(index, {"n1": first, "n2": second})
+        self.assertEqual(errors, [])
+
+    def test_empty_array_reports_array_location(self):
+        errors = []
+        index = recall.index_by_id([], "nodes", errors)
+        self.assertEqual(index, {})
+        self.assertEqual(errors, ["nodes: expected a non-empty array"])
+
+    def test_excludes_missing_and_invalid_ids(self):
+        for row in ({}, {"id": ""}, {"id": " \t "}, {"id": 1}, {"id": None}, {"id": ["n1"]}):
+            with self.subTest(row=row):
+                errors = []
+                index = recall.index_by_id([row], "nodes", errors)
+                self.assertEqual(index, {})
+                self.assertEqual(errors, ["nodes[0]: missing or invalid id"])
+
+    def test_duplicate_id_keeps_first_row(self):
+        first = {"id": "n1", "label": "first"}
+        duplicate = {"id": "n1", "label": "second"}
+        errors = []
+        index = recall.index_by_id([first, duplicate], "nodes", errors)
+        self.assertEqual(index, {"n1": first})
+        self.assertEqual(errors, ["nodes[1]: duplicate id 'n1'"])
+
+    def test_mixed_rows_keep_valid_entries_and_report_original_positions(self):
+        first = {"id": "s1"}
+        last = {"id": "s2"}
+        rows = [first, {}, {"id": "s1", "label": "duplicate"}, {"id": " "}, last]
+        errors = []
+        index = recall.index_by_id(rows, "record.json: sources", errors)
+        self.assertEqual(index, {"s1": first, "s2": last})
+        self.assertEqual(errors, [
+            "record.json: sources[1]: missing or invalid id",
+            "record.json: sources[2]: duplicate id 's1'",
+            "record.json: sources[3]: missing or invalid id",
+        ])
+
+
 class PortalReferences(unittest.TestCase):
     def test_repository_references_resolve(self):
         errors, _ = recall.check(Path(__file__).resolve().parents[2])
