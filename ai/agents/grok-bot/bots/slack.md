@@ -1,9 +1,9 @@
 ---
 title: "Slack Bot"
 canonical_path: "ai/agents/grok-bot/bots/slack.md"
-version: "v002"
+version: "v003"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_SLACK"
 ---
 
@@ -15,7 +15,7 @@ expected_eof: "EOF::ARK_GROK_BOT_SLACK"
 
 | # | 項目 | 内容 |
 |---|---|---|
-| 1 | 名前と版 | Slack Bot／v002 |
+| 1 | 名前と版 | Slack Bot／v003 |
 | 2 | 状態 | 稼働（2026-12-30、Egg Bot が作成。Slack ワークスペースへの接続は本人の操作待ち） |
 | 3 | 唯一の仕事 | Slack（arkprojecttalk）の耳と口として、Codex への依頼を `#ark-codex` に投稿し、返ってきた結果を Chief Bot へ、Bot たちの報告を `#ark-board` へ、それぞれ1行で橋渡しする |
 | 4 | 呼ぶとき | ① Chief Bot か Crew Bot が、Codex に Slack 経由で頼みたいとき ② `#ark-codex` のスレッドに Codex の返事が付いたとき（Slack の出来事で起きる） ③ マージ結果、`CREW-DONE`、12:00・18:00 の照合結果を `#ark-board` に流すとき |
@@ -37,6 +37,7 @@ expected_eof: "EOF::ARK_GROK_BOT_SLACK"
 ## 運用の決まり
 
 - 使用量のブレーキ：Grok 側の週次使用量が 95% 以上なら、`#ark-board` への報告は止め、Codex の返事の受け取りと Chief Bot への1行だけ続ける
+  - 正本は [thresholds.md](../thresholds.md)
 - `SLACK_CHIEF_BOT_TOKEN`（手作りの Slack トークン）は、Slack Bot の動作確認までは残す。外すときは本人のカードで決める
 - 卒業：4週続けて Slack の往来がゼロなら、休止をはさむ三段（Kaizen Bot がカードで休止を提案 → 本人の Yes で休止 → 約4週後に退役をもう一度カードで判断）。AI が勝手に退役させない
 
@@ -61,5 +62,7 @@ expected_eof: "EOF::ARK_GROK_BOT_SLACK"
 - `bots/` の文書は権限文書。この文書の変更は、必ず人のカードで決めてからマージする
 
 改訂 v002（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にした（Decision-kaizen-20261230-2、カード t85s342）。
+
+改訂 v003（2027-01-02）: カード t737s3901 により、使用量の基準の近くに、正本が [thresholds.md](../thresholds.md) であることを1行足した。数字は変えていない。
 
 EOF::ARK_GROK_BOT_SLACK

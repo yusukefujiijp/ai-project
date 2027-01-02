@@ -46,11 +46,17 @@ def main(argv=None) -> int:
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = {pool.submit(run_check, cmd): cmd for cmd in COMMANDS}
         for future in as_completed(pending):
+            command = pending.pop(future)
             code, output, seconds = future.result()
             failed += int(code != 0)
-            print(f"[{'FAIL' if code else 'OK'} {seconds:.3f}s] {' '.join(pending[future])}", flush=True)
-            if output:
+            print(f"[{'FAIL' if code else 'OK'} {seconds:.3f}s] {' '.join(command)}", flush=True)
+            # Avoid copying a large report just to remove and restore its final newline.
+            if len(output) > 1 and output.endswith("\n") and not output[-2].isspace():
+                print(output, end="", flush=True)
+            elif output:
                 print(output.rstrip(), flush=True)
+            # Release both references to the report before waiting for another check.
+            del future, output
     print(f"{failed}/{len(COMMANDS)} failed in {time.monotonic() - start:.3f}s")
     return int(failed != 0)
 

@@ -10,7 +10,7 @@ from bisect import bisect_right
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .contracts import LineRange, ReadMark, Snapshot, SourceInput, SourceRecord, json_loads, repo_path
+from .contracts import LineRange, ReadMark, Snapshot, SourceInput, SourceRecord, TreeEntry, json_loads, repo_path
 
 
 def now() -> str:
@@ -124,10 +124,32 @@ def check_mark(record: SourceRecord, mark: ReadMark) -> None:
         raise ValueError("read range exceeds source")
 
 
-def build_source(snapshot: Snapshot, incoming: SourceInput) -> tuple[SourceRecord, bytes]:
+class SourceTree:
+    """Look up paths in one validated snapshot for the duration of one command."""
+
+    def __init__(self, snapshot: Snapshot):
+        self.repository = snapshot.repository
+        self.commit = snapshot.commit
+        self._remaining = iter(snapshot.entries)
+        self._seen: dict[str, TreeEntry] = {}
+
+    def find(self, path: str) -> TreeEntry | None:
+        # Snapshot.check ensures unique paths. Only index as far as the command needs.
+        if path not in self._seen:
+            for entry in self._remaining:
+                self._seen[entry.path] = entry
+                if entry.path == path:
+                    break
+        return self._seen.get(path)
+
+
+def build_source(snapshot: Snapshot | SourceTree, incoming: SourceInput) -> tuple[SourceRecord, bytes]:
     if incoming.repository != snapshot.repository or incoming.commit != snapshot.commit:
         raise ValueError("source repository/commit differs from snapshot")
-    entry = next((e for e in snapshot.entries if e.path == incoming.path), None)
+    if isinstance(snapshot, SourceTree):
+        entry = snapshot.find(incoming.path)
+    else:
+        entry = next((e for e in snapshot.entries if e.path == incoming.path), None)
     if entry is None:
         raise ValueError("source path is absent from the supplied complete snapshot")
     if entry.type != "blob" or entry.mode not in ("100644", "100755"):
@@ -146,7 +168,7 @@ def build_source(snapshot: Snapshot, incoming: SourceInput) -> tuple[SourceRecor
     return record, data
 
 
-def verify_source(root: Path, snapshot: Snapshot, record: SourceRecord) -> None:
+def verify_source(root: Path, snapshot: Snapshot | SourceTree, record: SourceRecord) -> None:
     data = local_path(root, f"objects/{record.blob_sha}").read_bytes()
     rebuilt, _ = build_source(snapshot, SourceInput(
         schema_version=1, repository=record.repository, commit=record.commit,

@@ -145,6 +145,43 @@ class ReviewTests(ReviewFixture, unittest.TestCase):
         self.assertEqual((self.run_root / "sources.json").read_bytes(), (other / "sources.json").read_bytes())
         verified_sources(self.run_root, load_run(self.run_root))
 
+    def test_batch_scans_only_the_needed_tree_prefix_once_per_command(self):
+        visited = []
+
+        class TracedEntries(list):
+            def __iter__(self):
+                for entry in super().__iter__():
+                    visited.append(entry.path)
+                    yield entry
+
+        paths = list(FIXTURE["files"])
+        ingest(self.run_root, source(paths[1]))
+        trees = review.snapshots(self.run_root, self.run)
+        tree = trees[self.run.snapshot_commit]
+        tree.entries = TracedEntries(tree.entries)
+        with patch.object(review, "snapshots", return_value=trees):
+            review.ingest_many(self.run_root, [source(paths[i]) for i in (0, 2, 1)])
+            self.assertEqual(visited, paths[:3])
+            visited.clear()
+            verified_sources(self.run_root, self.run)
+            self.assertEqual(visited, paths[:3])
+
+    def test_batch_keeps_same_path_separate_across_commits(self):
+        historical = "a" * 40
+        old = source(commit=historical, content="older version\n")
+        tree = snapshot(commit=historical, files={old.path: old.content})
+        old.blob_sha = tree.entries[0].sha
+        add_tree(self.run_root, tree)
+        review.ingest_many(self.run_root, [source(), old])
+        records = verified_sources(self.run_root, load_run(self.run_root)).sources
+        self.assertEqual([r.blob_sha for r in records], [source().blob_sha, old.blob_sha])
+        before = self.business_files()
+        for bad, error in ((source(commit=historical), "Git blob mismatch"),
+                           (source("AGENTS.md", commit=historical), "path is absent")):
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                review.ingest_many(self.run_root, [source("AGENTS.md"), bad])
+            self.assertEqual(self.business_files(), before)
+
     def test_ingest_batch_preserves_order_marks_and_idempotence(self):
         existing = ingest(self.run_root, source())
         mark_read(self.run_root, ReadMark(source_id=existing, ranges=[LineRange(start=1, end=1)],
