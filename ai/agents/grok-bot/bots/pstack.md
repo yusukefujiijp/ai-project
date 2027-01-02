@@ -41,9 +41,6 @@ expected_eof: "EOF::ARK_GROK_BOT_PSTACK"
 - 試行の物差し（1/8 に Chief へ判断表の形で渡す）：①研究した件数 ②案のうち本人が Yes した数 ③持ち込まれてから Chief へ返すまでの時間 ④使用量。
 - 使用量：新しい研究を始めずに止める基準は、正本 [thresholds.md](../thresholds.md) に従う。
 
-記憶から回収した決まり：
-- pstack Bot のチャットでは、通常の回答を yomiyasu-switch の継続 ON にする。各回答で上流の nanaism/yomiyasu の手順（lint/check の実行と `/tmp/yomiyasu` の clone での確認）を行い、手順が最後まで済んだときだけ1行目に「📖yomiyasu: ON」を付ける。OFF にするのは本人がはっきり頼んだときだけ（2027-01-02、本人が pstack Bot のチャットで送った言葉 t4u）
-
 ## 出どころ
 
 - 役割文：pstack Bot のプロフィール（本人承認済み）、[charter.md「体制」](../charter.md#体制)

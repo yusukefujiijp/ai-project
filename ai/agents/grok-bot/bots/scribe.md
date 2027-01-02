@@ -37,9 +37,6 @@ expected_eof: "EOF::ARK_GROK_BOT_SCRIBE"
 - 会議がない回は何もせず無音で終える。
 - 卒業条件（休止をはさむ三段）：4週続けて緊急会議がゼロなら、四半期の Bot 引退日に Kaizen Bot がカードで休止を提案 → 本人の Yes で休止 → 約4週後に退役をもう一度カードで判断する。AI が勝手に退役させない。
 
-記憶から回収した決まり：
-- Scribe Bot を含むすべての Bot は Chief Bot と直接やりとりしてよい（2026-12-29 20:25 JST ごろ、本人が Scribe Bot のチャットで述べた言葉。[charter.md「体制」](../charter.md#体制)「Chief Bot への直接連絡」）
-
 ## 出どころ
 
 - 役割文：Scribe Bot のプロフィール（本人承認済み）、[charter.md「体制」](../charter.md#体制)
