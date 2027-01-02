@@ -183,6 +183,17 @@ class VersionCitations(unittest.TestCase):
         (problem,) = self.run_check({"a.md": CITE}, line + line)
         self.assertTrue(problem.startswith("stale-baseline"))
 
+    def test_repeated_diagnostics_reuse_one_message_per_entry(self):
+        allowed = "a.md -> v003 | " + CITE.strip() + "\n"
+        stale = "a.md -> v002 | README v002\n"
+        problems = self.run_check({"a.md": CITE + "README v003\n" + CITE * 2}, allowed + stale * 2)
+        self.assertEqual(len(problems), 5)
+        self.assertIn("new-citation: a.md -> v003 (line 2)", problems[0])
+        self.assertIn("new-citation: a.md -> v003 (line 1,3,4)", problems[1])
+        self.assertIs(problems[1], problems[2])
+        self.assertTrue(problems[3].startswith("stale-baseline: 'a.md -> v002"))
+        self.assertIs(problems[3], problems[4])
+
     def test_cli_exit_codes_and_sorted_output(self):
         ok = self.cli({"a.md": "x\n"})
         self.assertEqual(ok.returncode, 0, ok.stdout)

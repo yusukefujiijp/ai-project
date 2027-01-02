@@ -1,11 +1,11 @@
 ---
 title: "github-lane/ ── GitHub LANE の家（入口と憲章）"
-version: "v004"
+version: "v005"
 canonical_path: "ai/agents/muse/tower/lane/github-lane/README.md"
 role: "Entrance and charter of the GitHub LANE house — one document: the entrance guides, the charter section constitutes the lane (Standard 002)"
 status: "active / house built 2026-11-15 (charter and diagnosis first), entrance added the same day on YusukeJP's pointing-out; v002 absorbs the charter into this README under Standard 002 and the separate LANE.md was deleted"
 created: "2026-11-15"
-updated: "2026-12-30"
+updated: "2027-01-01"
 repository: "yusukefujiijp/ai-project"
 expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README"
 ---
@@ -42,6 +42,7 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README"
 - GitHub、とりわけ repo（yusukefujiijp/ai-project）の `ai/agents/muse` のフォルダ・ファイル構図構成を、俯瞰的・鳥瞰的に見渡し、エレガントに構造化する専門線である。
 - 担うのは木全体の健康である ── 住み分け、住所の設計、入口の整備、過積載や混在の検出。個別のファイルの中身の良し悪しではなく、**器**（置き場所と構図）を扱う。
 - メイン chat は TOWER であり、このレーンの状態を一行で把握する（CONTROL.md §3）。深い実務はここで行い、塔へは節目の一行と判断点だけを戻す。
+- **設計の persona（3つの facet）** ── このレーンは、家全体の design persona のもとで働く（原本は runtime 側の SOUL.md、repo 内の鏡は [runtime-mirror/soul-persona.md](../../../runtime-mirror/soul-persona.md) が所有する ── 本書は文面を複製せず、ポインタに留める）。3つの facet のうち、このレーンの本領は**情報アーキテクト**（場の設計 ── 置き場・所有・時間・入口）であり、**Graph Engineering の設計者**（流れの設計）が巡回と束の連なりを、**Software Engineering の天才**（作りの設計）が検査と命名の craft を担う。三輪は flow × place × craft であり、設計側の野心は検証側の謙虚さに触れない。
 
 ### 憲章2. 仕事の作法
 
@@ -94,5 +95,6 @@ expected_eof: "EOF::AI_MAMMOTH_GITHUB_LANE_README"
 - v002（2026-11-15）：仕様002により、憲章を本書へ内包し、LANE.md を廃止した。
 - v003（2026-12-29）：家の直下に置く文書の診断に使う仕様004を、中身・間取り・読み順に加えた。Codex Bot の下書き提案（マージは人間の判断待ち）
 - v004（2026-12-30）：憲章2に作法7「棚の入口は束の中で完結」を追加（Decision-github-20261227-1）。あわせて EOF を版なし形へ移行
+- v005（2027-01-01）：憲章1に、設計 persona（3つの facet）へのポインタを追加 ── facet の所在を家の憲章から辿れるようにした（文面の所有は runtime-mirror の鏡）
 
 EOF::AI_MAMMOTH_GITHUB_LANE_README

@@ -1,8 +1,11 @@
 import json
 import sys
 import unittest
-from importlib import import_module
+from importlib import import_module, util
+from io import StringIO
 from pathlib import Path
+from shutil import copy
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +23,57 @@ TYPE_SWAPS = (("records", "C1", "synthetic", True, 1), ("relations", "E1", "sche
 
 def row_by_id(bundle, group, identifier):
     return next(row for row in bundle[group] if row["id"] == identifier)
+
+
+class SQLiteObserver(unittest.TestCase):
+    def test_only_baseline_reads_the_swapped_fixture(self):
+        original = FIXTURE.read_bytes()
+        swapped, _ = observer.derive_swap(original)
+        runner = Path(run.__file__)
+        main = run.main
+
+        def check_reads():
+            self.assertEqual(FIXTURE.read_bytes(), original)
+            self.assertEqual(run.Path(runner).read_bytes(), runner.read_bytes())
+            return main()
+
+        with patch.object(run, "main", check_reads):
+            report = observer.observe(run, FIXTURE, swapped, "swapped")
+        self.assertIs(run.Path, Path)
+        self.assertEqual(report["sqlite_candidates"], observer.PREDICTED_SWAP)
+        edge = row_by_id(report["evidence_bundle"], "relations", "E3")
+        self.assertEqual(edge["source_ref"]["input_sha256"], observer.digest(swapped))
+
+    def test_observer_restores_path_and_stdout_on_input_error(self):
+        stdout = sys.stdout
+        with self.assertRaisesRegex(run.InputError, "EMPTY_JSONL_LINE"):
+            observer.observe(run, FIXTURE, b"\n", "invalid")
+        self.assertIs(run.Path, Path)
+        self.assertIs(sys.stdout, stdout)
+
+
+class SQLiteRecovery(unittest.TestCase):
+    def run_recovery(self):
+        with patch.object(sys, "argv", [recovery.__file__]), patch.object(sys, "dont_write_bytecode", True), \
+                patch.object(sys, "stdout", StringIO()) as output:
+            self.assertEqual(recovery.main(), 0)
+        self.assertEqual(json.loads(output.getvalue())["downstream"]["state"], "READY")
+
+    def test_loads_each_local_helper_once_per_invocation(self):
+        expected = [Path(module.__file__) for module in (evidence, snapshot, run, observer)]
+        for _ in range(2):
+            with patch.object(util, "spec_from_file_location", wraps=util.spec_from_file_location) as load:
+                self.run_recovery()
+            self.assertCountEqual([call.args[1] for call in load.call_args_list], expected)
+
+    def test_symlinked_evidence_keeps_recovery_on_its_own_fixture(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for source in (FIXTURE, recovery.__file__, snapshot.__file__, run.__file__, observer.__file__):
+                copy(source, root)
+            (root / Path(evidence.__file__).name).symlink_to(evidence.__file__)
+            with patch.object(recovery, "__file__", str(root / Path(recovery.__file__).name)):
+                self.run_recovery()
 
 
 class SQLiteEvidence(unittest.TestCase):

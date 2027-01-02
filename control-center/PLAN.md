@@ -7,7 +7,7 @@ status: "navigation-only"
 updated: "2026-10-06"
 canonical_target: "control-center/github/PLAN.md"
 change_record: "changes/STR-013-github-plan-and-archive-relocation.md"
-expected_eof: "EOF::AI_PROJECT_PLAN_RELOCATION_ROUTE::v001"
+expected_eof: "EOF::AI_PROJECT_PLAN_RELOCATION_ROUTE"
 ---
 
 # GitHub PLANの移設先
@@ -68,4 +68,4 @@ Humanの対象別整理方針に基づき、2026-10-06に本文をGitHub専門�
 
 [診断D08 → 現在の原本](github/PLAN.md#d08)
 
-EOF::AI_PROJECT_PLAN_RELOCATION_ROUTE::v001
+EOF::AI_PROJECT_PLAN_RELOCATION_ROUTE

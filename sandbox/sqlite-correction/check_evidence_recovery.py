@@ -68,12 +68,15 @@ def main():
              "check_evidence_snapshot.py")
     paths = {name: script.with_name(name) for name in names}
     originals = {name: path.read_bytes() for name, path in paths.items()}
-    spec = importlib.util.spec_from_file_location("recovery_snapshot_tools", paths["check_snapshot_version.py"])
-    snapshot = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(snapshot)
-    evidence = snapshot.load_module(paths["check_evidence_snapshot.py"], "recovery_evidence_tools")
+    spec = importlib.util.spec_from_file_location("recovery_evidence_tools", paths["check_evidence_snapshot.py"])
+    evidence = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(evidence)
+    snapshot, baseline = evidence.snapshot, evidence.baseline
+    # A symlinked evidence script can load helpers outside the paths hashed here.
+    if Path(snapshot.__file__) != paths["check_snapshot_version.py"] or Path(baseline.__file__) != paths["run.py"]:
+        snapshot = snapshot.load_module(paths["check_snapshot_version.py"], "recovery_snapshot_tools")
+        baseline = snapshot.load_module(paths["run.py"], "recovery_baseline")
     observer = snapshot.load_module(paths["check_relation_swap.py"], "recovery_observer")
-    baseline = snapshot.load_module(paths["run.py"], "recovery_baseline")
     digest, encode = observer.digest, evidence.canonical_json
     v1 = originals["fixture.jsonl"]
     require(digest(v1) == snapshot.V1_SHA256, "BASE_FIXTURE_CHANGED")
