@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 
@@ -38,6 +39,18 @@ def hub_rows(root: Path) -> list[str]:
     hub = (root / "skills/README.md").read_text(encoding="utf-8")
     section = hub.split("## 2. Available skills", 1)[1].split("\n## ", 1)[0]
     return [r for r in section.splitlines() if r.startswith("| ") and not r.startswith("| Skill |")]
+
+
+# Consume the label even if the target is missing. Every '[' inside it
+# would otherwise retry the same ']' (or search to the end of the row).
+HUB_LINK_CANDIDATE = re.compile(r"\[([^\]]*)(?:\]\(([^)\s#]+))?")
+
+
+def hub_links(row: str) -> Iterator[tuple[str, str]]:
+    for match in HUB_LINK_CANDIDATE.finditer(row):
+        link = match[2]
+        if link is not None:
+            yield match[1], link
 
 
 NEW_ROOT = ".agents/skills"
@@ -124,7 +137,7 @@ def violations(root: Path) -> set[tuple[str, str]]:
     indexed = set()
     for row in hub_rows(root):
         readmes, procedures = set(), set()
-        for label, link in re.findall(r"\[([^\]]*)\]\(([^)\s#]+)", row):
+        for label, link in hub_links(row):
             if not link.startswith(("http", "/")) and not (root / "skills" / link).exists():
                 found.add(("dead-link", link))
             # Only direct children of skills/ participate, never a separate Pilot.
@@ -142,8 +155,11 @@ def violations(root: Path) -> set[tuple[str, str]]:
             targets.extend(f"{name}/SKILL.md" for name in sorted(procedures))
             found.add(("row-mismatch", ", ".join(targets)))
 
+    old_names: set[str] = set()
     for skill_md in sorted((root / "skills").glob("*/SKILL.md")):
         name = skill_md.parent.name
+        if not name.startswith("_"):
+            old_names.add(name)
         if name not in indexed:
             found.add(("unindexed", name))
         head = front_matter(skill_md)
@@ -152,7 +168,6 @@ def violations(root: Path) -> set[tuple[str, str]]:
             found.add(("frontmatter", name))
         if not (skill_md.parent / "README.md").exists():
             found.add(("readme", name))
-    old_names = {m.parent.name for m in (root / "skills").glob("*/SKILL.md") if not m.parent.name.startswith("_")}
     return found | new_root_violations(root, old_names)
 
 

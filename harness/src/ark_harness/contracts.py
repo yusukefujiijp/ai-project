@@ -19,12 +19,26 @@ class Rule:
     path: bool = False
 
 
+_INVALID_PATH_CHAR = re.compile(r"[\\\x00-\x1f\x7f]")
+_INVALID_PATH_PARTS = frozenset(("", ".", ".."))
+_INVALID_PATH_MESSAGE = "path must be a canonical relative POSIX path"
+
+
 def repo_path(value: str) -> str:
+    if type(value) is str:
+        # Empty components also catch absolute paths and repeated or trailing slashes.
+        # Without those or "." there is nothing left for PurePosixPath to normalize.
+        if (value.startswith("/") or _INVALID_PATH_CHAR.search(value)
+                or not _INVALID_PATH_PARTS.isdisjoint(value.split("/"))):
+            raise ValueError(_INVALID_PATH_MESSAGE)
+        return value
+
+    # Preserve the original method calls and errors for subclasses and other inputs.
     if (not value or value.startswith("/") or "\\" in value
             or any(ord(c) < 32 or ord(c) == 127 for c in value)
             or any(part in ("", ".", "..") for part in value.split("/"))
             or str(PurePosixPath(value)) != value):
-        raise ValueError("path must be a canonical relative POSIX path")
+        raise ValueError(_INVALID_PATH_MESSAGE)
     return value
 
 
@@ -54,6 +68,9 @@ def json_loads(text: str):
 
 
 def _value(annotation, value):
+    # Exact types need no typing introspection. Annotated rules still run on the outer call.
+    if type(value) is annotation:
+        return value
     origin, args = get_origin(annotation), get_args(annotation)
     if origin is Annotated:
         value = _value(args[0], value)
@@ -90,9 +107,7 @@ def _value(annotation, value):
         if isinstance(value, annotation):
             return value
         return annotation.from_dict(value)
-    if type(value) is not annotation:
-        raise ValueError(f"expected {annotation.__name__}; coercion is disabled")
-    return value
+    raise ValueError(f"expected {annotation.__name__}; coercion is disabled")
 
 
 def _schema(annotation):

@@ -135,17 +135,52 @@ def required_checks(repo, base):
     return required
 
 
-def workflow_path(check, head, paths):
+def workflow_run_id(check):
+    if check["__typename"] == "StatusContext":
+        return None
     # gh pr view exposes the Actions run URL, not the workflow file path.
     match = re.fullmatch(rf"https://github\.com/{re.escape(REPO)}/actions/runs/(\d+)(?:/job/\d+)?",
                          check.get("detailsUrl") or "")
-    if not match:
+    return match[1] if match else None
+
+
+def listed_runs(head, missing):
+    if len(missing) < 2:
+        return {}
+    # Bound the response even when many other runs share this head.
+    per_page = min(100, len(missing))
+    try:
+        response = gh("api", f"repos/{REPO}/actions/runs?head_sha={head}&per_page={per_page}")
+    except (OSError, subprocess.CalledProcessError):
+        return {}  # Still require an exact lookup for every missing run.
+    runs = json.loads(response)["workflow_runs"]
+    if not isinstance(runs, list):
+        raise Skip("invalid_response")
+    listed = {}
+    for run in runs:
+        if type(run["id"]) is not int:
+            raise Skip("invalid_response")
+        run_id = str(run["id"])
+        if run_id in missing:
+            if run_id in listed:
+                raise Skip("ambiguous_checks")
+            listed[run_id] = run
+    return listed
+
+
+def workflow_path(run_id, head, paths, listed):
+    if not run_id:
         return ""  # External checks cannot satisfy an Actions requirement.
-    run_id = match[1]
     if run_id not in paths:
-        run = json.loads(gh("api", f"repos/{REPO}/actions/runs/{run_id}"))
+        run = listed.get(run_id)
+        if run is None:  # A recent run may be missing or on another page.
+            run = json.loads(gh("api", f"repos/{REPO}/actions/runs/{run_id}"))
+            if type(run["id"]) is not int or str(run["id"]) != run_id:
+                raise Skip("invalid_response")
         if run["head_sha"] != head:
             raise Skip("head_mismatch")
+        if not isinstance(run["path"], str) or not run["path"].strip():
+            raise Skip("invalid_response")
         paths[run_id] = run["path"]
     return paths[run_id]
 
@@ -154,14 +189,17 @@ def checks_passed(checks, required, record, paths):
     successful = set()
     pending = set()
     seen = set()
-    for check in checks:
+    rollup = [(check, workflow_run_id(check)) for check in checks]
+    missing = {run_id for _, run_id in rollup if run_id and run_id not in paths}
+    listed = listed_runs(record["head"], missing)
+    for check, run_id in rollup:
         if check["__typename"] == "StatusContext":
             if check["state"] in ("ERROR", "FAILURE"):
                 raise Skip("check_failed")
             if check["state"] != "SUCCESS":
                 pending.add(("StatusContext", check.get("context", "")))
             continue
-        path = workflow_path(check, record["head"], paths)
+        path = workflow_path(run_id, record["head"], paths, listed)
         pair = (path, check["name"])
         if path and pair in seen:
             raise Skip("ambiguous_checks")
@@ -225,10 +263,16 @@ def process(args, record):
     head = record["initial_head"] = initial["headRefOid"]
     if not head.startswith(record["approved_sha"].lower()):
         raise Skip("head_mismatch")
+    # A retry of a gh_error must not continue if the head moved since the first try.
+    if "retry_head" in record and head != record["retry_head"]:
+        raise Skip("head_mismatch")
     if initial["mergeable"] == "CONFLICTING":
         raise Skip("conflict")
     before = pr("diff", "--color=never")
     record["diff_sha256"] = hashlib.sha256(before).hexdigest()
+    # Same approval, but the diff must still be the one seen before the gh_error.
+    if "retry_diff" in record and record["diff_sha256"] != record["retry_diff"]:
+        raise Skip("diff_changed")
 
     # BEHIND in mergeStateStatus depends on branch protection. Compare commits directly.
     comparison = json.loads(gh("api", f"{api}/compare/{base}...{head}?per_page=1"))
@@ -352,6 +396,31 @@ def process(args, record):
                 record.update(draft_restored=True, merged=False)
 
 
+def unchanged_before_writes(args, record):
+    """True only while this PR has not started a branch update, ready, or merge.
+
+    Origin: #294 on 2026-12-31. The first run hit gh_error and skipped without
+    changing anything, and it was rerun by hand. Card t662s3509.
+    """
+    if "branch_updated" in record or "merge" in record["actions"]:
+        return False
+    if args.apply and ("update-branch" in record["actions"] or "ready" in record["actions"]):
+        return False
+    return True
+
+
+def reset_for_retry(record):
+    """Keep the same approval and the snapshot taken before the gh_error."""
+    snapshot = {}
+    if "initial_head" in record:
+        snapshot["retry_head"] = record["initial_head"]
+    if "diff_sha256" in record:
+        snapshot["retry_diff"] = record["diff_sha256"]
+    kept = {key: record[key] for key in ("number", "approved_sha", "card_id", "approved_time")}
+    record.clear()
+    record.update(kept, actions=[], gh_error_retried=True, **snapshot)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--approved", required=True, type=approvals, action="append")
@@ -377,15 +446,27 @@ def main(argv=None):
     save()
     merged, skipped, planned, verification_failed = [], [], [], []
     for record in args.approved[0]:
-        try:
-            process(args, record)
-        except Skip as exc:
-            record.update(status="skipped", reason=str(exc))
-        except (OSError, subprocess.SubprocessError):
-            reason = "merge_unconfirmed" if "merge" in record["actions"] else "gh_error"
-            record.update(status="skipped", reason=reason)
-        except (ValueError, TypeError, KeyError, AttributeError):
-            record.update(status="skipped", reason="invalid_response")
+        retried = False
+        while True:
+            try:
+                process(args, record)
+                break
+            except Skip as exc:
+                record.update(status="skipped", reason=str(exc))
+                break
+            except (OSError, subprocess.SubprocessError):
+                reason = "merge_unconfirmed" if "merge" in record["actions"] else "gh_error"
+                # Retry once, with the same approval, only if nothing was changed yet.
+                if (reason == "gh_error" and not retried
+                        and unchanged_before_writes(args, record)):
+                    retried = True
+                    reset_for_retry(record)
+                    continue
+                record.update(status="skipped", reason=reason)
+                break
+            except (ValueError, TypeError, KeyError, AttributeError):
+                record.update(status="skipped", reason="invalid_response")
+                break
         if record["status"] == "skipped" and (
                 record.get("branch_updated") == "unknown"
                 or record.get("branch_updated") is True

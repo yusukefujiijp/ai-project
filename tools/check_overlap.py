@@ -8,6 +8,7 @@ Set GH_TOKEN or GITHUB_TOKEN with pull request read access in CI.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
@@ -16,17 +17,21 @@ import subprocess
 import sys
 
 REPO = "yusukefujiijp/ai-project"
+INLINE_FILE_LIMIT = 20
 OPEN_PRS = """
 query($owner: String!, $repo: String!, $endCursor: String) {
   repository(owner: $owner, name: $repo) {
     pullRequests(states: [OPEN], first: 100, after: $endCursor) {
       totalCount
       pageInfo { hasNextPage endCursor }
-      nodes { number createdAt isDraft changedFiles }
+      nodes {
+        number createdAt isDraft changedFiles
+        files(first: %d) { totalCount nodes { path changeType } }
+      }
     }
   }
 }
-"""
+""" % INLINE_FILE_LIMIT
 
 
 @dataclass(frozen=True)
@@ -35,6 +40,7 @@ class PullRequest:
     created: datetime
     draft: bool
     changed_files: int
+    paths: frozenset[str] | None = None
 
 
 def is_append_only(path: str) -> bool:
@@ -51,6 +57,25 @@ def pages(*args: str) -> list:
     if not isinstance(result, list) or not result:
         raise ValueError("missing GitHub API pages")
     return result
+
+
+def inline_paths(files: object, changed: int) -> frozenset[str] | None:
+    # GraphQL omits the old name of a rename. Fetch the full REST list for
+    # those PRs and whenever the nested file list cannot prove completeness.
+    if not isinstance(files, dict) or changed > INLINE_FILE_LIMIT:
+        return None
+    total, nodes = files.get("totalCount"), files.get("nodes")
+    if type(total) is not int or total != changed or not isinstance(nodes, list) or len(nodes) != changed:
+        return None
+    paths = set()
+    for item in nodes:
+        if not isinstance(item, dict) or item.get("changeType") not in ("ADDED", "DELETED", "MODIFIED"):
+            return None
+        path = item.get("path")
+        if not isinstance(path, str) or not path or path in paths:
+            return None
+        paths.add(path)
+    return frozenset(paths)
 
 
 def open_prs() -> dict[int, PullRequest]:
@@ -77,13 +102,16 @@ def open_prs() -> dict[int, PullRequest]:
             if (created.tzinfo is None or type(number) is not int or number <= 0 or number in prs
                     or type(draft) is not bool or type(changed) is not int or changed < 0):
                 raise ValueError("invalid or duplicate open PR")
-            prs[number] = PullRequest(number, created, draft, changed)
+            prs[number] = PullRequest(number, created, draft, changed, inline_paths(node.get("files"), changed))
     if len(prs) != total:
         raise ValueError("incomplete open PR list")
     return prs
 
 
 def changed_paths(pr: PullRequest) -> set[str]:
+    if pr.paths is not None:
+        return set(pr.paths)
+
     # Count file records before including both sides of a rename. The REST
     # endpoint can stop at its file limit even when pagination succeeds.
     filenames = set()
@@ -118,8 +146,6 @@ def repo_path(value: str) -> str:
 
 def check(files: list[str], number: int | None) -> int:
     prs = open_prs()
-    # Only --files accepts folders. The slash keeps docs from matching docs-old.
-    prefixes = tuple("" if path == "." else path + "/" for path in files)
     if number is not None:
         if number not in prs:
             raise ValueError(f"#{number} is missing from open PRs")
@@ -129,6 +155,14 @@ def check(files: list[str], number: int | None) -> int:
     else:
         paths = set(files)
         candidates = list(prs.values())
+        # For a short list, startswith is faster than a binary search.
+        prefixes = ("",) if "." in paths else tuple(path + "/" for path in files)
+        roots = []
+        if len(prefixes) > 64:
+            # Drop nested folders so only the last prefix <= a Git path can match.
+            for prefix in sorted(prefixes):
+                if not roots or not prefix.startswith(roots[-1]):
+                    roots.append(prefix)
 
     now = datetime.now(timezone.utc)
     failed = False
@@ -136,8 +170,15 @@ def check(files: list[str], number: int | None) -> int:
         state = "draft" if pr.draft else "ready"
         days = (now - pr.created).days
         for path in sorted(changed_paths(pr)):
-            if path not in paths and not path.startswith(prefixes):
-                continue
+            if path not in paths:
+                if number is not None:
+                    continue
+                if roots:
+                    index = bisect_right(roots, path)
+                    if not index or not path.startswith(roots[index - 1]):
+                        continue
+                elif not path.startswith(prefixes):
+                    continue
             warning = is_append_only(path)
             if not warning:
                 failed = True
