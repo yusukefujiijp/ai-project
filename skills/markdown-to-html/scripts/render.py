@@ -351,7 +351,20 @@ def main():
     show_toc = len(toc_headings) > 1 or bool(notes)
     rail = '<aside class="rail"><details class="toc" id="mdhtml-toc" open><summary>この文書の目次</summary><nav aria-label="文書内目次">' + toc + '</nav></details></aside>' if show_toc else ''
     layout_class = 'layout' if show_toc else 'layout no-toc'
-    output_html = '<!doctype html><html lang="' + esc(args.lang) + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="' + esc(csp) + '"><meta name="referrer" content="no-referrer"><title>' + esc(title) + '</title><style>' + css + '</style></head><body><a class="skip" href="#mdhtml-content">本文へ移動</a><div class="' + layout_class + '">' + rail + '<main class="paper" id="mdhtml-content"><article>' + body + '</article>' + info + '</main></div>' + script + '<script>' + reader_js + '</script>' + font_license + '</body></html>'
+    # Join once to avoid repeatedly copying the body with its embedded images.
+    output_html = ''.join((
+        '<!doctype html><html lang="', esc(args.lang), '"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<meta http-equiv="Content-Security-Policy" content="', esc(csp), '">',
+        '<meta name="referrer" content="no-referrer"><title>', esc(title), '</title>',
+        '<style>', css, '</style></head><body>',
+        '<a class="skip" href="#mdhtml-content">本文へ移動</a>',
+        '<div class="', layout_class, '">', rail,
+        '<main class="paper" id="mdhtml-content"><article>', body, '</article>',
+        info, '</main></div>', script, '<script>', reader_js, '</script>',
+        font_license, '</body></html>',
+    ))
+    del body  # Release the original before encoding the full document as UTF-8.
     validate_destinations(parser, output, report_path, inputs)
     output.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)

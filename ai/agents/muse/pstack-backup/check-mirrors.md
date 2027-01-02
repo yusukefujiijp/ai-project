@@ -1,11 +1,11 @@
 ---
 title: check_mirrors.py の鏡
-version: v013
+version: v014
 canonical_path: ai/agents/muse/pstack-backup/check-mirrors.md
 role: ローカル原本 ~/workspace/pstack-port/check_mirrors.py の鏡（鏡の新鮮度チェッカー本体）
 status: backup-mirror
 created: 2026-12-03
-updated: 2026-12-26
+updated: 2027-01-02
 repository: yusukefujiijp/ai-project
 expected_eof: "EOF::PSTACK_BACKUP_CHECK_MIRRORS"
 ---
@@ -214,12 +214,27 @@ def report(kind, label, detail=''):
     counts[kind] += 1
     print(f"{kind} {label}" + (f" ({detail})" if detail else ""))
 
+_prefetch_cache = {}
+
 def fetch(name, base=None):
     """Return (status, text): 'ok', 'missing' (404), or 'unknown'.
 
     A curl that cannot even be started (missing binary, broken PATH)
     is 'unknown', never a traceback: the RESULT line prints.
+
+    Trial change (grok5-perf trial, 2027-01-02): fetch consults a
+    per-run prefetch cache first. The cache is filled once, inside
+    this process, by prefetch_all() before the checks run, and dies
+    with the process — nothing is carried across runs, so freshness
+    semantics are unchanged (gate G3 probes exactly this). A name not
+    in the cache falls through to the original fetch, unchanged.
     """
+    key = (name, base if base is not None else RAW)
+    if key in _prefetch_cache:
+        return _prefetch_cache[key]
+    return _fetch_uncached(name, base)
+
+def _fetch_uncached(name, base=None):
     if base is None:
         base = RAW
     try:
@@ -848,7 +863,84 @@ def check_coverage(checked_names):
               f"{len(registered)} registered)")
         counts['MATCH'] += 1
 
+def prefetch_all():
+    """Fetch every document the checks will need, in one batch.
+
+    Root cause of the original runtime (profiled 2027-01-02): 42
+    independent fetches ran strictly serially, each paying a full
+    connection setup (~0.21s average), for 8.71s of the ~11.3s run,
+    while the comparison work itself is 0.05s. The fetches have no
+    order dependence — only the REPORT lines do, and those still
+    print in main()'s original order — so all fetches happen up
+    front in a single batched curl process (see _fetch_batch) and
+    the checks consume the results in the original sequence.
+    """
+    jobs = {(name, RAW) for _, _, name in pairs}
+    jobs |= {(name, RAW) for name in (
+        'renderer-smoke.md', 'bundle-lint.md', 'check-mirrors.md',
+        'watch-cron.md', 'skill-lint.md', 'eval-scan.md',
+        'reply-lint.md', 'proc-check.md', 'rule-table.md', 'README.md')}
+    jobs |= {(name, RAW_RUNTIME) for name in (
+        'agents-conventions.md', 'proactive-practices.md',
+        'soul-persona.md', 'README.md')}
+    _prefetch_cache.update(_fetch_batch(sorted(jobs)))
+
+def _fetch_batch(jobs):
+    """Fetch every (name, base) job in ONE curl process, in parallel.
+
+    Iteration 3 of the trial (each iteration measured; slower ones
+    were discarded): threaded per-file curls stall near 1.8s because
+    parallel connection setups inflate each other's latency, and a
+    serial single-curl batch measured SLOWER (2.9s median — one slow
+    transfer blocks the queue). One curl process with --parallel
+    reuses warm connections across transfers AND overlaps them.
+    Each body goes to its own file (-o per URL, assigned by job
+    order, so bodies can never interleave or be misattributed);
+    each transfer's HTTP status arrives in the write-out marker
+    keyed by the URL it belongs to, so completion order does not
+    matter. The three-state classification (ok / missing / unknown
+    by status) is exactly the original fetch's, per file; a curl
+    that cannot start makes every job 'unknown', as the original
+    made each fetch 'unknown'; a job whose marker never arrives is
+    'unknown' too — loud, never a silent wrong body.
+    """
+    import tempfile
+    unknown = {k: ('unknown', None) for k in jobs}
+    with tempfile.TemporaryDirectory() as td:
+        cmd = ['curl', '-sL', '--parallel', '--parallel-max', '12',
+               '-w', '\n@@CM@@%{url}@@%{http_code}@@\n']
+        files = {}
+        for i, (name, base) in enumerate(jobs):
+            fp = os.path.join(td, str(i))
+            files[base + name] = ((name, base), fp)
+            cmd += ['-o', fp, base + name]
+        try:
+            r = subprocess.run(cmd, capture_output=True)
+        except OSError:
+            return unknown
+        codes = {}
+        for m in re.finditer(r'@@CM@@(.*?)@@(\d{3})@@',
+                             r.stdout.decode('utf-8', 'replace')):
+            codes[m.group(1)] = m.group(2)
+        results = {}
+        for url, (key, fp) in files.items():
+            code = codes.get(url)
+            if code == '200':
+                try:
+                    body = pathlib.Path(fp).read_bytes().decode(
+                        'utf-8', 'replace')
+                except OSError:
+                    results[key] = ('unknown', None)
+                    continue
+                results[key] = ('ok', body)
+            elif code == '404':
+                results[key] = ('missing', None)
+            else:
+                results[key] = ('unknown', None)
+        return results
+
 def main():
+    prefetch_all()
     for label, local_path, mirror_name in pairs:
         check_pair(label, local_path, mirror_name)
     check_fence('renderer-smoke', HOME/"workspace/tools/renderer_smoke.py",

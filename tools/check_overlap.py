@@ -8,6 +8,7 @@ Set GH_TOKEN or GITHUB_TOKEN with pull request read access in CI.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
@@ -145,8 +146,6 @@ def repo_path(value: str) -> str:
 
 def check(files: list[str], number: int | None) -> int:
     prs = open_prs()
-    # Only --files accepts folders. The slash keeps docs from matching docs-old.
-    prefixes = tuple("" if path == "." else path + "/" for path in files)
     if number is not None:
         if number not in prs:
             raise ValueError(f"#{number} is missing from open PRs")
@@ -156,6 +155,14 @@ def check(files: list[str], number: int | None) -> int:
     else:
         paths = set(files)
         candidates = list(prs.values())
+        # For a short list, startswith is faster than a binary search.
+        prefixes = ("",) if "." in paths else tuple(path + "/" for path in files)
+        roots = []
+        if len(prefixes) > 64:
+            # Drop nested folders so only the last prefix <= a Git path can match.
+            for prefix in sorted(prefixes):
+                if not roots or not prefix.startswith(roots[-1]):
+                    roots.append(prefix)
 
     now = datetime.now(timezone.utc)
     failed = False
@@ -163,8 +170,15 @@ def check(files: list[str], number: int | None) -> int:
         state = "draft" if pr.draft else "ready"
         days = (now - pr.created).days
         for path in sorted(changed_paths(pr)):
-            if path not in paths and not path.startswith(prefixes):
-                continue
+            if path not in paths:
+                if number is not None:
+                    continue
+                if roots:
+                    index = bisect_right(roots, path)
+                    if not index or not path.startswith(roots[index - 1]):
+                        continue
+                elif not path.startswith(prefixes):
+                    continue
             warning = is_append_only(path)
             if not warning:
                 failed = True

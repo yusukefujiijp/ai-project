@@ -383,6 +383,22 @@ flowchart TD
         self.assertTrue(any('no rendering bundle' in w for w in report['warnings']))
         self.assertTrue(any('Unresolved local image' in w for w in report['warnings']))
 
+    def test_page_assembly_with_mermaid_bundle_and_license(self):
+        bundle = self.root / 'diagram.js'
+        bundle.write_text('/* diagram */', encoding='utf-8')
+        license_path = self.root / 'license.txt'
+        license_path.write_text('Notice <A & B>', encoding='utf-8')
+        self.source.write_text('本文 📖\n\n```mermaid\nflowchart TD\n  A --> B\n```\n', encoding='utf-8')
+        result = self.render('--title', '図 <A & B>', '--mermaid-js', bundle,
+                             '--mermaid-license', license_path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        html = self.output.read_text(encoding='utf-8')
+        self.assertIn('<title>図 &lt;A &amp; B&gt;</title>', html)
+        self.assertIn('<article><p>本文 📖</p>', html)
+        self.assertIn('</article><template id="mdhtml-mermaid-license">Notice &lt;A &amp; B&gt;'
+                      '</template></main></div><script>/* diagram */</script><script>', html)
+        self.assertTrue(html.endswith('</script></body></html>'))
+
     def test_report_in_separate_directory(self):
         report = self.root / 'diagnostics' / 'result.json'
         result = self.render('--report', report)

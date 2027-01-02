@@ -86,6 +86,26 @@ class OverlapTests(unittest.TestCase):
                                 [files("docs/sub/a.md", "docs-old/a.md", "tools/x.py")])
         self.assertEqual(result, (1, ["#7｜ready｜29日｜docs/sub/a.md", "#7｜ready｜29日｜tools/x.py"]))
 
+    def test_folder_matching_preserves_literal_git_paths_for_short_and_long_lists(self):
+        prs = [page(inline_pr(7, "docs/sub", "docs/sub/", "docs/sub//a", "docs/sub/deep/x",
+                             "docs/sub/z", "docs/sub-old/y",
+                             "./docs/sub/z", "docs//sub/z", "docs/./sub/z", "docs/submarine"))]
+        for count in (0, 256):
+            with self.subTest(count=count):
+                extra = [f"other/{i}" for i in range(count)]
+                args = ["--files", *extra, "./docs/sub/", "docs/sub", "docs/sub/deep"]
+                self.assertEqual(self.run_check(args, prs), (1, [
+                    "#7｜ready｜29日｜docs/sub", "#7｜ready｜29日｜docs/sub/",
+                    "#7｜ready｜29日｜docs/sub//a", "#7｜ready｜29日｜docs/sub/deep/x",
+                    "#7｜ready｜29日｜docs/sub/z"]))
+
+    def test_dot_in_long_list_includes_both_sides_of_rename_and_warnings(self):
+        args = ["--files", *(f"other/{i}" for i in range(256)), "."]
+        prs = [page(pr(9, day=2), inline_pr(7, LESSONS, draft=True))]
+        renamed = dict(status="renamed", filename="new/a", previous_filename="old/b")
+        self.assertEqual(self.run_check(args, prs, [[renamed]]), (1, [
+            f"WARN #7｜draft｜29日｜{LESSONS}", "#9｜ready｜28日｜new/a", "#9｜ready｜28日｜old/b"]))
+
     def test_earlier_pr_ignores_self_later_and_equal_times(self):
         result = self.run_check(["--pr", "7"], [page(pr(3, 2), pr(7), pr(5))], [files("a.md")])
         self.assertEqual(result, (0, []))
