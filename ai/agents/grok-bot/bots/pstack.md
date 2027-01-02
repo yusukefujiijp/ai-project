@@ -38,7 +38,7 @@ expected_eof: "EOF::ARK_GROK_BOT_PSTACK"
 4. 資料を `/workspace/crew-logs/lens/YYYYMMDD-題名.md` に保存する（上書きしない）。
 5. Chief Bot へ1行で送る。
 
-- 試行の物差し（1/8 に Chief へ判断表の形で渡す）：①研究した件数 ②案のうち本人が Yes した数 ③持ち込まれてから Chief へ返すまでの時間 ④使用量。
+- 試行の物差し（1/8 に Chief へ判断表の形で渡す）：①研究した件数 ②案のうち本人が Yes した数 ③持ち込まれてから Chief へ返すまでの時間 ④使用量。（2027-01-02、カード t703s3727）
 - 使用量：新しい研究を始めずに止める基準は、正本 [thresholds.md](../thresholds.md) に従う。
 
 ## 出どころ
