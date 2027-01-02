@@ -1,7 +1,7 @@
 ---
 title: "Harvest Bot"
 canonical_path: "ai/agents/grok-bot/bots/harvest.md"
-version: "v006"
+version: "v007"
 created: "2026-12-25"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
@@ -19,6 +19,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 - 使用済み 70〜94%：軽メニュー1本
 - 使用済み 70% 未満：中〜重メニュー1〜2本
 - 常に 95% 手前で停止し、追加課金枠は踏まない
+- 正本は [thresholds.md](../thresholds.md)
 
 ## 第1段階の初期待機メニュー（完全読み取り専用）
 
@@ -61,5 +62,7 @@ expected_eof: "EOF::ARK_GROK_BOT_HARVEST"
 改訂 v005（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にし、軽メニューの区分を 70〜94% に広げた（Decision-kaizen-20261230-2、カード t85s342）。
 
 改訂 v006（2027-01-02）: 本人カード t697s3699 により、待機メニューに③「pstack（@poteto）の更新を確かめ、Ark に合う新しいスキルや原則があれば Chief へ1行で知らせる」を足した。
+
+改訂 v007（2027-01-02）: カード t737s3901 により、使用量の基準の近くに、正本が [thresholds.md](../thresholds.md) であることを1行足した。数字は変えていない。
 
 EOF::ARK_GROK_BOT_HARVEST
