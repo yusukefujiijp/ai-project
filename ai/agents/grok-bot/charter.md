@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v008"
+version: "v009"
 created: "2026-12-01"
-updated: "2026-12-30"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v008"
+updated: "2027-01-02"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v009"
 ---
 
 # Ark Project 憲章
@@ -50,6 +50,10 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 
 ## Botの増やし方
 公式Botは厳選し、文脈を練って練って練り上げてから作る。使い捨ての実験は気軽でよいが、合わなければ消す。
+
+## 退役
+
+- 休止・削除の前に、その Bot の記憶にある決まりを repo へ回収する。
 
 ## ブレインダンプ
 対話では、全員ができる限り多くの意見・気づき・心配・改善案を遠慮なく出す。粗い案も歓迎。自由度と創発性を重んじる。その中から良いものを具体的な改善案にまとめる。
@@ -156,5 +160,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2026-12-30：Crew Bot を名簿に追加し、振り分けの方向を「体制」に書いた。
 - 2026-12-30：PR レビューと承認済み一覧のマージ、止まった PR の手作業と例外の担当をそろえた（本人カード t594s3143、19:47 JST）。
 - 2026-12-30：Engineering Lead Bot を名簿に追加し、振り分けの条件を「体制」に書いた（本人 t130u・Chief t638s3320）。
+- 2027-01-02：「退役」の節を新しく作り、休止・削除の前に Bot の記憶にある決まりを repo へ回収する、と書いた（本人カード t680s3591）。
 
-EOF::ARK_GROK_BOT_CHARTER::v008
+EOF::ARK_GROK_BOT_CHARTER::v009
