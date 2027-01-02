@@ -1,9 +1,9 @@
 ---
 title: "Crew Bot の控え — 働き方の決まり"
 canonical_path: "ai/agents/grok-bot/crew/rules.md"
-version: "v007"
+version: "v008"
 created: "2026-12-30"
-updated: "2026-12-30"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CREW_RULES"
 ---
 
@@ -54,6 +54,7 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 ## 仕分けの決まり
 
 - 正本は [bots/crew.md](../bots/crew.md#仕分けの決まり)。ここはその控え
+- 働き手を起動する前に、必ず box の `/workspace/codex-bot/crew_pick.py --card <カードID>`（Web・コネクタ・判断・本人の名指しが要るときは `--need web|connector|judgment|user-named` を付ける）を呼び、その答え（codex か grok）に従う。理由と読んだ値は crew_pick.py が台帳 `/workspace/crew-logs/ledger.json` の `crew_pick_log` に書く（根拠：カード t594s3143・t758s4007）
 - 臨時の働き手（`executor`）の既定は `codex`（box の `/workspace/codex-bot/runner.py`）
 - Grok を使うのは、Web が必要で Codex の検索では足りないとき、接続先（コネクタ）を操作するとき、判断が要るとき、Codex の `used_percent` が 80% 以上のときだけ。runner が使用中でも Grok には回さない
 - Grok ではサブエージェントかブラウザ係（同時に1つだけ）で片付ける
@@ -78,6 +79,8 @@ CREW-FAIL｜カードID｜止まった所（1行）｜次の一手の候補
 - マージ、下書き PR をレビュー待ちに上げること、`main` への直接 push
 - 定時の整理整頓パトロール（Codex Bot）、緊急会議の記録（Scribe Bot）、運用監査（Kaizen Bot）
 - 外部への送信や公開、購入。他の Bot への変更依頼
+
+改訂 v008（2027-01-02）: 正本 bots/crew.md に合わせ、働き手の起動前に crew_pick.py を呼ぶ1行を控えに足した（本人カード t758s4007、根拠 t594s3143）。
 
 改訂 v007（2026-12-30）: Grok 側の使用量ブレーキを 90% から 95% にした（Decision-kaizen-20261230-2、カード t85s342）。
 
