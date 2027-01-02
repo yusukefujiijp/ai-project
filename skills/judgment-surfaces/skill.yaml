@@ -1,0 +1,5 @@
+name: judgment-surfaces
+title: "判断の表面"
+description: "判断を求める提示（判断表・タップカード・Feedback依頼・渡し物）の形を揃える。表とカードの形、推薦度と3要素、完成条件チェック、例外の登録規律。"
+category: Work and knowledge
+include_in_prompt: false
