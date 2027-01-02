@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_json
@@ -119,6 +120,41 @@ class RecallSources(unittest.TestCase):
         self.record["nodes"].append({"id": "n1"})
         self.save()
         self.assertIn("duplicate id", recall.check(self.root)[0][0])
+
+    def test_bad_record_is_read_once_per_check_and_reported_at_each_reference(self):
+        self.item["episode_overrides"] = [{"source_refs": [self.ref]}]
+        self.item["corrections"] = [{"source_refs": [self.ref]}]
+        self.save()
+        truncated = json.dumps(self.record)[:-1]
+        with self.assertRaises(json.JSONDecodeError) as invalid:
+            json.loads(truncated)
+        cases = (
+            (truncated, str(invalid.exception)),
+            ('{"id": 1, "id": 2}', "duplicate key 'id'"),
+            ('{"source_context": {"canonical_path": "other.json"}}',
+             "path differs from source_context.canonical_path"),
+        )
+        for content, message in cases:
+            with self.subTest(message=message):
+                self.source.write_text(content, encoding="utf-8")
+                with patch.object(recall, "read_object", wraps=recall.read_object) as read:
+                    errors, reviews = recall.check(self.root)
+                self.assertEqual([call.args[1] for call in read.call_args_list], [recall.ITEMS, "record.json"])
+                self.assertEqual(errors, [
+                    f"{recall.ITEMS}: example{owner}.source_refs[0] -> record.json: {message}"
+                    for owner in ("", ".episode_overrides[0]", ".corrections[0]")
+                ])
+                self.assertEqual(reviews, [])
+                self.save()
+                self.assertEqual(recall.check(self.root), ([], []))
+
+    def test_later_reference_retries_after_io_error(self):
+        self.item["source_refs"].append(self.ref | {"reviewed_revision": 1})
+        with patch.object(recall, "read_object", side_effect=[self.portal, OSError("busy"), self.record]):
+            errors, reviews = recall.check(self.root)
+        prefix = f"{recall.ITEMS}: example.source_refs"
+        self.assertEqual(errors, [f"{prefix}[0] -> record.json: busy"])
+        self.assertEqual(reviews, [f"{prefix}[1] -> record.json: reviewed_revision 1 -> revision 2"])
 
     def test_nested_references_and_later_refs_are_checked_independently(self):
         self.item["episode_overrides"] = [{"source_refs": [self.ref | {"node_ids": ["bad"]}]}]

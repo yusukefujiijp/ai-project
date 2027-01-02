@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import mimetypes
+import os
 import re
 import shutil
 import subprocess
@@ -147,6 +148,8 @@ def main():
         parser.error('--mermaid-js requires --mermaid-license so the distribution notice is preserved.')
     root = (args.asset_root or source.parent).resolve()
     warnings, network_images, headings, notes, note_ids, refs = [], [], [], [], {}, Counter()
+    image_urls = {}
+    image_prefix = 'mdhtml-image-' + os.urandom(16).hex() + '-'
     stats, used_ids, fragment_ids = Counter(), set(), {}
     front = re.match(r'\A---\r?\n(.*?)\r?\n(?:---|\.\.\.)\s*(?:\r?\n|$)', text, re.S)
     metadata_text = front.group(1) if front else ''
@@ -243,7 +246,11 @@ def main():
                     image_data = asset.read_bytes()
                     if len(image_data) > 16 * 1024 * 1024:
                         raise ValueError('Image exceeds 16 MiB')
-                    node['c'][2][0] = 'data:' + mime + ';base64,' + base64.b64encode(image_data).decode('ascii')
+                    # Keep large data URLs out of Pandoc's JSON input. A per-render
+                    # random prefix prevents collisions with document text and links.
+                    marker = image_prefix + str(len(image_urls))
+                    image_urls[marker] = 'data:' + mime + ';base64,' + base64.b64encode(image_data).decode('ascii')
+                    node['c'][2][0] = marker
                     stats['embedded_images'] += 1
                 except (OSError, ValueError) as err:
                     warnings.append('Unresolved local image: ' + url + ' (' + str(err) + ')')
@@ -297,6 +304,11 @@ def main():
     reconnect_fragments(blocks)
     render_ast = {'pandoc-api-version': ast['pandoc-api-version'], 'meta': {}, 'blocks': blocks}
     body = run_pandoc(['-f', 'json', '-t', 'html5', '--mathml', '--wrap=none'], json.dumps(render_ast))
+    if image_urls:
+        # Expand only markers emitted by the writer. Images inside alt text
+        # may be omitted, so their positions cannot be used for matching.
+        body = re.sub(re.escape(image_prefix) + r'[0-9]+', lambda match: image_urls[match[0]], body)
+        image_urls.clear()
     title = args.title or plain(ast['meta'].get('title', {})) or (headings[0][2] if headings else source.stem)
     toc_headings = [heading for heading in headings if heading[0] <= 2]
     if (toc_headings and toc_headings[0][0] == 1
@@ -339,7 +351,20 @@ def main():
     show_toc = len(toc_headings) > 1 or bool(notes)
     rail = '<aside class="rail"><details class="toc" id="mdhtml-toc" open><summary>この文書の目次</summary><nav aria-label="文書内目次">' + toc + '</nav></details></aside>' if show_toc else ''
     layout_class = 'layout' if show_toc else 'layout no-toc'
-    output_html = '<!doctype html><html lang="' + esc(args.lang) + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="' + esc(csp) + '"><meta name="referrer" content="no-referrer"><title>' + esc(title) + '</title><style>' + css + '</style></head><body><a class="skip" href="#mdhtml-content">本文へ移動</a><div class="' + layout_class + '">' + rail + '<main class="paper" id="mdhtml-content"><article>' + body + '</article>' + info + '</main></div>' + script + '<script>' + reader_js + '</script>' + font_license + '</body></html>'
+    # Join once to avoid repeatedly copying the body with its embedded images.
+    output_html = ''.join((
+        '<!doctype html><html lang="', esc(args.lang), '"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<meta http-equiv="Content-Security-Policy" content="', esc(csp), '">',
+        '<meta name="referrer" content="no-referrer"><title>', esc(title), '</title>',
+        '<style>', css, '</style></head><body>',
+        '<a class="skip" href="#mdhtml-content">本文へ移動</a>',
+        '<div class="', layout_class, '">', rail,
+        '<main class="paper" id="mdhtml-content"><article>', body, '</article>',
+        info, '</main></div>', script, '<script>', reader_js, '</script>',
+        font_license, '</body></html>',
+    ))
+    del body  # Release the original before encoding the full document as UTF-8.
     validate_destinations(parser, output, report_path, inputs)
     output.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)

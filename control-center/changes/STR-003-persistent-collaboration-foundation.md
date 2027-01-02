@@ -11,7 +11,7 @@ record_date: "2026-10-01"
 date_scope: "Asia/Tokyo; corresponding UTC date 2026-09-30"
 base_commit: "d574927dd1671e2acec20e1a6c17f569ae23322f"
 base_tree: "03744c2a65bc460c861aa4f25cbdb91bd4dcac9d"
-expected_eof: "EOF::AI_PROJECT_STRUCTURAL_CHANGE_STR_003::v001"
+expected_eof: "EOF::AI_PROJECT_STRUCTURAL_CHANGE_STR_003"
 ---
 
 # STR-003 — 継続的Human-AI協働への基盤版移行
@@ -152,4 +152,4 @@ DomainのHistorical節内にも旧Ark23のCurrent表現が残るという任意�
 
 実利用で誤Routing、早期終了、権限誤読、意味損失が見つかれば、期待と結果・Source・Correctionから影響範囲を修正する。方法の改善と恒久改訂を区別し、禁止規則の追加だけを解決にしない。復元は基点との対象差分を使い、後続Human・他AI変更を保つ。main全体を過去へresetしない。
 
-EOF::AI_PROJECT_STRUCTURAL_CHANGE_STR_003::v001
+EOF::AI_PROJECT_STRUCTURAL_CHANGE_STR_003
