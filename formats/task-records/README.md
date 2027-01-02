@@ -10,7 +10,7 @@ schema_version: "v001"
 schema_file: "v001.schema.json"
 guide_id: "ARK_TASK_RECORDS_GUIDE"
 updated_reason: "Human approved Task coverage expansion, dialogue-led correction, and a portable Task Mode System handoff and Seed"
-expected_eof: "ARK_TASK_RECORDS_GUIDE_EOF_v002"
+expected_eof: "ARK_TASK_RECORDS_GUIDE_EOF"
 ---
 
 # Ark Task Records
@@ -181,4 +181,4 @@ revision 2はv001の既存構造で記録できるため、Schemaを改版しな
 
 **経験は忠実に渡す。解釈は開いておく。資料と実行権限を混ぜない。**
 
-ARK_TASK_RECORDS_GUIDE_EOF_v002
+ARK_TASK_RECORDS_GUIDE_EOF

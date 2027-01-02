@@ -22,7 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-FENCE = re.compile(r"```text\n(.*?)\n```", re.S)
+READ_CHARS = 64 * 1024
+FENCE_OPEN = "```text\n"
 COUNT = re.compile(r"^payload_character_count:\s*(\d+)\s*$", re.M)
 LIMIT = re.compile(r"^payload_limit:\s*(\d+)\s*$", re.M)
 # A limit ending in 文字 is not a second statement of the payload length.
@@ -43,10 +44,40 @@ def front_and_body(text: str) -> tuple[str, str]:
     return "", text
 
 
+def first_payload(text: str) -> tuple[int, int] | None:
+    """Return the opening fence offset and body length without copying the body."""
+    start = text.find(FENCE_OPEN)
+    if start == -1:
+        return None
+    body_start = start + len(FENCE_OPEN)
+    end = text.find("\n```", body_start)
+    if end == -1:
+        return None
+    return start, end - body_start
+
+
+def read_payload_text(path: Path) -> str:
+    """Keep only the prefix when later text cannot affect the first payload."""
+    with path.open(encoding="utf-8") as source:
+        prefix = source.read(READ_CHARS)
+        if len(prefix) < READ_CHARS:
+            return prefix
+        if prefix.startswith("---\n"):
+            front, rest = front_and_body(prefix)
+            # A missing closing delimiter or text fence may fall beyond the prefix.
+            if rest == prefix or (COUNT.search(front) and first_payload(rest) is None):
+                return prefix + source.read()
+
+        # Still reject invalid UTF-8 anywhere, even in a long, unrelated appendix.
+        while source.read(READ_CHARS):
+            pass
+        return prefix
+
+
 def stale_payloads(root: Path) -> dict[tuple[str, str, str], str]:
     problems: dict[tuple[str, str, str], str] = {}
     for rel in tracked_markdown(root):
-        text = (root / rel).read_text(encoding="utf-8")
+        text = read_payload_text(root / rel)
         if "payload_character_count:" not in text:
             continue
         front, rest = front_and_body(text)
@@ -54,20 +85,20 @@ def stale_payloads(root: Path) -> dict[tuple[str, str, str], str]:
         if not stated:
             continue
         count = stated.group(1)
-        fence = FENCE.search(rest)
-        if not fence:
+        payload = first_payload(rest)
+        if payload is None:
             problems[(rel, "fence-missing", "")] = (
                 f"{rel}: payload_character_count is {count} but there is no ```text block; "
                 "add the paste block or remove the count"
             )
             continue
-        actual = len(fence.group(1))
+        fence_start, actual = payload
         if int(count) != actual:
             problems[(rel, "payload", count)] = (
                 f"{rel}: states {count} characters but the ```text block has {actual}; "
                 "change the number or the paste"
             )
-        prose = rest[: fence.start()]
+        prose = rest[:fence_start]
         if count not in PROSE_COUNT.findall(prose):
             problems[(rel, "prose", count)] = (
                 f"{rel}: payload_character_count is {count} but the prose before the paste "
