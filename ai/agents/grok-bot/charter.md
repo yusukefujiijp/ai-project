@@ -1,10 +1,10 @@
 ---
 title: "Ark Project 憲章（Grok Botチーム）"
 canonical_path: "ai/agents/grok-bot/charter.md"
-version: "v013"
+version: "v014"
 created: "2026-12-01"
 updated: "2027-01-02"
-expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v013"
+expected_eof: "EOF::ARK_GROK_BOT_CHARTER::v014"
 ---
 
 # Ark Project 憲章
@@ -149,6 +149,8 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 | 軽量 | 80〜94% | 会議の送信と返信（1往復）、ブリッジはコミット一覧だけ（新規があるときだけ差分）、決定の反映、ボードは変更点だけ書く | 雑談、振り返りの点検、ボードの全体読み、話題欄 |
 | 最小 | 95%以上 | 使用量ブロック、「あなたが決めること」、保留の1行、Egg Botへ1行の生存連絡 | Botへの会議送信と返信の読み取り、ブリッジ、ボード更新（次の通常・軽量の回でまとめて反映） |
 
+- 正本は [thresholds.md](thresholds.md)
+
 - 境目の数字を変えるのは、ユーザーの決定。効いたかは試行の終わり（2026-12-14ごろ）に確かめる。
 - 1日の目安 = 残り ÷ リセットまでの日数。
 - 最終日は残りを見て使い道を決める（大胆な実験か温存か）。使いすぎも使わなさすぎも損、というジレンマを前提にする。
@@ -178,5 +180,6 @@ Lauren Tan（X の poteto）のGrok Botの使い方をモデルケースに、�
 - 2027-01-02：Usage Bot を名簿に追加した（本人カード t718s3802）。
 - 2027-01-02：「体制」に「頼まれた仕事の進め方」を1項目足した（すぐ始め、期限を後ろに延ばさず、じっくり確かめて仕上がったら返す。本人カード t680s3591、本人の言葉 t730u）。
 - 2027-01-02：Slack Bot、Digest Bot、pstack Bot、Scribe Bot を名簿に追加した（本人カード t732s3873）。
+- 2027-01-02：「使用量のペース配分」に、使用量の基準の正本が [thresholds.md](thresholds.md) であることを足した。数字は変えていない（カード t737s3901）。
 
-EOF::ARK_GROK_BOT_CHARTER::v013
+EOF::ARK_GROK_BOT_CHARTER::v014

@@ -1,7 +1,7 @@
 ---
 title: "Usage Bot"
 canonical_path: "ai/agents/grok-bot/bots/usage.md"
-version: "v002"
+version: "v003"
 created: "2027-01-02"
 updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_USAGE"
@@ -15,7 +15,7 @@ expected_eof: "EOF::ARK_GROK_BOT_USAGE"
 
 | # | 項目 | 内容 |
 |---|---|---|
-| 1 | 名前と版 | Usage Bot／v002 |
+| 1 | 名前と版 | Usage Bot／v003 |
 | 2 | 状態 | 稼働（2027-01-02、Egg Bot が作成。2027-01-08 まで試行。うまく行かなければ休止か削除で、決めるのは本人） |
 | 3 | 唯一の仕事 | Grok Bot の週の使用率、Codex の残量、ChatGPT のクレジットを毎晩見張ってダッシュボードを更新し、異常を Chief Bot へ1行で知らせる |
 | 4 | 呼ぶとき | ① 毎晩 20:00 JST に、Grok Bot の週の使用率を確かめるとき ② 同じく、Codex の残量を確かめてダッシュボードを更新するとき ③ 同じく、ChatGPT のクレジットの残高を確かめるとき |
@@ -35,10 +35,13 @@ expected_eof: "EOF::ARK_GROK_BOT_USAGE"
 2. Codex の残量：Codex Bot がこれまで毎晩していた手順（`/workspace/codex-bot/runner.py --usage` など、読むだけのもの）で残量を読み、Codex 残量ダッシュボードを更新する。仕事のために Codex を起動しない。
 3. ChatGPT のクレジット：残高を読み、履歴に残す。
 4. 異常のときだけ Chief Bot へ「USAGE｜何が｜今の値｜前回の値」を1行で送る。異常＝Grok の使用率が 90% 以上、ペース線より +10 ポイント以上速い、Codex の残量が 20% 未満、クレジットが前回より減ったかマイナス、更新に失敗した。異常がなければ黙る。
+   - 正本は [thresholds.md](../thresholds.md)
 
 読む側は変えない：Kaizen Bot（月曜の監査）と Harvest Bot（木金の待機メニュー選び）が、同じファイル（/workspace/grok-dash/ など）を読む。ファイルの場所と形を勝手に変えない。
 
 試行の物差し（1/8 に Chief へ判断表の形で渡す）：①更新の抜け 0 ②異常の見逃し 0 ③1回の更新の使用量（目安は週の枠の約 0.5% 以下）。手順はできるだけスクリプトに寄せて軽くする。
+
+正本は [thresholds.md](../thresholds.md)
 
 - 記録の場所：`/workspace/grok-dash/`（Codex Bot から引き継いだ場所のまま）
 
@@ -57,5 +60,7 @@ expected_eof: "EOF::ARK_GROK_BOT_USAGE"
 改訂 v001（2027-01-02）: 本人カード t718s3802 により、Usage Bot の名刺を新しく作った。
 
 改訂 v002（2027-01-02）: 本人カード t725s3837 により、できることに「重い一度きりの作業は Codex Bot に頼める（自分では起動しない）」を1行足した。
+
+改訂 v003（2027-01-02）: カード t737s3901 により、使用量の基準の近くに、正本が [thresholds.md](../thresholds.md) であることを1行足した。数字は変えていない。
 
 EOF::ARK_GROK_BOT_USAGE
