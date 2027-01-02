@@ -121,6 +121,21 @@ class NewLocation(unittest.TestCase):
     def rules(self, problems):
         return sorted(p.split(":")[0] for p in problems)
 
+    def description_checker(self):
+        # css.check only reads the tree, so each subtest can replace just SKILL.md.
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        build(root, {"a": GOOD}, ROW_A)
+        baseline = root / "baseline.txt"
+        baseline.touch()
+        skill_md = root / NEW / "n/SKILL.md"
+        skill_md.parent.mkdir(parents=True)
+
+        def check(text):
+            skill_md.write_text(text, encoding="utf-8")
+            return css.check(root, baseline)
+
+        return check
+
     def test_valid_skill_passes_without_hub_row_or_readme(self):
         self.assertEqual(self.run_check({"n/SKILL.md": NEW_GOOD, "README.md": "top\n"}), [])
 
@@ -138,12 +153,14 @@ class NewLocation(unittest.TestCase):
         self.assertEqual(self.rules(problems), ["new-description", "new-frontmatter"])
 
     def test_missing_empty_or_blank_description_fails(self):
+        check = self.description_checker()
         for text in ("---\nname: n\n---\n", "---\nname: n\ndescription:\n---\n",
                      "---\nname: n\ndescription:   \n---\n", '---\nname: n\ndescription: ""\n---\n'):
             with self.subTest(text=text):
-                self.assertEqual(self.rules(self.run_check({"n/SKILL.md": text})), ["new-description"])
+                self.assertEqual(self.rules(check(text)), ["new-description"])
 
     def test_description_requires_text_before_the_next_field(self):
+        check = self.description_checker()
         for value in (
             "# comment", "null", "Null # comment", "NULL", "~", '"" # comment', "'  ' # comment",
             r'"\t\n"', r'"\x20\u3000\U00000020"', "|", ">- # comment", "|+\n   \n  ",
@@ -151,9 +168,10 @@ class NewLocation(unittest.TestCase):
         ):
             with self.subTest(value=value):
                 text = f"---\nname: n\ndescription: {value}\nmetadata:\n  key: text\n---\nbody\n"
-                self.assertEqual(self.rules(self.run_check({"n/SKILL.md": text})), ["new-description"])
+                self.assertEqual(self.rules(check(text)), ["new-description"])
 
     def test_description_preserves_quoted_and_multiline_text(self):
+        check = self.description_checker()
         for value in (
             '"#" # comment', "'null'", '"~"', "'|'", "''''", r'"\"" # comment', "C# # comment",
             "| # comment\n  一行目\n  二行目", ">-\n\n  folded\n  text", "|2+\n  # literal",
@@ -161,7 +179,7 @@ class NewLocation(unittest.TestCase):
         ):
             with self.subTest(value=value):
                 text = f"---\nname: n\ndescription: {value}\n---\nbody\n"
-                self.assertEqual(self.run_check({"n/SKILL.md": text}), [])
+                self.assertEqual(check(text), [])
 
     def test_reserved_folder_without_skill_md_passes(self):
         self.assertEqual(self.run_check({"_drafts/notes.md": "x\n"}), [])
@@ -183,6 +201,18 @@ class NewLocation(unittest.TestCase):
         skill = "---\nname: a\ndescription: x\n---\n"
         (problem,) = self.run_check({"a/SKILL.md": skill})
         self.assertTrue(problem.startswith("name-collision"))
+
+    def test_unindexed_invalid_old_skill_still_collides_by_folder_name(self):
+        problems = self.run_check({"n/SKILL.md": NEW_GOOD}, skills={"n": GOOD})
+        self.assertEqual(self.rules(problems), ["frontmatter", "name-collision", "unindexed"])
+
+    def test_reserved_old_folder_still_gets_structure_checks(self):
+        problems = self.run_check({"_drafts/SKILL.md": NEW_GOOD}, skills={"_drafts": GOOD})
+        self.assertEqual(self.rules(problems), ["frontmatter", "misplaced", "unindexed"])
+
+    def test_indexed_old_folder_without_skill_md_does_not_collide(self):
+        problems = self.run_check({"a/SKILL.md": GOOD["SKILL.md"]}, skills={"a": {"README.md": "r\n"}})
+        self.assertEqual(problems, [])
 
     def test_baseline_entry_for_new_root_matches_and_goes_stale(self):
         baseline = "new-skill-md\t.agents/skills/n\tlegacy\n"

@@ -2,6 +2,7 @@
 import argparse, importlib.util, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
@@ -37,6 +38,8 @@ sys.stdin.read()
 target = os.environ.get("FAKE_CODEX_FILE", "note.md")
 p = cwd / target
 p.write_text((p.read_text() if p.exists() else "") + "append\n")
+(cwd / "__pycache__").mkdir()
+(cwd / "__pycache__" / "generated.pyc").touch()
 out.write_text(json.dumps({"title": "追記テスト", "location": target, "mismatch": "m", "fix": "f",
                            "blind_spot": "b", "base_sha": "x", "summary": "s"}, ensure_ascii=False))
 '''
@@ -124,6 +127,71 @@ def load_append():
     return mod
 
 
+class PycacheTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.wt = Path(tmp.name) / "worktree"
+        self.wt.mkdir()
+        self.clean = load_append()._remove_pycache
+
+    def test_removes_only_cache_directories(self):
+        cache = self.wt / ".hidden/pkg/__pycache__"
+        (cache / "nested/__pycache__").mkdir(parents=True)
+        (cache / "generated.pyc").touch()
+        similar = self.wt / "__pycache__.bak"
+        similar.mkdir()
+        same_name = self.wt / "__pycache__"
+        same_name.write_text("keep")
+        self.clean(self.wt)
+        self.assertFalse(cache.exists())
+        self.assertTrue(similar.is_dir())
+        self.assertEqual(same_name.read_text(), "keep")
+
+    def test_leaves_directory_links_and_their_targets_alone(self):
+        outside = self.wt.parent / "outside"
+        cache = outside / "__pycache__"
+        cache.mkdir(parents=True)
+        marker = cache / "keep.pyc"
+        marker.touch()
+        for name in ("link", "__pycache__"):
+            (self.wt / name).symlink_to(outside, target_is_directory=True)
+        self.clean(self.wt)
+        self.clean(self.wt / "link")
+        self.assertTrue(marker.is_file())
+        for name in ("link", "__pycache__"):
+            self.assertTrue((self.wt / name).is_symlink())
+
+    def test_continues_after_scan_error_and_incomplete_removal(self):
+        blocked = self.wt / "blocked"
+        (blocked / "__pycache__").mkdir(parents=True)
+        outer = self.wt / "__pycache__"
+        nested = outer / "pkg/__pycache__"
+        nested.mkdir(parents=True)
+        sibling = self.wt / "other/__pycache__"
+        sibling.mkdir(parents=True)
+        scandir, rmtree = os.scandir, shutil.rmtree
+
+        def scan(path):
+            if path == str(blocked):
+                raise PermissionError
+            if path in (str(nested), str(sibling)):
+                self.assertTrue(os.path.exists(path), "walk must skip a removed cache")
+            return scandir(path)
+
+        def remove(path, *, ignore_errors):
+            self.assertTrue(ignore_errors)
+            if path != outer:
+                rmtree(path)
+
+        with patch.object(os, "scandir", scan), patch.object(shutil, "rmtree", remove):
+            self.clean(self.wt)
+        self.assertTrue((blocked / "__pycache__").is_dir())
+        self.assertTrue(outer.is_dir())
+        self.assertFalse(nested.exists())
+        self.assertFalse(sibling.exists())
+
+
 class AppendTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="cb14a-"))
@@ -196,6 +264,7 @@ class AppendTest(unittest.TestCase):
         res = self.mod.run(self.args(expect=self.head[:7]), self.runner)
         self.assertTrue(res["ok"], res)
         self.assertEqual(res["status"], "appended")
+        self.assertEqual(res["files"], ["note.md"])
         self.assertEqual(self.count("codex/20261230-target"), before + 1)
         new = self.remote_sha("codex/20261230-target")
         self.assertEqual(new, res["commit"])

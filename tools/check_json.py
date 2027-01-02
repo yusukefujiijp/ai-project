@@ -25,6 +25,8 @@ import json
 import re
 import subprocess
 import sys
+from collections import ChainMap
+from collections.abc import Iterable, Iterator, MutableMapping
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -80,7 +82,7 @@ def activity_path(stamp: object) -> str | None:
 
 
 def activity_problems(
-    row: object, rel: str, number: int, seen: dict[str, tuple[str, int]]
+    row: object, rel: str, number: int, seen: MutableMapping[str, tuple[str, int]]
 ) -> list[str]:
     if not isinstance(row, dict):
         return ["expected an activity record object"]
@@ -151,18 +153,24 @@ def problems_in(
         except ValueError as e:
             return [f"{rel}: not valid JSON ({e}); restore the JSON content"]
         return []
-    problems = []
-    daily = DAILY.fullmatch(rel) is not None
-    if seen is None:
-        seen = {}
     lines = text.removesuffix("\n").split("\n")
-    if daily and text and not text.endswith("\n"):
-        problems.append(f"{rel}:{len(lines)}: missing final LF")
+    if not DAILY.fullmatch(rel):
+        return _jsonl_problems(rel, lines)
+    problems = _jsonl_problems(rel, lines, seen if seen is not None else {})
+    if text and not text.endswith("\n"):
+        problems.insert(0, f"{rel}:{len(lines)}: missing final LF")
+    return problems
+
+
+def _jsonl_problems(
+    rel: str, lines: Iterable[str], daily_ids: MutableMapping[str, tuple[str, int]] | None = None
+) -> list[str]:
+    problems = []
     for number, line in enumerate(lines, 1):
-        if daily and "\r" in line:
+        if daily_ids is not None and "\r" in line:
             problems.append(f"{rel}:{number}: use LF line endings")
         if not line.strip():
-            if daily:
+            if daily_ids is not None:
                 problems.append(f"{rel}:{number}: expected a record, not a blank line")
             continue
         try:
@@ -170,9 +178,46 @@ def problems_in(
         except ValueError as e:
             problems.append(f"{rel}:{number}: line is not valid JSON ({e}); one JSON value per line")
             continue
-        if daily:
-            for issue in activity_problems(value, rel, number, seen):
+        except RecursionError:
+            # Even an excessively nested value must not mask a later UTF-8 error.
+            for _ in lines:
+                pass
+            raise
+        if daily_ids is not None:
+            for issue in activity_problems(value, rel, number, daily_ids):
                 problems.append(f"{rel}:{number}: {issue}")
+    return problems
+
+
+def _stream_jsonl(
+    rel: str, source: Iterable[bytes], seen: dict[str, tuple[str, int]] | None = None
+) -> list[str]:
+    offset = 0
+    missing_lf = 0
+
+    def lines() -> Iterator[str]:
+        nonlocal offset, missing_lf
+        for number, raw in enumerate(source, 1):
+            # Decode the LF too so a truncated character before it is not mistaken for EOF.
+            yield raw.decode("utf-8").removesuffix("\n")
+            offset += len(raw)
+            if seen is not None and not raw.endswith(b"\n"):
+                missing_lf = number
+        if seen is not None and not offset:
+            yield ""  # An empty daily file counts as one blank record.
+
+    # Same-day corrections can see earlier IDs, but a late UTF-8 error invalidates the day.
+    pending = {}
+    daily_ids = ChainMap(pending, seen) if seen is not None else None
+    try:
+        problems = _jsonl_problems(rel, lines(), daily_ids)
+    except UnicodeDecodeError as e:
+        # As with whole-file decoding, suppress any earlier JSON diagnostics.
+        return [f"{rel}: not valid UTF-8 ({e.reason} at byte {offset + e.start})"]
+    if seen is not None:
+        seen.update(pending)
+        if missing_lf:
+            problems.insert(0, f"{rel}:{missing_lf}: missing final LF")
     return problems
 
 
@@ -180,7 +225,12 @@ def check(root: Path) -> list[str]:
     problems: list[str] = []
     seen: dict[str, tuple[str, int]] = {}
     for rel in tracked_json(root):
-        problems += problems_in(rel, (root / rel).read_bytes(), seen)
+        path = root / rel
+        if rel.endswith(".jsonl"):
+            with path.open("rb") as source:
+                problems += _stream_jsonl(rel, source, seen if DAILY.fullmatch(rel) else None)
+        else:
+            problems += problems_in(rel, path.read_bytes(), seen)
     return problems
 
 

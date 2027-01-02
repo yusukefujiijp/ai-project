@@ -17,6 +17,11 @@ class PreflightTests(unittest.TestCase):
         for workflow in (preflight.ROOT / ".github/workflows").glob("check-*.yml"):
             # Each current check has one literal Python step. A change needs review.
             steps = re.findall(r"^[ \t]*(?:- )?run: python3 (.+)$", workflow.read_text(), re.M)
+            if workflow.name == "check-tools-tests.yml":
+                # Online overlap detection needs GitHub and is excluded from offline preflight.
+                online = "tools/check_overlap.py --pr ${{ github.event.pull_request.number }}"
+                self.assertEqual(steps.count(online), 1, workflow)
+                steps.remove(online)
             self.assertEqual(len(steps), 1, workflow)
             commands.append(tuple(steps[0].split()))
         self.assertCountEqual(preflight.COMMANDS, commands)
@@ -32,6 +37,21 @@ class PreflightTests(unittest.TestCase):
         self.assertIn("bad link", output.getvalue())
         self.assertIn("clean", output.getvalue())
         self.assertIn("1/2 failed", output.getvalue())
+
+    def test_report_preserves_internal_whitespace_and_normalizes_the_end(self):
+        cases = [
+            ("", ""), ("\n", "\n"), (" \t\n", "\n"),
+            ("a", "a\n"), ("a\n", "a\n"), ("a\n\n", "a\n"),
+            ("  a \t\n日本語\n", "  a \t\n日本語\n"),
+            ("a\r\n", "a\n"), ("a\u3000\n", "a\n"), ("a \t", "a\n"),
+        ]
+        for raw, expected in cases:
+            output = io.StringIO()
+            with self.subTest(raw=raw), patch.object(preflight, "COMMANDS", [("check",)]), \
+                    patch.object(preflight, "run_check", return_value=(0, raw, .01)), redirect_stdout(output):
+                self.assertEqual(preflight.main(["--jobs", "1"]), 0)
+                report = output.getvalue().partition("0/1 failed in ")[0]
+                self.assertEqual(report, "[OK 0.010s] check\n" + expected)
 
     def test_worker_errors_preserve_results_and_summary(self):
         def fake_run(args, **kwargs):

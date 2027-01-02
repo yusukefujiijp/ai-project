@@ -13,33 +13,70 @@ or large responses, verify through the original per-file route.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterator
+
+
+def _ls_tree(commit: str, paths: list[str]) -> bytes:
+    git = ["git", "--no-replace-objects"]
+    # Matching many pathspecs can cost more than a full walk. Git also rejects
+    # literal mode with global glob or case-insensitive matching enabled.
+    if len(paths) <= 128 and not {"GIT_GLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"}.intersection(os.environ):
+        # Match the tree decoder even under non-UTF-8 locales. Skip aliases Git
+        # would normalize or reject. The caller still checks every original path.
+        specs = [
+            p.encode("utf-8", errors="surrogateescape") for p in paths
+            if "\0" not in p and not {"", ".", ".."}.intersection(p.split("/"))
+        ]
+        if not specs:
+            return b""
+        try:
+            return subprocess.check_output([*git, "--literal-pathspecs", "ls-tree", "-z", commit, "--", *specs])
+        except OSError as exc:
+            if exc.errno != errno.E2BIG:
+                raise
+    return subprocess.check_output([*git, "ls-tree", "-rz", commit])
+
+
+def _tree_rows(tree: bytes) -> Iterator[bytes]:
+    # Limit the list of split rows to one chunk, extending it to a NUL boundary.
+    start = 0
+    while start < len(tree):
+        end = tree.find(b"\0", start + 64 * 1024)
+        if end == -1:
+            end = len(tree)
+        yield from tree[start:end].split(b"\0")
+        start = end + 1
 
 
 def local_blobs(commit: str, paths: list[str]) -> dict[str, str]:
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("supply the full commit SHA")
-    if not paths or len(paths) != len(set(paths)):
+    # Keep only requested paths in caller order. An OID field is never empty.
+    expected = dict.fromkeys(paths, "")
+    if not paths or len(paths) != len(expected):
         raise ValueError("supply distinct repository-relative paths")
     if subprocess.check_output(["git", "--no-replace-objects", "cat-file", "-t", commit]) != b"commit\n":
         raise ValueError("expected a commit object")
-    tree = subprocess.check_output(["git", "--no-replace-objects", "ls-tree", "-rz", commit])
-    expected = {}
-    for row in tree.split(b"\0"):
+    for row in _tree_rows(_ls_tree(commit, paths)):
         if not row:
             continue
-        meta, path = row.split(b"\t", 1)
+        meta, raw_path = row.split(b"\t", 1)
         mode, kind, oid = meta.decode("ascii").split()
         if kind == "blob" and mode in ("100644", "100755"):
-            expected[path.decode("utf-8", errors="surrogateescape")] = oid
-    for path in paths:
-        if path not in expected:
+            path = raw_path.decode("utf-8", errors="surrogateescape")
+            if path in expected:
+                expected[path] = oid
+    for path, oid in expected.items():
+        if not oid:
             raise ValueError(f"not a regular file at {commit}: {path}")
-    return {path: expected[path] for path in paths}
+    return expected
 
 
 def _require_object(value: object, field: str) -> dict:

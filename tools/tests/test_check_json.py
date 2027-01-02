@@ -99,6 +99,36 @@ class ActivityRecords(unittest.TestCase):
         problems = cj.problems_in(DAY, good + b'{"a":1,"a":2}\nNaN\n')
         self.assertEqual([p.split(": ")[0] for p in problems], [f"{DAY}:2", f"{DAY}:3"])
 
+    def test_streamed_daily_diagnostics_match_whole_file_order(self):
+        good = jsonl(activity(), activity(id=SECOND_ID, corrects=FIRST_ID)).encode()
+        files = {DAY: "", NEXT_DAY: jsonl(activity(recorded_at=MIDNIGHT))}
+        with repo(files, use_git=False) as tmp, patch.object(cj, "tracked_json", return_value=sorted(files)):
+            for raw in (b"", b"\n", good, good + b"\r\nNaN\n" + good.rstrip()):
+                with self.subTest(raw=raw):
+                    (Path(tmp) / DAY).write_bytes(raw)
+                    seen = {}
+                    expected = cj.problems_in(DAY, raw, seen)
+                    expected += cj.problems_in(NEXT_DAY, files[NEXT_DAY].encode(), seen)
+                    self.assertEqual(cj.check(Path(tmp)), expected)
+
+    def test_invalid_utf8_discards_only_the_current_days_records(self):
+        previous = "records/2026/12/2026-12-30.jsonl"
+        correction = activity(id=SECOND_ID, recorded_at=MIDNIGHT, corrects=FIRST_ID)
+        correction["sources"][0]["locator"] = previous
+        files = {
+            previous: jsonl(activity(recorded_at="2026-12-30T14:59:59Z")),
+            DAY: "",
+            NEXT_DAY: jsonl(correction),
+        }
+        prefix = jsonl(activity(id=SECOND_ID)).encode() + b"NaN\n"
+        with repo(files, use_git=False) as tmp, patch.object(cj, "tracked_json", return_value=sorted(files)):
+            for extra in (b"", b"[" * 65_536 + b"\n"):
+                with self.subTest(nested=bool(extra)):
+                    (Path(tmp) / DAY).write_bytes(prefix + extra + b"\xff")
+                    self.assertEqual(cj.check(Path(tmp)), [
+                        f"{DAY}: not valid UTF-8 (invalid start byte at byte {len(prefix + extra)})"
+                    ])
+
     def test_same_day_duplicate_and_correction_targets(self):
         first = activity()
         (problem,) = cj.problems_in(DAY, jsonl(first, first).encode())
@@ -128,6 +158,53 @@ class ActivityRecords(unittest.TestCase):
 
 
 class CheckJson(unittest.TestCase):
+    def test_jsonl_checks_each_line_before_reading_the_next(self):
+        def lines():
+            yield first.encode()
+            parse.assert_called_once_with(first.removesuffix("\n"))
+            yield second.encode()
+
+        for rel, first, second in (
+            ("r.jsonl", '{"id": 1}\n', '{"id": 2}'),
+            (DAY, jsonl(activity()), jsonl(activity(id=SECOND_ID))),
+        ):
+            with (
+                self.subTest(rel=rel),
+                patch.object(cj, "tracked_json", return_value=[rel]),
+                patch.object(Path, "open") as source,
+                patch.object(cj, "parse", wraps=cj.parse) as parse,
+            ):
+                source.return_value.__enter__.return_value = lines()
+                self.assertEqual(cj.check(Path(".")), [])
+                self.assertEqual(parse.call_count, 2)
+
+    def test_jsonl_preserves_lf_boundaries_and_error_order(self):
+        text = '"あ\u2028い"\n \r\n{"v":[-Infinity]}\n{"a":1,"a":2}\n1\r2\n{'
+        with (
+            repo({"r.jsonl": text}, use_git=False) as tmp,
+            patch.object(cj, "tracked_json", return_value=["r.jsonl"]),
+        ):
+            problems = cj.check(Path(tmp))
+        self.assertEqual(problems, cj.problems_in("r.jsonl", text.encode()))
+        self.assertEqual([p.split(": ")[0] for p in problems], [f"r.jsonl:{i}" for i in (3, 4, 5, 6)])
+
+    def test_jsonl_utf8_error_overrides_earlier_errors_at_absolute_byte_offset(self):
+        prefix = '"猫"\r\n\nNaN\n{"a":"'.encode()
+        with (
+            repo({"r.jsonl": ""}, use_git=False) as tmp,
+            patch.object(cj, "tracked_json", return_value=["r.jsonl"]),
+        ):
+            for tail, reason in (
+                (b"\xe3\x82\n", "invalid continuation byte"),
+                (b"\xe3\x82", "unexpected end of data"),
+            ):
+                with self.subTest(tail=tail):
+                    (Path(tmp) / "r.jsonl").write_bytes(prefix + tail)
+                    expected = [f"r.jsonl: not valid UTF-8 ({reason} at byte {len(prefix)})"]
+                    self.assertEqual(cj.check(Path(tmp)), expected)
+                    with patch.object(cj, "parse", side_effect=RecursionError):
+                        self.assertEqual(cj.check(Path(tmp)), expected)
+
     def test_only_tracked_non_archived_json_and_jsonl_are_checked(self):
         with repo({
             "a.json": '{"items": [1, 2]}\n',

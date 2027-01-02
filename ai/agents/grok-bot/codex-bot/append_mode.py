@@ -138,6 +138,19 @@ def push_fast_forward(runner, branch, new_sha, old_sha):
         raise Refused(f"push 後の head が合わない: {got}")
 
 
+def _remove_pycache(wt):
+    if os.path.islink(wt):
+        return
+    for root, dirs, _ in os.walk(wt, followlinks=False):
+        if "__pycache__" in dirs:
+            cache = Path(root) / "__pycache__"
+            if not os.path.islink(cache):
+                shutil.rmtree(cache, ignore_errors=True)
+                # A partially removed directory can still contain nested caches.
+                if not os.path.lexists(cache):
+                    dirs.remove("__pycache__")
+
+
 def run(a, runner):
     result = {"ok": False, "mode": "append", "pr": getattr(a, "append_pr", None)}
     wt = None
@@ -179,8 +192,7 @@ def run(a, runner):
             raise Refused(f"Codex 失敗: {res['error']}")
         if runner.gout("rev-parse", "HEAD", cwd=wt).lower() != head:
             raise Refused("Codex が HEAD を動かした")
-        for pc in wt.rglob("__pycache__"):
-            shutil.rmtree(pc, ignore_errors=True)
+        _remove_pycache(wt)
         runner.git("add", "-A", cwd=wt)
         paths = runner.gout("diff", "--cached", "--name-only", cwd=wt).splitlines()
         result["files"] = paths

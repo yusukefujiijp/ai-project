@@ -15,6 +15,8 @@ import merge_approved as ma
 REPO = "yusukefujiijp/ai-project"
 CI = ".github/workflows/ci.yaml"
 BASE, OLD, NEW = ("a" * 40, "b" * 40, "c" * 40)
+RUNS = f"repos/{REPO}/actions/runs"
+LIST = f"{RUNS}?head_sha={OLD}&per_page=2"
 SQUASH = "d" * 40
 APPROVAL = "168:bbbbbbb:t501s2599:2026-12-30T08:23:00+09:00"
 
@@ -42,6 +44,8 @@ class MergeApprovedTests(unittest.TestCase):
         self.events = []
         self.run_paths = {1: CI, 2: ".github/workflows/other.yml"}
         self.run_head = None
+        self.run_reads = []
+        self.list_response = None
         self.fail_merge = False
         self.fail_undo = False
         self.behind = False
@@ -72,6 +76,9 @@ class MergeApprovedTests(unittest.TestCase):
             return json.dumps({"data": {"repository": {"object": {"entries": self.entries}}}})
         if args[0] == "api":
             path = args[1]
+            if path.startswith(RUNS):
+                self.assertEqual(len(args), 2)
+                self.run_reads.append(path)
             if path in self.faults:
                 raise self.faults[path]
             if path == f"repos/{REPO}/git/ref/heads/main":
@@ -79,9 +86,15 @@ class MergeApprovedTests(unittest.TestCase):
                 sha = self.refs.pop(0) if len(self.refs) > 1 else self.refs[0]
                 self.last_main = sha
                 return json.dumps(dict(object=dict(sha=sha)))
-            if path.startswith(f"repos/{REPO}/actions/runs/"):
+            if path == f"{RUNS}?head_sha={self.state['headRefOid']}&per_page=2":
+                if self.list_response is not None:
+                    return self.list_response
+                return json.dumps(dict(workflow_runs=[
+                    dict(id=i, head_sha=self.run_head or self.state["headRefOid"], path=path)
+                    for i, path in self.run_paths.items()]))
+            if path.startswith(f"{RUNS}/"):
                 run = int(path.split("/")[-1])
-                return json.dumps(dict(head_sha=self.run_head or self.state["headRefOid"],
+                return json.dumps(dict(id=run, head_sha=self.run_head or self.state["headRefOid"],
                                        path=self.run_paths[run]))
             if path == f"repos/{REPO}/compare/{self.base}...{OLD}?per_page=1":
                 return json.dumps(dict(behind_by=int(self.behind)))
@@ -166,7 +179,7 @@ class MergeApprovedTests(unittest.TestCase):
         with patch.object(ma, "gh", self.fake_gh):
             pairs = ma.required_checks(REPO, BASE)
         self.assertCountEqual([name for _, name in pairs], [
-            "count-claims", "doc-versions", "json", "markdown-links", "payload-counts",
+            "count-claims", "doc-versions", "json", "markdown-links", "overlap", "payload-counts",
             "skill-structure", "test", "version-citations"])
 
     def test_draft_update_wait_and_squash_new_head(self):
@@ -192,7 +205,9 @@ class MergeApprovedTests(unittest.TestCase):
         records = self.run_batch("172:ddddddd:t1s1:2026-12-30T00:01:00+09:00,171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00," + APPROVAL)
         self.assertNotEqual(self.exit_code, 0)
         self.assertEqual(self.numbers[:2], ["172", "171"])
-        self.assertEqual(set(self.numbers[2:]), {"168"})
+        # 171 fails with gh_error before any write, so it is retried once.
+        self.assertEqual(self.numbers[2], "171")
+        self.assertEqual(set(self.numbers[3:]), {"168"})
         self.assertEqual(self.writes, ["merge"])
         self.assertEqual([r["card_id"] for r in records], ["t1s1", "t2s2", "t501s2599"])
         self.assertEqual(self.output, "MERGE_APPROVED_DONE merged=168 skipped=172:head_mismatch,171:gh_error\n")
@@ -341,6 +356,96 @@ class MergeApprovedTests(unittest.TestCase):
         record, = self.run_batch()
         self.assertEqual(record["status"], "merged")
         self.assertIn([self.run_paths[2], "test"], record["required_checks"])
+
+    def test_one_run_lookup_per_uncached_id_or_batch(self):
+        self.state["isDraft"] = True
+        self.rollups = [[check("Build app"), check("extra", 2)], self.green + [check("extra", 2)]]
+        record, = self.run_batch()
+        self.assertEqual(self.run_reads, [LIST])
+        self.assertEqual(self.sleeps, [30])
+        self.assertEqual(self.writes, ["ready", "merge"])
+        self.assertEqual(record["status"], "merged")
+
+    def test_list_page_size_is_capped_at_github_limit(self):
+        with patch.object(ma, "gh", return_value=b'{"workflow_runs": []}') as gh:
+            self.assertEqual(ma.listed_runs(OLD, {str(i) for i in range(1, 106)}), {})
+        gh.assert_called_once_with("api", f"{RUNS}?head_sha={OLD}&per_page=100")
+
+    def test_single_uncached_run_and_external_urls_do_not_trigger_list(self):
+        external = dict(check("test"), detailsUrl="https://github.com/other/repo/actions/runs/2")
+        self.rollups = [[check("Build app"), external], self.green + [check("extra", 2)]]
+        self.assertEqual(self.run_batch()[0]["status"], "merged")
+        self.assertEqual(self.sleeps, [30])
+        self.assertEqual(self.run_reads, [f"{RUNS}/1", f"{RUNS}/2"])
+
+    def test_incomplete_page_only_looks_up_missing_id_and_ignores_unrequested_runs(self):
+        self.list_response = json.dumps(dict(workflow_runs=[
+            dict(id=3, head_sha=OLD, path=CI), dict(id=2, head_sha=OLD, path=self.run_paths[2])]))
+        self.run_paths[3] = CI
+        self.rollups = [[check("Build app"), check("extra", 2)], self.green + [check("extra", 3)]]
+        self.assertEqual(self.run_batch()[0]["status"], "merged")
+        self.assertEqual(self.run_reads, [LIST, f"{RUNS}/1", f"{RUNS}/3"])
+
+    def test_list_failure_requires_verified_individual_reads(self):
+        for failure, reason in ((None, None), (OSError(), "gh_error"),
+                                (subprocess.TimeoutExpired("gh", 60), "timeout")):
+            with self.subTest(reason=reason):
+                self.setUp()
+                self.rollups = [self.green + [check("extra", 2)]]
+                self.faults[LIST] = subprocess.CalledProcessError(1, "gh")
+                if failure:
+                    self.faults[f"{RUNS}/2"] = failure
+                record, = self.run_batch()
+                reads = [LIST, f"{RUNS}/1", f"{RUNS}/2"]
+                # gh_error before any write is retried once, so the same reads happen twice.
+                self.assertEqual(self.run_reads, reads * 2 if reason == "gh_error" else reads)
+                self.assertEqual(record.get("reason"), reason)
+                self.assertEqual(self.writes, [] if failure else ["merge"])
+
+    def test_malformed_or_ambiguous_runs_never_make_draft_ready(self):
+        run = dict(id=1, head_sha=OLD, path=CI)
+        self.state["isDraft"] = True
+        self.rollups = [self.green + [check("extra", 2)]]
+        for runs, reason in (([run, run], "ambiguous_checks"),
+                             ([dict(run, head_sha=NEW)], "head_mismatch"),
+                             ([dict(run, id=True)], "invalid_response"),
+                             ([dict(run, id="1")], "invalid_response"),
+                             ([dict(run, path=" ")], "invalid_response"),
+                             ([dict(run, path=None)], "invalid_response"),
+                             ({}, "invalid_response")):
+            with self.subTest(runs=runs):
+                self.list_response = json.dumps(dict(workflow_runs=runs))
+                self.assertEqual(self.run_batch()[0]["reason"], reason)
+                self.assertEqual(self.writes, [])
+
+    def test_list_timeout_and_mismatched_fallback_id_stop_before_writes(self):
+        self.rollups = [self.green + [check("extra", 2)]]
+        self.faults[LIST] = subprocess.TimeoutExpired("gh", 60)
+        self.assertEqual(self.run_batch()[0]["reason"], "timeout")
+        self.assertEqual(self.run_reads, [LIST])
+        self.faults.clear()
+        self.list_response = json.dumps(dict(workflow_runs=[]))
+        fake = self.fake_gh
+
+        def wrong_id(*args, **kwargs):
+            if args == ("api", f"{RUNS}/1"):
+                return json.dumps(dict(id=2, head_sha=OLD, path=CI))
+            return fake(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", wrong_id):
+            self.assertEqual(self.run_batch()[0]["reason"], "invalid_response")
+        self.assertEqual(self.writes, [])
+
+    def test_listed_success_cannot_override_failed_or_pending_rollup(self):
+        self.list_response = json.dumps(dict(workflow_runs=[
+            dict(id=i, path=path, head_sha=OLD, conclusion="success")
+            for i, path in self.run_paths.items()]))
+        for status, reason in (("COMPLETED", "check_failed"), ("IN_PROGRESS", "timeout")):
+            with self.subTest(status=status):
+                self.rollups = [self.green + [check("extra", 2, status, "FAILURE")]]
+                record, = self.run_batch(APPROVAL, "--timeout", "1")
+                self.assertEqual(record["reason"], reason)
+                self.assertEqual(self.writes, [])
 
     def test_run_for_another_head_cannot_satisfy_checks(self):
         self.run_head = NEW
@@ -531,3 +636,92 @@ class MergeApprovedTests(unittest.TestCase):
                     patch.object(ma, "gh") as gh, self.assertRaises(SystemExit):
                 ma.main(["--repo", REPO, "--apply", "--approved", APPROVAL + "," + bad])
             gh.assert_not_called()
+
+    def fail_first_main(self):
+        """Raise gh_error on the first main read, then behave normally."""
+        calls = {"n": 0}
+        original = self.fake_gh
+
+        def wrapped(*args, **kwargs):
+            if args[:2] == ("api", f"repos/{REPO}/git/ref/heads/main"):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise subprocess.CalledProcessError(1, args)
+            return original(*args, **kwargs)
+
+        return wrapped, calls
+
+    def test_gh_error_before_any_change_retries_once_and_merges(self):
+        wrapped, calls = self.fail_first_main()
+        with patch.object(self, "fake_gh", wrapped):
+            record, = self.run_batch()
+        self.assertEqual(record["status"], "merged")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, ["merge"])
+        self.assertGreaterEqual(calls["n"], 2)
+        self.assertEqual(self.exit_code, 0)
+
+    def test_second_gh_error_before_any_change_stops(self):
+        record, = self.run_batch("171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00")
+        self.assertEqual(record["reason"], "gh_error")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.numbers, ["171", "171"])
+        self.assertNotEqual(self.exit_code, 0)
+
+    def test_gh_error_after_branch_update_is_not_retried(self):
+        self.behind = True
+        original = self.fake_gh
+
+        def wrapped(*args, **kwargs):
+            if args[:2] == ("api", f"repos/{REPO}/pulls/168/update-branch"):
+                self.writes.append("update-branch")
+                raise subprocess.CalledProcessError(1, args)
+            return original(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", wrapped):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "gh_error")
+        self.assertNotIn("gh_error_retried", record)
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_retry_stops_when_head_moved(self):
+        # The moved head still matches the approved prefix, so only the retry snapshot stops it.
+        moved_head = "b" * 39 + "e"
+        diffs = {"n": 0}
+        base = self.fake_gh
+
+        def fail_diff(*args, **kwargs):
+            if args[:2] == ("pr", "diff"):
+                diffs["n"] += 1
+                if diffs["n"] == 1:
+                    self.state["headRefOid"] = moved_head
+                    raise subprocess.CalledProcessError(1, args)
+            return base(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", fail_diff):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "head_mismatch")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(record["initial_head"], moved_head)
+        self.assertEqual(self.writes, [])
+
+    def test_retry_stops_when_diff_changed(self):
+        # Record the diff, then fail a later read before any write.
+        checks = {"n": 0}
+        base = self.fake_gh
+
+        def fail_checks_once(*args, **kwargs):
+            if args[:2] == ("api", "graphql"):
+                checks["n"] += 1
+                if checks["n"] == 1:
+                    raise subprocess.CalledProcessError(1, args)
+            if args[:2] == ("pr", "diff") and checks["n"] >= 1:
+                return b"+changed\r\n"
+            return base(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", fail_checks_once):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "diff_changed")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, [])
