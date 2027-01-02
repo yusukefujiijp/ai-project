@@ -205,7 +205,9 @@ class MergeApprovedTests(unittest.TestCase):
         records = self.run_batch("172:ddddddd:t1s1:2026-12-30T00:01:00+09:00,171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00," + APPROVAL)
         self.assertNotEqual(self.exit_code, 0)
         self.assertEqual(self.numbers[:2], ["172", "171"])
-        self.assertEqual(set(self.numbers[2:]), {"168"})
+        # 171 fails with gh_error before any write, so it is retried once.
+        self.assertEqual(self.numbers[2], "171")
+        self.assertEqual(set(self.numbers[3:]), {"168"})
         self.assertEqual(self.writes, ["merge"])
         self.assertEqual([r["card_id"] for r in records], ["t1s1", "t2s2", "t501s2599"])
         self.assertEqual(self.output, "MERGE_APPROVED_DONE merged=168 skipped=172:head_mismatch,171:gh_error\n")
@@ -394,7 +396,9 @@ class MergeApprovedTests(unittest.TestCase):
                 if failure:
                     self.faults[f"{RUNS}/2"] = failure
                 record, = self.run_batch()
-                self.assertEqual(self.run_reads, [LIST, f"{RUNS}/1", f"{RUNS}/2"])
+                reads = [LIST, f"{RUNS}/1", f"{RUNS}/2"]
+                # gh_error before any write is retried once, so the same reads happen twice.
+                self.assertEqual(self.run_reads, reads * 2 if reason == "gh_error" else reads)
                 self.assertEqual(record.get("reason"), reason)
                 self.assertEqual(self.writes, [] if failure else ["merge"])
 
@@ -632,3 +636,92 @@ class MergeApprovedTests(unittest.TestCase):
                     patch.object(ma, "gh") as gh, self.assertRaises(SystemExit):
                 ma.main(["--repo", REPO, "--apply", "--approved", APPROVAL + "," + bad])
             gh.assert_not_called()
+
+    def fail_first_main(self):
+        """Raise gh_error on the first main read, then behave normally."""
+        calls = {"n": 0}
+        original = self.fake_gh
+
+        def wrapped(*args, **kwargs):
+            if args[:2] == ("api", f"repos/{REPO}/git/ref/heads/main"):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise subprocess.CalledProcessError(1, args)
+            return original(*args, **kwargs)
+
+        return wrapped, calls
+
+    def test_gh_error_before_any_change_retries_once_and_merges(self):
+        wrapped, calls = self.fail_first_main()
+        with patch.object(self, "fake_gh", wrapped):
+            record, = self.run_batch()
+        self.assertEqual(record["status"], "merged")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, ["merge"])
+        self.assertGreaterEqual(calls["n"], 2)
+        self.assertEqual(self.exit_code, 0)
+
+    def test_second_gh_error_before_any_change_stops(self):
+        record, = self.run_batch("171:bbbbbbb:t2s2:2026-12-30T15:20:00+09:00")
+        self.assertEqual(record["reason"], "gh_error")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.numbers, ["171", "171"])
+        self.assertNotEqual(self.exit_code, 0)
+
+    def test_gh_error_after_branch_update_is_not_retried(self):
+        self.behind = True
+        original = self.fake_gh
+
+        def wrapped(*args, **kwargs):
+            if args[:2] == ("api", f"repos/{REPO}/pulls/168/update-branch"):
+                self.writes.append("update-branch")
+                raise subprocess.CalledProcessError(1, args)
+            return original(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", wrapped):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "gh_error")
+        self.assertNotIn("gh_error_retried", record)
+        self.assertEqual(self.writes, ["update-branch"])
+
+    def test_retry_stops_when_head_moved(self):
+        # The moved head still matches the approved prefix, so only the retry snapshot stops it.
+        moved_head = "b" * 39 + "e"
+        diffs = {"n": 0}
+        base = self.fake_gh
+
+        def fail_diff(*args, **kwargs):
+            if args[:2] == ("pr", "diff"):
+                diffs["n"] += 1
+                if diffs["n"] == 1:
+                    self.state["headRefOid"] = moved_head
+                    raise subprocess.CalledProcessError(1, args)
+            return base(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", fail_diff):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "head_mismatch")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(record["initial_head"], moved_head)
+        self.assertEqual(self.writes, [])
+
+    def test_retry_stops_when_diff_changed(self):
+        # Record the diff, then fail a later read before any write.
+        checks = {"n": 0}
+        base = self.fake_gh
+
+        def fail_checks_once(*args, **kwargs):
+            if args[:2] == ("api", "graphql"):
+                checks["n"] += 1
+                if checks["n"] == 1:
+                    raise subprocess.CalledProcessError(1, args)
+            if args[:2] == ("pr", "diff") and checks["n"] >= 1:
+                return b"+changed\r\n"
+            return base(*args, **kwargs)
+
+        with patch.object(self, "fake_gh", fail_checks_once):
+            record, = self.run_batch()
+        self.assertEqual(record["reason"], "diff_changed")
+        self.assertTrue(record["gh_error_retried"])
+        self.assertEqual(self.writes, [])
