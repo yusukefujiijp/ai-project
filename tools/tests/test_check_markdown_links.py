@@ -33,6 +33,23 @@ class MarkdownLinks(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
+    def test_strip_query_and_fragment_before_decoding_filename(self):
+        files = {
+            "docs/index.md": (
+                "[relative](a%23b.txt?q#part) [absolute](/docs/a%23b.txt#part?q)\n"
+                "[query only](?q#part) [missing](ok.txt%3Fmore?q#part)\n"
+            ),
+            "docs/a#b.txt": "",
+            "docs/ok.txt": "",
+        }
+        self.assertEqual(self.run_check(files), [
+            cml.dead_link_message("docs/index.md -> ok.txt%3Fmore?q#part"),
+        ])
+
+    def test_inline_code_removal_can_join_label_and_target(self):
+        text = "plain\n~~~\n[hidden](hidden.md)\n~~~\n[visible]`code`(visible.md)\n"
+        self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> visible.md")])
+
     def test_only_prose_links_survive_fence_boundaries(self):
         text = (
             "   ~~~text\n[example](tilde.md)\n~~~text\n[example](trailing-text.md)\n   ~~~~ \t\n"
@@ -51,6 +68,42 @@ class MarkdownLinks(unittest.TestCase):
     def test_inline_markers_do_not_open_a_block_and_unclosed_fence_reaches_eof(self):
         text = "See ```\n```example```\n[body](live.md)\n~~~\n[example](hidden.md)"
         self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> live.md")])
+
+    def test_large_file_keeps_fence_state_and_checks_links_on_both_sides(self):
+        text = (
+            "[before](before.md)\r\n````text\r\n"
+            + "[hidden](hidden.md)\r\n" * 16000
+            + "```\r\n[still hidden](short.md)\r\n````\t\r\n"
+            "`[example](inline.md)`![image](image.png)[after](after.md)\r\n"
+            "~~~\r\n[hidden](unclosed.md)"
+        )
+        self.assertGreater(len(text), cml.BULK_READ_LIMIT)
+        self.assertEqual(self.run_check({"a.md": text}), [
+            cml.dead_link_message("a.md -> after.md"),
+            cml.dead_link_message("a.md -> before.md"),
+        ])
+
+    def test_large_file_finishes_links_and_fence_openers_across_chunks(self):
+        text = (
+            "a" * (cml.CHUNK_CHARS - 2) + "[x](before.md)\n"
+            + "b" * (cml.CHUNK_CHARS - 2) + "\n~~~text\n"
+            + "[hidden](hidden.md)\n" * 12000
+            + "~~~\n[after](after.md)"
+        )
+        self.assertEqual(self.run_check({"a.md": text}), [
+            cml.dead_link_message("a.md -> after.md"),
+            cml.dead_link_message("a.md -> before.md"),
+        ])
+
+    def test_fence_in_bracket_free_chunk_applies_to_later_links(self):
+        text = "~~~\n" + "plain\n" * 50000 + "[hidden](hidden.md)\n~~~\n[visible](visible.md)"
+        self.assertEqual(self.run_check({"a.md": text}), [cml.dead_link_message("a.md -> visible.md")])
+
+    def test_large_file_preserves_replacement_decoding_and_line_boundaries(self):
+        with repo({"a.md": ""}) as tmp:
+            path = Path(tmp) / "a.md"
+            path.write_bytes(b"plain\n" * 50000 + b"[broken\rlabel](split.md)\r[X](bad\xff.md)\n[y](end.md)")
+            self.assertEqual(list(cml.link_targets(path)), ["bad\ufffd.md", "end.md"])
 
     def test_image_exclusion_keeps_adjacent_links_and_links_at_start(self):
         text = "[start](a.md)![image](missing.png)[next](b.md)！[fullwidth](c.md)"

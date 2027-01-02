@@ -71,13 +71,15 @@ def prepare_input(v1, snapshot, baseline, commit, code_hash):
             and added["from"] in nodes and added["to"] in nodes, "INVALID_E5_EXTENSION")
     edges[added["id"]] = added
     require(len(nodes) == 6 and len(edges) == 5, "INVALID_DERIVED_COUNTS")
-    original = {row["id"]: row for row in (json.loads(line) for line in lines)}
-    for index, line in enumerate(lines, 1):
-        identifier = json.loads(line)["id"]
+    derived_hash = digest(derived)
+    original_rows = [json.loads(line) for line in lines]
+    original = {row["id"]: row for row in original_rows}
+    for index, row in enumerate(original_rows, 1):
+        identifier = row["id"]
         record = (nodes if identifier in nodes else edges)[identifier]
         record["source_ref"] = {
             "record_id": identifier, "input_variant": VARIANT,
-            "input_sha256": digest(derived), "input_line": index,
+            "input_sha256": derived_hash, "input_line": index,
             "origin": "generated_relation" if identifier == "E5" else "derived_baseline_record",
             "baseline_path": None if identifier == "E5" else SOURCE,
             "baseline_line": None if identifier == "E5" else index,
@@ -90,7 +92,7 @@ def prepare_input(v1, snapshot, baseline, commit, code_hash):
                      "commit_supplied_by_caller": commit},
         "parent_input": {"variant": "V2", "sha256": digest(v2), "bytes": len(v2),
                          "transformation": v2_change},
-        "input": {"variant": VARIANT, "sha256": digest(derived), "bytes": len(derived),
+        "input": {"variant": VARIANT, "sha256": derived_hash, "bytes": len(derived),
                   "nodes": 6, "edges": 5},
         "transformation": {"operation": "append_one_generated_E5_line", "record": E5,
                            "serialization": "UTF-8 JSON; ensure_ascii=False; sort_keys=True; compact separators; final LF",
