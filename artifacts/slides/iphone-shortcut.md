@@ -1,16 +1,23 @@
 ---
 title: "GitHubのPPTXをiPhoneの共有から見る"
-version: "v003"
+version: "v004"
 created: "2026-10-24"
-updated: "2026-12-30"
+updated: "2026-12-31"
 date_timezone: "Asia/Tokyo"
-status: "GitHub共有から日本語三枚のiPhone閲覧をHuman確認済 / 改訂後のURL変換とURL貼付け経路は実機未確認"
-expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v003"
+status: "iPhoneでGitHub共有からの閲覧（2026-10-24）と設定更新後の日本語三枚の表示（2026-12-31）を確認"
+expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT"
 ---
 
 # GitHubのPPTXをiPhoneの共有から見る
 
 **一度だけ「スライドを見る」を作り、普段はGitHubのPPTX画面で「共有…」→「スライドを見る」。** URLの手作業での書き換えは不要になる構成。共有が合わない時は、同じショートカットを直接起動してURLを貼る。
+
+**設定済みの方は作り直し不要です。** GitHubの更新はiPhoneに自動反映されません。v003の設定が済んでいれば、そのまま使えます。
+
+旧版（v002）から更新するときは、iPhoneの「ショートカット」で「スライドを見る」の「…」を開きます。
+
+- アクション3「テキストを置き換え」の置換文字列が `$1/$2/$3` で終わっていれば、検索文字列と置換文字列を両方とも下記の値に貼り替えます。
+- アクション3の「正規表現」と、3・4の「大文字/小文字を区別」がオンか確認します。4「一致するテキスト」の式はそのままです。
 
 今すぐ作品を見たい時は、[閲覧テストのスライドを開く](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fyusukefujiijp%2Fai-project%2Fmain%2Fartifacts%2Fslides%2Fslide-viewing-test%2Fslide-viewing-test.pptx)。この直リンクにショートカットの導入は不要。
 
@@ -33,7 +40,7 @@ expected_eof: "EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v003"
 
 1. **入力からURLを取得（Get URLs from Input）**：入力を「ショートカットの入力」にする。
 2. **リストから項目を取得（Get Item from List）**：1のURL一覧から「最初の項目」。
-3. **テキストを置き換え（Replace Text）**：2の出力を対象に、下の検索文字列と置換文字列を設定する。**正規表現をオン**にし、大文字と小文字を区別する。設定済みの場合も、検索文字列と置換文字列をセットで更新する。
+3. **テキストを置き換え（Replace Text）**：2の出力を対象に、下の検索文字列と置換文字列を設定する。**正規表現をオン**にし、大文字と小文字を区別する。旧版から更新するときは、検索文字列と置換文字列をセットで変更する。
 
 検索文字列：
 
@@ -92,7 +99,9 @@ URL貼付けの補助入口を確かめる時は、同じショートカット�
 
 2026-10-24、**GitHubアプリの共有 →「スライドを見る」→ Microsoft Viewer → 日本語三枚の表示**をHuman報告と添付画像から確認した。詳細な根拠と履歴は[閲覧実験](slide-viewing-test/README.md#後続のhuman報告と訂正)が所有する。URL変換の正規表現・エンコード方針は作成環境でも検査済み。
 
-同じショートカットへのURL貼付け、共有される入力型・文字列の詳細、他の端末・作品での成立は今回の報告だけでは確認していない。設定画面の確認、Humanの操作報告、描画結果の確認を区別する。
+2026-12-31、YusukeJPが既存の「スライドを見る」をiPhone上で更新した。本人の報告と画面から、手順3・4の設定がv003と一致し、Microsoft Viewerで同じ閲覧テストの日本語三枚が表示されたことを確認した。
+
+12月31日に使ったURLの表記と入力方法は特定できていない。`refs/heads/main` の実機での変換、直接起動時のURL貼り付け、GitHubアプリが共有する入力の型と文字列、他の端末・作品での動作は未確認。設定画面の確認、Humanの操作報告、描画結果の確認を区別する。
 
 導入後のFeedbackは、この文書の該当設定と[見られるSlidesのSkill](../../skills/create-viewable-slides/SKILL.md)の必要箇所へ反映する。Humanは一操作ごとの確認による往復の多さを指摘した。端末案内は目的に合うまとまりで完成・実行テストまで示し、途中画像は判断に必要な時だけ求める。細かな案内を求められた場合は、その希望へ合わせる。
 
@@ -100,7 +109,9 @@ URL貼付けの補助入口を確かめる時は、同じショートカット�
 
 v002では共有経路の実機成功、実際のアクション名「一致するテキスト」と条件表示「任意の値」、導入時Feedbackを反映した。
 
-v003（2026-12-30）はCodex Bot の下書き提案（マージは人間の判断待ち）。手順3で三形式の `refs/heads/main` を `main` にそろえた。手順3・4の正規表現はローカルで検査し、改訂後のiPhone実機での動作は未確認。
+v003（2026-12-30）はCodex Botの[PR #216](https://github.com/yusukefujiijp/ai-project/pull/216)でmainに反映。手順3で三形式の `refs/heads/main` を `main` にそろえた。手順3・4の正規表現はローカルで検査済み。
+
+v004（2026-12-31）では既存利用者向けの更新手順と実機での確認結果を追記した。URL変換処理はv003と同じ。
 
 ## 根拠
 
@@ -110,4 +121,4 @@ v003（2026-12-30）はCodex Bot の下書き提案（マージは人間の判�
 - [URL Encodeのアクション資料](https://matthewcassinelli.com/actions/url-encode/)：文字列のエンコード。実機での型の扱いは上記の確認対象。
 - [Microsoft：Office Web Viewer](https://www.microsoft.com/en-us/microsoft-365/blog/2013/04/10/office-web-viewer-view-office-documents-in-a-browser/)：2013年の仕組みの説明。今回の現行iPhoneでの成立根拠はHuman報告であり、古い説明だけで将来の可用性を保証しない。
 
-EOF::GITHUB_PPTX_IPHONE_SHORTCUT::v003
+EOF::GITHUB_PPTX_IPHONE_SHORTCUT
