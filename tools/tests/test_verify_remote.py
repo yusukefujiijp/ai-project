@@ -81,6 +81,23 @@ class LocalBlobTests(unittest.TestCase):
                 self.assertEqual(list(vr.local_blobs(COMMIT, paths)), paths)
                 call.assert_called_with(["git", "--no-replace-objects", "ls-tree", "-rz", COMMIT])
 
+    def test_full_walk_preserves_rows_and_checks_unrequested_metadata(self):
+        raw = b"x" * (64 * 1024) + b"\t\n\xff"
+        path = raw.decode("utf-8", errors="surrogateescape")
+        tree = b"100755 blob a\t" + raw + b"\0"
+        tree += b"100644 blob b\tlast\0" b"100644 blob c\tother\0"
+        with patch.dict(os.environ, {"GIT_GLOB_PATHSPECS": "1"}):
+            with patch("subprocess.check_output", side_effect=[b"commit\n", tree]):
+                found = vr.local_blobs(COMMIT, ["last", path])
+                self.assertEqual(list(found.items()), [("last", "b"), (path, "a")])
+            for bad in (b"no tab", b"100644 blob\tignored", b"100644 blob \xff\tignored"):
+                with (
+                    self.subTest(bad=bad),
+                    patch("subprocess.check_output", side_effect=[b"commit\n", tree + bad]),
+                    self.assertRaises(ValueError),
+                ):
+                    vr.local_blobs(COMMIT, ["last"])
+
 
 class ReadbackTests(unittest.TestCase):
     def setUp(self):
