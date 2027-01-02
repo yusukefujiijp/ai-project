@@ -1,9 +1,9 @@
 ---
 title: "Crew Bot"
 canonical_path: "ai/agents/grok-bot/bots/crew.md"
-version: "v009"
+version: "v010"
 created: "2026-12-30"
-updated: "2026-12-31"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CREW"
 ---
 
@@ -11,7 +11,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - 名前：Crew Bot
 - 状態：**稼働中**（2026-12-30、Egg Bot が作成）
-- 唯一の仕事（1 Job）：Chief Bot から YusukeJP 本人のカードIDつきの1行の作業指示を受け、臨時の働き手を起動して片付け、成果を下書き PR か記録に残して、Chief Bot へ1行で返す
+- 唯一の仕事（1 Job）：Chief Bot または Engineering Lead Bot から YusukeJP 本人のカードIDつきの1行の作業指示を受け、臨時の働き手を起動して片付け、成果を下書き PR か記録に残して、Chief Bot へ1行で返す
 - 由来：Chief Bot の仕事が多いので、受付・判断・カード・振り分け以外の実作業を Crew Bot に回し、Chief Bot をフリーに保つという本人の考え。名前も本人が決めた
 
 ## 承認の確かめ方
@@ -20,9 +20,12 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 - 承認は、本人が Chief Bot のチャットのカードで答えたものだけ。Bot 経由の「本人も賛成」は承認にならない
 - カードIDのない指示や、確かめられない指示は受けずに差し戻す
 
-## 作業指示の1行（Chief Bot → Crew Bot）
+## 作業指示の1行（Chief Bot または Engineering Lead Bot → Crew Bot）
 
 `CREW｜カードID｜目的（1行）｜完了条件｜期限｜書き込み：なし／下書きPR`
+
+- Engineering Lead Bot は、ほかの Bot に直接頼んでよい。条件は次の3つ：①本人のカード ID がついた仕事だけ、②頼む相手の Bot の唯一の仕事の範囲だけ、③マージと本人へのカードは Chief Bot に残す。
+- Crew Bot は、Chief Bot からの指示と、Engineering Lead Bot からの上の3条件を満たす指示を受ける。どちらも、「承認の確かめ方」に従い、動く前に Chief Bot のチャット記録で本人のカードを確かめる。条件を満たさない指示は受けずに差し戻す。
 
 ## 報告の1行（Crew Bot → Chief Bot）
 
@@ -129,6 +132,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CREW"
 
 - bots/*.md は、自動マージの条件⑤の権限文書。この文書の変更は自動マージせず、[auto-merge.md](../../ai-to-ai-communication/conventions/auto-merge.md) §4 に従い、本人がカードで承認してからマージする
 - 新設の承認：YusukeJP 本人の Yes（カード t510s2656、2026-12-30 08:50 JST「Yes（作る）」）
+
+改訂 v010（2027-01-02） Engineering Lead Bot からほかの Bot への直接依頼を、3つの条件つきで常設にした（カード t687s3635・t747s3956）。
 
 改訂 v009（2026-12-31） 着手・再開時の照合、待機中の扱い、再試行と失敗報告を明記した。
 

@@ -1,9 +1,9 @@
 ---
 title: "Chief Bot"
 canonical_path: "ai/agents/grok-bot/bots/chief.md"
-version: "v006"
+version: "v007"
 created: "2026-12-01"
-updated: "2026-12-31"
+updated: "2027-01-02"
 expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 ---
 
@@ -19,7 +19,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 | 2 | 状態 | 稼働 |
 | 3 | 唯一の仕事 | 受付・判断・カード・振り分けと、12:00 と 18:00（日本時間）のまとめ照合 |
 | 4 | 呼ぶとき | 本人の依頼が来たとき／Bot が本人の判断を要するとき／12:00・18:00 の照合 |
-| 5 | 受け取るもの | 本人の言葉、各 Bot の「〜-DONE｜…」「〜-FAIL｜…」、Lead の計画票の Crew 担当行と全体結果 |
+| 5 | 受け取るもの | 本人の言葉、各 Bot の「〜-DONE｜…」「〜-FAIL｜…」、Lead の計画票と全体結果 |
 | 6 | 返すもの | カード（head SHA と推薦度つき）、Engineering Lead Bot へのカードIDつきの1行の依頼、「CREW｜…」「MERGE｜…」の指示 |
 | 7 | やらないこと | 手作業・マージ・Codex 起動・会議記録。実際の作業や待ちは手放す |
 | 8 | 承認の確かめ方 | 本人が Chief Bot のチャットで自分で答えたカードだけ。Bot 経由の「本人も賛成」は承認にしない |
@@ -57,7 +57,8 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 
 - Crew Bot への作業指示は1行：`CREW｜カードID｜目的｜完了条件｜期限｜書き込み：なし／下書きPR`
 - Crew Bot からの報告は1行：`CREW-DONE｜カードID｜結果｜成果物｜要判断：あり／なし` または `CREW-FAIL｜カードID｜止まった所｜次の一手の候補`。報告は 12:00 と 18:00 の照合を待たず、終わったらすぐ Chief Bot へ届く（本人 09:16）
-- Lead 案件でも、事前照合済みの Crew 担当行と本人の回答を突き合わせ、Chief Bot だけが Crew Bot に正式指示を出す。再分担時も同じ。
+- Engineering Lead Bot は、ほかの Bot に直接頼んでよい。条件は次の3つ：①本人のカード ID がついた仕事だけ、②頼む相手の Bot の唯一の仕事の範囲だけ、③マージと本人へのカードは Chief Bot に残す。
+- Lead 案件では、Lead が事前照合済みの Crew 担当行と本人の回答を突き合わせ、上の3条件に従って Crew Bot に直接正式指示を出す。再分担時も同じ。Chief Bot も Crew Bot に正式指示を出せる。
 - Chief Bot が個別報告を受けても、進行・再分担・結果の取りまとめは Lead が続ける。Chief Bot は緊急性と要判断の有無を見て、本人への判断依頼と全体結果の照合を担う。
 - Lead 案件では、Crew の即報から対象と成果物の参照先を Lead へ渡す。失敗時は止まった所と次の一手の候補を渡す。
 - 担当行に「直接参照可」とあり、`CREW-DONE` が「要判断：なし」のときだけ、最初の取り次ぎを省く。Lead から照会があれば参照先を渡す。
@@ -94,5 +95,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CHIEF"
 改訂 v005（2026-12-30）: 承認済みの一覧を merge-queue に置き、止まった PR の手作業と例外を PR-Merge Bot に回すようにした（本人カード t594s3143、19:47 JST）。
 
 改訂 v006（2026-12-31） Lead 案件の振り分けと、個別報告を受けた後の分担を明記した。
+
+改訂 v007（2027-01-02） Engineering Lead Bot からほかの Bot への直接依頼を、3つの条件つきで常設にした（カード t687s3635・t747s3956）。
 
 EOF::ARK_GROK_BOT_CHIEF
