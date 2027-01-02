@@ -1,13 +1,13 @@
 ---
 title: "skill-lint ── 移植の完全性チェッカーの鏡"
-version: v008
+version: v009
 canonical_path: "ai/agents/muse/pstack-backup/skill-lint.md"
 role: "Mirror of the local port-integrity checker ~/workspace/tools/skill_lint.py (canonical original stays local). Built in the audit step-2 chain (family F7, with F13 folded in) on 2026-12-06."
 status: "mirror / restore by copying the fenced script back to ~/workspace/tools/skill_lint.py"
 created: "2026-12-06"
-updated: "2026-12-15"
+updated: "2027-01-02"
 repository: "yusukefujiijp/ai-project"
-expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v008"
+expected_eof: "EOF::PSTACK_BACKUP_SKILL_LINT::v009"
 ---
 
 # skill-lint ── 移植の完全性チェッカー
@@ -17,6 +17,9 @@ pstack の41移植（原則24・プレイブック8・スキル7・ルーター1
 v008（2026-12-15）: スキル作成パックを ORIGINAL として登録し、RESULT 行と docstring の分類記述を実態に合わせた（変更した検証器への /interrogate は1ラウンド ── 所見は文言の精度2件のみで、いずれも修正済み。verdict は SAFE TO SHIP）。使い方: `python3 ~/workspace/tools/skill_lint.py`。
 
 初回実走（2026-12-06）: 実データ ALL PASS。ただし NOTE 7件 ── skill.yaml 7件（bug_fix, multi_phase_plan, pause_safely, prototype, experience_first, test_behavior_not_implementation, type_system_discipline）の description に引用符なしのコロンがあり厳密な YAML としては不正。Muse のローダーは許容して現に稼働しているため FAIL ではなく NOTE として可視化した（移植性の wart として台帳に残る）。フィクスチャは ~/workspace/pstack-port/skilltest/ に7件（版ドリフト／本文行の欠落／yaml 名不一致／未登録／欠落／帰属喪失）、全件正しく判定。
+
+
+2027-01-02 の同期（pstack LANE）: Grok 5 性能プロンプト展開 A2 で、NoDupLoader の基底を libyaml がある環境では CSafeLoader に切り替えた（無い環境では従来の SafeLoader）。構築系は同じ SafeConstructor で、重複キー検査は従来どおり自前のコード。実在の全 skill.yaml でのパース結果一致と、異常系21ケースでの結果・例外型の一致を事前に確認済み。
 
 ````python
 #!/usr/bin/env python3
@@ -130,7 +133,22 @@ DEFAULT_UPSTREAM = os.path.expanduser("~/workspace/pstack-port/upstream")
 _VALUE_KEY = object()
 
 
-class NoDupLoader(yaml.SafeLoader):
+# Loader base (2027-01-02, pstack LANE — Grok 5 perf prompts rollout
+# A2): the libyaml-backed CSafeLoader when the platform provides it,
+# else the pure-Python SafeLoader. Only the scanner/parser engine
+# differs; construction is the same SafeConstructor code either way
+# (flatten_mapping and the construct_mapping override below run
+# identically), and the duplicate-key scan is this class's own code.
+# Parity was verified before adoption: identical parse results on
+# every skill.yaml in the real tree, and identical outcomes
+# (result or exception type) on a 21-case battery of malformed and
+# merge/anchor edge inputs. The YAMLError branches in check() never
+# print parser messages, so the engines' different error texts
+# cannot reach this gate's output.
+_LoaderBase = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
+
+
+class NoDupLoader(_LoaderBase):
     """SafeLoader that rejects duplicate mapping keys (PyYAML otherwise
     silently keeps the last value, which lets a second `name:` line smuggle
     a wrong name past a first-match check)."""
@@ -547,4 +565,4 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-EOF::PSTACK_BACKUP_SKILL_LINT::v008
+EOF::PSTACK_BACKUP_SKILL_LINT::v009
