@@ -1,10 +1,10 @@
 ---
 title: "会議ルーチン（毎日18:00）"
 canonical_path: "ai/agents/grok-bot/routines/meeting.md"
-version: "v005"
+version: "v006"
 created: "2026-12-01"
-updated: "2026-12-30"
-expected_eof: "EOF::ARK_GROK_BOT_MEETING::v005"
+updated: "2027-01-02"
+expected_eof: "EOF::ARK_GROK_BOT_MEETING::v006"
 ---
 
 # 会議の運び
@@ -52,6 +52,7 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v005"
 - 経路：全 Bot 入りのグループは使わず、司会が関係 Bot だけに1対1で議題を送る（休止中 Bot は除外。PR-Merge Bot は CI・自動マージ・main 赤のときだけ呼ぶ）
 - 印：1行目は `🚨【緊急会議: YYYY/MM/DD HH:MM】`
 - 招集条件：YusukeJP 本人の指示、または重大異常のみ（使用量80%以上の週は本人指示以外は開かない）
+  - 正本は [thresholds.md](../thresholds.md)
 - 終了条件：1 Bot 1返信・最大1往復で打ち切り。返事が揃わなくても一定時間で締めて集まった分で進む
 - 報告：司会が返事を集めてまとめ、本人へ報告する
 - 権限の線引き：緊急会議は意見出しまで（実行・作業指示はしない）。変更や実行は必ず判断表＋タップカードを通す
@@ -62,4 +63,6 @@ expected_eof: "EOF::ARK_GROK_BOT_MEETING::v005"
 
 改訂 v005（2026-12-30）: Codex Bot の下書き提案（マージは人間の判断待ち）。Bridge の新着判定に合わせ、main で書き手を確認できない場合は「未確認」と報告する。
 
-EOF::ARK_GROK_BOT_MEETING::v005
+改訂 v006（2027-01-02）: カード t737s3901 により、使用量の基準の近くに、正本が [thresholds.md](../thresholds.md) であることを1行足した。数字は変えていない。
+
+EOF::ARK_GROK_BOT_MEETING::v006

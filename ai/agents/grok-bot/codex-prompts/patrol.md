@@ -1,9 +1,9 @@
 ---
 title: "【Ark Project 整理整頓: Codex 巡回（起動係モード）】"
 canonical_path: "ai/agents/grok-bot/codex-prompts/patrol.md"
-version: "v004"
+version: "v005"
 created: "2026-12-30"
-updated: "2027-01-01"
+updated: "2027-01-02"
 owner: "Chief Bot（この依頼文を管理し、書き換える）"
 audience: "OpenAI Codex CLI（Codex Bot の実行役 runner.py が、候補の洗い出しのときに渡す）"
 origin: "YusukeJP 本人の決定（2026-12-30 08:10 JST、Chief Bot のチャットのタップカード）：Codex Bot を起動するだけの係にする"
@@ -13,7 +13,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 
 # 【Ark Project 整理整頓: Codex 巡回（起動係モード）】
 
-- Version: v003
+- Version: v005
 - 発行: 2026-12-30 JST
 - 発行者・管理者: Chief Bot（Ark Project の取りまとめ役）
 - 依頼主: YusukeJP（リポジトリ所有者）
@@ -134,5 +134,7 @@ expected_eof: "EOF::ARK_GROK_BOT_CODEX_PATROL"
 改訂 v003（2026-12-30）: 本人カード t582s3077 により、[harvest.md](../bots/harvest.md) からまっさら復帰ドリルを引き継ぎ、§3.4 に (f) として加えた。
 
 改訂 v004（2027-01-01）: 本人カード t655s3449（Improve-chief-20270101-1 #1）により、§3.1 に「開いている PR が20件を超えたら、自動の改善 PR は新しく始めず整理を先にする」を1項目足した。
+
+改訂 v005（2027-01-02）: 本人カード t732s3873 により、本文の版表示（v003 のままだった）を front matter の版に合わせた。
 
 EOF::ARK_GROK_BOT_CODEX_PATROL

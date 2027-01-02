@@ -341,8 +341,9 @@ def validate_data(data):
         for feedback in record.get("feedback", []):
             require(isinstance(feedback, dict), rid + ": feedback must be an object")
             source_ref(feedback.get("source"), rid + "/feedback")
-            if feedback.get("about") is not None:
-                require(feedback["about"] in set(obs_by_id) | correction_ids,
+            about = feedback.get("about")
+            if about is not None:
+                require(about in obs_by_id or about in correction_ids,
                         rid + "/feedback: unresolved about")
         seqs = {o["id"]: o for o in record.get("sequences", [])}
         transitions = set()
@@ -528,14 +529,21 @@ def flatten(data, date_basis="reported"):
     rows = []
     for record in data["records"]:
         rid = record["id"]
+        corrections_by_target = None
         for origin in ("spots", "sequences"):
             for obs in record.get(origin, []):
                 if origin == "sequences" and not obs.get("sweet_spot_source"):
                     continue
                 source_ids = {value for key, value in obs.items()
                               if (key == "source" or key.endswith("_source")) and value}
-                corrections = [c for c in record.get("corrections", [])
-                               if c["target"] == obs["id"]]
+                correction_refs = []
+                if "corrections" in record:
+                    if corrections_by_target is None:
+                        corrections_by_target = defaultdict(list)
+                        for correction in record["corrections"]:
+                            corrections_by_target[correction["target"]].append(correction)
+                    correction_refs = [rid + "/" + c["id"]
+                                       for c in corrections_by_target.get(obs["id"], ())]
                 row = {
                     "graph_date": effective(record, obs, field), "date_basis": date_basis,
                     "observed_date": effective(record, obs, "observed_date"),
@@ -550,7 +558,7 @@ def flatten(data, date_basis="reported"):
                     "reference_scope": effective(record, obs, "reference_scope"),
                     "origin": "spot" if origin == "spots" else "confirmed_sequence_start",
                     "source_refs": [rid + "/" + sid for sid in sorted(source_ids)],
-                    "correction_refs": [rid + "/" + c["id"] for c in corrections],
+                    "correction_refs": correction_refs,
                     "previous_ref": obs.get("previous_ref"),
                 }
                 rows.append(row)
@@ -1044,6 +1052,47 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["kg"], 25)
         self.assertEqual(rows[0]["reported_date"], "2026-01-02")
+
+    def test_corrections_scanned_once_and_kept_in_order_per_record_and_target(self):
+        class CountingCorrections(list):
+            scans = 0
+
+            def __iter__(self):
+                self.scans += 1
+                return super().__iter__()
+
+        data = fixture()
+        record = data["records"][0]
+        record["sequences"] = [{"id": "o2", "machine": "test", "source": "s1",
+                                "kg_sequence": [10, 5], "sweet_spot_source": "s1"}]
+        record["corrections"] = [
+            {"id": "c3", "target": "o1", "field": "kg", "from": 10,
+             "to": 15, "source": "s1", "previous_source": "s1"},
+            {"id": "c2", "target": "o2", "field": "kg_sequence", "from": [5],
+             "to": [10, 5], "source": "s1", "previous_source": "s1"},
+            {"id": "c1", "target": "o1", "field": "kg", "from": 15,
+             "to": 20, "source": "s1", "previous_source": "s1"}]
+        data["records"].append(dict(fixture()["records"][0], id="r2"))
+        validate_data(data)
+        record["corrections"] = CountingCorrections(record["corrections"])
+        self.assertEqual([row["correction_refs"] for row in flatten(data)],
+                         [["r1/c3", "r1/c1"], ["r1/c2"], []])
+        self.assertEqual(record["corrections"].scans, 1)
+
+    def test_feedback_about_only_accepts_local_observations_and_corrections(self):
+        data = self.visit_fixture()
+        record = data["records"][0]
+        record["corrections"] = [{"id": "c1", "target": "o1", "field": "kg", "from": 15,
+                                  "to": 20, "source": "s1", "previous_source": "s1"}]
+        record["feedback"] = [{"source": "s1", "about": ref} for ref in ("o1", "c1", None)]
+        other = dict(fixture()["records"][0], id="r2")
+        data["records"].append(other)
+        validate_data(data)
+        for report, ref in ((record, "s1"), (record, "v1"), (other, "c1")):
+            report["feedback"] = [{"source": "s1", "about": ref}]
+            with self.assertRaisesRegex(ValueError, report["id"] + "/feedback: unresolved about"):
+                validate_data(data)
+            del report["feedback"]
 
     def test_duplicate_id_and_dangling_source_rejected(self):
         data = fixture()

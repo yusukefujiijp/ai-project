@@ -263,10 +263,16 @@ def process(args, record):
     head = record["initial_head"] = initial["headRefOid"]
     if not head.startswith(record["approved_sha"].lower()):
         raise Skip("head_mismatch")
+    # A retry of a gh_error must not continue if the head moved since the first try.
+    if "retry_head" in record and head != record["retry_head"]:
+        raise Skip("head_mismatch")
     if initial["mergeable"] == "CONFLICTING":
         raise Skip("conflict")
     before = pr("diff", "--color=never")
     record["diff_sha256"] = hashlib.sha256(before).hexdigest()
+    # Same approval, but the diff must still be the one seen before the gh_error.
+    if "retry_diff" in record and record["diff_sha256"] != record["retry_diff"]:
+        raise Skip("diff_changed")
 
     # BEHIND in mergeStateStatus depends on branch protection. Compare commits directly.
     comparison = json.loads(gh("api", f"{api}/compare/{base}...{head}?per_page=1"))
@@ -390,6 +396,31 @@ def process(args, record):
                 record.update(draft_restored=True, merged=False)
 
 
+def unchanged_before_writes(args, record):
+    """True only while this PR has not started a branch update, ready, or merge.
+
+    Origin: #294 on 2026-12-31. The first run hit gh_error and skipped without
+    changing anything, and it was rerun by hand. Card t662s3509.
+    """
+    if "branch_updated" in record or "merge" in record["actions"]:
+        return False
+    if args.apply and ("update-branch" in record["actions"] or "ready" in record["actions"]):
+        return False
+    return True
+
+
+def reset_for_retry(record):
+    """Keep the same approval and the snapshot taken before the gh_error."""
+    snapshot = {}
+    if "initial_head" in record:
+        snapshot["retry_head"] = record["initial_head"]
+    if "diff_sha256" in record:
+        snapshot["retry_diff"] = record["diff_sha256"]
+    kept = {key: record[key] for key in ("number", "approved_sha", "card_id", "approved_time")}
+    record.clear()
+    record.update(kept, actions=[], gh_error_retried=True, **snapshot)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--approved", required=True, type=approvals, action="append")
@@ -415,15 +446,27 @@ def main(argv=None):
     save()
     merged, skipped, planned, verification_failed = [], [], [], []
     for record in args.approved[0]:
-        try:
-            process(args, record)
-        except Skip as exc:
-            record.update(status="skipped", reason=str(exc))
-        except (OSError, subprocess.SubprocessError):
-            reason = "merge_unconfirmed" if "merge" in record["actions"] else "gh_error"
-            record.update(status="skipped", reason=reason)
-        except (ValueError, TypeError, KeyError, AttributeError):
-            record.update(status="skipped", reason="invalid_response")
+        retried = False
+        while True:
+            try:
+                process(args, record)
+                break
+            except Skip as exc:
+                record.update(status="skipped", reason=str(exc))
+                break
+            except (OSError, subprocess.SubprocessError):
+                reason = "merge_unconfirmed" if "merge" in record["actions"] else "gh_error"
+                # Retry once, with the same approval, only if nothing was changed yet.
+                if (reason == "gh_error" and not retried
+                        and unchanged_before_writes(args, record)):
+                    retried = True
+                    reset_for_retry(record)
+                    continue
+                record.update(status="skipped", reason=reason)
+                break
+            except (ValueError, TypeError, KeyError, AttributeError):
+                record.update(status="skipped", reason="invalid_response")
+                break
         if record["status"] == "skipped" and (
                 record.get("branch_updated") == "unknown"
                 or record.get("branch_updated") is True
